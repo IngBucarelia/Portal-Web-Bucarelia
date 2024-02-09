@@ -1,0 +1,379 @@
+
+*,
+*:before,
+*:after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+	color: #0eb044;
+	font-size: 15px;
+	font-weight: bold;
+	font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+}
+span{
+	color: #0eb044;
+	font-size: 15px;
+	font-weight: bold;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+ul, li {
+	list-style: none;
+}
+
+body {
+	font-family:Arial, Helvetica, sans-serif;
+	background-color: #ffffff;
+	max-width: auto;
+	height: auto;
+	overflow-y: scroll;
+	
+}
+.conbody{
+   
+    margin-left: 20%;
+    margin-right: 20%;
+}
+
+.small-caps {
+	text-transform: uppercase;
+	letter-spacing: 0.15rem;
+	font-size: 0.7rem;
+}
+
+.bolder {
+	font-weight: bolder;
+}
+
+.lighter {
+	font-weight: lighter;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.container {
+	max-width: 1200px; /* ancho maximo del tamaño del contenido */
+	margin: 0 auto; /* centra horizontal  */
+}
+
+.nav-bar {
+	position: absolute;
+	top: 20px;
+	width: 70%; 
+	background-color: rgb(255, 255, 255);
+	height: 80px;
+    border-radius: 0px 40px 0px 40px;
+    z-index: 1;
+}
+.nav-bar .container {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+.contenlogo img{
+  
+  max-width: 100%;
+   max-height: 100%;
+   image-rendering: pixelated;
+    
+}
+
+.contenlogo {
+    position: absolute;
+    z-index: 2; /* Asegura que el logo esté encima del carrusel */
+    margin-left: 10%; /* Ajusta el margen izquierdo según sea necesario */
+    width: 80px;
+    height: 80px;
+	margin-top: 20px;
+    border-radius: 50px 50px 50px 50px;
+}
+
+.contenlogo:before {
+    display: block;
+    position: absolute;
+    z-index: 1; /* Asegura que el logo esté detrás del navbar */
+    width: 100%;
+    height: 100%;
+}
+
+#carouselExampleInterval {
+    position: relative; /* Establece la posición relativa para el carrusel */
+    z-index: 0; /* Asegura que el carrusel esté detrás del logo */
+}
+
+
+  .logovueltas {
+	animation: girar 6s linear infinite;}@keyframes girar{to{transform: rotate(360deg);}
+  }
+
+#carouselExampleInterval .carousel-item img {
+	max-height: 500px; 
+	width: auto; 
+	margin: auto; 
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 30%;
+    left: 10px;
+    width: 8%;
+    height: 50%;
+    background-color: rgb(217, 217, 217,0.8);
+	border-radius: 30px 30px 30px 30px;
+    color: #fff;
+	
+}
+.menu-lateral div{
+	margin: 10px;
+	border: 2px solid #fff;
+	border-radius: 20px 20px 20px 20px;
+	background-color: #83cd9c;
+	width: 100px;
+	height: 100px;
+}
+
+.menu-lateral div img{
+	width: 100%;
+	height: 100%;
+	margin-left: 15px;
+	transition: transform 0.3s ease;
+}
+.menu-lateral div img:hover{
+	transform: scale(1.2);
+}
+
+.menu-lateral h2{
+	font-size: 10px;
+	color: #484848;
+	width: auto;
+    margin-left: 10px;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+	margin-bottom: 20px;
+	display: block;
+}
+
+
+/* oculta la casilla que controla el boton nav*/
+#drop-down-cbox {
+	display: none;
+}
+
+/* boton movil nav */
+#drop-down-cbox + label {
+	position: relative;
+	display: none;
+	width: 60px;
+	height: 60px;
+	overflow: hidden;
+	background-color: transparent;
+	transition: all 300ms ease-in-out;
+}
+
+/* color para las barras del boton menu movil */
+#drop-down-cbox + label span {
+	position: absolute;
+	display: block;
+	background-color: #0eb044;
+	width: 34px;
+	height: 4px;
+	border-radius: 2px;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	transition: all 300ms ease-in-out;
+}
+
+/* bara de boton menu movil */
+#drop-down-cbox + label span:nth-child(1) {
+	top: 35%;
+}
+#drop-down-cbox + label span:nth-child(2) {
+	top: 50%;
+}
+#drop-down-cbox + label span:nth-child(3) {
+	top: 65%;
+}
+/*fin bara de boton menu movil*/
+
+/* boton movil para menu desplegable */
+#drop-down-cbox:checked + label {
+	background-color: #0d110f;
+}
+/*boton "X" menu movil*/
+#drop-down-cbox:checked + label span {
+	background-color: rgb(153, 6, 11);
+}
+
+/* logica para  'X' */
+#drop-down-cbox:checked + label span:nth-child(1) {
+	top: 50%;
+	transform: translate(-50%, -50%) rotate(45deg); 
+}
+#drop-down-cbox:checked + label span:nth-child(2) {
+	left: -150%; 
+}
+#drop-down-cbox:checked + label span:nth-child(3) {
+	top: 50%;
+	transform: translate(-50%, -50%) rotate(-45deg); 
+}
+
+/* menu principal */
+.main-nav {
+	flex-grow: 1; /* llena todo el espacio del nav */
+	display: flex;
+	justify-content: space-around; /* pone contenido en todo el body */
+	align-items: center; /* centra el contenido verticalmente */
+}
+/* texto en el nav principal*/
+.main-nav li {
+	display: block;
+	width: 100%;
+	height: 60px;
+	line-height: 60px; 
+	text-align: center;
+}
+
+.main-nav li a,
+.main-nav li span {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+/*borde para barra cuando se sobre ponga el cursor*/
+.main-nav li a:hover,
+.main-nav li span:hover {
+	border-bottom: 4px solid #087706;
+}
+
+.main-nav li > ul {
+	max-height: 0px; /* altura maxima */
+	transition: all 500ms ease-in-out;
+	overflow: hidden; /* para que no muestre en caso de que pase su altura maxima */
+}
+/*altura para enlaces*/
+.main-nav li:hover > ul {
+	max-height: 180px; 
+	height: auto;
+}
+
+/*submenu principal desplegable*/
+.main-nav li > ul li a,
+.main-nav li > ul li span {
+	background-color: rgba(255, 255, 255, 0.8);
+	color: #0eb044;
+}
+.main-nav li > ul li a:hover,
+.main-nav li > ul li span:hover {
+	background-color: #087706;
+	color: white;
+	border-bottom: none;
+}
+
+/* tabla o vista movil */
+@media (max-width: 900px) {
+	/* muestra el boton menu movil */
+    .nav-bar{
+        
+        width:35%;
+        display: flex;
+        margin-left: 55%;
+        border-radius: 30px 0px 30px 0px;
+		max-height: 200px;
+        margin-top: 10px;
+    }
+    .im img{
+        border-radius: 5px 5px 5px 5px;
+        width: 120px;
+        height: 80px;
+        margin-top: 10px;
+        margin-left: 10%;
+         
+    }
+
+    .im{
+        
+        margin-top: 5%;
+       
+        margin-right: 35px;
+        
+    }
+
+   .conbody{
+    position:relative;
+       align-items: center;
+        margin-left: 5%;
+        margin-right: 0px;
+        margin-top: 0px;
+        width: 100%;
+    }
+	#drop-down-cbox + label {
+		display: block; 
+	}
+	/* background caja menu movil*/
+	.main-nav {
+		max-height: 0px; 
+		height: calc(100vh - 60px);
+		overflow: hidden;
+		position: absolute;
+		top: 80px;
+		line-height: auto;
+		left: 0;
+		width: 100%;
+		flex-direction: column;
+		background-color: rgb(196, 192, 192);
+		transition: all 500ms ease-in-out;
+	}
+	
+	#drop-down-cbox:checked ~ .main-nav {
+		max-height: calc(100vh - 70px);
+		transition: all 500ms ease-in-out;
+        width: 100%;
+	}
+    
+
+	.main-nav li span {
+		position: relative;
+	}
+	
+	
+	/*titulo menu desplegable movil*/
+	.main-nav li a:hover,
+	.main-nav li span:hover {
+		background-color: #115f35;
+		color: white;
+		border-bottom: none;
+	}
+	
+	.main-nav li > ul li {
+		position: relative;
+        
+	}
+
+	/*submenu desplegable movil*/
+	.main-nav li > ul li a,
+	.main-nav li > ul li span {
+		background-color: rgb(42, 169, 63, 0.4);
+        
+        
+	}
+	label{
+     margin-left: 30%;
+	 margin-right: 30%;
+	}
+    .small-caps{
+        padding:0;
+		
+    }
+   
+	
+}
+
+
+/*aniumacion para logo*/
+

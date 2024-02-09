@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers;
+use App\Http\Controllers\InicioController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,6 +19,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+
+Route::controller(InicioController::class)->group(function () {
+    Route::get('bucarelia/inicio', [InicioController::class, 'inicio']);
+    Route::get('bucarelia/nosotros', [InicioController::class, 'nosotros'])->name('nostros');
+    Route::get('bucarelia/historia', [InicioController::class, 'historia'])->name('his');
+    Route::get('bucarelia/estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
+    Route::get('bucarelia/contactanos', [InicioController::class, 'contactanos']);
+    // Agrega más rutas aquí si es necesario
+});
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
