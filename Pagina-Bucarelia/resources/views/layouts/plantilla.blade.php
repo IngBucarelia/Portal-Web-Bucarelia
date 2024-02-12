@@ -12,5 +12,5 @@
 </head>
 <body>
       @yield('ContainerGlobal')
-</body>
+    </body>
 </html>

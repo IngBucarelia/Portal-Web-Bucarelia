@@ -23,7 +23,7 @@ Route::get('/', function () {
 
 
 Route::controller(InicioController::class)->group(function () {
-    Route::get('bucarelia/inicio', [InicioController::class, 'inicio']);
+    Route::get('bucarelia/inicio', [InicioController::class, 'inicio'])->name('ini');
     Route::get('bucarelia/nosotros', [InicioController::class, 'nosotros'])->name('nostros');
     Route::get('bucarelia/historia', [InicioController::class, 'historia'])->name('his');
     Route::get('bucarelia/estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
