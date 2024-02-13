@@ -11,6 +11,322 @@
     <title> @yield('titulo')</title>
 </head>
 <body>
+
+<!--inicio nav -->
+
+<nav class="nav">
+
+    <div class="nav__container">
+
+
+
+        <a href="#menu" class="nav__menu">
+            <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon">
+        </a>
+
+        <a href="#" class="nav__menu nav__menu--second">
+            <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon ">
+        </a>
+
+        <ul class="dropdown" id="menu">
+
+            <li class="dropdown__list">
+                <a href="{{ route('ini') }}" class="dropdown__link">
+                    <span class="dropdown__span">Inicio</span>
+                </a>
+            </li>
+
+
+
+            <li class="dropdown__list">
+                <a href="#" class="dropdown__link">
+                    <span class="dropdown__span">Nosotros</span>
+                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                    <input type="checkbox" class="dropdown__check">
+                </a>
+
+                <div class="dropdown__content">
+
+                    <ul class="dropdown__sub">
+
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Quienes somos</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Organigrama</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('his') }}" class="dropdown__anchor">Historia</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </li>
+
+
+
+            <li class="dropdown__list">
+                <a href="#" class="dropdown__link">
+                    <span class="dropdown__span">Sostenibilidad</span>
+                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                    <input type="checkbox" class="dropdown__check">
+                </a>
+
+                <div class="dropdown__content">
+
+                    <ul class="dropdown__sub">
+
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Politicas de sostenibilidad</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Iniciativas ambientales</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Certificaciones</a>
+                        </li>
+
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Premios y Reconocimientos</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </li>
+
+            <li class="dropdown__list">
+                <a href="#" class="dropdown__link">
+                    <span class="dropdown__span">Trabaje Con Nosotros</span>
+                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                    <input type="checkbox" class="dropdown__check">
+                </a>
+
+                <div class="dropdown__content">
+
+                    <ul class="dropdown__sub">
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Vacantes Disponibles</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Procesos De Seleccion</a>
+                        </li>
+
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Benificios Laborales</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Cultura Corporativa</a>
+                        </li>
+
+
+                    </ul>
+
+                </div>
+            </li>
+
+
+            <li class="dropdown__list">
+              <a href="#" class="dropdown__link">
+                  <span class="dropdown__span">Gestion PQRS</span>
+                  <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                  <input type="checkbox" class="dropdown__check">
+              </a>
+
+              <div class="dropdown__content">
+
+                  <ul class="dropdown__sub">
+                      <li class="dropdown__li">
+                          <a href="#" class="dropdown__anchor">Crear PQRS</a>
+                      </li>
+                      <li class="dropdown__li">
+                          <a href="#" class="dropdown__anchor">Politica de Atencion a Clientes</a>
+                      </li>
+
+                      <li class="dropdown__li">
+                          <a href="#" class="dropdown__anchor">Seguimiento De Solicitudes</a>
+                      </li>
+                      
+                  </ul>
+
+              </div>
+          </li>
+
+          <li class="dropdown__list">
+            <a href="#" class="dropdown__link">
+                <span class="dropdown__span">Noticias</span>
+                <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                <input type="checkbox" class="dropdown__check">
+            </a>
+
+            <div class="dropdown__content">
+
+                <ul class="dropdown__sub">
+                    <li class="dropdown__li">
+                        <a href="#" class="dropdown__anchor">Ultimas Noticias</a>
+                    </li>
+                    <li class="dropdown__li">
+                        <a href="#" class="dropdown__anchor">Comunicados De Prensa</a>
+                    </li>
+                    
+                </ul>
+
+            </div>
+        </li>
+
+          <li class="dropdown__list">
+            <a href="#" class="dropdown__link">
+                <span class="dropdown__span">Contactanos</span>
+                <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                <input type="checkbox" class="dropdown__check">
+            </a>
+
+            <div class="dropdown__content">
+
+                <ul class="dropdown__sub">
+                    <li class="dropdown__li">
+                        <a href="#" class="dropdown__anchor">Formulario De Contacto</a>
+                    </li>
+                    <li class="dropdown__li">
+                        <a href="#" class="dropdown__anchor">Ubicacion y Mapa</a>
+                    </li>
+
+                    <li class="dropdown__li">
+                        <a href="#" class="dropdown__anchor">Horarios De Atencion</a>
+                    </li>
+                    
+                </ul>
+
+            </div>
+        </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+<nav class="nav-bar">
+    <div class="container">
+        <ul class="main-nav ">
+            <li><a href="#">Inicio</a></li>
+            <li><span>Nosotros</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+
+            <li><span>Sostenibilidad</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+            <li><span>Trabaje con nosotros</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+            <li><span>Gestion PQRS</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+
+            <li><span>Noticias</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+
+            <li><span>Contactenos</span>
+                <ul>
+                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">Organigrama</a></li>
+                    <li> <a href="{{ route('his') }}">Historia</a></li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+<!-- fin nav -->
+
+<!--inicio iconos contactanos -->
+<div class="barra-fondo">
+    <div class="menu-lateral">
+        <div class="opcion">
+            <div class="icontelefono">
+                <a href="#">
+                    <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
+                </a>
+            </div>
+            <h2>+57 6076594785</h2>
+        </div>
+        <div class="opcion">
+            <div>
+                <a href="#">
+                    <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
+                </a>
+            </div>
+            <h2>recepcion@bucarelia.com.co</h2>
+        </div>
+        <div class="opcion">
+            <div class="iconhora">
+                <a href="#">
+                    <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENION">
+                </a>
+            </div>
+            <h2>LV 6am-3pm. S 6am-11am</h2>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="menu">
+    <input type="checkbox" id="check">
+    <label for="check" class="boton">CONTACTOS</label>
+    <div id="opciones">
+        <a href="#">
+            <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
+            <span>+576598850</span>
+        </a>
+        <a href="#">
+            <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
+            <span>bucarelia@bucarelia.com.co</span>
+        </a>
+        <a href="#">
+            <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENCIÓN">
+            <span>L-V 8am-5pm S 6am-11am</span>
+        </a>
+    </div>
+</div>
+<!-- fin iconos contactanos. -->
+
+
+
+
       @yield('ContainerGlobal')
     </body>
 </html>
