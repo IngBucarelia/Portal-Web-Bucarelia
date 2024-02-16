@@ -16,19 +16,23 @@ use App\Http\Controllers\InicioController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
 
 
 
 Route::controller(InicioController::class)->group(function () {
-    Route::get('bucarelia/inicio', [InicioController::class, 'inicio'])->name('ini');
-    Route::get('bucarelia/nosotros', [InicioController::class, 'nosotros'])->name('nostros');
-    Route::get('bucarelia/historia', [InicioController::class, 'historia'])->name('his');
-    Route::get('bucarelia/estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
-    Route::get('bucarelia/contactanos', [InicioController::class, 'contactanos']);
+    Route::get('/', [InicioController::class, 'inicio'])->name('ini');
+    Route::get('somos', [InicioController::class, 'quienes_somos'])->name('quienes_somos');
+    Route::get('historia', [InicioController::class, 'historia'])->name('his');
+    Route::get('equipo',[InicioController::class,'equipo'])->name('equipo');
+    Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
+    Route::get('contactanos', [InicioController::class, 'contactanos']);
     // Agrega más rutas aquí si es necesario
+
+
+
+
+    
 });
 
 

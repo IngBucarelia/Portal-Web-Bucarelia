@@ -13,7 +13,8 @@
 <body>
 
 <!--inicio nav -->
-
+    
+</div>
 <nav class="nav">
 
     <div class="nav__container">
@@ -51,13 +52,13 @@
                     <ul class="dropdown__sub">
 
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Quienes somos</a>
+                            <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quienes somos</a>
                         </li>
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Organigrama</a>
+                            <a href="" class="dropdown__anchor">Historia</a>
                         </li>
                         <li class="dropdown__li">
-                            <a href="{{ route('his') }}" class="dropdown__anchor">Historia</a>
+                            <a href="{{ route('equipo') }}" class="dropdown__anchor">Nuestro Equipo</a>
                         </li>
 
                     </ul>
@@ -216,32 +217,35 @@
 <nav class="nav-bar">
     <div class="container">
         <ul class="main-nav ">
-            <li><a href="#">Inicio</a></li>
+            <li><a href="{{route('ini')}}">Inicio</a></li>
             <li><span>Nosotros</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li> <a href="{{ route('his') }}">Historia</a></li>
+                    <li><a href="{{ route('quienes_somos') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('equipo') }}">Nuestro equipo</a></li>
                 </ul>
             </li>
 
             <li><span>Sostenibilidad</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li> <a href="{{ route('org') }}">Iniciativas ambientales</a></li>
+                    <li> <a href="{{ route('his') }}">Certificaciones</a></li>
+                    <li><a href="{{ route('ini') }}">Politicas</a> </li>
+                    <li> <a href="{{ route('org') }}">Premios</a></li>
+                    <li><a href="{{ route('ini') }}">Reconocimientos</a> </li>
+                  
                 </ul>
             </li>
             <li><span>Trabaje con nosotros</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
                     <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
                     <li> <a href="{{ route('his') }}">HISTORIA</a></li>
                 </ul>
             </li>
             <li><span>Gestion PQRS</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
                     <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
                     <li> <a href="{{ route('his') }}">HISTORIA</a></li>
                 </ul>
@@ -249,7 +253,7 @@
 
             <li><span>Noticias</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
                     <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
                     <li> <a href="{{ route('his') }}">HISTORIA</a></li>
                 </ul>
@@ -257,7 +261,7 @@
 
             <li><span>Contactenos</span>
                 <ul>
-                    <li><a href="{{ route('nostros') }}">Quienes somos</a> </li>
+                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
                     <li> <a href="{{ route('org') }}">Organigrama</a></li>
                     <li> <a href="{{ route('his') }}">Historia</a></li>
                     <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
@@ -328,5 +332,35 @@
 
 
       @yield('ContainerGlobal')
+      <footer>
+        <div class="cards-container">
+
+            <div class="">
+                <div class="face front">
+                    <h1>Contáctanos</h1>
+                    <p>bucarelia@bucarelia.com.co</p>
+                    <p>cel. (+57 313 254 8669)</p>
+                </div>
+            </div>
+    
+            <div class="">
+                <div class="face front">
+                    <h1>Siguenos en nuestras redes sociales</h1>
+                    <p>Instagram: BucareliaOficial</p>
+                    <p>Facebook:BucareliaOficial</p>
+                </div>
+            </div>
+    
+            <div class="">
+                <div class="face">
+                    <h1>Direccion</h1>
+                    <p>Calle 20 # 29-71 - san alonso bucaramanga</p>
+                    <p>Corregimiento el pedral Pto wilches</p>
+                </div>
+            </div>
+    
+    
+        </div>
+    </footer>
     </body>
 </html>

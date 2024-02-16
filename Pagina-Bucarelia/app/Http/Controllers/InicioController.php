@@ -13,11 +13,32 @@ class InicioController extends Controller
         return view("home/inicio");
     }
 
-  public function nosotros(){
+    /*inicio de funciones nosotros */
+  public function quienes_somos(){
     return view('Home.nosotros');
   }
   public function historia(){
     return view('Home.historia');
+  }
+
+  public function equipo(){
+     return view('Home.nuestro_equipo');
+  }
+
+ 
+
+  /*sostenibilidad */
+
+  public function ini_ambientales(){
+    return view('Home.iniciativas_ambientales');
+  }
+  public function certificaciones(){
+     return view('Home.certificaciones');
+  }
+  
+  public function politicas_ambientales(){
+    return view('Home.politica_sosteniblilidad');
+    
   }
 
   public function estructuraorganizacional(){

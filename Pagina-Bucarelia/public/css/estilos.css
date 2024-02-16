@@ -11,13 +11,13 @@ a {
 	text-decoration: none;
 	color: inherit;
 	color: #0eb044;
-	font-size: 18px;
+	font-size: 17px;
 	font-weight:bolder;
 	font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
 }
 span{
 	color: #0eb044;
-	font-size: 18px;
+	font-size: 17px;
 	width: auto;
 	font-weight:bolder;
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -25,18 +25,17 @@ span{
 
 ul, li {
 	list-style: none;
+    width: auto;
 }
 
+
 body {
-	font-family:Arial, Helvetica, sans-serif;
-	background-color: #d1cdcd;
-	margin: 0%;
-	padding: 0%;
-	max-width: 100vw;
-	display: flex;
+    display: flex;
     flex-direction: column;
+    margin: 0%;
+    padding: 0%;
     min-height: 100vh;
-	
+    background: rgb(255, 255, 255);
 }
 
 .container {
@@ -47,7 +46,7 @@ body {
 .nav-bar {
 	position: absolute;
 	top: 20px;
-	width: 60%; /*cambie de 70%**/
+	width: 70%; /*cambie de 70%**/
 	right: 5%;
 	background-color: rgb(255, 255, 255);
 	min-height: 90px;
@@ -59,7 +58,6 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	
 	width: 100%;
 	height: 100%;
 }
@@ -101,15 +99,16 @@ body {
 #carouselExampleInterval .carousel-item img {
     width: 100vw;
     height: 100%; /* Ajusta la altura automáticamente */
+    opacity: 0.6;
     object-fit: cover; /* Ajusta la imagen al ancho del carrusel */
+    object-position: center;
 }
-
-
 
 #carouselExampleInterval .carousel-item {
 	height: 900px;
 	max-height: 900px; 
 	width: 100%;
+    background-color: #000;
 }
 
 #carouselExampleInterval .carousel-inner {
@@ -117,6 +116,96 @@ body {
 	max-height: 900px; 
 	width: 100%;
 	
+}
+.conten_img_portada{
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100vw;
+    height: 900px;
+    top: 0;
+}
+
+.img_portada{
+    max-width: 100vw;
+    height: 900px;
+}
+.img_portada img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* block-$ */
+.block-effect {
+  font-size: 30px;
+}
+
+.block-reveal {
+  --t: calc(var(--td) + var(--d));
+
+  color: transparent;
+  padding: 4px;
+
+  position: relative;
+  overflow: hidden;
+
+  animation: revealBlock 0s var(--t) forwards;
+}
+
+.block-reveal::after {
+  content: '';
+
+  width: 0%;
+  height: 100%;
+  padding-bottom: 4px;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  background: var(--bc);
+  animation: revealingIn var(--td) var(--d) forwards, revealingOut var(--td) var(--t) forwards;
+}
+
+
+/* animations */
+@keyframes revealBlock {
+  100% {
+    color: #ffffff;
+  }
+}
+
+@keyframes revealingIn {
+
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes revealingOut {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+
+}
+
+.abs-site-link {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  color: hsla(0, 0%, 0%, .6);
+  font-size: 16px;
 }
 /* boton contactanos para  movil**/
 .menu{
@@ -175,25 +264,11 @@ body {
     font-weight: bold;
     margin-top: 10px;
 }
-.boton-whatsapp {
-    position: fixed;
-	max-width: 100px;
-	max-height: 100px;
-    bottom: 10%;
-    right: 0;
-	margin: 10px;
-    z-index: 1000; /* Para asegurarse de que esté por encima de otros elementos */
-}
-
-.boton-whatsapp img{
-	width: 100%;
-	height: 100%;
-}
-
 
 /* Estilo para el botón lateral de contacto */
 .boton {
     position: fixed;
+    z-index: 1;
     border-radius: 0px 10px 10px 0px;
     top: 80%;
     width: auto;
@@ -410,66 +485,68 @@ body {
 
 /* fin menu movil**/
 
-
-
-
 /* menu principal */
+/* Estilos compartidos para .main-nav y .main-nav li */
 .main-nav {
-	 /* llena todo el espacio del nav */
-	
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-around; /* pone contenido en todo el body */
-	align-items: center; /* centra el contenido verticalmente */
-	margin: 0%;
+	justify-content: space-around;
+	align-items: center;
+	margin: 0;
 }
-/* texto en el nav principal*/
+
 .main-nav li {
 	height: 60px;
-	line-height: 70px; 
+	line-height: 70px;
 	text-align: center;
 }
 
 .main-nav li a,
-.main-nav li span {
+.main-nav li span,
+.main-nav li > ul li a,
+.main-nav li > ul li span {
 	display: block;
-	width: 100%;
+	width: auto;
 	height: 100%;
 }
-/*borde para barra cuando se sobre ponga el cursor*/
+
+/* Estilos compartidos para la barra inferior al pasar el cursor */
 .main-nav li a:hover,
-.main-nav li span:hover {
+.main-nav li span:hover,
+.main-nav li > ul li a:hover,
+.main-nav li > ul li span:hover {
 	border-bottom: 4px solid #087706;
 }
 
+/* Estilos para el submenu */
 .main-nav li > ul {
-	max-height: 0px; /* altura maxima */
+	max-height: 0;
 	transition: all 500ms ease-in-out;
-	overflow: hidden; /* para que no muestre en caso de que pase su altura maxima */
-}
-/*altura para enlaces*/
-.main-nav li:hover > ul {
-	max-height: 250px; 
-	border-radius: 0px 0px 20px 0px;
-	height: auto;
-	display: block;
-	
-	
+	overflow: hidden;
 }
 
-/*submenu principal desplegable*/
+.main-nav li:hover > ul {
+	max-height: 250px;
+	border-radius: 0 0 20px 0;
+	height: auto;
+	display: block;
+}
+
+/* Estilos para los enlaces del submenu */
 .main-nav li > ul li a,
 .main-nav li > ul li span {
-	background-color: rgba(255, 255, 255);
+	opacity: 0.9;
+	background-color: #fff;
+	padding: 0 15px;
 	color: #0eb044;
 }
+
 .main-nav li > ul li a:hover,
 .main-nav li > ul li span:hover {
 	background-color: #087706;
-	color: white;
+	color: #fff;
 	border-bottom: none;
 }
-
 
 /* logica de informacion de la empresa*/
 
@@ -500,6 +577,7 @@ body {
 .img_logo_parrafo {
     display: flex;
     justify-content: center;
+    margin-bottom: 30px;
 }
   
 .img_logo_parrafo img {
@@ -512,6 +590,7 @@ body {
     flex: 1;
     max-width: 500px; /* Limita el ancho de la segunda imagen */
     margin-left: 20px; /* Agrega espacio entre la segunda imagen y el párrafo */
+    top: 10px;
 	padding: 10px;
 }
   
@@ -520,23 +599,20 @@ body {
     height: auto; /* Mantiene la proporción de la imagen */
     border-radius: 5%; /* Aplica un borde redondeado */
 }
+/*fin de inf empresa*/
 
 
-
-
+/*logica para productos */
 @import url(//fonts.googleapis.com/css?family=Lato:300:400);
 
-body {
-  margin:0;
-}
 
-h1 {
+.face .back h1 {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   font-weight:bolder;
   letter-spacing: 2px;
   font-size:48px;
 }
-p {
+.face .back p {
   font-family: Arial, Helvetica, sans-serif;
   letter-spacing: 1px;
   font-size:20px;
@@ -546,25 +622,473 @@ p {
 .header {
   position:relative;
   text-align:center;
-  background: linear-gradient(60deg, rgb(253, 58, 45) 0%, rgb(255, 204, 51) 100%);
+  width: 100vw;
+  min-height: 100vh;
+  background: linear-gradient(60deg, rgb(180, 255, 154) 0%, rgb(0, 82, 0) 100%);
   color:rgb(255, 255, 255);
 }
 
 
 .inner-header {
-  height:600px;
+  min-height: 100vh;
   width:100%;
   margin: 0;
   padding: 0;
 }
+/* Estilos compartidos para .conten_historia y .banner_contenido */
 
+
+.conten_historia,
+.banner_contenido {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    
+}
+.banner_contenido{
+    background: linear-gradient(60deg, rgb(140, 219, 131) 0%, rgb(232, 195, 144) 100%);
+    border-radius: 40px;
+    padding-top: 20px;
+}
+
+.conten_historia {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 10px;
+    padding-top: 10%;
+    margin-bottom: 10%;
+    margin-right: -20px; /* compensar el espacio negativo de los márgenes */
+}
+
+/* Estilos compartidos para .columna y .banner_columna */
+.columna,
+.banner_columna {
+    flex: 0 0 calc(33.33% - 20px);
+    margin-bottom: 20px;
+    padding-right: 80px;
+    box-sizing: border-box; 
+}
+.columna h1{
+    font-size: 50px;
+    font-family:Roboto;
+    font-weight:bolder;
+    color: #005200;
+}
+/* Estilos específicos para .columna:first-child */
+.columna:first-child {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    text-align: center;
+}
+
+/* Estilos compartidos para .conten_img_historia p */
+.conten_img_historia p {
+    text-align: justify;
+    margin: 20px auto;
+    font-size: 20px;
+    font-family: Montserrat, Arial, Helvetica, sans-serif;
+}
+
+/* Estilos compartidos para .columna .conten_img_historia img y .banner_columna img */
+.columna .conten_img_historia img,
+.banner_columna img {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    width: auto;
+    margin-bottom: 10px;
+}
+
+.banner_columna img,.conten_img_historia img{
+    border-radius: 40px 0px 40px 0px;
+}
+.conten_momentos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centra los elementos horizontalmente */
+    text-align: center; /* Centra el texto dentro del contenedor */
+    padding: 20px;
+    margin-bottom: 10%;
+}
+
+.conten_inf_momentos {
+    display: flex;
+    flex-direction: row; /* Alinea los elementos horizontalmente */
+    align-items: center; /* Centra los elementos verticalmente */
+    max-width: 100%; /* Utiliza el ancho máximo del contenedor padre */
+    margin-top: 20px; /* Espacio entre el título y el contenido */
+}
+
+.conten_inf_momentos img {
+    max-width: 50%; /* Establece el ancho máximo de la imagen */
+    height: auto; /* La altura se ajusta automáticamente */
+    margin-right: 20px; /* Espacio entre la imagen y el texto */
+    margin-bottom: 20px; /* Espacio entre la imagen y el texto */
+    border-radius: 180px 20px 180px 20px;
+}
+
+.conten_inf_momentos p {
+    flex: 1; /* Permite que el texto ocupe el espacio restante */
+    text-align: justify; /* Justifica el texto */
+    margin: 10px;
+    font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 20px;
+    margin-top: 0; /* Elimina el margen superior para que el texto esté alineado con la imagen */
+    
+}
+
+.conten_momentos h1 {
+    
+    font-size: 100px; /* Ocupa todo el ancho disponible */
+    font-family: Roboto;
+    font-weight: bolder;
+    margin-bottom: 30px;
+    margin-top: 10%;
+    color: #005200;
+}
+
+
+.conten_inicios {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 10%;
+    
+}
+
+.conten_inicios .conten_inf_momentos img{
+    border-radius: 50%;
+} 
+.conten_inicios h1{
+    font-size: 80px; /* Ocupa todo el ancho disponible */
+    font-family: Roboto;
+    text-justify: auto;
+    margin-left: 50%;
+    color: #005200;
+    font-weight: bolder;
+}
+
+.conten_inicios h2{
+    font-size: 50px;
+    font-family: Roboto;
+    text-justify: auto;
+    font-weight: bolder;
+     color: #005200;
+}
+.conten_inicios a{
+    width: 200px;
+    height: auto;
+    font-size: 20px;
+    font-family: roboto,Arial, Helvetica, sans-serif;
+    text-align: center;
+    background-color: #000;
+    border-radius: 20px;
+    margin-left: 40%;
+    margin-right: 40%;
+    padding: 5px;
+}
+.conten_inicios a:hover{
+    color: #ffffff;
+    background-color: #4CAF50;
+}
+.conten_inicios .conten_inf_momentos img{
+   margin: 10px;
+}
+
+.conten_actualidad h1{  
+    left: 0%;  
+    margin-left: 30%; 
+    margin-right: 30%;  
+    text-align: center;
+}
+.conten_actualidad p{
+    text-align: justify;
+   margin-left: 20%;
+   margin-right: 20%;
+    width: auto;
+    font-size: 20px;
+    font-weight: 600;
+    color: #5b5b5b;
+}
+
+
+/*estilos  para el baner de las noticias*/
+.conten_noticias{
+    margin-top: 10%;
+}
+.conten_noticias h1{
+    font-size: 80px; /* Ocupa todo el ancho disponible */
+    font-family: Roboto;
+    font-weight: bolder;
+    margin-bottom: 30px;
+    margin-top: 10%;
+    color: #005200;
+    
+}
+.container1 {
+    width: 100vw;
+    position: relative;
+    height: auto;
+    max-height: auto;
+    bottom: 30px;
+    display: flex;
+    flex-wrap: wrap; /* Permitir que las tarjetas se envuelvan en pantallas más pequeñas */
+    justify-content: center; /* Centrar las tarjetas horizontalmente */
+}
+.container1 h1{
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 40px;
+    margin-bottom: 20px;
+}
+.conten_noticias{
+    text-align: center;
+}
+.container1 .card {
+    position: relative;
+    cursor: pointer;
+    margin-top: 30px;
+    margin: 10px; /* Espacio entre las tarjetas */
+    width: calc(50% - 20px); /* Ancho de la tarjeta, dejando 10px de espacio a cada lado */
+    max-width: 400px; /* Ancho máximo de la tarjeta */
+}
+
+.container1 .card .face {
+    width: 100%;
+    height: auto; /* Permitir que la altura se ajuste automáticamente */
+    transition: 0.5s;
+}
+
+.container1 .card .face.face1 {
+    position: relative;
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    transform: translateY(100px);
+}
+
+.container1 .card:hover .face.face1 {
+    background: #258d19;
+    transform: translateY(0);
+}
+
+.container1 .card .face.face1 .content {
+    opacity: 0.2;
+    transition: 0.5s;
+}
+
+.container1 .card:hover .face.face1 .content {
+    opacity: 1;
+}
+
+.container1 .card .face.face1 .content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.container1 .card .face.face1 .content h3 {
+    margin-top: 20px;
+    padding: 0;
+    color: #151414;
+    text-align: center;
+    font-size: 1.5em; /* Tamaño de fuente adaptativo */
+}
+
+.container1 .card .face.face2 {
+    position: relative;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* Ajustar el espaciado interno de las tarjetas */
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(5, 146, 31, 0.8);
+    transform: translateY(-100px);
+}
+
+.container1 .card:hover .face.face2 {
+    transform: translateY(0);
+}
+
+.container1 .card .face.face2 .content p {
+    margin-top: 40px;
+    padding: 0;
+}
+
+.container1 .card .face.face2 .content a {
+    margin-top: -50%;
+    
+    display:  inline-block;
+    text-decoration: none;
+    font-weight: 900;
+    color: #333;
+    padding: 5px;
+    border: 1px solid #333;
+}
+
+.container1 .card .face.face2 .content a:hover {
+    background: #333;
+    color: #fff;
+}
+
+
+/* inicio seccion noticia */
+
+.conten_noticia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px; /* Agregar margen de 10px a los lados */
+}
+
+.conten_sec {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.conten_noticia h1 {
+    font-size: 120px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+    margin-bottom: 30px;
+    margin-top: 10%;
+    color: #005200;
+}
+
+.conten_noticia h2 {
+    font-size: 50px; 
+    font-family: Roboto;
+    font-weight: bolder;
+    margin-bottom: 30px;
+    margin-top: 10%;
+    color: #646464;
+}
+
+.colum {
+    width: calc(33.33% - 20px); /* Calcula el ancho para tres columnas con margen de 10px entre ellas */
+    margin: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sec_noticias_bucareia {
+    margin-top: 40px;
+}
+
+.noticia {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.contenido_noticia {
+    flex-grow: 1;
+    margin: 20px; /* Agregar margen alrededor del contenido */
+    
+}
+
+.noticia img {
+    max-width: 100%; /* Ajustar la imagen al ancho del contenedor */
+    max-height: 400px; /* Limitar la altura máxima de la imagen */
+    border-radius: 20%; /* Agregar borde redondeado */
+    padding: 20px;
+    margin-bottom: 20px; /* Espacio entre la imagen y el párrafo */
+}
+
+.contenido_noticia p {
+    text-align: justify;
+    margin-top: 0;
+    font-size: 20px;
+    max-width: 400px;
+    font-weight: 600;
+    color: #5b5b5b;
+    margin-bottom: 40px; /* Ajustar margen inferior del párrafo */
+}
+.contenido_noticia a{
+    background-color: #282828;
+    width: 250px;
+    padding: 20px;
+    font-size: 20px;
+    margin-bottom: 20px;
+    
+    border-radius: 30px;
+}
+.contenido_noticia a:hover{
+    background-color: #0eb044;
+    color: #000;
+}
+/* Media query para pantallas más pequeñas */
+@media only screen and (max-width: 800px) {
+    .conten_sec {
+        flex-direction: column; /* Cambiar a diseño de columna en pantallas pequeñas */
+    }
+    
+    .colum {
+        width: 100%; /* Ancho completo en pantallas pequeñas */
+    }
+    
+    .sec_noticias_bucareia {
+        margin-top: 20px; /* Ajustar el margen en pantallas pequeñas */
+    }
+
+    .noticia {
+        flex-direction: column; /* Cambiar a diseño de columna en pantallas pequeñas */
+    }
+    
+    .contenido_noticia {
+        margin: 0; /* Eliminar el margen alrededor del contenido en pantallas pequeñas */
+    }
+    .contenido_noticia a{
+        margin-left: 20px;
+    }
+    .conten_noticia p{
+        margin: 20px;
+    }
+    
+    .noticia img {
+        margin-bottom: 10px; /* Reducir el espacio entre la imagen y el párrafo en pantallas pequeñas */
+        margin-top: 20px;
+    }
+   .conten_noticia h1{
+        font-size: 60px;
+        text-align: center;
+   }
+   .conten_noticia h2{
+    text-align: center;
+   }
+   .contenido_noticia a{
+    font-size: 15px;
+   }
+}
+
+
+
+/*fin noticias*/
+
+
+
+.inner-header h1{
+    margin-top: 3%;
+}
 
 
 .waves {
   position:relative;
   width: 100%;
   height:15vh;
-  margin-bottom:-7px; /*Fix for safari gap*/
+  margin-bottom:-7px;
   min-height:100px;
   max-height:150px;
 }
@@ -598,19 +1122,7 @@ p {
   animation-duration: 20s;
 }
 
-.conten_img_producto{
-	display: flex;
-	margin-top: 50px;
-    flex-wrap: wrap;
 
-}
-.conten_img_producto img{
-	flex: 1 1 auto; /* Hacer que las imágenes se ajusten automáticamente al espacio disponible */
-    width: 300px; /* Hacer que las imágenes sean responsivas */
-    height: 300px;
-	border-radius: 50px 0px 50px 0px;
-    margin: 10px;
-}
 @keyframes move-forever {
   0% {
    transform: translate3d(-90px,0,0);
@@ -620,24 +1132,167 @@ p {
   }
 }
 
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10%;
+    justify-content: space-around;
+}
+
+.card1 {
+    position: relative;
+    width: calc(33.33% - 40px); /* Ajusta el ancho de las tarjetas para que haya margen entre ellas */
+    max-width: 400px; /* Establece un ancho máximo para las tarjetas */
+    height: 350px;
+    margin: 20px;
+}
+
 @media (max-width: 768px) {
-  .waves {
-    height:40px;
-    min-height:40px;
-  }
-  .content {
-    height:30vh;
-  }
-  h1 {
-    font-size:24px;
-  }
+    .cards-container {
+        flex-direction: column; /* Cambia a una disposición de columna cuando el ancho de la pantalla sea menor */
+        align-items: center; /* Centra las tarjetas */
+    }
+
+    .card1 {
+        width: calc(100% - 40px); /* Ajusta el ancho de las tarjetas para que ocupen todo el ancho */
+        margin: 10px 0; /* Ajusta el margen entre las tarjetas */
+    }
+    .columna {
+        flex: 0 0 calc(100% - 20px); /* Cambia el ancho de las columnas al 100% menos el espacio entre ellas */
+    }
+    .conten_historia{
+        
+       margin-bottom: 10%;
+    }
+    .banner_columna {
+        flex: 0 0 100%; /* Cambia el ancho de las columnas al 100% en dispositivos con ancho máximo de 768px */
+    }
+    .banner_contenido{
+        margin-left: 10px;
+        padding-top: 0;
+        background: none;
+    }
+    .conten_inf_momentos {
+        flex-direction: column; /* Cambia la dirección a vertical en pantallas pequeñas */
+    }
+  
+    .conten_inf_momentos img {
+        max-width: 100%; /* La imagen ocupa todo el ancho en pantallas pequeñas */
+        margin-right: 0; /* Elimina el margen derecho en pantallas pequeñas */
+        margin-bottom: 20px; /* Agrega espacio entre la imagen y el texto en pantallas pequeñas */
+    }
+    .conten_momentos h1 {
+        font-size: 30px; /* Ocupa todo el ancho disponible */
+        
+    }
+
+    .columna,
+    .banner_columna {
+      padding-right: 20px;
+   }
+
+  
+   .conten_inicios h1{
+     margin-left: 0;
+     font-size: 60px;
+   }
+   .conten_actualidad h1{
+     margin-left: 20%;
+     margin-right: 20%;
+   }
+
+   .container1 .card {
+    width: calc(100% - 20px); /* Ancho completo, dejando 10px de espacio a cada lado */
+   }
+   .conten_inicios a{
+    font-size: 15px;
+   }
+
+}
+
+.card1 .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.card1 .front {
+    transform: perspective(600px) rotateY(0deg);
+    box-shadow: 0 5px 10px #000;
+}
+
+.card1 .front img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card1 .front h3 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45px;
+    line-height: 45px;
+    color: #fff;
+    background: rgba(0,0,0,.4);
+    text-align: center;
+}
+
+.card1 .back {
+    transform: perspective(600px) rotateY(180deg);
+    background: rgb(3, 35, 54);
+    padding: 15px;
+    color: #f3f3f3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 5px 10px #000;
+}
+
+.card1 .back .link {
+    border-top: solid 1px #f3f3f3;
+    height: 50px;
+    line-height: 50px;
+}
+
+.card1 .back .link a {
+    color: #f3f3f3;
+}
+
+.card1 .back h3 {
+    font-size: 30px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+.card1 .back p {
+    letter-spacing: 1px;
+} 
+
+.card1:hover .front {
+    transform: perspective(600px) rotateY(180deg);
+}
+
+.card1:hover .back {
+    transform: perspective(600px) rotateY(360deg);
 }
 
 
+/*fin logica productos*/
 
 
 
-footer{
+
+/*footer{
 	padding: 10px;
     margin-top: auto;
 	background-color: #feb330;
@@ -646,8 +1301,45 @@ footer{
 	font-weight:100px;
 	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	
+}*/
+
+/*logica para el boton de whatsapp*/
+
+.boton-whatsapp {
+    position: fixed;
+	max-width: 100px;
+	max-height: 100px;
+    bottom: 10%;
+    right: 0;
+	margin: 10px;
+    z-index: 1000; /* Para asegurarse de que esté por encima de otros elementos */
 }
 
+.boton-whatsapp img{
+	width: 100%;
+	height: 100%;
+}
+.boton-whatsapp img:hover{
+    transform: scale(1.2);
+}
+/*finaliza boton whatsaap*/
+
+
+
+footer {
+    background: linear-gradient(60deg, rgb(201, 149, 54) 0%, rgb(192, 242, 192) 100%);
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+   
+    bottom: 0%;
+    width: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+footer .cards-container .card{
+    background-color: #B6BABE;
+}
 
 /* tabla o vista movil */
 @media(max-width: 1630px){
@@ -655,17 +1347,52 @@ footer{
 		top: calc(100% + 50px);
 	}
 }
-
+/*logica necesaria para las alturas muy pequeñas no afecten las tarjetas de producto*/
+@media(max-height: 370px){
+    @media(max-width: 1630px){
+        .container1 .card .face.face1{
+            height: 150px;
+        }
+        .container1 .card .face.face2 p {
+            padding: 30px;
+        }
+        .container1 .card{
+            height: 300px;
+        }
+    }
+}
 
 /*logica para tables con mucha altura*/
 @media(max-width: 1050px){
 	@media(max-height: 1370px){
+        .inner-header{
+            min-height: 100vh;
+        }
 		.menu-lateral{
 			top: calc(100% - 460px);
 		}
+        .conten_historia{
+            margin-bottom: 10px;
+            height: auto;
+        }
 	}
 }
-
+@media (max-width: 768px) {
+    .waves {
+      height:40px;
+      min-height:40px;
+    }
+    .content {
+      height:30vh;
+    }
+    h1 {
+      font-size:24px;
+    }
+    .container1 .card{
+        height: auto;
+        margin-top: 10%;
+    }
+  }
 @media(max-height: 805px){
 	.menu-lateral{
 		top: calc(100% + 110px);
@@ -695,8 +1422,9 @@ footer{
 	
 	.carousel-item img{
 		width: 100vw;
-		height: 100%;
+		height: auto;
 		object-fit: cover;
+        object-position: center;
 		
 		
 	}
@@ -748,7 +1476,7 @@ footer{
 /*logica para titulo en pantallas mini**/
 
 
-@media (max-width: 300px){
+@media (max-width: 350px){
 	.nav-bar{
 		width: 50%;
 		right: 10px;
@@ -756,6 +1484,7 @@ footer{
 	body{
 		width: 100vw;
 	}
+   
 
 .texto-logo {
 	
@@ -766,3 +1495,124 @@ footer{
 	margin: 0 1rem;
 }
 }
+
+
+
+/*tarjetas para noticias las comento porque se puede reutilizar esta logica a futuro en html
+
+<div class="cards-container">
+
+    
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/aceitepalmiste.jpg')}}" alt="Aceite Palmiste">
+            <h3>ACEITE PALMISTE</h3>
+        </div>
+        <div class="face back">
+            <h3>ACEITE DE PALMA</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <div class="link">
+                <a href="#">Detalles</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/cascara.jpg')}}" alt="cascara">
+            <h3>CASCARILLA</h3>
+        </div>
+        <div class="face back">
+            <h3>CASCARILLA</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <div class="link">
+                <a href="#">Detalles</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/aceitepalma.jpg')}}" alt="Aceite De Palma">
+            <h3>ACEITE CRUDO</h3>
+        </div>
+        <div class="face back">
+            <h3>ACEITE CRUDO</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <div class="link">
+                <a href="#">Detalles</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+            <h3>TORTA DE PALMISTE</h3>
+        </div>
+        <div class="face back">
+            <h3>TORTA DE PALMISTE</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <div class="link">
+                <a href="#">Detalles</a>
+            </div>
+        </div>
+    </div>
+    
+    
+</div>
+
+
+
+
+<!-- modulo de noticias-->
+    <div class="conten_noticias">
+
+        <h1>Noticias Bucarelia</h1>
+    
+    <div class="container1">
+        <div class="card">
+            <div class="face face1">
+                <div class="content">
+                    <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+                    <h3>noticia1</h3>
+                </div>
+            </div>
+            <div class="face face2">
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cum cumque minus iste veritatis provident at.</p>
+                        <a href="#">Ver mas</a>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="face face1">
+                <div class="content">
+                    <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+                    <h3>noticia2</h3>
+                </div>
+            </div>
+            <div class="face face2">
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cum cumque minus iste veritatis provident at.</p>
+                        <a href="#">Ver mas</a>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="face face1">
+                <div class="content">
+                    <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+                    <h3>noticia3</h3>
+                </div>
+            </div>
+            <div class="face face2">
+                <div class="content">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cum cumque minus iste veritatis provident at.</p>
+                        <a href="#">Ver mas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+*/
