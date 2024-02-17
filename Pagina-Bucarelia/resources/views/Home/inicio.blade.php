@@ -78,9 +78,7 @@
         </div>
     </div>
 
-<a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
-    <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
-</a>
+
 
 <div class="conten">
 
