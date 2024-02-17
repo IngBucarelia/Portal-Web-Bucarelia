@@ -211,18 +211,17 @@ body {
 .menu{
 	display: none;
 }
-
 .menu-lateral {
     position: absolute;
-    top: calc(100% - 30px); /* Modifica este valor según sea necesario */
+    bottom: 0;
+    top: 900px;
     left: 50%;
-    margin-bottom: 5px;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
     display: flex;
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
-    background-color: rgba(41, 45, 40,0.0);
+    background-color: rgba(41, 45, 40, 0.0);
     border-radius: 30px;
     color: #ffffff;
     padding: 20px;
@@ -231,8 +230,18 @@ body {
 
 
 
+@media (min-height: 1360px){
+    .menu-lateral{
+        top: 500px;
+    }
 
+}
+@media (min-height: 1460px){
+    .menu-lateral{
+        top: 400px;
+    }
 
+}
 .opcion {
     text-align: center;
 }
@@ -1343,9 +1352,7 @@ footer .cards-container .card{
 
 /* tabla o vista movil */
 @media(max-width: 1630px){
-	.menu-lateral{
-		top: calc(100% + 50px);
-	}
+	
 }
 /*logica necesaria para las alturas muy pequeñas no afecten las tarjetas de producto*/
 @media(max-height: 370px){
@@ -1368,14 +1375,20 @@ footer .cards-container .card{
         .inner-header{
             min-height: 100vh;
         }
-		.menu-lateral{
-			top: calc(100% - 460px);
-		}
+	
         .conten_historia{
             margin-bottom: 10px;
             height: auto;
         }
 	}
+
+    .conten_noticia h1{
+        font-size: 60px;
+        text-align: center;
+   }
+   .conten_noticia h2{
+    text-align: center;
+   }
 }
 @media (max-width: 768px) {
     .waves {
@@ -1394,14 +1407,10 @@ footer .cards-container .card{
     }
   }
 @media(max-height: 805px){
-	.menu-lateral{
-		top: calc(100% + 110px);
-	}
+	
 }
 @media(max-height: 600px){
-	.menu-lateral{
-		top: calc(100% + 310px);
-	}
+	
 }
 
 

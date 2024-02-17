@@ -277,7 +277,7 @@
 <!-- fin nav -->
 
 <!--inicio iconos contactanos -->
-<div class="barra-fondo">
+
     <div class="menu-lateral">
         <div class="opcion">
             <div class="icontelefono">
@@ -304,7 +304,7 @@
             <h2>LV 6am-3pm. S 6am-11am</h2>
         </div>
     </div>
-</div>
+
 
 
 
@@ -328,10 +328,10 @@
 </div>
 <!-- fin iconos contactanos. -->
 
-
-
-
       @yield('ContainerGlobal')
+      <a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
+        <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
+    </a>
       <footer>
         <div class="cards-container">
 
