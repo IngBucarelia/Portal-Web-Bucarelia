@@ -28,7 +28,6 @@ ul, li {
     width: auto;
 }
 
-
 body {
     display: flex;
     flex-direction: column;
@@ -69,8 +68,6 @@ body {
    border-radius: 20px 20px 20px 20px;
    display: block;
 
-   
-    
 }
 
 .contenlogo {
@@ -136,7 +133,6 @@ body {
     object-position: center;
 }
 
-
 /* block-$ */
 .block-effect {
   font-size: 30px;
@@ -144,31 +140,24 @@ body {
 
 .block-reveal {
   --t: calc(var(--td) + var(--d));
-
   color: transparent;
   padding: 4px;
-
   position: relative;
   overflow: hidden;
-
   animation: revealBlock 0s var(--t) forwards;
 }
 
 .block-reveal::after {
   content: '';
-
   width: 0%;
   height: 100%;
   padding-bottom: 4px;
-
   position: absolute;
   top: 0;
   left: 0;
-
   background: var(--bc);
   animation: revealingIn var(--td) var(--d) forwards, revealingOut var(--td) var(--t) forwards;
 }
-
 
 /* animations */
 @keyframes revealBlock {
@@ -228,20 +217,6 @@ body {
     width: 80%;
 }
 
-
-
-@media (min-height: 1360px){
-    .menu-lateral{
-        top: 500px;
-    }
-
-}
-@media (min-height: 1460px){
-    .menu-lateral{
-        top: 400px;
-    }
-
-}
 .opcion {
     text-align: center;
 }
@@ -333,10 +308,6 @@ body {
     font-size: 12px; /* Puedes ajustar el tamaño de fuente según tus preferencias */
 }
 
-/*===============*/
-
-
-
 /*inicio del menu movil*/
 
 .nav{
@@ -367,8 +338,6 @@ body {
     width: 90%;
     margin: 0 auto;
     height: 70px;
-	
-
     display: grid;
     grid-template-columns: max-content max-content;
     grid-template-areas: "title img";
@@ -382,7 +351,6 @@ body {
     color: #fff;
     grid-area: title;
 }
-
 
 .nav__menu{
     grid-area: img;
@@ -610,7 +578,6 @@ body {
 }
 /*fin de inf empresa*/
 
-
 /*logica para productos */
 @import url(//fonts.googleapis.com/css?family=Lato:300:400);
 
@@ -637,7 +604,6 @@ body {
   color:rgb(255, 255, 255);
 }
 
-
 .inner-header {
   min-height: 100vh;
   width:100%;
@@ -645,7 +611,6 @@ body {
   padding: 0;
 }
 /* Estilos compartidos para .conten_historia y .banner_contenido */
-
 
 .conten_historia,
 .banner_contenido {
@@ -758,7 +723,6 @@ body {
     margin-top: 10%;
     color: #005200;
 }
-
 
 .conten_inicios {
     display: flex;
@@ -948,7 +912,6 @@ body {
     color: #fff;
 }
 
-
 /* inicio seccion noticia */
 
 .conten_noticia {
@@ -1082,16 +1045,11 @@ body {
    }
 }
 
-
-
 /*fin noticias*/
-
-
 
 .inner-header h1{
     margin-top: 3%;
 }
-
 
 .waves {
   position:relative;
@@ -1131,7 +1089,6 @@ body {
   animation-duration: 20s;
 }
 
-
 @keyframes move-forever {
   0% {
    transform: translate3d(-90px,0,0);
@@ -1140,7 +1097,6 @@ body {
     transform: translate3d(85px,0,0);
   }
 }
-
 
 .cards-container {
     display: flex;
@@ -1193,14 +1149,13 @@ body {
     }
     .conten_momentos h1 {
         font-size: 30px; /* Ocupa todo el ancho disponible */
-        
+
     }
 
     .columna,
     .banner_columna {
       padding-right: 20px;
    }
-
   
    .conten_inicios h1{
      margin-left: 0;
@@ -1295,22 +1250,7 @@ body {
     transform: perspective(600px) rotateY(360deg);
 }
 
-
 /*fin logica productos*/
-
-
-
-
-/*footer{
-	padding: 10px;
-    margin-top: auto;
-	background-color: #feb330;
-	color: #fff;
-	font-size: 15px;
-	font-weight:100px;
-	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-	
-}*/
 
 /*logica para el boton de whatsapp*/
 
@@ -1332,8 +1272,6 @@ body {
     transform: scale(1.2);
 }
 /*finaliza boton whatsaap*/
-
-
 
 footer {
     background: linear-gradient(60deg, rgb(201, 149, 54) 0%, rgb(192, 242, 192) 100%);
@@ -1406,15 +1344,6 @@ footer .cards-container .card{
         margin-top: 10%;
     }
   }
-@media(max-height: 805px){
-	
-}
-@media(max-height: 600px){
-	
-}
-
-
-
 
 @media(max-width: 900px) {
 	/* muestra el boton menu movil */
@@ -1427,14 +1356,11 @@ footer .cards-container .card{
         display: none;
     }
 	
-	
-	
 	.carousel-item img{
 		width: 100vw;
 		height: auto;
 		object-fit: cover;
         object-position: center;
-		
 		
 	}
 	.carousel-inner{
@@ -1484,7 +1410,6 @@ footer .cards-container .card{
 }
 /*logica para titulo en pantallas mini**/
 
-
 @media (max-width: 350px){
 	.nav-bar{
 		width: 50%;
@@ -1494,7 +1419,6 @@ footer .cards-container .card{
 		width: 100vw;
 	}
    
-
 .texto-logo {
 	
 	font-size: 8px;
@@ -1504,8 +1428,18 @@ footer .cards-container .card{
 	margin: 0 1rem;
 }
 }
+@media (min-height: 1360px){
+    .menu-lateral{
+        top: 500px;
+    }
 
+}
+@media (min-height: 1460px){
+    .menu-lateral{
+        top: 400px;
+    }
 
+}
 
 /*tarjetas para noticias las comento porque se puede reutilizar esta logica a futuro en html
 
