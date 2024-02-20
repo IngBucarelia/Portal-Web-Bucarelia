@@ -5,53 +5,44 @@
 @section('titulo', 'INICIO')
 
 @section('ContainerGlobal')
-
-    <div class="contenlogo">
-        <img class="logovueltas" src="{{ asset('storage/img/p3.jpg') }}" alt="logo">
-
-    </div>
-
-
     
 
 
 
     <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
-            <div class="carousel-item " data-bs-interval="1000">
-                <img src="{{ asset('storage/img/p5.jpeg') }}" class="d-block" alt="...">
+            <div class="carousel-item active">
+                <video autoplay muted >
+                    <source src="{{ asset('storage/img/portada.mp4') }}" type="video/mp4">
+                   
+                </video>
             </div>
-            <div class="carousel-item " data-bs-interval="1000">
-                <img src="{{ asset('storage/img/p4.jpg') }}" class="d-block" alt="...">
-                <div class="carousel-caption d-none d-md-block">
-                    <h1 class="block-effect" style="--td: 1.2s">
-                        <div class="block-reveal" style="--bc: #0eb226; --d: .1s">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, optio ducimus rerum quo, distinctio sint nihil bunt
-                        remque accusamus vero. Vero?
-                        </div>
-                        <div class="block-reveal" style="--bc: #bf9940; --d: .5s">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam recusandae porro ea,
-                             architecto cum culpa ipsam placeat mollitia tenetur, fuga quaerat ullam
-                             minima soluta inventore accusamus officiis. Nihil, recusandae veritatis?
-                        
-                        </div>
-                      </h1>
-                  </div>
+            <div class="carousel-item ">
+               
+                <video autoplay muted >
+                    <source src="{{ asset('storage/img/portada2.mp4') }}" type="video/mp4">
+                   
+                </video>
+                
+                
+                
+                
             </div>
-            <div class="carousel-item active" data-bs-interval="1000">
-                <img src="{{ asset('storage/img/p3.jpg') }}" class="d-block " alt="...">
+            <div class="carousel-item" >
+                <video autoplay muted>
+                    <source src="{{ asset('storage/img/portada3.mp4') }}" type="video/mp4">
+                   
+                </video>
+            </div>
+            <div class="carousel-item" >
+                <video autoplay muted>
+                    <source src="{{ asset('storage/img/portada4.mp4') }}" type="video/mp4">
+                   
+                </video>
             </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval"
-            data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval"
-            data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
+        
+       
     </div>
 
     
@@ -60,21 +51,20 @@
        <div class="conten_parrafo">
         
         <div class="img_logo_parrafo">
-            <img src="{{ asset('storage/img/p4.jpg') }}" alt="...">
+            <img src="{{ asset('storage/img/logo_portada.png') }}" alt="...">
             
         </div>
            <p>
-               Lorem ipsum dolor sit, amet consectetur adipisicing elit. Neque,
-                ut ratione? Cumque esse illum, nulla amet recusandae facilis iste
-                 repudiandae veniam error soluta quibusdam omnis neque, est aperiam 
-                 voluptatum velit.
+            Somos una empresa agroindustrial dedicada al cultivo y procesamiento de palma de aceite.
+             Impulsamos prácticas sostenibles en todas nuestras operaciones, 
+            estamos comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
             
            </p>
             
         </div>
 
         <div class="img_labor_empleado">
-            <img src="{{ asset('storage/img/p3.jpg') }}" alt="...">
+            <img src="{{ asset('storage/img/descripcion_act.png') }}" alt="...">
         </div>
     </div>
 
@@ -97,12 +87,14 @@
     
     <div class="card1">
         <div class="face front">
-            <img src="{{asset('storage/img/aceitepalmiste.jpg')}}" alt="Aceite Palmiste">
+            <img src="{{asset('storage/img/aceitepalmiste.png')}}" alt="Aceite Palmiste">
             <h3>ACEITE PALMISTE</h3>
         </div>
         <div class="face back">
-            <h3>ACEITE DE PALMA</h3>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <h3>ACEITE DE PALMALMISTE</h3>
+            <p>El aceite crudo de palmiste es extraído de la almendra del fruto de la palma 
+                de aceite mediante extracción mecánica. Ideal para la fabricación de productos cosméticos y culinarios,
+                 es la opción natural para un estilo de vida saludable y sostenible.</p>
             <div class="link">
                 <a href="#">Detalles</a>
             </div>
@@ -116,7 +108,8 @@
         </div>
         <div class="face back">
             <h3>CASCARILLA</h3>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <p>La cascarilla de palmiste es un subproducto valioso de nuestro proceso de extracción. Utilízala
+                 como fuente de fibra orgánica o como combustible ecológico para las necesidades energéticas</p>
             <div class="link">
                 <a href="#">Detalles</a>
             </div>
@@ -130,7 +123,9 @@
         </div>
         <div class="face back">
             <h3>ACEITE CRUDO</h3>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <p>Nuestro aceite crudo de palma, extraído con los más altos estándares de calidad,
+                 es un aceite de origen vegetal que se obtiene del mesocarpio de la 
+                fruta de palma, por procesos de extracción mecánica o por solventes.</p>
             <div class="link">
                 <a href="#">Detalles</a>
             </div>
@@ -144,7 +139,10 @@
         </div>
         <div class="face back">
             <h3>TORTA DE PALMISTE</h3>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eius harum molestiae iste, nihil doloribus fugiat distinctio ducimus maxime totam nulla fuga odio non aperiam eos?</p>
+            <p> Nuestra torta de palmiste es un concentrado proteico derivado del proceso de extracción de aceite,
+                 se obtiene a partir de la almendra del fruto de palma de aceite. Perfecta como suplemento alimenticio
+                  para el ganado o como fertilizante orgánico,
+                 potencia la productividad de tus cultivos de manera sostenible.</p>
             <div class="link">
                 <a href="#">Detalles</a>
             </div>
@@ -199,47 +197,67 @@
                 <h1 class="contador" data-final="4050">0</h1>
             </div>
         </div>
-        
+    
         <div class="sec_noticias_bucareia">
             <div class="noticia">
                 <div class="contenido_noticia">
                     <h2>Últimas noticias</h2>
-            
                     <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, ad amet cum accusantium
-                        optio enim dolorum sit quasi iure reprehenderit saepe aut ducimus aliquam et atque! Repellat
-                        necessitatibus porro placeat!
+                        Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
+                         Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
+                          que impulsan nuestra misión. Explora nuestro
+                         mundo en constante evolución y sé parte de la conversación. ¡Bienvenido a nuestra comunidad informativa!
                     </p>
-                    <a href="">Ver Noticias</a>
+                    <a href="{{route('noticias')}}">Ver Noticias</a>
                 </div>
-                <img src="{{ asset('storage/img/p5.jpeg') }}" alt="Imagen 6">
+                
+                <video autoplay muted class="v_noticia">
+                    <source src="{{ asset('storage/img/inicio_noticia.mp4') }}" type="video/mp4">
+                
+                </video>
             </div>
-        </div>   
+        </div>
     </div>
     
-    
-        
-        <script>
-            function iniciarContador(elemento) {
+    <script>
+        function iniciarContador() {
+            var contadores = document.querySelectorAll('.contador');
+            contadores.forEach(function(elemento) {
                 var numeroFinal = parseInt(elemento.getAttribute('data-final'));
-                var duracion = 2000;
-                var intervalo = 10;
+                var duracion = 5000; // Hemos aumentado la duración total de la animación a 5000ms (5 segundos)
+                var intervalo = 50; // Hemos aumentado el intervalo a 50ms
                 var incremento = numeroFinal / (duracion / intervalo);
                 var numeroActual = 0;
-                var intervaloContador = setInterval(function() {
+                var intervaloContador;
+    
+                function actualizarContador() {
                     numeroActual += incremento;
                     elemento.innerText = Math.round(numeroActual);
                     if (numeroActual >= numeroFinal) {
                         elemento.innerText = numeroFinal;
                         clearInterval(intervaloContador);
                     }
-                }, intervalo);
-            }
-        
-            var contadores = document.querySelectorAll('.contador');
-            contadores.forEach(function(contador) {
-                iniciarContador(contador);
+                }
+    
+                var seccionNoticias = document.querySelector('.sec_noticias_bucareia');
+                var activado = false; // Variable para controlar si la animación ya ha sido activada
+    
+                function activarContador() {
+                    var rect = seccionNoticias.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom >= 0 && !activado) {
+                        activado = true; // Se marca como activado para que no se vuelva a activar
+                        intervaloContador = setInterval(actualizarContador, intervalo);
+                        // Remover el evento de scroll después de activar el contador
+                        window.removeEventListener('scroll', activarContador);
+                    }
+                }
+    
+                window.addEventListener('scroll', activarContador);
             });
-        </script>
+        }
+    
+        iniciarContador();
+    </script>
+    
     
 @endsection

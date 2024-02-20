@@ -44,6 +44,13 @@ class InicioController extends Controller
   public function estructuraorganizacional(){
     return view('Home.estructuraorganizacional');
   }
+
+
+  /*noticias */
+
+  public function noticias(){
+    return view('Noticias.noticias');
+  }
   
     public function store(Request $request)
     {

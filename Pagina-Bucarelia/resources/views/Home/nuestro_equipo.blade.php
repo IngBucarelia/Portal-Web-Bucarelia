@@ -7,7 +7,7 @@
 @section('ContainerGlobal')
 
 
-
+<h1>equipos</h1>
 
 
 

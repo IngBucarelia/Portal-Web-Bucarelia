@@ -214,9 +214,14 @@
 
 </nav>
 
+<div class="contenlogo">
+    <img src="{{ asset('storage/img/LOGO.png') }}" alt="logo">
+    
+</div>
 <nav class="nav-bar">
-    <div class="container">
+    
         <ul class="main-nav ">
+
             <li><a href="{{route('ini')}}">Inicio</a></li>
             <li><span>Nosotros</span>
                 <ul>
@@ -228,7 +233,7 @@
 
             <li><span>Sostenibilidad</span>
                 <ul>
-                    <li> <a href="{{ route('org') }}">Iniciativas ambientales</a></li>
+                    <li> <a href="{{ route('org') }}">Iniciativas</a></li>
                     <li> <a href="{{ route('his') }}">Certificaciones</a></li>
                     <li><a href="{{ route('ini') }}">Politicas</a> </li>
                     <li> <a href="{{ route('org') }}">Premios</a></li>
@@ -271,8 +276,20 @@
                 </ul>
             </li>
 
+            <li><span>Agronomico</span>
+                <ul>
+                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
+                    <li> <a href="{{ route('org') }}">Organigrama</a></li>
+                    <li> <a href="{{ route('his') }}">Historia</a></li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
+                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                </ul>
+            </li>
+
         </ul>
-    </div>
+    
 </nav>
 <!-- fin nav -->
 
@@ -335,29 +352,28 @@
       <footer>
         <div class="cards-container">
 
-            <div class="">
+            
                 <div class="face front">
                     <h1>Contáctanos</h1>
                     <p>bucarelia@bucarelia.com.co</p>
                     <p>cel. (+57 313 254 8669)</p>
                 </div>
-            </div>
     
-            <div class="">
+            
                 <div class="face front">
                     <h1>Siguenos en nuestras redes sociales</h1>
                     <p>Instagram: BucareliaOficial</p>
                     <p>Facebook:BucareliaOficial</p>
                 </div>
-            </div>
+            
     
-            <div class="">
+            
                 <div class="face">
                     <h1>Direccion</h1>
                     <p>Calle 20 # 29-71 - san alonso bucaramanga</p>
                     <p>Corregimiento el pedral Pto wilches</p>
                 </div>
-            </div>
+            
     
     
         </div>

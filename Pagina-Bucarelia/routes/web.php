@@ -27,8 +27,8 @@ Route::controller(InicioController::class)->group(function () {
     Route::get('equipo',[InicioController::class,'equipo'])->name('equipo');
     Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
     Route::get('contactanos', [InicioController::class, 'contactanos']);
-    // Agrega más rutas aquí si es necesario
-
+    // noticias
+    Route::get('noticias', [InicioController::class,'noticias'])->name('noticias');
 
 
 
