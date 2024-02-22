@@ -7,6 +7,31 @@
 @section('ContainerGlobal')
     
 
+<div class="conten_popup" id="overlay">
+    <div class="popup" id="popup">
+        <h2>Bienvenido a Palmas Bucarelia</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi quaerat eaque neque quod, libero voluptatum
+             hic dolores? Eaque tempore
+             perferendis officiis optio laudantium! Quaerat voluptatibus iste quisquam doloremque voluptatem voluptates!</p>
+        <button onclick="cerrarPopup()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    // Función para cerrar el popup
+    function cerrarPopup() {
+        var overlay = document.getElementById("overlay");
+        overlay.style.display = "none"; // Oculta el overlay y el popup
+    }
+
+    // Función para mostrar el popup cuando la página se carga
+    window.onload = function() {
+        var overlay = document.getElementById("overlay");
+        overlay.style.display = "flex"; // Muestra el overlay y el popup
+    };
+</script>
+
+
 
 
     <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
