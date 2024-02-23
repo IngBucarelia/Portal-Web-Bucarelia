@@ -121,7 +121,7 @@
                 de aceite mediante extracción mecánica. Ideal para la fabricación de productos cosméticos y culinarios,
                  es la opción natural para un estilo de vida saludable y sostenible.</p>
             <div class="link">
-                <a href="#">Detalles</a>
+                <a href="{{route('aceitepalmiste')}}">Ver mas</a>
             </div>
         </div>
     </div>
@@ -136,7 +136,7 @@
             <p>La cascarilla de palmiste es un subproducto valioso de nuestro proceso de extracción. Utilízala
                  como fuente de fibra orgánica o como combustible ecológico para las necesidades energéticas</p>
             <div class="link">
-                <a href="#">Detalles</a>
+                <a href="{{route('cascarilla')}}">Ver mas</a>
             </div>
         </div>
     </div>
@@ -152,7 +152,7 @@
                  es un aceite de origen vegetal que se obtiene del mesocarpio de la 
                 fruta de palma, por procesos de extracción mecánica o por solventes.</p>
             <div class="link">
-                <a href="#">Detalles</a>
+                <a href="{{route('aceitegrudo')}}">Ver mas</a>
             </div>
         </div>
     </div>
@@ -169,7 +169,7 @@
                   para el ganado o como fertilizante orgánico,
                  potencia la productividad de tus cultivos de manera sostenible.</p>
             <div class="link">
-                <a href="#">Detalles</a>
+                <a href="{{route('torta')}}">Ver mas</a>
             </div>
         </div>
     </div>

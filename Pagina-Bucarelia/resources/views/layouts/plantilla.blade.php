@@ -7,6 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <link href="{{ asset('css/estilos.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" />
+    
+    
 
     <title> @yield('titulo')</title>
 </head>
@@ -26,16 +29,16 @@
             <li><span>Nosotros</span>
                 <ul>
                     <li> <a href="{{ route('his') }}">Historia</a></li>
-                    <li><a href="{{ route('quienes_somos') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('equipo') }}">Nuestro equipo</a></li>
+                    <li><a href="{{ route('quienes_somos') }}">Quiénes Somos</a> </li>
+                    <li> <a href="{{ route('equipo') }}">Nuestro Equipo</a></li>
+                    <li> <a href="{{ route('p_corporativas') }}">Políticas Corporativas</a></li>
                 </ul>
             </li>
 
             <li><span>Sostenibilidad</span>
                 <ul>
-                    <li> <a href="{{ route('org') }}">Iniciativas</a></li>
+                    <li> <a href="{{ route('ini-amb') }}">Iniciativas Ambientales</a></li>
                     <li> <a href="{{ route('his') }}">Certificaciones</a></li>
-                    <li><a href="{{ route('ini') }}">Politicas</a> </li>
                     <li> <a href="{{ route('org') }}">Premios</a></li>
                     <li><a href="{{ route('ini') }}">Reconocimientos</a> </li>
                   
@@ -43,36 +46,32 @@
             </li>
             <li><span>Colaboradores</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li><a href="{{ route('ini') }}">Agronómicos</a> </li>
+                    <li> <a href="{{ route('org') }}">Consultas a Documentos</a></li>
+                    
                 </ul>
             </li>
-            <li><span>Gestion PQRS</span>
+            <li><span>Gestión PQRS</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li><a href="{{ route('formpqrs') }}">Formulario de PQRS</a> </li>
+                    <li> <a href="{{ route('atencionCliente') }}">Politica de Atencion al Cliente</a></li>
+                    <li> <a href="{{ route('gestionPqrs') }}">Proceso de Gestíon PQRS</a></li>
                 </ul>
             </li>
 
             <li><span>Noticias</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li><a href="{{ route('ini') }}">Últimas Noticias</a> </li>
+                    <li> <a href="{{ route('org') }}">Multimedia</a></li>
                 </ul>
             </li>
 
             <li><span>Contactenos</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Quienes somos</a> </li>
-                    <li> <a href="{{ route('org') }}">Organigrama</a></li>
-                    <li> <a href="{{ route('his') }}">Historia</a></li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
-                    <li> <a href="{{ route('org') }}">ORGANIGRAMA</a></li>
-                    <li> <a href="{{ route('his') }}">HISTORIA</a></li>
+                    <li><a href="{{ route('ini') }}">Formulario de Contacto</a> </li>
+                    <li> <a href="{{ route('org') }}">Trabaje con Nosotros</a></li>
+                    <li> <a href="{{ route('his') }}">Documento Disponible al Publico</a></li>
+                   
                 </ul>
             </li>
 
@@ -123,10 +122,13 @@
                             <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quienes somos</a>
                         </li>
                         <li class="dropdown__li">
-                            <a href="" class="dropdown__anchor">Historia</a>
+                            <a href="{{route('his')}}" class="dropdown__anchor">Historia</a>
                         </li>
                         <li class="dropdown__li">
                             <a href="{{ route('equipo') }}" class="dropdown__anchor">Nuestro Equipo</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('p_corporativas') }}" class="dropdown__anchor">Políticas Corporativas</a>
                         </li>
 
                     </ul>
@@ -149,7 +151,7 @@
                     <ul class="dropdown__sub">
 
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Politicas de sostenibilidad</a>
+                            <a href="{{route('ini-amb')}}" class="dropdown__anchor">Iniciativas Ambientales</a>
                         </li>
                         <li class="dropdown__li">
                             <a href="#" class="dropdown__anchor">Iniciativas ambientales</a>
@@ -169,7 +171,7 @@
 
             <li class="dropdown__list">
                 <a href="#" class="dropdown__link">
-                    <span class="dropdown__span">Trabaje Con Nosotros</span>
+                    <span class="dropdown__span">Colaboradores</span>
                     <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
 
                     <input type="checkbox" class="dropdown__check">
@@ -179,19 +181,11 @@
 
                     <ul class="dropdown__sub">
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Vacantes Disponibles</a>
+                            <a href="#" class="dropdown__anchor">Agronómico</a>
                         </li>
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Procesos De Seleccion</a>
+                            <a href="#" class="dropdown__anchor">Consulta a Documento</a>
                         </li>
-
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Benificios Laborales</a>
-                        </li>
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Cultura Corporativa</a>
-                        </li>
-
 
                     </ul>
 
@@ -211,14 +205,14 @@
 
                   <ul class="dropdown__sub">
                       <li class="dropdown__li">
-                          <a href="#" class="dropdown__anchor">Crear PQRS</a>
+                          <a href="{{route('formpqrs')}}" class="dropdown__anchor">Formulario de PQRS</a>
                       </li>
                       <li class="dropdown__li">
-                          <a href="#" class="dropdown__anchor">Politica de Atencion a Clientes</a>
+                          <a href="{{route('atencionCliente')}}" class="dropdown__anchor">Politica de Atencion a Clientes</a>
                       </li>
 
                       <li class="dropdown__li">
-                          <a href="#" class="dropdown__anchor">Seguimiento De Solicitudes</a>
+                          <a href="{{route('gestionPqrs')}}" class="dropdown__anchor">Proceso de Gestion PQRS</a>
                       </li>
                       
                   </ul>
@@ -238,10 +232,10 @@
 
                 <ul class="dropdown__sub">
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Ultimas Noticias</a>
+                        <a href="#" class="dropdown__anchor">últimas Noticias</a>
                     </li>
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Comunicados De Prensa</a>
+                        <a href="#" class="dropdown__anchor">Multimedia</a>
                     </li>
                     
                 </ul>
@@ -264,11 +258,11 @@
                         <a href="#" class="dropdown__anchor">Formulario De Contacto</a>
                     </li>
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Ubicacion y Mapa</a>
+                        <a href="#" class="dropdown__anchor">Trabaje con Nosotros</a>
                     </li>
 
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Horarios De Atencion</a>
+                        <a href="#" class="dropdown__anchor">Documento al Publico</a>
                     </li>
                     
                 </ul>

@@ -25,6 +25,18 @@ class InicioController extends Controller
      return view('Home.nuestro_equipo');
   }
 
+
+  public function p_corporativas(){
+    return view('Home.PoliticasCorporativas');
+  }
+  
+  public function VerPdf($nombre)
+  {
+      $ruta_pdf = public_path('storage/politicas/' . $nombre);
+      return response()->file($ruta_pdf);
+  }
+  
+
  
 
   /*sostenibilidad */

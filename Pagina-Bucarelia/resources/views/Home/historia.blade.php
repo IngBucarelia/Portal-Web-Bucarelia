@@ -56,17 +56,11 @@
           <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
             <img src="{{ asset('storage/img/his1.jpg') }}" alt="img5">    
         </span></div>
-          <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="img2">    
-        </span></div>
-
+        
         <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="img3">    
+            <img src="{{ asset('storage/img/AGUA.PNG') }}" alt="img4">    
         </span></div>
-
-        <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="img4">    
-        </span></div>
+        
         </div>
       </figure>
       

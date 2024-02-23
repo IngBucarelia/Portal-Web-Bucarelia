@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\subprocesosController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers;
 use App\Http\Controllers\InicioController;
@@ -22,17 +23,35 @@ use App\Http\Controllers\InicioController;
 
 Route::controller(InicioController::class)->group(function () {
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
+    //Modulo Nosotros
     Route::get('somos', [InicioController::class, 'quienes_somos'])->name('quienes_somos');
     Route::get('historia', [InicioController::class, 'historia'])->name('his');
     Route::get('equipo',[InicioController::class,'equipo'])->name('equipo');
+    Route::get('politicas-corporativas',[InicioController::class,'p_corporativas'])->name('p_corporativas');
+    Route::get('verpdf/{nombre}',[InicioController::class,'VerPdf'])->name('verpdf');
+
+    // Modulo Sostenibilidad
+    Route::get('iniciativas-ambientales',[InicioController::class,'ini_ambientales'])->name('ini-amb');
     Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
     Route::get('contactanos', [InicioController::class, 'contactanos']);
     // noticias
     Route::get('noticias', [InicioController::class,'noticias'])->name('noticias');
+ 
+});
 
+Route::controller(subprocesosController::class)->group(function () {
+    // rutas de productos
+   route::get('aceite-grudo', [subprocesosController::class,'aceiteGrudo'])->name('aceitegrudo');
+   route::get('aceite-palmiste', [subprocesosController::class,'aceitePalmiste'])->name('aceitepalmiste');
+   route::get('torta-palmiste', [subprocesosController::class,'tortaPalmiste'])->name('torta');
+   route::get('cascarilla', [subprocesosController::class,'cascarilla'])->name('cascarilla');
+   //fin rutas productos
 
-
-    
+    // rutas de PQRS
+    route::get('formulario-pgrs', [subprocesosController::class,'formPqrs'])->name('formpqrs');
+    route::get('atencion-a-clientes', [subprocesosController::class,'atencionClientes'])->name('atencionCliente');
+    route::get('gestion-pgrs', [subprocesosController::class,'gestionPqrs'])->name('gestionPqrs');
+    //fin rutas PQRS
 });
 
 

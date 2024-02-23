@@ -93,16 +93,14 @@ body {
 	position:relative;
 	width: 100%; /*cambie de 70%**/
     max-width: 100%;
-	background-color: rgba(255, 255, 255);
 	min-height: 90px;
     margin-bottom: 20px;
     margin-top: 20px;
     padding-top: 20px;
     padding-left: 20%;
-     z-index: 1;
 	height: auto;
     border-radius: 0px 40px 0px 40px;
-    
+     
 }
 
 .contenlogo img{
@@ -529,9 +527,9 @@ video{
 
 .main-nav li a,
 .main-nav li span {
-    padding: 10px 15px; /* Ajustar el espaciado interno */
-    border-bottom: 4px solid transparent; /* Añadir un borde inferior transparente para mantener el efecto de hover */
-    display: inline-block; /* Permitir el ajuste del ancho según el contenido */
+    padding: 10px 15px;
+    border-bottom: 4px solid transparent; 
+    display: inline-block;
 }
 
 /* Estilos compartidos para el efecto hover */
@@ -544,31 +542,34 @@ video{
 .main-nav li > ul {
     position: absolute;
     top: calc(100% + 5px); /* Posicionar debajo de la opción principal */
-    left: 0;
+    left: -80%;
     width: auto; /* Ancho automático según el contenido */
     min-width: 100%; /* Ancho mínimo igual al 100% */
-    max-width: 300px; /* Ancho máximo opcional */
+    max-width: 350px; /* Ancho máximo opcional */
     white-space: nowrap; /* Evitar que se rompa el texto */
+    background-color: #e8ece9;
     max-height: 0;
+    z-index: 1;
     overflow: hidden;
     transition: max-height 0.5s ease-in-out;
 }
 
 .main-nav li:hover > ul {
     max-height: 200px; /* Altura máxima */
+    background-color: #087706;
 }
 
 .main-nav li > ul li {
     text-align: left; /* Alinear el texto a la izquierda */
     margin: 0; /* Eliminar los márgenes */
+    z-index: 1;
 }
 
 /* Estilos para los enlaces del submenu */
 .main-nav li > ul li a,
 .main-nav li > ul li span {
     display: block;
-    padding: 10px 20px; /* Ajustar el espaciado */
-    background-color: #fff;
+    background-color: #e8ece9;
     color: #0eb044;
 }
 
@@ -740,19 +741,19 @@ video{
 
 .conten_inf_momentos {
     display: flex;
-    flex-direction: row; /* Alinea los elementos horizontalmente */
-    align-items: center; /* Centra los elementos verticalmente */
-    max-width: 100%; /* Utiliza el ancho máximo del contenedor padre */
-    margin-top: 20px; /* Espacio entre el título y el contenido */
+    flex-direction: row; 
+    align-items: center; 
+    max-width: 100%; 
+    margin-top: 20px; 
 }
 
 .conten_inf_momentos p {
-    flex: 1; /* Permite que el texto ocupe el espacio restante */
-    text-align: justify; /* Justifica el texto */
+    flex: 1; 
+    text-align: justify; 
     margin: 10px;
     font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 20px;
-    margin-top: 0; /* Elimina el margen superior para que el texto esté alineado con la imagen */
+    margin-top: 0; 
     
 }
 
@@ -1352,7 +1353,7 @@ video{
     width: 100%;
     height: 100%;
     left: 0;
-    object-fit: cover;
+    object-fit: fill;
     object-position: center;
 }
 
@@ -1407,6 +1408,80 @@ video{
     transform: perspective(600px) rotateY(360deg);
 }
 
+/*inicio logica para las vistas de los productos*/
+.conten_ac_palmiste{
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    flex-wrap: wrap;
+    width: 100vw;
+    margin-top: 10%;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.conten_texto_ac_palmiste{
+    width: auto;
+    max-width: 700px;
+    margin: 20px;
+    left: 0%;
+    align-content: center;
+   
+}
+.conten_texto_ac_palmiste p{
+    text-align: justify;
+    font-size: 20px;
+    
+}
+
+.conten_texto_ac_palmiste h1{
+    color: #005200;
+    font-size: 50px;
+    font-weight: bolder;
+    margin-top: 10%;
+    margin-bottom: 10%;
+    font-family: Arial, Helvetica, sans-serif
+}
+.conten_img_text_ac_palmiste{
+    width: auto;
+    max-width: 500px;
+    right: 0%;
+}
+.conten_img_text_ac_palmiste img{
+    width: 100%;
+    height: 100%;
+    margin-left: 10%;
+    border-radius: 40px;
+    object-fit: fill;
+}
+.conten_img_usos{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10%;
+    margin-bottom: 10%;
+    width: 100vw;
+    height:auto;
+    max-height: 500px;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+
+.conten_img_usos img{
+    width: 100%;
+    height: 100%;
+    max-width: 350px;
+    max-height: 350px;
+    flex: 0 0 auto;
+    object-fit: fill;
+    transition: filter 0.3s ease;
+}
+.conten_img_usos img:hover{
+    filter: brightness(70%);
+}
+
+
 /*fin logica productos*/
 
 /*logica para el boton de whatsapp*/
@@ -1449,6 +1524,221 @@ video{
 
 /*fin logica quienes somos*/
 
+/*inicio logica p_corporativas*/
+
+.conten_P_corporativas .cards-container .card1:hover .front,
+    .conten_P_corporativas .cards-container .card1:hover .back{
+        transform: none;
+    }
+
+    .conten_P_corporativas .cards-container .card1 .front{
+        align-content: center;
+        align-items: center;
+        transform: none;
+    }
+    .conten_P_corporativas .cards-container .card1 .front a{
+        color: #f1f1f1;
+        align-content: center;
+        align-items: center;
+       
+    }
+    .conten_P_corporativas .cards-container .card1 {
+        height: 600px;
+        transition: filter 0.3s ease;
+        text-align: center;
+    }
+    .conten_P_corporativas .cards-container .card1:hover img {
+        filter: brightness(70%);
+    }
+    .conten_P_corporativas .cards-container .card1 h3{
+        color: #005200;
+        margin-top: 10%;
+        margin-bottom: 10%;
+    }
+    .conten_P_corporativas{
+        margin-top: 5%;
+        margin-bottom: 10%;
+    }
+   
+    
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .overlay i {
+        color: white;
+        font-size: 24px;
+        background-color:#005200;
+        padding: 10px;
+        border-radius: 50%;
+    }
+    
+    
+/*fin politicas corporativas*/
+
+/*inicio iniciativa amb*/
+.conten_ambientales {
+    width: 100%;
+    height: auto;
+    margin-top: 10%;
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    flex-wrap: wrap;
+}
+.conten_inf{
+   
+    box-shadow: 0 0 10px rgba(2, 47, 9, 0.5);
+    border-radius: 20px;
+    background-color: #b4ff9a;
+    width: auto;
+    max-width: 400px;
+    height: 600px;
+    margin-left: 20px;
+    margin-top: 10%;
+    align-items: center;
+    
+}
+.icon_amb{
+    position: static;
+    width: 80px;
+    height: 80px;
+    margin-top: -15%;
+    margin-left: 40%;
+    z-index: 10;
+}
+.icon_amb img{
+    width: 100%;
+    height: 100%;
+    margin-top: 10%;
+    object-fit: fill;
+}
+.conten_inf_amb{
+    margin-top: 20%;
+    text-align: center;
+    padding: 10px;
+}
+.conten_inf_amb p{
+    text-align: justify;
+    font-size: 20px;
+}
+
+/*fin iniciativa amb*/
+
+/*inicio logica para form pqrs*/
+form {
+    max-width: 200px;
+    margin: 10px auto;
+    padding: 10px 20px;
+    background: #f4f7f8;
+    border-radius: 8px;
+  }
+  
+  h1 {
+    margin: 0 0 30px 0;
+    text-align: center;
+  }
+  
+  input[type="text"],
+  textarea,
+  select {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    font-size: 16px;
+    height: auto;
+    margin: 0;
+    outline: 0;
+    padding: 15px;
+    width: 100%;
+    background-color: #e8eeef;
+    color: #8a97a0;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset;
+    margin-bottom: 30px;
+  }
+  
+  input[type="radio"],
+  input[type="checkbox"] {
+    margin: 0 4px 8px 0;
+  }
+  
+  select {
+    padding: 6px;
+    height: 32px;
+    border-radius: 2px;
+  }
+  
+  button {
+    padding: 19px 39px 18px 39px;
+    color: #FFF;
+    background-color: #4bc970;
+    font-size: 18px;
+    text-align: center;
+    font-style: normal;
+    border-radius: 5px;
+    width: 100%;
+    border: 1px solid #3ac162;
+    border-width: 1px 1px 3px;
+    box-shadow: 0 -1px 0 rgba(255,255,255,0.1) inset;
+    margin-bottom: 10px;
+  }
+  
+  fieldset {
+    margin-bottom: 30px;
+    border: none;
+  }
+  
+  legend {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  label.light {
+    font-weight: 300;
+    display: inline;
+  }
+  
+  .number {
+    background-color: #5fcf80;
+    color: #fff;
+    height: 30px;
+    width: 30px;
+    display: inline-block;
+    font-size: 0.8em;
+    margin-right: 4px;
+    line-height: 30px;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.2);
+    border-radius: 100%;
+  }
+  
+  @media screen and (min-width: 480px) {
+  
+    form {
+      max-width: 480px;
+    }
+  
+  }
+  .row{
+    margin-top: 10%;
+  }
+  .form-control:focus{
+    border: solid 2PX #a8c72a;
+  }
+
+/*fin logica pqrs*/
+
 
 footer {
     background-image: url('../storage/img/footer.png');
@@ -1469,13 +1759,12 @@ footer {
 }
 .cards-container .face .boton-whatsapp img{
     margin: 20% 10px;
-   
     width: 80px;
     height: 80px;
 }
 .cards-container .face .boton-whatsapp img:hover{
-    width: 110px;
-    height: 110px;
+    width: 82px;
+    height: 82px;
 }
 
 /*logica necesaria para las alturas muy pequeñas no afecten las tarjetas de producto*/
@@ -1592,9 +1881,9 @@ footer {
         margin-top: 10%;
     }
     .conten_inf_somos {
-        width: auto; /* Utiliza la mitad del ancho en pantallas medianas y grandes */
-        text-align: left; /* Alinea el texto a la izquierda en pantallas medianas y grandes */
-        margin: 0; /* Elimina el margen en pantallas medianas y grandes */
+        width: auto; 
+        text-align: left; 
+        margin: 0; 
     }
     .conten_inf_somos p{
         width: auto;
@@ -1604,9 +1893,9 @@ footer {
     }
 
     .conten_somos img {
-        width: 50%; /* Utiliza la mitad del ancho en pantallas medianas y grandes */
-        max-width: none; /* Elimina el ancho máximo en pantallas medianas y grandes */
-        /* Elimina el margen en pantallas medianas y grandes */
+        width: 50%; 
+        max-width: none;
+        
     }
    
     video {
@@ -1625,8 +1914,37 @@ footer {
     margin-top: 10%;
     margin-bottom: 10%;
    }
+   .conten_P_corporativas .cards-container .card1{
+    margin-top: 10%;
+    margin-bottom: 10%;
+    max-height: 700px;
+   }
 
+   .conten_ambientales {
+    flex: 0 0 calc(100% - 20px); 
+    
+    margin:10px;
+   }
 
+   .conten_inf{
+    margin: 10px;
+    margin-left: 0%;
+    margin-top: 15%;
+    
+   }
+   .conten_img_usos{
+    max-height: 120vh;
+   }
+   .conten_texto_ac_palmiste h1{
+     font-size: 30px;
+     text-align: center;
+   }
+
+  }
+  @media (min-height: 480px){
+    .conten_img_usos{
+        max-height: 150vh;
+       }
   }
 
 @media(max-width: 900px) {
@@ -1699,6 +2017,9 @@ footer {
 		margin-left: 0; /* Elimina el espacio entre la segunda imagen y el párrafo en dispositivos móviles */
 		margin-top: 20px; 
 	  }
+      .conten_img_text_ac_palmiste img{
+        margin-left: 0;
+      }
       
 }
 /*logica para titulo en pantallas mini**/
@@ -1737,4 +2058,3 @@ footer {
         margin-top: 15px;
     }
 }
-
