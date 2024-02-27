@@ -35,4 +35,18 @@ class subprocesosController extends Controller
      }
   
      //fin logica pqrs
+
+     //INICIO LOGICA CONTACTANOS
+
+     public function formContacto(){
+      return view('contacto.formContacto');
+     }
+
+     public function trabajeConNosotros(){
+      return view('contacto.trabajeConNosotros');
+     }
+
+     public function docPublicos(){
+      return view('contacto.docPublicos');
+     }
 }

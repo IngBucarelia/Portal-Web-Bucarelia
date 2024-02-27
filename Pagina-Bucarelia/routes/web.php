@@ -52,6 +52,12 @@ Route::controller(subprocesosController::class)->group(function () {
     route::get('atencion-a-clientes', [subprocesosController::class,'atencionClientes'])->name('atencionCliente');
     route::get('gestion-pgrs', [subprocesosController::class,'gestionPqrs'])->name('gestionPqrs');
     //fin rutas PQRS
+
+    //rutas contactanos
+    Route::get('formulario-contacto', [subprocesosController::class,'formContacto'])->name('formContacto');
+    Route::get('trabaje-con-nosotros', [subprocesosController::class,'trabajeConNosotros'])->name('trabajeConNosotros');
+    Route::get('documentos-publicos',[subprocesosController::class,'docPublicos'])->name('docPublicos');
+
 });
 
 

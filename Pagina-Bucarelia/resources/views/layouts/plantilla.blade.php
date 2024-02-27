@@ -335,23 +335,45 @@
       </a>
       <footer>
           <div class="cards-container">
+
+            <div class="face front">
+                <h1>Acerca de Nosotros</h1>
+                <p>
+                    Impulsamos prácticas sostenibles en todas nuestras operaciones,
+                     comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
+
+                </p>
+                
+              </div>
               
               
               <div class="face front">
                   <h1>Contáctanos</h1>
-                  <p>bucarelia@bucarelia.com.co</p>
-                  <p>cel. (+57 313 254 8669)</p>
+                  <p>
+                   <strong> Sede Administrativa</strong>
+                    Calle 20 # 29 - 71 Barrio San Alonso
+                    Bucaramanga; Santander
+                    <strong>Plantación y Planta Extractora</strong>
+                    Corregimiento El Pedral
+                    Puerto Wilches, Santander
+
+                  </p>
+                  
                 </div>
     
             
                 <div class="face front">
-                    <h1>Siguenos en nuestras redes sociales</h1>
+                    <h1>Síguenos en las redes sociales</h1>
                     
                     <a class="boton-whatsapp" href="https://www.facebook.com/tupagina" target="_blank">
                         <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
                     </a>
                     <a class="boton-whatsapp" href="https://www.instagram.com/tupagina" target="_blank">
-                        <img src="{{asset('storage/img/instagram.png')}}" alt="FACEBOOK">
+                        <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
+                    </a>
+
+                    <a class="boton-whatsapp" href="https://www.instagram.com/tupagina" target="_blank">
+                        <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDING">
                     </a>
 
 
@@ -361,9 +383,13 @@
     
             
                 <div class="face">
-                    <h1>Direccion</h1>
-                    <p>Calle 20 # 29-71 - san alonso bucaramanga</p>
-                    <p>Corregimiento el pedral Pto wilches</p>
+                    <h1>Enlaces Rápidos</h1>
+                  
+                        <a href="{{route('ini')}}">INICIO</a><br>
+                        <a href="{{route('ini')}}">Noticias</a><br>
+                        <a href="{{route('ini')}}">Gestion de PQRS</a><br>
+                        <a href="{{route('ini')}}">Contáctenos</a>
+                   
 
                 </div>
             
