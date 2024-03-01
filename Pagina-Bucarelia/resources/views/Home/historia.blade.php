@@ -47,18 +47,23 @@
     </div>
 </div>
 
+<h1 class="h1_his">Imagenes antiguas</h1>
 <div class="banner_contenido">
-    <figure class="icon-cards mt-3">
+    <figure class="icon-cards">
         <div class="icon-cards__content">
           <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="img1">    
+            <img src="{{ asset('storage/img/img_historia1.jpeg') }}" alt="img1">    
         </span></div>
           <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="img5">    
+            <img src="{{ asset('storage/img/img_historia2.jpeg') }}" alt="img5">    
         </span></div>
         
         <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/AGUA.PNG') }}" alt="img4">    
+            <img src="{{ asset('storage/img/img_historia3.jpeg') }}" alt="img4">    
+        </span></div>
+
+        <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
+            <img src="{{ asset('storage/img/img_historia4.jpeg') }}" alt="img4">    
         </span></div>
         
         </div>
@@ -68,8 +73,8 @@
 
 <div class="conten_actualidad">
     <div class="conten_inicios">
+         <h1>En la actualidad</h1> 
 
-        <h1>En la actualidad</h1> 
          
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, ad amet cum accusantium
             optio enim dolorum sit quasi iure reprehenderit

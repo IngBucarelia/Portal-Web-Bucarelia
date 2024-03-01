@@ -121,7 +121,7 @@
                 de aceite mediante extracción mecánica. Ideal para la fabricación de productos cosméticos y culinarios,
                  es la opción natural para un estilo de vida saludable y sostenible.</p>
             <div class="link">
-                <a href="{{route('aceitepalmiste')}}">Ver mas</a>
+                <a href="{{route('aceitepalmiste')}}">VER MAS</a>
             </div>
         </div>
     </div>
@@ -136,7 +136,7 @@
             <p>La cascarilla de palmiste es un subproducto valioso de nuestro proceso de extracción. Utilízala
                  como fuente de fibra orgánica o como combustible ecológico para las necesidades energéticas</p>
             <div class="link">
-                <a href="{{route('cascarilla')}}">Ver mas</a>
+                <a href="{{route('cascarilla')}}">VER MAS</a>
             </div>
         </div>
     </div>
@@ -152,7 +152,7 @@
                  es un aceite de origen vegetal que se obtiene del mesocarpio de la 
                 fruta de palma, por procesos de extracción mecánica o por solventes.</p>
             <div class="link">
-                <a href="{{route('aceitegrudo')}}">Ver mas</a>
+                <a href="{{route('aceitegrudo')}}">VER MAS</a>
             </div>
         </div>
     </div>
@@ -164,12 +164,11 @@
         </div>
         <div class="face back">
             <h3>TORTA DE PALMISTE</h3>
-            <p> Nuestra torta de palmiste es un concentrado proteico derivado del proceso de extracción de aceite,
-                 se obtiene a partir de la almendra del fruto de palma de aceite. Perfecta como suplemento alimenticio
-                  para el ganado o como fertilizante orgánico,
-                 potencia la productividad de tus cultivos de manera sostenible.</p>
+            <p> Nuestra torta de palmiste es un concentrado proteico obtenido del fruto de palma de aceite.
+                 Se utiliza como suplemento alimenticio para el ganado
+                 o como fertilizante orgánico, contribuyendo a aumentar la productividad de los cultivos de manera sostenible.</p>
             <div class="link">
-                <a href="{{route('torta')}}">Ver mas</a>
+                <a href="{{route('torta')}}">VER MAS</a>
             </div>
         </div>
     </div>

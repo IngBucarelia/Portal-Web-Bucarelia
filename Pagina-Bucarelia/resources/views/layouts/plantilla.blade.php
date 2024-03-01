@@ -54,23 +54,23 @@
             <li><span>Gestión PQRS</span>
                 <ul>
                     <li><a href="{{ route('formpqrs') }}">Formulario de PQRS</a> </li>
-                    <li> <a href="{{ route('atencionCliente') }}">Politica de Atencion al Cliente</a></li>
-                    <li> <a href="{{ route('gestionPqrs') }}">Proceso de Gestíon PQRS</a></li>
+                    <li> <a href="{{ route('atencionCliente') }}">Política de Atención al Cliente</a></li>
+                    <li> <a href="{{ route('gestionPqrs') }}">Proceso de Gestión PQRS</a></li>
                 </ul>
             </li>
 
             <li><span>Noticias</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Últimas Noticias</a> </li>
+                    <li><a href="{{ route('noticias') }}">Últimas Noticias</a> </li>
                     <li> <a href="{{ route('org') }}">Multimedia</a></li>
                 </ul>
             </li>
 
-            <li><span>Contactenos</span>
+            <li><span>Contáctenos</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Formulario de Contacto</a> </li>
+                    <li><a href="{{ route('formContacto') }}">Formulario de Contacto</a> </li>
                     <li> <a href="{{ route('org') }}">Trabaje con Nosotros</a></li>
-                    <li> <a href="{{ route('his') }}">Documento Disponible al Publico</a></li>
+                    <li> <a href="{{ route('his') }}">Documento Disponible al Público</a></li>
                    
                 </ul>
             </li>
@@ -119,7 +119,7 @@
                     <ul class="dropdown__sub">
 
                         <li class="dropdown__li">
-                            <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quienes somos</a>
+                            <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quiénes Somos</a>
                         </li>
                         <li class="dropdown__li">
                             <a href="{{route('his')}}" class="dropdown__anchor">Historia</a>
@@ -153,15 +153,17 @@
                         <li class="dropdown__li">
                             <a href="{{route('ini-amb')}}" class="dropdown__anchor">Iniciativas Ambientales</a>
                         </li>
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Iniciativas ambientales</a>
-                        </li>
+                      
                         <li class="dropdown__li">
                             <a href="#" class="dropdown__anchor">Certificaciones</a>
                         </li>
 
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Premios y Reconocimientos</a>
+                            <a href="#" class="dropdown__anchor">Premios</a>
+                        </li>
+
+                        <li class="dropdown__li">
+                            <a href="#" class="dropdown__anchor">Reconocimientos</a>
                         </li>
 
                     </ul>
@@ -195,7 +197,7 @@
 
             <li class="dropdown__list">
               <a href="#" class="dropdown__link">
-                  <span class="dropdown__span">Gestion PQRS</span>
+                  <span class="dropdown__span"> Gestión PQRS</span>
                   <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
 
                   <input type="checkbox" class="dropdown__check">
@@ -208,11 +210,11 @@
                           <a href="{{route('formpqrs')}}" class="dropdown__anchor">Formulario de PQRS</a>
                       </li>
                       <li class="dropdown__li">
-                          <a href="{{route('atencionCliente')}}" class="dropdown__anchor">Politica de Atencion a Clientes</a>
+                          <a href="{{route('atencionCliente')}}" class="dropdown__anchor">Política de Atención al Cliente</a>
                       </li>
 
                       <li class="dropdown__li">
-                          <a href="{{route('gestionPqrs')}}" class="dropdown__anchor">Proceso de Gestion PQRS</a>
+                          <a href="{{route('gestionPqrs')}}" class="dropdown__anchor">Proceso de Gestión PQRS</a>
                       </li>
                       
                   </ul>
@@ -232,7 +234,7 @@
 
                 <ul class="dropdown__sub">
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">últimas Noticias</a>
+                        <a href="{{route('noticias')}}" class="dropdown__anchor">últimas Noticias</a>
                     </li>
                     <li class="dropdown__li">
                         <a href="#" class="dropdown__anchor">Multimedia</a>
@@ -245,7 +247,7 @@
 
           <li class="dropdown__list">
             <a href="#" class="dropdown__link">
-                <span class="dropdown__span">Contactanos</span>
+                <span class="dropdown__span">Contáctenos</span>
                 <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
 
                 <input type="checkbox" class="dropdown__check">
@@ -255,14 +257,14 @@
 
                 <ul class="dropdown__sub">
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Formulario De Contacto</a>
+                        <a href="{{route('formContacto')}}" class="dropdown__anchor">Formulario De Contacto</a>
                     </li>
                     <li class="dropdown__li">
                         <a href="#" class="dropdown__anchor">Trabaje con Nosotros</a>
                     </li>
 
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Documento al Publico</a>
+                        <a href="#" class="dropdown__anchor">Documento al Público</a>
                     </li>
                     
                 </ul>
@@ -332,7 +334,15 @@
       @yield('ContainerGlobal')
       <a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
         <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
+        <p>
+            ¿Necesitas ayuda?
+           <br>
+            <strong>Escríbenos</strong>
+            
+        </p>
+        
       </a>
+      
       <footer>
           <div class="cards-container">
 
@@ -362,24 +372,7 @@
                 </div>
     
             
-                <div class="face front">
-                    <h1>Síguenos en las redes sociales</h1>
-                    
-                    <a class="boton-whatsapp" href="https://www.facebook.com/tupagina" target="_blank">
-                        <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
-                    </a>
-                    <a class="boton-whatsapp" href="https://www.instagram.com/tupagina" target="_blank">
-                        <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
-                    </a>
-
-                    <a class="boton-whatsapp" href="https://www.instagram.com/tupagina" target="_blank">
-                        <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDING">
-                    </a>
-
-
-
-                </div>
-            
+              
     
             
                 <div class="face">
@@ -387,12 +380,29 @@
                   
                         <a href="{{route('ini')}}">INICIO</a><br>
                         <a href="{{route('ini')}}">Noticias</a><br>
-                        <a href="{{route('ini')}}">Gestion de PQRS</a><br>
+                        <a href="{{route('ini')}}">Gestión PQRS</a><br>
                         <a href="{{route('ini')}}">Contáctenos</a>
                    
 
                 </div>
             
+
+                <div class="face front">
+                    <h1>Síguenos en redes sociales</h1>
+                    
+
+                        <a class="boton-redes" href="https://www.facebook.com/tupagina" target="_blank">
+                            <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
+                        </a>
+                        <a class="boton-redes" href="https://www.instagram.com/tupagina" target="_blank">
+                            <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
+                        </a>
+                        
+                        <a class="boton-redes" href="https://www.instagram.com/tupagina" target="_blank">
+                            <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDING">
+                        </a>
+                        
+                </div>
     
               
         

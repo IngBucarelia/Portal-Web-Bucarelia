@@ -14,8 +14,8 @@
 </div>
 
 <div class="row">
-  <div class="col-md-12">
-    <form action="index.html" method="post">
+  <div class="formulario_contactanos">
+    <form id="forms" action="index.html" method="post">
       <h1> Contáctanos </h1>
       
       <fieldset>
@@ -28,19 +28,16 @@
         <label for="name">Correo:</label>
         <input type="text" id="name" name="user_name" placeholder="ingresa un correo">
 
-        <label for="name">Descripcion:</label>
-        <textarea id="exampleFormControlTextarea1" rows="3" placeholder="describe tu solicitud,queja o reclamo"></textarea>
-      
-       
-        <label>Tipo de PQR</label>
-        <input type="checkbox" id="development" value="interest_development" name="user_interest"><label class="light" for="development">Queja</label><br>
-        <input type="checkbox" id="design" value="interest_design" name="user_interest"><label class="light" for="design">Reclamo</label><br>
-        <input type="checkbox" id="business" value="interest_business" name="user_interest"><label class="light" for="business">Solicitud</label>
+        <label for="name">Celular (Whatsapp):</label>
+        <input type="text" id="name" name="user_name" placeholder="ingresa un correo">
+
         
+  
+       
       </fieldset>
       
      
-      <button type="submit">ENVIAR PQR</button>
+      <button type="submit">ENVIAR DATOS</button>
       
      </form>
       </div>
