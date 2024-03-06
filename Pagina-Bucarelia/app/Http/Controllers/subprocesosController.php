@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\validacionesFormularios;
+use App\Mail\contactomail;
+use App\Mail\pqrsmail;
+use Exception;
+use Illuminate\Support\Facades\Mail;
+
 use Illuminate\Http\Request;
 
 class subprocesosController extends Controller
@@ -27,6 +33,15 @@ class subprocesosController extends Controller
      public function formPqrs(){
       return view('PQRS.FormularioPqrs');
      }
+
+     public function datapqrs(validacionesFormularios $data){
+     //dd($data->all());
+         
+          mail::to('lflorez@bucarelia.com.co')->send(new pqrsmail($data->all()));
+         session()->flash('alerta','la PQRS se envio con exito');
+          return redirect()->route('formpqrs');
+       
+     }
      public function atencionClientes(){
        return  view('PQRS.AtencionCliente');
      }
@@ -49,4 +64,27 @@ class subprocesosController extends Controller
      public function docPublicos(){
       return view('contacto.docPublicos');
      }
+
+     public function datosContacto(Request $datas){
+      
+          $datas->validate([
+              'user_name' => 'required|max:60',
+              'correocontacto'=>'required|email',
+              'celularcontacto'=>'required|regex:/^[0-9]{10}$/',
+          ], [
+              'user_name.required' => 'ingrese un nombre.',
+              'user_name.max' => 'El nombre de usuario no puede tener más de :max:60.',
+              'correocontacto.required' => 'El correo electrónico es obligatorio.',
+              'correocontacto.email' => 'El correo electrónico debe ser una dirección de correo válida.',
+              'celularcontacto.required' => 'El número de celular es obligatorio.',
+              'celularcontacto.regex' => 'El número de celular debe tener 10 dígitos numéricos.',
+          ]);
+  
+          mail::to('otonieltriana93@gmail.com')->send(new contactomail($datas->all()));
+          session()->flash('alertacontacto','Los datos se enviaron con exito');
+          return redirect()->route('formContacto');
+     
+  }
+  
+     
 }

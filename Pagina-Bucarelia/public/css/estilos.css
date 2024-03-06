@@ -421,6 +421,7 @@ video{
 
 .nav__menu--second{
     transform: var(--img2);
+    z-index: 1004;
 }
 
 .nav__icon{
@@ -438,7 +439,7 @@ video{
     top: 0;
     bottom: 0;
     padding: 1em;
-    z-index: 3;
+    z-index: 1003;
     display: grid;
     align-content:center ;
     gap: 1rem;
@@ -1763,6 +1764,7 @@ video{
   h1 {
     margin: 0 0 30px 0;
     text-align: center;
+    
   }
   
   input[type="text"],
