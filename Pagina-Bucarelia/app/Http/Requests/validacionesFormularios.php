@@ -25,7 +25,15 @@ class validacionesFormularios extends FormRequest
     {
         return [
     
-            'nombre' => 'required_if:anonimo,0',
+         
+            'nombre' => [
+                Rule::requiredIf(function () {
+                    return $this->input('anonimo') === '0';
+                }),
+                'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
+                'max:60',
+                'alpha',
+            ],
             
                 'peticion' => [
                     'required_without_all:quejareclamo,reconocimiento,sugerencia',
@@ -99,9 +107,19 @@ class validacionesFormularios extends FormRequest
                 'regex:/^[0-9]{10}$/',
                 'numeric',
             ],
+
+            'correorespuesta' => [
+                Rule::requiredIf(function () {
+                    return $this->input('correorespuesta_ch') === 'Correo';
+                }),
+                'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
+                'email',
+                'max:60',
+                
+            ],
             
        
-            'correorespuesta' => 'required_if:correorespuesta_ch,Correo',
+            
    
         ];
     }
@@ -115,13 +133,16 @@ class validacionesFormularios extends FormRequest
             'required_without_all' => 'Debe seleccionar al menos una opción.',
             'descripcion.required' => 'Debes describir tu PQRS.',
             'descripcion.max' => 'el maximo de caracteres que puedes escribir es: max:300.',
-            'nombre.required_if'=> 'Debes escribir tu nombre.',
+            'nombre.required'=> 'Debes escribir tu nombre.',
+            'nombre.max'=>'exedio el maximo de caracteres para nombre: max:60',
+            'nombre.alpha'=>'el campo nombre solo acepta letras.',
             'telefono.required' => 'Debes ingresar tu teléfono.',
             'telefono.regex' => 'El número de telefono debe tener 10 dígitos numéricos.',
             'celular.required'=> 'Debes ingresar tu celular.',
             'celular.regex' => 'El número de celular debe tener 10 dígitos numéricos.',
-            'correorespuesta.required_if' => 'Debe ingresar un correo.',
+            'correorespuesta.required' => 'Debe ingresar un correo.',
             'correorespuesta.email' => 'El correo electrónico debe ser una dirección de correo válida.',
+            'correorespuesta.max' => 'exedio el maximo de caracteres max:60.',
             
             
         ];

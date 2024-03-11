@@ -46,8 +46,8 @@
             </li>
             <li><span>Colaboradores</span>
                 <ul>
-                    <li><a href="{{ route('ini') }}">Agronómicos</a> </li>
-                    <li> <a href="{{ route('org') }}">Consultas a Documentos</a></li>
+                    <li><a href="{{ route('login') }}">Agronómicos</a> </li>
+                    <li> <a href="{{ route('consultaDoc') }}">Consultas a Documentos</a></li>
                     
                 </ul>
             </li>
@@ -183,7 +183,7 @@
 
                     <ul class="dropdown__sub">
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Agronómico</a>
+                            <a href="{{ route('login') }}" class="dropdown__anchor">Agronómico</a>
                         </li>
                         <li class="dropdown__li">
                             <a href="#" class="dropdown__anchor">Consulta a Documento</a>

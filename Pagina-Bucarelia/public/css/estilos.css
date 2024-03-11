@@ -7,8 +7,8 @@
 	box-sizing: border-box;
 }
 @font-face {
-    font-family: 'Poppins-Black';
-    src:url('/fonts/Poppins-Black.ttf') format('TrueType');
+    font-family: 'Poppins';
+    src:url('/fonts/Poppins-Regular.ttf') format('TrueType');
     font-weight: normal;
     font-style: normal;
   }
@@ -17,16 +17,16 @@ a {
 	text-decoration: none;
 	color: inherit;
 	font-size: 17px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
 	color: #0eb044;
-    font-weight:bolder;
+    font-weight:bold;
 }
 span{
     font-size: 17px;
 	width: auto;
-	font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+	font-family: 'Poppins',sans-serif,Arial, Helvetica;
 	color: #0eb044;
-    font-weight:bolder;
+    font-weight:bold;
 	
 }
 
@@ -78,7 +78,7 @@ body {
 .popup p{
    text-align: justify;
    width: auto;
-   font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+   font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
      max-width: 350px;
 }
@@ -625,7 +625,7 @@ video{
     text-align: justify;
     margin: 0 auto;
 	font-size: 20px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     
 }
@@ -708,7 +708,7 @@ video{
 .h1_his{
     margin: 10% auto;
     font-size: 50px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color:#005200; 
     font-weight:bolder;
    
@@ -735,14 +735,14 @@ video{
 
 .columna h1{
     font-size: 50px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica; 
+    font-family: 'Poppins',sans-serif,Arial, Helvetica; 
     color: #005200;
     font-weight:bolder;
 }
 .conten_historia .columna p{
     text-align: justify;
     align-items: center;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
    
 }
@@ -777,7 +777,7 @@ video{
     left: 0%;  
     margin-left: 20%; 
     margin-right: 20%;  
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color:#005200;
     font-weight:bolder;
     
@@ -788,7 +788,7 @@ video{
     width: auto;
     max-width: 700px;
     font-size: 20px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     
 }
@@ -916,7 +916,7 @@ video{
     font-size: 80px; /* Ocupa todo el ancho disponible */
     text-justify: auto;
     margin-left: 50%;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200;
     font-weight:bolder;
    
@@ -947,7 +947,7 @@ video{
     font-weight: bolder;
     margin-bottom: 30px;
     margin-top: 10%;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200; 
     font-weight:bolder;
     
@@ -964,7 +964,7 @@ video{
 }
 .container1 h1{
     font-size: 24px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #fff;
     font-weight:bolder;
     margin-bottom: 40px;
@@ -1088,7 +1088,7 @@ video{
     font-weight: bolder;
     margin-bottom: 30px;
     margin-top: 10%;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200;
     font-weight:bolder;
 }
@@ -1098,7 +1098,7 @@ video{
     font-weight: bolder;
     margin-bottom: 30px;
     margin-top: 10%;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     font-weight:bolder;
 }
@@ -1191,10 +1191,11 @@ video{
         margin-left: 20px;
     }
     .conten_noticia p{
-        margin: 20px;
-        font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
-        color: #494949;
        
+        font-family: 'Poppins',sans-serif,Arial, Helvetica;
+        font-size: auto;
+        color: #494949;
+          
     }
     
     .v_noticia {
@@ -1204,18 +1205,28 @@ video{
    .conten_noticia h1{
         font-size: 60px;
         text-align: center;
-        font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+        font-family: 'Poppins',sans-serif,Arial, Helvetica;
         color: #494949;
         font-weight:bolder;
    }
    .conten_noticia h2{
     text-align: center;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
+    font-size: 20px;
     color: #494949;
     font-weight:bolder;
    }
    .contenido_noticia a{
     font-size: 15px;
+   }
+
+   .conten_noticia .sec_noticias_bucareia .noticia .contenido_noticia {
+      width: auto;
+      max-width: 100%;
+      font-size: 15px;
+      padding-left: 10px;
+      padding-right: 10px;
+      margin: 0% 10%;
    }
 }
 
@@ -1223,12 +1234,12 @@ video{
 
 .inner-header h1{
     margin-top: 3%;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: white;
     font-weight:bolder;
 }
 .inner-header h2{
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: white;
     font-weight:bolder;
 }
@@ -1479,7 +1490,7 @@ video{
 .conten_texto_ac_palmiste p{
     text-align: justify;
     font-size: 20px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     
     
@@ -1487,7 +1498,7 @@ video{
 
 .conten_texto_ac_palmiste h1{
     font-size: 50px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200; 
     font-weight:bolder;
     margin-top: 10%;
@@ -1561,7 +1572,7 @@ video{
     border-radius: 5px;
     padding: 10px;
     background-color: #e7e7e8;
-    font-family: 'Poppins-Black', sans-serif, Arial, Helvetica;
+    font-family: 'Poppins', sans-serif, Arial, Helvetica;
     color: #494949;
   }
   
@@ -1664,7 +1675,7 @@ video{
         filter: brightness(70%);
     }
     .conten_P_corporativas .cards-container .card1 h3{
-        font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+        font-family: 'Poppins',sans-serif,Arial, Helvetica;
         color: #005200;
         font-weight:bolder;
         margin-top: 10%;
@@ -1704,6 +1715,7 @@ video{
 .conten_ambientales {
     width: 100%;
     height: auto;
+    min-height: 120hv;
     margin-top: 10%;
     display: flex;
     justify-content: center; 
@@ -1717,7 +1729,8 @@ video{
     background-color: #b4ff9a;
     width: auto;
     max-width: 400px;
-    height: 600px;
+    height: 700px;
+
     margin-left: 20px;
     margin-top: 10%;
     align-items: center;
@@ -1745,7 +1758,7 @@ video{
 .conten_inf_amb p{
     text-align: justify;
     font-size: 20px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
 }
 
@@ -1902,14 +1915,14 @@ footer .cards-container .face .boton-redes{
     width: auto;
     max-width: 300px;
     font-size: 20px;
-    font-family: 'Poppins-Black';
+    font-family: 'Poppins';
     color: #ffffff;
     
 }
 footer .cards-container .face h1{
     font-size: 30px;
     max-width: 300px;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #ffffff;
     font-weight:bolder;
 }
@@ -2026,7 +2039,7 @@ footer .cards-container .face a:hover{
    }
    .conten_noticia h2{
     text-align: center;
-    font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     font-weight:bolder;
    }
@@ -2104,7 +2117,7 @@ footer .cards-container .face a:hover{
    .conten_texto_ac_palmiste h1{
      font-size: 30px;
      text-align: center;
-     font-family: 'Poppins-Black',sans-serif,Arial, Helvetica;
+     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     font-weight:bolder;
    }
@@ -2129,11 +2142,13 @@ footer .cards-container .face a:hover{
   }
   @media (max-width: 400px){
     .boton-whatsapp p{
-        font-size: 12px;
+        font-size: 10px;
         width: auto;
+        max-width: 100px;
     }
     .boton-whatsapp{
         width: auto;
+        margin-right: 10%;
     }
   }
 
@@ -2228,6 +2243,26 @@ footer .cards-container .face a:hover{
     .face .back p{
         font-size: 10px;
     }
+    .conten_inf{
+        height: auto;
+        max-width: auto;
+        padding: 10px;
+        margin-left: 10px;
+        margin-right: 10px;
+
+    }
+    .conten_noticia .sec_noticias_bucareia .noticia .contenido_noticia {
+      
+        margin: 0%;
+        margin-left: 10%;
+     }
+     .conten_noticia .sec_noticias_bucareia .noticia .contenido_noticia p{
+        width: auto;
+        max-width: 200px;
+        margin-left: 30px;
+        margin-right: 10px;
+        height: auto;
+     }
     
    
 }

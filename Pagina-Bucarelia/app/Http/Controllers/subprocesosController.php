@@ -16,6 +16,10 @@ class subprocesosController extends Controller
     public function aceiteGrudo(){
      return view('Productos.AceiteGrudo');
     }
+
+    public function consultaDoc(){
+      return view('colaboradores.consultardoc');
+    }
     public function aceitePalmiste(){
       return  view('Productos.AceitePalmiste');
     }
@@ -37,7 +41,7 @@ class subprocesosController extends Controller
      public function datapqrs(validacionesFormularios $data){
      //dd($data->all());
          
-          mail::to('lflorez@bucarelia.com.co')->send(new pqrsmail($data->all()));
+          mail::to('ingdesarrollo@bucarelia.com.co')->send(new pqrsmail($data->all()));
          session()->flash('alerta','la PQRS se envio con exito');
           return redirect()->route('formpqrs');
        
@@ -47,6 +51,7 @@ class subprocesosController extends Controller
      }
      public function gestionPqrs(){
         return view('PQRS.GestionPqrs');
+
      }
   
      //fin logica pqrs
@@ -84,6 +89,10 @@ class subprocesosController extends Controller
           session()->flash('alertacontacto','Los datos se enviaron con exito');
           return redirect()->route('formContacto');
      
+  }
+
+  public function agronomico(){
+    return view('colaboradores.agronomicos');
   }
   
      

@@ -60,6 +60,10 @@ Route::controller(subprocesosController::class)->group(function () {
     Route::get('documentos-publicos',[subprocesosController::class,'docPublicos'])->name('docPublicos');
     Route::post('datos-registrados',[subprocesosController::class,'datosContacto'])->name('datosContacto');
 
+    //rutas colaboradores
+    Route::get('/agronomico',[subprocesosController::class,'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
+    Route::get('formulario-de-registro', [subprocesosController::class,'consultaDoc'])->name('consultaDoc');
+
 });
 
 
@@ -74,3 +78,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
