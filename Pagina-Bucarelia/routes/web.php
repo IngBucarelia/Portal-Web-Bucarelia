@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\subprocesosController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers;
 use App\Http\Controllers\InicioController;
@@ -62,8 +64,8 @@ Route::controller(subprocesosController::class)->group(function () {
 
     //rutas colaboradores
     Route::get('/agronomico',[subprocesosController::class,'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
-    Route::get('formulario-de-registro', [subprocesosController::class,'consultaDoc'])->name('consultaDoc');
-
+    Route::get('consulta-de-documentos', [subprocesosController::class,'consultaDoc'])->middleware('auth')->name('consultaDoc');
+    
 });
 
 

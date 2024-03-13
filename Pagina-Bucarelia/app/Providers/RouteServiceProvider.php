@@ -7,6 +7,9 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
+
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -17,7 +20,18 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const HOME = '/dashboard';
+   // Importar la clase Auth
+
+
+    public static function HOME() {
+        // Verificar si el usuario está autenticado y es un administrador
+        if(Auth::check() && Auth::user()->is_a_admin) {
+            return '/dashboard';
+        }
+        return '/consulta-de-documentos';
+    }
+
+
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.

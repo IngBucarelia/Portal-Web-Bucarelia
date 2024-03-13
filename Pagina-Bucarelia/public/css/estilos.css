@@ -402,6 +402,8 @@ video{
     overflow: hidden;
 }
 
+
+
 /*.nav__title{
     color: #ffffff;
     grid-area: title;
@@ -1859,12 +1861,15 @@ video{
   
   .row{
     margin-top: 10%;
+    margin-left: 5px;
+    margin-right: 5px;
   }
   .form-control:focus{
     border: solid 2PX #a8c72a;
   }
 .formulario_pqrs{
   width: 100vw;
+  margin: 0%;
 }
 /*fin logica pqrs*/
 
@@ -2165,13 +2170,19 @@ footer .cards-container .face a:hover{
         height: 150px;
         margin-right: 20px;
         top:0;
-        margin-left:0%;
+       
         padding: 0;
+    }
+    .contenlogo img{
+        margin-left: 0%;
     }
 	
 	.nav{
 		display: block;
 	}
+    .nav__container{
+        padding-right: 4%;
+    }
 	
     .nav-bar{
         display: none;

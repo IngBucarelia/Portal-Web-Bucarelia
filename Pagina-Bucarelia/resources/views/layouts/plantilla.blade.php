@@ -16,7 +16,7 @@
 <body>
 
 <!--inicio nav -->
-    
+@inject('user', 'App\Models\User')
 
 <div class="contenlogo">
     <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
@@ -24,6 +24,8 @@
 <nav class="nav-bar">
 
         <ul class="main-nav ">
+
+         @if(!Auth::user())
 
             <li><a href="{{route('ini')}}">Inicio</a></li>
             <li><span>Nosotros</span>
@@ -46,8 +48,9 @@
             </li>
             <li><span>Colaboradores</span>
                 <ul>
-                    <li><a href="{{ route('login') }}">Agronómicos</a> </li>
-                    <li> <a href="{{ route('consultaDoc') }}">Consultas a Documentos</a></li>
+               <!--     <li><a href="">Agronómicos</a> </li> -->
+                    <li> <a href="{{ route('login') }}">Consultas a Documentos</a></li>
+                   
                     
                 </ul>
             </li>
@@ -76,48 +79,94 @@
             </li>
 
 
+        @endif
+
+        @if(Auth::user())
+             
+                
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <x-dropdown-link :href="route('logout')"
+                        onclick="event.preventDefault();
+                                    this.closest('form').submit();">
+                    {{ __('Cerrar Sesión') }}
+                </x-dropdown-link>
+            </form>
+
+
+            
+            <x-dropdown-link :href="route('profile.edit')">
+                {{ __('Perfil') }}
+            </x-dropdown-link>
+            @endif
+        
         </ul>
-    
+       
+        
 </nav>
 
 <nav class="nav">
+    <div class="nav__container">
     <div class="contenlogo">
         <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
     </div>
-    <div class="nav__container">
 
 
-
+        
+        
+        
         <a href="#menu" class="nav__menu">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon">
         </a>
-
+        
         <a href="#" class="nav__menu nav__menu--second">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon ">
         </a>
-
+        
         <ul class="dropdown" id="menu">
 
+            @if(Auth::user())
+             
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                
+                   
+                <x-dropdown-link :href="route('logout')"
+                        onclick="event.preventDefault();
+                                    this.closest('form').submit();">
+                    {{ __('Cerrar Sesión') }}
+                </x-dropdown-link>
+          
+            </form>
+
+            
+            <x-dropdown-link :href="route('profile.edit')">
+                {{ __('Perfil') }}
+            </x-dropdown-link>
+            @endif
+            
+            @if (!auth::user())
             <li class="dropdown__list">
                 <a href="{{ route('ini') }}" class="dropdown__link">
                     <span class="dropdown__span">Inicio</span>
                 </a>
             </li>
-
-
-
+            
+            
+            
             <li class="dropdown__list">
                 <a href="#" class="dropdown__link">
                     <span class="dropdown__span">Nosotros</span>
                     <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
-
+                    
                     <input type="checkbox" class="dropdown__check">
                 </a>
 
                 <div class="dropdown__content">
-
+                    
                     <ul class="dropdown__sub">
-
+                        
                         <li class="dropdown__li">
                             <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quiénes Somos</a>
                         </li>
@@ -182,11 +231,13 @@
                 <div class="dropdown__content">
 
                     <ul class="dropdown__sub">
-                        <li class="dropdown__li">
-                            <a href="{{ route('login') }}" class="dropdown__anchor">Agronómico</a>
+                   <!--    
+                     <li class="dropdown__li">
+                            <a href="" class="dropdown__anchor">Agronómico</a>
                         </li>
+                    -->
                         <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Consulta a Documento</a>
+                            <a href="{{ route('login') }}" class="dropdown__anchor">Consulta a Documento</a>
                         </li>
 
                     </ul>
@@ -271,9 +322,9 @@
 
             </div>
         </li>
-
+         @endif
         </ul>
-
+       
     </div>
 
 </nav>
@@ -281,7 +332,8 @@
 
 <!--inicio iconos contactanos -->
 
-    <div class="menu-lateral">
+       @if(!Auth::user())
+       <div class="menu-lateral">
         <div class="opcion">
             <div class="icontelefono">
                 <a href="tel:+576598850">
@@ -292,7 +344,7 @@
         </div>
         <div class="opcion">
             <div>
-                <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com">
+                <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com" target="blank">
                     <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
                 </a>
             </div>
@@ -300,7 +352,7 @@
         </div>
         <div class="opcion">
             <div class="iconhora">
-                <a href="#">
+                <a >
                     <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENION">
                 </a>
             </div>
@@ -330,8 +382,9 @@
     </div>
 </div>
 <!-- fin iconos contactanos. -->
-
+@endif
       @yield('ContainerGlobal')
+      @if(!Auth::user())
       <a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
         <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
         <p>
@@ -408,5 +461,8 @@
         
         </div>
     </footer>
+
+      @endif
+    
     </body>
 </html>

@@ -20,8 +20,20 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        try {
+            if (!$user = Auth::user())
+                return view('Home.inicio');
+    
+            if ($user->isAdmin()) 
+                return view('auth.register');
+    
+            return view('dashboard');
+        } catch (\Exception $e) {
+            echo $e->getMessage();
+            return view('dashboard');
+        }
     }
+    
 
     /**
      * Handle an incoming registration request.
@@ -30,22 +42,30 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        if($request->tipo_rol == 'on')
+            $request->tipo_rol = true;
+
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            
         ]);
 
+        
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'is_admin' => $request->tipo_rol
+            
         ]);
 
         event(new Registered($user));
 
-        Auth::login($user);
+       // Auth::login($user);
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect(RouteServiceProvider::HOME());
     }
 }

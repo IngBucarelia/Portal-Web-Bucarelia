@@ -2,9 +2,7 @@
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
             {{ __('agronomico') }}
-            <form action="{{ route('his') }}">
-                <input type="submit" name="enviar" value="enviar datos">
-            </form>
+           
         </h2>
     </x-slot>
 
