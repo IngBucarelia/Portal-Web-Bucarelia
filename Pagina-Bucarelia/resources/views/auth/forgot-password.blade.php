@@ -22,4 +22,13 @@
             </x-primary-button>
         </div>
     </form>
+
+    @if(session('alerta'))
+    <br>
+    <div class="alert alert-danger" style="color: rgb(200, 95, 95)">
+        {{ session('alerta') }}
+    </div>
+    <br>
+@endif
+
 </x-guest-layout>

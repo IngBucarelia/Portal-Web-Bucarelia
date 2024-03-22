@@ -16,6 +16,9 @@
   <br>
   <br>
   <br>
+  <br>
+  <br>
+  <br>
   <div class="conten_actualidad">
     <div class="conten_inicios">
         <h1>Tratamiento de datos</h1> 
@@ -37,7 +40,7 @@
         La responsabilidad y la rendición de cuentas son principios fundamentales en el tratamiento de datos. Las organizaciones deben designar a responsables de protección de datos que supervisen el cumplimiento de las políticas y respondan a las preocupaciones relacionadas con la privacidad. Además, deben llevar a cabo evaluaciones periódicas de impacto en la privacidad y realizar auditorías internas para garantizar el cumplimiento continuo de las regulaciones y estándares de privacidad.</p>
 
    
-           <a href="#">Ver mas</a>
+           <a href="{{ route('p_corporativas') }}">Ver mas</a>
    </div>
   </div>
 

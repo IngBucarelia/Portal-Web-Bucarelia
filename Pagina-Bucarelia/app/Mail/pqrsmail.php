@@ -13,12 +13,14 @@ class pqrsmail extends Mailable
 {
     use Queueable, SerializesModels;
      public $data;
+     public $flag_archivo;
     /**
      * Create a new message instance.
      */
-    public function __construct($data)
+    public function __construct($data,$flag_archivo)
     {
         $this->data = $data;
+        $this->flag_archivo = $flag_archivo;
         
     }
 
@@ -35,11 +37,22 @@ class pqrsmail extends Mailable
     /**
      * Get the message content definition.
      */
-    public function content(): Content
+    public function build()
     {
-        return new Content(
-            view: 'correos.correopqrs',
-        );
+        $correo = $this->view('correos.correopqrs');
+                    
+        // Adjuntar el archivo si existe
+        if ($this->flag_archivo) {
+            $correo->attach(
+                $this->flag_archivo->getRealPath(),
+                [
+                    'as' => $this->flag_archivo->getClientOriginalName(),
+                    'mime' => $this->flag_archivo->getClientMimeType(),
+                ]
+            );
+        }
+
+        return $correo;
     }
 
     /**

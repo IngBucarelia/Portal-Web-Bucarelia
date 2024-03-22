@@ -8,7 +8,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <link href="{{ asset('css/estilos.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" />
-    
+        <link rel="icon" type="image/png" href="{{ asset('storage/img/logo.png') }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
     
 
     <title> @yield('titulo')</title>
@@ -37,14 +41,14 @@
                 </ul>
             </li>
 
-            <li><span>Sostenibilidad</span>
+            <li><a href="{{ route('ini-amb') }}">Sostenibilidad</a>
                 <ul>
                     <li> <a href="{{ route('ini-amb') }}">Iniciativas Ambientales</a></li>
                     <li> <a href="{{ route('his') }}">Certificaciones</a></li>
                     <li> <a href="{{ route('org') }}">Premios</a></li>
                     <li><a href="{{ route('ini') }}">Reconocimientos</a> </li>
                   
-                </ul>
+                </ul> 
             </li>
             <li><span>Colaboradores</span>
                 <ul>
@@ -65,7 +69,7 @@
             <li><span>Noticias</span>
                 <ul>
                     <li><a href="{{ route('noticias') }}">Últimas Noticias</a> </li>
-                    <li> <a href="{{ route('org') }}">Multimedia</a></li>
+                    <li> <a href="{{ route('multimedia') }}">Multimedia</a></li>
                 </ul>
             </li>
 
@@ -73,7 +77,7 @@
                 <ul>
                     <li><a href="{{ route('formContacto') }}">Formulario de Contacto</a> </li>
                     <li> <a href="{{ route('org') }}">Trabaje con Nosotros</a></li>
-                    <li> <a href="{{ route('his') }}">Documento Disponible al Público</a></li>
+                    <li> <a href="{{ route('docPublicos') }}">Documentos al Público</a></li>
                    
                 </ul>
             </li>
@@ -288,7 +292,7 @@
                         <a href="{{route('noticias')}}" class="dropdown__anchor">últimas Noticias</a>
                     </li>
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Multimedia</a>
+                        <a href="{{route('multimedia')}}" class="dropdown__anchor">Multimedia</a>
                     </li>
                     
                 </ul>
@@ -315,7 +319,7 @@
                     </li>
 
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Documento al Público</a>
+                        <a href="{{route('docPublicos')}}" class="dropdown__anchor">Documentos al Público</a>
                     </li>
                     
                 </ul>
@@ -330,59 +334,7 @@
 </nav>
 <!-- fin nav -->
 
-<!--inicio iconos contactanos -->
 
-       @if(!Auth::user())
-       <div class="menu-lateral">
-        <div class="opcion">
-            <div class="icontelefono">
-                <a href="tel:+576598850">
-                    <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
-                </a>
-            </div>
-            <h2>+57 6076594785</h2>
-        </div>
-        <div class="opcion">
-            <div>
-                <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com" target="blank">
-                    <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
-                </a>
-            </div>
-            <h2>recepcion@bucarelia.com.co</h2>
-        </div>
-        <div class="opcion">
-            <div class="iconhora">
-                <a >
-                    <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENION">
-                </a>
-            </div>
-            <h2>LV 6am-3pm. S 6am-11am</h2>
-        </div>
-    </div>
-
-
-
-
-<div class="menu">
-    <input type="checkbox" id="check">
-    <label for="check" class="boton">CONTACTOS</label>
-    <div id="opciones">
-        <a href="tel:+576598850">
-            <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
-            <span>+576598850</span>
-        </a>
-        <a href="googlegmail://co?to=otonieltriana22@gmail.com">
-            <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
-            <span>bucarelia@bucarelia.com.co</span>
-        </a>
-        <a href="#">
-            <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENCIÓN">
-            <span>L-V 8am-5pm S 6am-11am</span>
-        </a>
-    </div>
-</div>
-<!-- fin iconos contactanos. -->
-@endif
       @yield('ContainerGlobal')
       @if(!Auth::user())
       <a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">

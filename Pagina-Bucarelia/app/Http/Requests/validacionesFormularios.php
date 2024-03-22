@@ -30,10 +30,11 @@ class validacionesFormularios extends FormRequest
                 Rule::requiredIf(function () {
                     return $this->input('anonimo') === '0';
                 }),
-                'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
+                'nullable',
                 'max:60',
-                'alpha',
+                'regex:/^[a-zA-Z\s]+$/',
             ],
+            
             
                 'peticion' => [
                     'required_without_all:quejareclamo,reconocimiento,sugerencia',
@@ -132,18 +133,17 @@ class validacionesFormularios extends FormRequest
         return [
             'required_without_all' => 'Debe seleccionar al menos una opción.',
             'descripcion.required' => 'Debes describir tu PQRS.',
-            'descripcion.max' => 'el maximo de caracteres que puedes escribir es: max:300.',
+            'descripcion.max' => 'El maximo de caracteres que puedes escribir es: max:300.',
             'nombre.required'=> 'Debes escribir tu nombre.',
-            'nombre.max'=>'exedio el maximo de caracteres para nombre: max:60',
-            'nombre.alpha'=>'el campo nombre solo acepta letras.',
+            'nombre.max'=>'Exedio el maximo de caracteres para nombre: max:60',
+            'nombre.regex'=>'El campo nombre solo acepta letras.',
             'telefono.required' => 'Debes ingresar tu teléfono.',
             'telefono.regex' => 'El número de telefono debe tener 10 dígitos numéricos.',
             'celular.required'=> 'Debes ingresar tu celular.',
             'celular.regex' => 'El número de celular debe tener 10 dígitos numéricos.',
             'correorespuesta.required' => 'Debe ingresar un correo.',
             'correorespuesta.email' => 'El correo electrónico debe ser una dirección de correo válida.',
-            'correorespuesta.max' => 'exedio el maximo de caracteres max:60.',
-            
+            'correorespuesta.max' => 'Exedio el maximo de caracteres max:60.',
             
         ];
     }

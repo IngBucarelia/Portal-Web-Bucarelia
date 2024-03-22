@@ -52,18 +52,18 @@
     <figure class="icon-cards">
         <div class="icon-cards__content">
           <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/img_historia1.jpeg') }}" alt="img1">    
+            <img src="{{ asset('storage/img/img_historia1.jpg') }}" alt="img1">    
         </span></div>
           <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/img_historia2.jpeg') }}" alt="img5">    
+            <img src="{{ asset('storage/img/img_historia2.jpg') }}" alt="img5">    
         </span></div>
         
         <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/img_historia3.jpeg') }}" alt="img4">    
+            <img src="{{ asset('storage/img/img_historia3.jpg') }}" alt="img4">    
         </span></div>
 
         <div class="icon-cards__item d-flex align-items-center justify-content-center"><span class="h1">
-            <img src="{{ asset('storage/img/img_historia4.jpeg') }}" alt="img4">    
+            <img src="{{ asset('storage/img/img_historia4.jpg') }}" alt="img4">    
         </span></div>
         
         </div>

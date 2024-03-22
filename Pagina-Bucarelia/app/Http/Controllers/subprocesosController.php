@@ -6,12 +6,17 @@ use App\Http\Requests\validacionesFormularios;
 use App\Mail\contactomail;
 use App\Mail\pqrsmail;
 use Exception;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 
 use Illuminate\Http\Request;
+use Laravel\Socialite\Facades\Socialite;
+use PHPUnit\TextUI\Configuration\Source;
 
 class subprocesosController extends Controller
 {
+  public $token_facebook = "EAALGc2BZAc4UBOxn9wMvCnMRtnwJv9lZAe0YApOiZAXHWi3orZAcvUOh3aBZB35pUdKIIOlbWbkQTuQiYpxkxazJF8BoO9h7d6UrlYovH8J3laH3yaZAuihxZAszPgHo8BZBjtW4PgOvs5AnqiEQ3FuOCScfhZA2ZBImfOmcRAf68L3UwTnZAT6v4oE2I0ifrHysIVWAWAm7ZBTuByKS2dZBKi6svzri4BMtZAlW4F0cB7Pj7JkqZAZCw0n0ZAFucI3CqKd9FgckJ
+  ";
     //inicio logica productos
     public function aceiteGrudo(){
      return view('Productos.AceiteGrudo');
@@ -39,9 +44,26 @@ class subprocesosController extends Controller
      }
 
      public function datapqrs(validacionesFormularios $data){
-     //dd($data->all());
+
+
+
+
+        $flag_archivo = null;
+        
+         if($data['archivo_pqrs']){
+              $flag_archivo = $data['archivo_pqrs'];
+              unset($data['archivo_pqrs']);
+         }
+
          
-          mail::to('ingdesarrollo@bucarelia.com.co')->send(new pqrsmail($data->all()));
+
+        
+        if ($data->politica_ch == 0) {
+            session()->flash('alerta_politica','No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
+            return redirect()->back()->with('error','acepta las politicas')->withInput($data->all());
+        }
+         
+          mail::to('ingdesarrollo@bucarelia.com.co')->send(new pqrsmail($data->all(),$flag_archivo));
          session()->flash('alerta','la PQRS se envio con exito');
           return redirect()->route('formpqrs');
        
@@ -71,6 +93,11 @@ class subprocesosController extends Controller
      }
 
      public function datosContacto(Request $datas){
+
+        if ($datas->politica_ch == 0) {
+            session()->flash('alerta_politicas','No se envió los datos. Debes aceptar las políticas de tratamiento de datos.');
+            return redirect()->back()->withInput($datas->all());
+        }
       
           $datas->validate([
               'user_name' => 'required|max:60',
@@ -94,6 +121,83 @@ class subprocesosController extends Controller
   public function agronomico(){
     return view('colaboradores.agronomicos');
   }
+
+
+  // logica para consumir la api de facebook
+
+  public function redireccion(){
+    return Socialite::driver('facebook')->redirect();
+  }
+
+  public function callbackfacebook(){
+      $user = Socialite::driver('facebook')->user();
+     
+      $this->token_facebook = $user->token;
+      return  redirect()->route('datos_face');
+  }
+
   
+  public function datos_face() {
+    try {
+        $response = Http::get("https://graph.facebook.com/v14.0/me/posts", [
+            'access_token' => $this->token_facebook,
+            'fields' => 'id,message,created_time,type,attachments{media_type,media_url}'
+        ]);
+
+        if ($response->successful()) {
+            $posts = $response->json()['data'];
+
+            $videos = [];
+            foreach ($posts as $post) {
+                if ($post['type'] === 'video') {
+                    $videos[] = $post;
+                }
+            }
+
+            foreach ($videos as &$video) {
+               
+                $postId = $video['id'];
+                try {
+                    $videoResponse = Http::get("https://graph.facebook.com/{$postId}", [
+                        'access_token' => $this->token_facebook,
+                        'fields' => 'source,attachments{media_type,media_url}', 
+                    ]);
+
+                    if ($videoResponse->successful()) {
+                        $videoData = $videoResponse->json();
+
+                  
+                        if (isset($videoData['attachments']['data'][0]['media_type']) && $videoData['attachments']['data'][0]['media_type'] === 'video') {
+                            if (isset($videoData['attachments']['data'][0]['media_url'])) {
+                                $videoUrl = $videoData['attachments']['data'][0]['media_url'];
+                            } else {
+                                $videoUrl = null;
+                            }
+                        } else {
+                            $videoUrl = $videoData['source'] ?? null;
+                        }
+
+                        $video['video_url'] = $videoUrl;
+                    }
+                } catch (\Exception $e) {
+               
+                    $video['video_url'] = null;
+                }
+            }
+
+            return view('Noticias.multimedia', compact('videos'));
+        } else {
+            return back()->with('error', 'Error al obtener las publicaciones de Facebook.');
+        }
+    } catch (\Exception $e) {
+      
+        return back()->with('error', 'Error al obtener las publicaciones de Facebook.');
+    }
+}
+
+  
+public function multimedia(){
+  return view('Noticias.multimedia');
+}
      
 }

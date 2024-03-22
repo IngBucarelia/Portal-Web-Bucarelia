@@ -40,12 +40,33 @@
         </div>
 
         <div class="block mt-4">
+
+            <select class="form-select" aria-label="Default select example" name="area_trabajo" required autocomplete="area_trabajo">
+                
+                <option value="0" selected disabled>Selecciona un área</option>
+                <option value="Agronómico">Agronómico</option>
+                <option value="Contabilidad">Contabilidad</option>
+                <option value="Sistemas">Sistemas</option>
+                <option value="Gestión Humana">Gestión Humana</option>
+                <option value="Compra de Frutos">Compra de Frutos</option>
+                <option value="Compra General">Compra General</option>
+                <option value="Almacén">Almacén</option>
+                <option value="Planta Extractora">Planta Extractora</option>
+            </select>
+    
+            <x-input-error :messages="$errors->get('area_trabajo')" class="mt-2" />
+
+        </div>
+
+        <div class="block mt-4">
             <label for="tipo_rol" class="inline-flex items-center">
                 <input type="hidden" name="tipo_rol" value="0">
                 <input id="tipo_rol" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="tipo_rol">
                 <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('¿Administrador?') }}</span>
             </label>
         </div>
+     
+
 
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">

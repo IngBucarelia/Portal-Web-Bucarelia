@@ -15,7 +15,7 @@
 
 <div class="row">
   <div class="formulario_pqrs">
-    <form id="forms" action="{{route('datapqrs')}}" method="post">
+    <form id="forms" action="{{route('datapqrs')}}" method="post" enctype="multipart/form-data">
       @csrf
       <h1> Formulario De PQRS </h1>
       <fieldset>
@@ -182,13 +182,106 @@
         @enderror
       </fieldset>
      
-      <button type="submit">ENVIAR PQRS</button>
+      <div class="mb-3">
+        <label class="form-label">Adjuntar evidencia</label>
+        <input class="form-control" type="file" name="archivo_pqrs">
+      </div>
+
+
+  <br>
+  <br>
+  
+  
+  <div class="conten_actualidad">
+    <div class="conten_inicios">
+        <h1>Tratamiento de datos</h1> 
+
+        
+       <p>En cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013, por medio del presente documento, (Palmas Oleaginosas Bucarelia ) informa a los usuarios del sitio web (www.bucarelia.com.co) sobre las políticas de tratamiento de datos personales.
+
+        <strong>1. Responsable del tratamiento:</strong>
+        
+        (Palmas oleaginosas Bucarelia)
+        
+        (Dirección: Calle 20 # 29 - 71 Barrio San Alonso)
+        
+        (Teléfono: +576598850)
+        
+        (Correo electrónico: bucarelia@bucarelia.com.co)
+        
+      <strong>  2. Finalidad del tratamiento:</strong>
+        
+        Los datos personales recolectados a través del formulario serán utilizados para:
+
+        Gestionar su petición, queja, reclamo o sugerencia:
+
+Contactarlo para obtener información adicional.
+Investigar y resolver su solicitud.
+Informarle sobre el estado de su solicitud.
+Brindar una respuesta oportuna y efectiva a su PQRS.
+Mejorar la calidad de nuestros servicios:
+
+Analizar las PQRS recibidas para identificar áreas de mejora.
+Implementar medidas correctivas para prevenir futuros inconvenientes.
+Brindar un mejor servicio a nuestros clientes.
+Cumplir con obligaciones legales:
+
+Atender los requerimientos de las autoridades competentes.
+Dar cumplimiento a las normas y leyes vigentes.
+        
+        (Tramitar )
+        <strong>3. Datos personales recolectados:</STrong>
+        
+        Los datos personales que se recolectarán a través del formulario son:
+        
+        (Nombre completo)
+        (Correo electrónico)
+        (Teléfono)
+        (Otros datos relevantes para la finalidad del tratamiento)
+        <strong>4. Derechos de los titulares de los datos:</STrong>
+        
+        Los titulares de los datos personales tienen derecho a:
+        
+        Conocer, actualizar y rectificar sus datos personales.
+        Solicitar la supresión de sus datos personales.
+        Revocar la autorización otorgada para el tratamiento de sus datos personales.
+        Solicitar la portabilidad de sus datos personales.
+        Presentar quejas ante la Superintendencia de Industria y Comercio por el tratamiento de sus datos personales.
+      <strong>  5. Mecanismos para ejercer los derechos:</strong>
+        
+        Los titulares de los datos personales podrán ejercer sus derechos mediante los siguientes canales:
+        
+        (bucarelia@bucarelia.com.co)
+        (+576598850)
+        (Calle 20 # 29 - 71 Barrio San Alonso)
+         <br>
+         <br>
+         <label class="light">Acepto.</label>
+         <input type="hidden" name="politica_ch" value="0">
+        <input type="checkbox" id="politica_ch" name="politica_ch" >
+
+        </p>
+
+        @error('politica_ch')
+        <span class="text-red-500">{{ $message }}</span>
+        @enderror
+       
+   </div>
+   
+  </div>
+  <button type="submit">ENVIAR PQRS</button>
       
-    </form>
+</form>
+
     @if(session()->has('alerta'))
     <script>
         alert('{{ session('alerta') }}');
     </script>
+@endif
+@if(session()->has('alerta_politica'))
+<script>
+    alert('{{ session('alerta_politica') }}');
+</script>
 @endif
 
   </div>

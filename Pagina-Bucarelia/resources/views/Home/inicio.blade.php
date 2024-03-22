@@ -70,7 +70,7 @@
        
     </div>
 
-    
+    @include('components.barra-de-contacto')
 
     <div class="conten_inf_empresa">
        <div class="conten_parrafo">
@@ -109,17 +109,48 @@
    
 <div class="cards-container">
 
-    
+
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+            <h3>RACIMO DE FRUTA FRESCA</h3>
+        </div>
+        <div class="face back">
+            <h3>RACIMO DE FRUTA FRESCA</h3>
+            <p> Nuestra torta de palmiste es un concentrado proteico obtenido del fruto de palma de aceite.
+                 Se utiliza como suplemento alimenticio para el ganado
+                 o como fertilizante orgánico, contribuyendo a aumentar la productividad de los cultivos de manera sostenible.</p>
+            <div class="link">
+                <a href="{{route('torta')}}">VER MAS</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card1">
+        <div class="face front">
+            <img src="{{asset('storage/img/aceitepalma.jpg')}}" alt="Aceite De Palma">
+            <h3>ACEITE CRUDO</h3>
+        </div>
+        <div class="face back">
+            <h3>ACEITE CRUDO</h3>
+            <p>El aceite crudo de palma se extrae del mesocarpio de
+                 la fruta de palma con alta calidad y métodos de extracción mecánica o solventes.</p>
+            <div class="link">
+                <a href="{{route('aceitegrudo')}}">VER MAS</a>
+            </div>
+        </div>
+    </div>
+
     <div class="card1">
         <div class="face front">
             <img src="{{asset('storage/img/aceitepalmiste.png')}}" alt="Aceite Palmiste">
             <h3>ACEITE PALMISTE</h3>
         </div>
         <div class="face back">
-            <h3>ACEITE DE PALMALMISTE</h3>
-            <p>El aceite crudo de palmiste es extraído de la almendra del fruto de la palma 
-                de aceite mediante extracción mecánica. Ideal para la fabricación de productos cosméticos y culinarios,
-                 es la opción natural para un estilo de vida saludable y sostenible.</p>
+            <h3>ACEITE DE PALMISTE</h3>
+            <p>Aceite crudo de palmiste: extraído de la almendra de la palma,
+                 ideal para cosméticos y cocina, promueve vida saludable y sostenible.</p>
             <div class="link">
                 <a href="{{route('aceitepalmiste')}}">VER MAS</a>
             </div>
@@ -133,29 +164,14 @@
         </div>
         <div class="face back">
             <h3>CASCARILLA</h3>
-            <p>La cascarilla de palmiste es un subproducto valioso de nuestro proceso de extracción. Utilízala
-                 como fuente de fibra orgánica o como combustible ecológico para las necesidades energéticas</p>
+            <p>Cascarilla de palmiste: subproducto valioso,
+                 úsalo como fibra orgánica o combustible ecológico para necesidades energéticas.</p>
             <div class="link">
                 <a href="{{route('cascarilla')}}">VER MAS</a>
             </div>
         </div>
     </div>
     
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/aceitepalma.jpg')}}" alt="Aceite De Palma">
-            <h3>ACEITE CRUDO</h3>
-        </div>
-        <div class="face back">
-            <h3>ACEITE CRUDO</h3>
-            <p>Nuestro aceite crudo de palma, extraído con los más altos estándares de calidad,
-                 es un aceite de origen vegetal que se obtiene del mesocarpio de la 
-                fruta de palma, por procesos de extracción mecánica o por solventes.</p>
-            <div class="link">
-                <a href="{{route('aceitegrudo')}}">VER MAS</a>
-            </div>
-        </div>
-    </div>
     
     <div class="card1">
         <div class="face front">
@@ -164,9 +180,8 @@
         </div>
         <div class="face back">
             <h3>TORTA DE PALMISTE</h3>
-            <p> Nuestra torta de palmiste es un concentrado proteico obtenido del fruto de palma de aceite.
-                 Se utiliza como suplemento alimenticio para el ganado
-                 o como fertilizante orgánico, contribuyendo a aumentar la productividad de los cultivos de manera sostenible.</p>
+            <p> Torta de palmiste: concentrado proteico del fruto de palma. Suplemento para ganado o fertilizante orgánico,
+                 aumenta productividad de cultivos sostenible.</p>
             <div class="link">
                 <a href="{{route('torta')}}">VER MAS</a>
             </div>
@@ -210,15 +225,15 @@
         <div class="conten_sec">
             <div class="colum">
                 <h2>Años de historia</h2>
-                <h1 class="contador" data-final="61">0</h1>
+                <h1 class="contador" data-final="64">0</h1>
             </div>
             <div class="colum">
                 <h2>Empleados</h2>
-                <h1 class="contador" data-final="250">0</h1>
+                <h1 class="contador" data-final="364">0</h1>
             </div>
             <div class="colum">
-                <h2>Hectáreas sembradas</h2>
-                <h1 class="contador" data-final="4050">0</h1>
+                <h2>Hectáreas en producción</h2>
+                <h1 class="contador" data-final="3180">0</h1>
             </div>
         </div>
     

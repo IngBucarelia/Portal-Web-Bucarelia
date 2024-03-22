@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'facebook' => [
+        'client_id' => env('ID_FACEBOOK'),
+        'client_secret' => env('CLAVE'),
+        'redirect' => 'http://localhost:8000/auth/callback',
+    ],
+
 ];

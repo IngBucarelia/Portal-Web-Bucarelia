@@ -65,6 +65,12 @@ Route::controller(subprocesosController::class)->group(function () {
     //rutas colaboradores
     Route::get('/agronomico',[subprocesosController::class,'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
     Route::get('consulta-de-documentos', [subprocesosController::class,'consultaDoc'])->middleware('auth')->name('consultaDoc');
+
+    // rutas para consumo de facebook
+ Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
+Route::get('/auth/redirect',[subprocesosController::class,'redireccion'])->name('redireccion'); 
+Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])->name('callbackfacebook');
+Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
     
 });
 

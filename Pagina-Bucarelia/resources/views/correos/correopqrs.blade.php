@@ -113,6 +113,14 @@
     <br>
     <br>
     <span><strong>Descripción pqrs:</strong> {{$data['descripcion']}}</span><br>
+
+    @if ($flag_archivo)
+    <p><strong>Archivo Adjunto:</strong></p>
+    <p>Nombre: {{ $flag_archivo->getClientOriginalName() }}</p>
+    <p>Tamaño: {{ $flag_archivo->getSize() }} bytes</p>
+    <p>Tipo: {{ $flag_archivo->getClientMimeType() }}</p>
+@endif
+
   </div>
   </body>
   </html>

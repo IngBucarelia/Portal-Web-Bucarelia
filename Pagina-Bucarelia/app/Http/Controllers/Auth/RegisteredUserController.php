@@ -46,19 +46,24 @@ class RegisteredUserController extends Controller
             $request->tipo_rol = true;
 
 
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class, 'ends_with:bucarelia.com.co'],
+                'password' => ['required', 'confirmed', Rules\Password::defaults()],
+                'area_trabajo'=>'required',
+            ], [
+                'email.ends_with' => 'El correo electrónico debe terminar con @bucarelia.com.co',
+                'area_trabajo.required' => 'Selecciona un área.',
+            ]);
             
-        ]);
-
         
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'is_admin' => $request->tipo_rol
+            'is_admin' => $request->tipo_rol,
+            'area_de_trabajo' => $request->area_trabajo,
+
             
         ]);
 

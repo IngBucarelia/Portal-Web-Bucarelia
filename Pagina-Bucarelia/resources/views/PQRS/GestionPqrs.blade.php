@@ -13,6 +13,11 @@
     </div>
 </div>
 
+<div class="conten_gestion_pqrs">
+    <h1>Mapa de proceso PQRS</h1>
 
+    <img src="{{ asset('storage/img/p3.jpg') }}" class="d-block" alt="...">
+
+</div>
 
 @endsection

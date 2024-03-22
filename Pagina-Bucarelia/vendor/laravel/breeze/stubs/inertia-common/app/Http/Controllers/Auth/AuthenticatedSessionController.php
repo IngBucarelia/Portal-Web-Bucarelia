@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Exception;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,9 @@ class AuthenticatedSessionController extends Controller
                 'status' => session('status'),
             ]);
         }catch(Exception $e){
-            echo $e->getMessage();
+            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
+            return redirect()->back();
+ 
             
         }
        
@@ -40,13 +43,17 @@ class AuthenticatedSessionController extends Controller
     {
         try{
 
-            $request->authenticate();
+            $request->authenticate();     
             $request->session()->regenerate();
             return redirect()->intended(RouteServiceProvider::HOME());
+        } catch (QueryException $e){
+
+            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
+           return redirect()->back();
 
 
         }catch(Exception $e){
-           echo'a ocurrido un error'. $e->getMessage();
+          session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
            return redirect()->back();
 
         }
