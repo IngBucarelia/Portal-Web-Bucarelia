@@ -105,14 +105,14 @@
     <!--Just the logo.. Don't mind this-->
    
     <h1>PRODUCTOS</h1>
-    <H2>PALMAS DE ACEITE</H2>
+    <H2>PALMA DE ACEITE</H2>
    
 <div class="cards-container">
 
 
     <div class="card1">
         <div class="face front">
-            <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
+            <img src="{{asset('storage/img/racimo.jpg')}}" alt="Palmiste">
             <h3>RACIMO DE FRUTA FRESCA</h3>
         </div>
         <div class="face back">
@@ -121,7 +121,7 @@
                  Se utiliza como suplemento alimenticio para el ganado
                  o como fertilizante orgánico, contribuyendo a aumentar la productividad de los cultivos de manera sostenible.</p>
             <div class="link">
-                <a href="{{route('torta')}}">VER MAS</a>
+                <a href="{{route('racimo')}}">VER MAS</a>
             </div>
         </div>
     </div>
@@ -159,7 +159,7 @@
 
     <div class="card1">
         <div class="face front">
-            <img src="{{asset('storage/img/cascara.jpg')}}" alt="cascara">
+            <img src="{{asset('storage/img/cascara.png')}}" alt="cascara">
             <h3>CASCARILLA</h3>
         </div>
         <div class="face back">

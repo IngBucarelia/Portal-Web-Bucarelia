@@ -12,6 +12,7 @@
         <img src="{{ asset('storage/img/p5.png') }}" class="d-block" alt="...">
     </div>
 </div>
+@include('components.barra-de-contacto')
 <div class="conten_P_corporativas">
     <br>
     <br>

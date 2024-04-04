@@ -5,11 +5,11 @@
 <div class="menu-lateral">
  <div class="opcion">
      <div class="icontelefono">
-         <a href="tel:+576598850">
+         <a href="tel:573228927397">
              <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
          </a>
      </div>
-     <h2>+57 6076594785</h2>
+     <h2>+57 3228927397</h2>
  </div>
  <div class="opcion">
      <div>
@@ -17,7 +17,7 @@
              <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
          </a>
      </div>
-     <h2>recepcion@bucarelia.com.co</h2>
+     <h2>pqrs@bucarelia.com.co</h2>
  </div>
  <div class="opcion">
      <div class="iconhora">
@@ -38,11 +38,11 @@
 <div id="opciones">
  <a href="tel:+576598850">
      <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
-     <span>+576598850</span>
+     <span>+57 3228927397</span>
  </a>
- <a href="googlegmail://co?to=otonieltriana22@gmail.com">
+ <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com" target="blank">
      <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
-     <span>bucarelia@bucarelia.com.co</span>
+     <span>pqrs@bucarelia.com.co</span>
  </a>
  <a href="#">
      <img src="{{ asset('storage/img/icon_hora.png') }}" alt="HORARIO ATENCIÓN">

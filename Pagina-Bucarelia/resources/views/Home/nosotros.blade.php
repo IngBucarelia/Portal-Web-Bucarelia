@@ -16,7 +16,7 @@
     </div>
 </div>
 
-
+@include('components.barra-de-contacto')
 
  <div class="conten_quienes_somos">
   

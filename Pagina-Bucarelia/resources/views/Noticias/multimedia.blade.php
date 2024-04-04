@@ -5,12 +5,19 @@
 @section('titulo','Multimedia')
 
 @section('ContainerGlobal')
-
-    <h1>videos de facebook</h1>
-    <br>
-    <br>
-    <br>
-    <br>
+<div class="conten_img_portadas">
+    <div class="conten_img_portadas">
+        <div class="img_portada ">
+            <img src="{{ asset('storage/img/portada_multimedia.png') }}" class="d-block" alt="...">
+        </div>
+    </div>
+</div>
+@include('components.barra-de-contacto')
+<br>
+<br>
+<br>
+<br>
+<h1>videos de facebook</h1>
     <div class="container1">
         <div class="card1">
   {{--  @if (is_array($video['video_url']) && count($video['video_url']) > 0)

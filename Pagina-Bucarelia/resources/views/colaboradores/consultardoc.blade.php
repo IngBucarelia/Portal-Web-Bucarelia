@@ -15,7 +15,6 @@
 
 
 <div class="conten_P_corporativas">
-    <h1>Formatos a descargar</h1>
     <div class="cards-container">
         <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
             <h3>Tratamiento de datos</h3>

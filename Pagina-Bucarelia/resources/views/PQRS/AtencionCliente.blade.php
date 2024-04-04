@@ -9,9 +9,10 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/p5.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/portada_atencion_cliente.png') }}" class="d-block" alt="...">
     </div>
 </div>
+@include('components.barra-de-contacto')
   <br>
   <br>
   <br>
@@ -21,24 +22,89 @@
   <br>
   <div class="conten_actualidad">
     <div class="conten_inicios">
-        <h1>Tratamiento de datos</h1> 
+        <h1>Política de Atención al Cliente</h1> 
 
         
-       <p>Políticas de Tratamiento de Datos: Garantizando la Privacidad y Seguridad
-        En la era digital actual, donde la información es un activo invaluable, las políticas de tratamiento de datos juegan un papel crucial en la protección de la privacidad y la seguridad de los individuos. Estas políticas establecen los lineamientos y procedimientos para la recopilación, almacenamiento, uso y divulgación de datos personales, tanto en el ámbito público como en el privado. Su objetivo es garantizar que los datos sean manejados de manera ética, transparente y conforme a las regulaciones legales pertinentes.
-        
-        Una de las principales preocupaciones en el tratamiento de datos es el consentimiento informado. Las políticas deben asegurar que los individuos comprendan cómo se utilizarán sus datos y otorguen su consentimiento de manera libre y voluntaria. Esto implica proporcionar información clara y accesible sobre los fines del tratamiento, los terceros con los que se compartirán los datos y los derechos que tienen los individuos sobre su información personal.
-        
-        La protección de datos es otro aspecto fundamental de las políticas de tratamiento de datos. Esto implica implementar medidas de seguridad adecuadas para prevenir el acceso no autorizado, la alteración o la divulgación de datos sensibles. Las organizaciones deben adoptar prácticas de seguridad de la información, como el cifrado, la autenticación de usuarios y la gestión de accesos, para proteger los datos contra amenazas internas y externas.
-        
-        La transparencia es un principio clave en el tratamiento de datos. Las políticas deben proporcionar a los individuos información clara y comprensible sobre cómo se manejarán sus datos personales. Esto incluye detalles sobre los derechos de privacidad, los mecanismos de control de datos y los procedimientos para presentar quejas o solicitar correcciones en caso de que se produzcan errores en los datos.
-        
-        Además, las políticas de tratamiento de datos deben cumplir con las regulaciones y estándares legales relevantes. Esto incluye leyes de protección de datos como el Reglamento General de Protección de Datos (GDPR) en la Unión Europea y la Ley de Privacidad del Consumidor de California (CCPA) en los Estados Unidos. Cumplir con estas regulaciones no solo es un requisito legal, sino también una muestra de compromiso con la privacidad y la ética en el tratamiento de datos.
-        
-        Las políticas de tratamiento de datos también deben abordar la retención y eliminación segura de datos. Es importante establecer períodos de retención adecuados para diferentes tipos de datos y garantizar que los datos se eliminen de manera segura una vez que ya no sean necesarios para los fines para los que se recopilaron. Esto reduce el riesgo de almacenar datos obsoletos o innecesarios que podrían ser vulnerables a violaciones de seguridad.
-        
-        La responsabilidad y la rendición de cuentas son principios fundamentales en el tratamiento de datos. Las organizaciones deben designar a responsables de protección de datos que supervisen el cumplimiento de las políticas y respondan a las preocupaciones relacionadas con la privacidad. Además, deben llevar a cabo evaluaciones periódicas de impacto en la privacidad y realizar auditorías internas para garantizar el cumplimiento continuo de las regulaciones y estándares de privacidad.</p>
+          <p>
+            En Palmas Oleaginosas Bucarelia, estamos comprometidos con la satisfacción y
+    atención de nuestras partes interesadas. Por ello, hemos establecido diversos
+    canales de atención para recibir y gestionar sus Peticiones, Quejas, Reclamos y
+    Sugerencias (PQRS).
+    <br>
+    <br>
+    A continuación, detallamos nuestros canales de atención:
+    <br>
+    <br>
+    1. Buzones: ubicados en nuestras instalaciones de sede en Bucaramanga, así
+    como en nuestras plantaciones y planta extractora. Estos buzones están
+    disponibles para que puedan dejar sus PQRS de manera física en cualquier
+    momento.
+    <br>
+    <br>
+    2. Página web: Nuestro sitio web cuenta con un formulario de contacto específico
+    para recibir PQRS. Los usuarios pueden completar este formulario en línea para
+    enviarnos sus comentarios, sugerencias o reclamos de manera rápida y sencilla.
+    <br>
+    <br>
+    3. Línea de atención de WhatsApp: Hemos habilitado una línea de WhatsApp
+    exclusiva para la atención de PQRS. Los usuarios pueden enviarnos un mensaje a
+    este número para comunicar sus inquietudes y recibir una pronta respuesta por
+    parte de nuestro equipo de atención al usuario.
+    <br>
+    <br>
+    4. Vía telefónica: Nuestras partes ineteresadas pueden comunicarse con nuestro
+    equipo de atención al usuario a través de nuestra línea telefónica dedicada.
+    Estaremos disponibles para atender cualquier consulta o solicitud de información
+    relacionada con nuestras operaciones y servicios.
+    <br>
+    <br>
+    5. Atención personalizada: Nuestros colaboradores designados para la atención
+    al público están disponibles para recibir a los usuarios personalmente en nuestras
+    instalaciones. Ellos estarán capacitados para brindar asistencia y resolver
+    cualquier inquietud que pueda surgir.
+    <br>
+    <br>
+    En Palmas Oleaginosas Bucarelia, nos comprometemos a gestionar de manera
+    oportuna y efectiva todas las PQRS recibidas a través de nuestros canales de
+    atención. Valoramos la retroalimentación de nuestros grupos de interés y
+    trabajamos continuamente para mejorar nuestros procesos y servicios en función
+    de sus necesidades y expectativas.
+    <br>
+    <br>
+    <strong>
 
+      Para garantizar una atención adecuada, hemos establecido los siguientes
+      lineamientos:
+    </strong>
+    <br>
+    <br>
+
+    1. Tiempo de respuesta: Dependiendo del tipo de PQRS, el tiempo de respuesta
+    oscilará entre 8 y 15 días hábiles. Este plazo nos permite realizar una
+    investigación exhaustiva y brindar una respuesta completa y satisfactoria a cada
+    solicitud recibida.
+    <br>
+    <br>
+    2. Canal de respuesta: Las respuestas a las PQRS se darán a través del mismo
+    canal utilizado para su radicación. En caso de que el usuario haya manifestado un
+    canal de preferencia en el formulario de diligenciamiento, la respuesta se enviará
+    por ese medio. Nos comprometemos a utilizar el canal más adecuado para
+    garantizar una comunicación efectiva con nuestros usuarios.
+    <br>
+    <br>
+    3. Anonimato: En Palmas Oleaginosas Bucarelia, respetamos la privacidad y el
+    anonimato de nuestros usuarios. Si un usuario desea mantener su identidad en
+    reserva al presentar una PQRS, garantizamos que se mantendrá el anonimato
+    durante todo el proceso de atención. La confidencialidad de la información
+    personal es de suma importancia para nosotros.
+    <br>
+    <br>
+    Estos lineamientos están diseñados para asegurar una gestión transparente,
+    eficiente y confiable de las PQRS recibidas. En Palmas Oleaginosas Bucarelia,
+    valoramos la retroalimentación de nuestras partes interesadas y nos esforzamos
+    por mantener altos estándares de calidad en nuestro servicio de atención al
+    cliente.
+          </p>
    
            <a href="{{ route('p_corporativas') }}">Ver mas</a>
    </div>

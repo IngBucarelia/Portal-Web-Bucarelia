@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Noticias;
 use Illuminate\Http\Request;
 
 class InicioController extends Controller
@@ -61,7 +62,9 @@ class InicioController extends Controller
   /*noticias */
 
   public function noticias(){
-    return view('Noticias.noticias');
+    $noticias = Noticias::all();
+    
+    return view('Noticias.noticias',compact('noticias'));
   }
   
     public function store(Request $request)

@@ -12,7 +12,7 @@
     </div>
 </div>
 
-
+@include('components.barra-de-contacto')
 <div class="conten_historia">
     <div class="columna">
         <h1>Hacemos</h1>
@@ -39,7 +39,7 @@
     <div class="columna">
         <div class="conten_img_historia">
             <p><strong>La empresa Bucarelia</strong> A lo largo de nuestra trayectoria, hemos enfrentado desafíos, incluida la enfermedad de pudrición de cogollo PC que golpeó a las plantaciones en el Magdalena Medio desde 2008.
-                 Sin embargo, gracias al ingenio y la dedicación de nuestros colaboradores, hemos superado la adversidad. Hemos implementado nuevas estrategias, establecido relaciones comerciales sólidas y reavivados procesos de siembra para asegurar la continuidad de nuestra producción.
+                 Sin embargo, gracias al ingenio y la dedicación de nuestros colaboradores, hemos superado la adversidad. Hemos implementado nuevas estrategias, establecido relaciones comerciales sólidas y reavivado procesos de siembra para asegurar la continuidad de nuestra producción.
                   Actualmente, contamos con aproximadamente 170 proveedores de fruto, ubicados en diversas áreas,
                    y seguimos fortaleciendo nuestras relaciones comerciales para contribuir al desarrollo económico regional.</p>
             <img src="{{ asset('storage/img/his1.jpg') }}" alt="Historia bucarelia">

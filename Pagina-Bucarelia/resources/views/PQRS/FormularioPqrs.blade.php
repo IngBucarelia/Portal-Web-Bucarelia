@@ -9,9 +9,10 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/p5.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/portada_pqrs.png') }}" class="d-block" alt="...">
     </div>
 </div>
+@include('components.barra-de-contacto')
 
 <div class="row">
   <div class="formulario_pqrs">
@@ -175,7 +176,7 @@
          <br>
          
         <label for="descripcion">Descripción:</label>
-        <textarea id="descripcion" name="descripcion" rows="3" maxlength="300" placeholder="Resume brevemente el motivo de su PQRS manifestando claramente los hechos"> {{old('descripcion')}}</textarea>
+        <textarea id="descripcion" name="descripcion" rows="3" maxlength="300"> @if (!old('descripcion'))Resume brevemente el motivo de su PQRS manifestando claramente los hechos @endif{{old('descripcion')}}</textarea>
         <!-- Agrega el mensaje de error para el campo 'descripcion' -->
         @error('descripcion')
         <span class="text-red-500">{{ $message }}</span>
@@ -269,7 +270,7 @@ Dar cumplimiento a las normas y leyes vigentes.
    </div>
    
   </div>
-  <button type="submit">ENVIAR PQRS</button>
+  <button class="button" type="submit">ENVIAR PQRS</button>
       
 </form>
 

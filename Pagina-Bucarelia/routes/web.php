@@ -47,6 +47,7 @@ Route::controller(subprocesosController::class)->group(function () {
    route::get('aceite-palmiste', [subprocesosController::class,'aceitePalmiste'])->name('aceitepalmiste');
    route::get('torta-palmiste', [subprocesosController::class,'tortaPalmiste'])->name('torta');
    route::get('cascarilla', [subprocesosController::class,'cascarilla'])->name('cascarilla');
+   route::get('racimo', [subprocesosController::class,'racimo'])->name('racimo');
    //fin rutas productos
 
     // rutas de PQRS
@@ -65,13 +66,25 @@ Route::controller(subprocesosController::class)->group(function () {
     //rutas colaboradores
     Route::get('/agronomico',[subprocesosController::class,'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
     Route::get('consulta-de-documentos', [subprocesosController::class,'consultaDoc'])->middleware('auth')->name('consultaDoc');
+    Route::get('registrar-vacante', [subprocesosController::class,'registrar_vacante'])->middleware(['auth', 'verified'])->name('registrar_vacante');
+    Route::post('agregar-vacante', [subprocesosController::class,'vacante'])->middleware(['auth', 'verified'])->name('vacante');
+    Route::get('actualizar/{id}', [subprocesosController::class,'actualizar_vacante'])->middleware(['auth', 'verified'])->name('actualizar_vacante');
+    Route::post('actualizar-datos/{id}', [subprocesosController::class,'actualiza_datos_vacante'])->middleware(['auth', 'verified'])->name('actualiza_datos_vacante');
+    Route::post('eliminar/{id}', [subprocesosController::class,'eliminar_vacante'])->middleware(['auth', 'verified'])->name('eliminar_vacante');
 
     // rutas para consumo de facebook
  Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
 Route::get('/auth/redirect',[subprocesosController::class,'redireccion'])->name('redireccion'); 
 Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])->name('callbackfacebook');
 Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
-    
+
+// rutas para gestionar noticas 
+Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified'])->name('registrar_noticia');
+Route::post('crear-noticia',[subprocesosController::class,'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
+Route::get('detalle-noticia/{id}',[subprocesosController::class,'detalle_noticia'])->name('detalle_noticia');
+Route::get('eliminar-noticia/{id}',[subprocesosController::class,'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');
+Route::get('actualizar-noticia/{id}',[subprocesosController::class,'actualizar_noticia'])->middleware(['auth', 'verified'])->name('actualizar_noticia');
+Route::post('actualizado-noticia/{id}',[subprocesosController::class,'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');   
 });
 
 

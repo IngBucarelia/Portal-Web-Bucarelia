@@ -9,12 +9,16 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/p5.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/img_portada_contacto.png') }}" class="d-block" alt="...">
     </div>
 </div>
-
+@include('components.barra-de-contacto')
 <div class="row">
   <div class="formulario_contactanos">
+    <div class="conten_img_contacto">
+      <img src="{{ asset('storage/img/img_form_contactos.png') }}" class="d-block" alt="...">
+
+    </div>
     <form id="forms" action="{{route('datosContacto')}}" method="post">
       @csrf
       <h1> Contáctanos </h1>
@@ -126,7 +130,7 @@ Dar cumplimiento a las normas y leyes vigentes.
        </div>
        
       </div>
-      <button type="submit">ENVIAR DATOS</button>
+      <button class="button" type="submit">ENVIAR DATOS</button>
           
     </form>
      @if(session()->has('alertacontacto'))

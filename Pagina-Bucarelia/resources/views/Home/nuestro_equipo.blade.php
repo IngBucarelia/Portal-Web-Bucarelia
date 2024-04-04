@@ -12,7 +12,7 @@
         <img src="{{ asset('storage/img/nuestroequipo.jpeg') }}" class="d-block" alt="...">
     </div>
 </div>
-
+@include('components.barra-de-contacto')
 <div class="conten_equipo">
 
     <div class="cards-container">

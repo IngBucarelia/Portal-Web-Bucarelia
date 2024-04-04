@@ -22,13 +22,19 @@
 <!--inicio nav -->
 @inject('user', 'App\Models\User')
 
-<div class="contenlogo">
-    <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
-</div>
+
+
+
 <nav class="nav-bar">
-
-        <ul class="main-nav ">
-
+    <div class="contenlogo">
+        
+        <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
+        
+    </div>      
+    
+    
+    <ul class="main-nav ">
+    
          @if(!Auth::user())
 
             <li><a href="{{route('ini')}}">Inicio</a></li>
@@ -36,28 +42,39 @@
                 <ul>
                     <li> <a href="{{ route('his') }}">Historia</a></li>
                     <li><a href="{{ route('quienes_somos') }}">Quiénes Somos</a> </li>
-                    <li> <a href="{{ route('equipo') }}">Nuestro Equipo</a></li>
+                 <!--   <li> <a href="{{ route('equipo') }}">Nuestro Equipo</a></li> -->
                     <li> <a href="{{ route('p_corporativas') }}">Políticas Corporativas</a></li>
+                    
                 </ul>
             </li>
 
-            <li><a href="{{ route('ini-amb') }}">Sostenibilidad</a>
+            <li> <span>Productos</span>
                 <ul>
+                    <li><a href="{{ route('racimo') }}">Racimo de Fruta</a> </li>
+                    <li> <a href="{{ route('aceitegrudo') }}">Aceite Crudo de Palma</a></li>
+                    <li> <a href="{{ route('aceitepalmiste') }}">Aceite de Palmiste</a></li>
+                    <li> <a href="{{ route('cascarilla') }}">Cascarilla</a></li>
+                    <li> <a href="{{ route('torta') }}">Torta de Palmiste</a></li>
+                   
+                </ul>
+
+            </li>
+            
+            <li><a href="{{ route('ini-amb') }}">Sostenibilidad</a>
+           <!--     <ul>
                     <li> <a href="{{ route('ini-amb') }}">Iniciativas Ambientales</a></li>
                     <li> <a href="{{ route('his') }}">Certificaciones</a></li>
                     <li> <a href="{{ route('org') }}">Premios</a></li>
                     <li><a href="{{ route('ini') }}">Reconocimientos</a> </li>
                   
-                </ul> 
+                </ul> -->
             </li>
-            <li><span>Colaboradores</span>
-                <ul>
+
+            
+                <li> <a href="{{ route('login') }}">Colaboradores</a></li>
+                
                <!--     <li><a href="">Agronómicos</a> </li> -->
-                    <li> <a href="{{ route('login') }}">Consultas a Documentos</a></li>
-                   
-                    
-                </ul>
-            </li>
+               
             <li><span>Gestión PQRS</span>
                 <ul>
                     <li><a href="{{ route('formpqrs') }}">Formulario de PQRS</a> </li>
@@ -76,7 +93,7 @@
             <li><span>Contáctenos</span>
                 <ul>
                     <li><a href="{{ route('formContacto') }}">Formulario de Contacto</a> </li>
-                    <li> <a href="{{ route('org') }}">Trabaje con Nosotros</a></li>
+                    <li> <a href="{{ route('trabajeConNosotros') }}">Trabaje con Nosotros</a></li>
                     <li> <a href="{{ route('docPublicos') }}">Documentos al Público</a></li>
                    
                 </ul>
@@ -106,6 +123,7 @@
             @endif
         
         </ul>
+  
        
         
 </nav>
@@ -177,11 +195,44 @@
                         <li class="dropdown__li">
                             <a href="{{route('his')}}" class="dropdown__anchor">Historia</a>
                         </li>
-                        <li class="dropdown__li">
+                   <!--     <li class="dropdown__li">
                             <a href="{{ route('equipo') }}" class="dropdown__anchor">Nuestro Equipo</a>
-                        </li>
+                        </li> -->
                         <li class="dropdown__li">
                             <a href="{{ route('p_corporativas') }}" class="dropdown__anchor">Políticas Corporativas</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </li>
+
+            <li class="dropdown__list">
+                <a href="#" class="dropdown__link">
+                    <span class="dropdown__span">Productos</span>
+                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
+
+                    <input type="checkbox" class="dropdown__check">
+                </a>
+
+                <div class="dropdown__content">
+
+                    <ul class="dropdown__sub">
+                  
+                        <li class="dropdown__li">
+                            <a href="{{ route('racimo') }}" class="dropdown__anchor">Racimo de fruta</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('aceitegrudo') }}" class="dropdown__anchor">Aceite crudo</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('aceitepalmiste') }}" class="dropdown__anchor">Aceite palmiste</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('cascarilla') }}" class="dropdown__anchor">Cascarilla</a>
+                        </li>
+                        <li class="dropdown__li">
+                            <a href="{{ route('torta') }}" class="dropdown__anchor">Torta palmiste</a>
                         </li>
 
                     </ul>
@@ -193,35 +244,11 @@
 
             <li class="dropdown__list">
                 <a href="#" class="dropdown__link">
-                    <span class="dropdown__span">Sostenibilidad</span>
-                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
-
-                    <input type="checkbox" class="dropdown__check">
+                    <a href="{{route('ini-amb')}}" class="dropdown__anchor">Sostenibilidad</a>
+                    
                 </a>
 
-                <div class="dropdown__content">
-
-                    <ul class="dropdown__sub">
-
-                        <li class="dropdown__li">
-                            <a href="{{route('ini-amb')}}" class="dropdown__anchor">Iniciativas Ambientales</a>
-                        </li>
-                      
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Certificaciones</a>
-                        </li>
-
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Premios</a>
-                        </li>
-
-                        <li class="dropdown__li">
-                            <a href="#" class="dropdown__anchor">Reconocimientos</a>
-                        </li>
-
-                    </ul>
-
-                </div>
+                
             </li>
 
             <li class="dropdown__list">
@@ -315,7 +342,7 @@
                         <a href="{{route('formContacto')}}" class="dropdown__anchor">Formulario De Contacto</a>
                     </li>
                     <li class="dropdown__li">
-                        <a href="#" class="dropdown__anchor">Trabaje con Nosotros</a>
+                        <a href="{{route('trabajeConNosotros')}}" class="dropdown__anchor">Trabaje con Nosotros</a>
                     </li>
 
                     <li class="dropdown__li">
@@ -334,10 +361,9 @@
 </nav>
 <!-- fin nav -->
 
-
       @yield('ContainerGlobal')
       @if(!Auth::user())
-      <a class="boton-whatsapp" href="https://wa.me/3125176655?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
+      <a class="boton-whatsapp" href="https://wa.me/3228927397?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
         <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
         <p>
             ¿Necesitas ayuda?
@@ -347,6 +373,7 @@
         </p>
         
       </a>
+      @endif
       
       <footer>
           <div class="cards-container">
@@ -384,9 +411,9 @@
                     <h1>Enlaces Rápidos</h1>
                   
                         <a href="{{route('ini')}}">INICIO</a><br>
-                        <a href="{{route('ini')}}">Noticias</a><br>
-                        <a href="{{route('ini')}}">Gestión PQRS</a><br>
-                        <a href="{{route('ini')}}">Contáctenos</a>
+                        <a href="{{route('noticias')}}">Noticias</a><br>
+                        <a href="{{route('formpqrs')}}">Gestión PQRS</a><br>
+                        <a href="{{route('formContacto')}}">Contáctenos</a>
                    
 
                 </div>
@@ -414,7 +441,6 @@
         </div>
     </footer>
 
-      @endif
     
     </body>
 </html>

@@ -7,11 +7,13 @@
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_his.png') }}" alt="Historia bucarelia">
-    
+        <video autoplay muted>
+            <source src="{{ asset('storage/img/portada_politicas.mp4') }}" type="video/mp4">
+           
+        </video>
     </div>
 </div>
-
+@include('components.barra-de-contacto')
 
 <div class="conten_P_corporativas">
     <div class="cards-container">

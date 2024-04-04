@@ -5,13 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\validacionesFormularios;
 use App\Mail\contactomail;
 use App\Mail\pqrsmail;
+use App\Models\Noticias;
+use App\Models\Vacantes;
 use Exception;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Laravel\Socialite\Facades\Socialite;
+use Mockery\Expectation;
 use PHPUnit\TextUI\Configuration\Source;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Response;
 
 class subprocesosController extends Controller
 {
@@ -35,6 +41,9 @@ class subprocesosController extends Controller
     public function cascarilla(){
       return  view('Productos.cascarilla');
     }
+    public function racimo(){
+        return view('Productos.racimo');
+    }
     //fin logica producto
 
 
@@ -44,9 +53,6 @@ class subprocesosController extends Controller
      }
 
      public function datapqrs(validacionesFormularios $data){
-
-
-
 
         $flag_archivo = null;
         
@@ -64,7 +70,7 @@ class subprocesosController extends Controller
         }
          
           mail::to('ingdesarrollo@bucarelia.com.co')->send(new pqrsmail($data->all(),$flag_archivo));
-         session()->flash('alerta','la PQRS se envio con exito');
+         session()->flash('alerta','la PQRS se envió con éxito');
           return redirect()->route('formpqrs');
        
      }
@@ -85,8 +91,107 @@ class subprocesosController extends Controller
      }
 
      public function trabajeConNosotros(){
-      return view('contacto.trabajeConNosotros');
+        try{
+            $vacantes = Vacantes::all();
+            return view('contacto.trabajeConNosotros',compact('vacantes'));
+
+        }catch(Exception $e){
+            session()->flash('alerta','Ha ocurrido un error'.$e->getMessage());
+            return redirect()->back();
+
+        }
      }
+     public function registrar_vacante(){
+       return view('contacto.vistas_admin_vacante.formulario_vacantes');
+
+     }
+     public function vacante(Request $post){
+         
+         $post->validate([
+             'cargo' => 'required',
+             'descripcion' => ['required', 'max:500', function ($attribute, $value, $fail) {
+                // Verificar si el valor es igual al mensaje por defecto
+                if ($value === 'Por favor, describe brevemente el detalle de la vacante.') {
+                    // Si es igual al mensaje por defecto, fallar la validación
+                    $fail('El campo descripción es obligatorio.');
+                }
+            }],
+             'convocatoria_va' => 'required',
+             'estado_va' => 'required'
+            ], [
+                'cargo.required' => 'Ingresa el cargo',
+                'descripcion.required' => 'Ingresa una descripción',
+                'convocatoria_va.required' => 'Debe seleccionar una opción',
+                'estado_va.required' => 'Debe seleccionar una opción'
+            ]);
+            
+        try{
+            $va = new Vacantes();
+            $va->cargo = $post->cargo;
+            $va->estado = $post->estado_va;
+            $va->convocatoria = $post->convocatoria_va;
+            $va->descripcion = $post->descripcion;
+
+            $va->save();
+            session()->flash('alerta','Se agregó la vacante con éxito');
+            return redirect()->back();
+        }catch(ValidationException $e){
+            session()->flash('alerta','Ha ocurrido un error'.$e->getMessage());
+          return  redirect()->back();
+        }
+     }
+
+     public function actualizar_vacante($id){
+            try{
+                $va = Vacantes::find($id);
+                return view('contacto.vistas_admin_vacante.actualizar_vacante',compact('va'));
+
+            }catch(Exception $e){
+                session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
+                return redirect()->back();
+            }
+
+            
+       
+     }
+
+     public function actualiza_datos_vacante(Request $post, $id){ 
+         
+         try{
+           
+            $va = Vacantes::find($id);
+            $va->cargo = $post->cargo;
+            $va->estado = $post->estado_va;
+            $va->convocatoria = $post->convocatoria_va;
+            $va->descripcion = $post->descripcion;
+            $va->save();
+            if(!(session()->has('alerta_actualizado'))){
+                session()->flash('alerta_actualizado','Se actualizo la vacante con éxito');
+
+            }
+            return redirect()->route('actualizar_vacante',compact('id'));
+        
+        }catch(ValidationException $e){
+            session()->flash('alerta_actualizado','Ha ocurrido un error al intentar actualizar el usuario '.$e->getMessage());
+            return redirect()->route('actualizar_vacante',compact('id'));
+        }
+
+     }
+
+     public function eliminar_vacante($id){
+
+        try{
+            $va = Vacantes::find($id)->delete();
+           
+            session()->flash('alerta','Se eliminó la vacante con éxito');
+            return redirect()->back();
+
+        }catch(Exception $e){
+            session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
+        }
+
+     }
+    
 
      public function docPublicos(){
       return view('contacto.docPublicos');
@@ -113,7 +218,7 @@ class subprocesosController extends Controller
           ]);
   
           mail::to('otonieltriana93@gmail.com')->send(new contactomail($datas->all()));
-          session()->flash('alertacontacto','Los datos se enviaron con exito');
+          session()->flash('alertacontacto','Los datos se enviaron con éxito');
           return redirect()->route('formContacto');
      
   }
@@ -121,6 +226,132 @@ class subprocesosController extends Controller
   public function agronomico(){
     return view('colaboradores.agronomicos');
   }
+
+
+// logica para gestionar noticias
+public function detalle_noticia($id){
+    $noticia = Noticias::find($id);
+    return view('Noticias.detalle_noticias',compact('noticia'));
+ }
+ 
+public function registrar_noticia(){
+    return view('Noticias.crear_noticias');
+}
+public function crear_noticia(Request $request)
+{
+    $request->validate([
+        'titulo_noticia'=>'required|max:50',
+        'descripcion'=>'required|max:150',
+        'foto_noticia'=>'required|image',
+        'text_noticia'=>'required|max:2800',
+    ],[
+        'titulo_noticia.required'=>'Debe ingresar un título',
+        'titulo_noticia.max'=>'El titulo es muy grande max:50',
+        'descripcion.required'=>'Debe ingresar una breve descripción',
+        'descripcion.max'=>'La descripción es muy grande max:150',
+        'foto_noticia.required'=>'Debe agregar una imagen',
+        'foto_noticia.image'=>'El archivo debe ser una imagen',
+        'text_noticia.required'=>'Debe agregar el texto de la noticia',
+        'text_noticia.max'=>'El texto es muy grande',
+    ]);
+
+    try {
+        
+        $imagen = $request->file('foto_noticia');
+        $nombreImagen = uniqid() . '.' . $imagen->extension();
+        $rutaImagen = 'img_noticias/'. $nombreImagen;
+        Storage::put($rutaImagen, file_get_contents($imagen));
+        
+        
+        
+
+       // return dd($rutaImagen);
+
+        
+        $noticia = new Noticias();
+        $noticia->titulo = $request->titulo_noticia;
+        $noticia->descripcion =  $request->descripcion;
+        $noticia->foto_noticia = $rutaImagen;
+        $noticia->texto_noticia = $request->text_noticia;
+        $noticia->save();
+
+        session()->flash('alerta', 'Se agregó la noticia con éxito');
+        return redirect()->route('noticias');
+    } catch(\Exception $e) {
+        \Log::error('Error al agregar la noticia: ' . $e->getMessage());
+        session()->flash('alerta', 'Ha ocurrido un error al agregar la noticia'. $e->getMessage());
+        return redirect()->back();
+    }
+}
+
+ public function actualizar_noticia($id){
+    $noticia = Noticias::find($id);
+
+    return view('Noticias.form_actualizar_noticia',compact('noticia'));
+
+ }
+
+ 
+
+ public function eliminar_noticia($id){
+   
+    try{
+   
+        $noticia = Noticias::find($id);
+        $rutaCompleta = public_path('storage/'.$noticia->foto_noticia);
+        $noticia->delete();
+        unlink($rutaCompleta);
+        session()->flash('alerta','Se eliminó la noticia con éxito'); 
+        return redirect()->route('noticias');
+        
+    }catch(\Exception $e){
+        session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
+        return redirect()->route('noticias');
+
+    }
+      
+ }
+ 
+
+public function actualizado_noticia(Request $post, $id){
+    $post->validate([
+        'titulo_noticia'=>'required|max:50',
+        'descripcion'=>'required|max:150',
+    ],[
+        'titulo_noticia.required'=>'Debe ingresar un título',
+        'titulo_noticia.max'=>'El titulo es muy grande max:50',
+        'descripcion.required'=>'Debe ingresar una breve descripción',
+        'descripcion.max'=>'La descripción es muy grande max:150',
+    ]);
+
+    try{
+
+
+
+        $noti = Noticias::find($id);
+        $rutaCompleta = public_path('storage/'.$noti->foto_noticia);
+        $noti->titulo = $post->titulo_noticia;
+        $noti->descripcion = $post->descripcion;
+        if($post->hasFile('foto_noticia')){
+            unlink($rutaCompleta);
+            $imagen = $post->file('foto_noticia');
+            $nombreImagen = uniqid() . '.' . $imagen->extension();
+            $rutaImagen = 'img_noticias/'. $nombreImagen;
+            Storage::put($rutaImagen, file_get_contents($imagen));
+            $noti->foto_noticia = $rutaImagen;
+        }
+
+        $noti->texto_noticia = $post->text_noticia;
+        $noti->save();
+        session()->flash('alerta','Se actualizo la noticia con éxito');
+        return redirect()->back();
+    }catch(Exception $e){
+        session()->flash('alerta','Ha ocurrido un error'.$e->getMessage());
+        return redirect()->back();
+    }
+
+}
+
 
 
   // logica para consumir la api de facebook
