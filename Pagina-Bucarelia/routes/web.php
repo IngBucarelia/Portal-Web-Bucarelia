@@ -79,7 +79,7 @@ Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])-
 Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
 
 // rutas para gestionar noticas 
-Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified'])->name('registrar_noticia');
+Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified','VerificarRol:1'])->name('registrar_noticia');
 Route::post('crear-noticia',[subprocesosController::class,'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
 Route::get('detalle-noticia/{id}',[subprocesosController::class,'detalle_noticia'])->name('detalle_noticia');
 Route::get('eliminar-noticia/{id}',[subprocesosController::class,'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');

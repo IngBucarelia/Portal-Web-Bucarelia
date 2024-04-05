@@ -49,4 +49,13 @@ class User extends Authenticatable
     {
         return $this->is_admin;
     }
+    public function rol_usuario($rol_user){
+
+        if($this->is_admin == $rol_user){
+            return 1;
+        }else{
+            return 0;
+        }
+
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class VerificarRol
 {
@@ -13,8 +14,14 @@ class VerificarRol
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next,$rol): Response
     {
-        return $next($request);
+
+        if(Auth::user()->rol_usuario($rol)){
+            return $next($request);
+        }
+
+        return redirect()->back();
+
     }
 }
