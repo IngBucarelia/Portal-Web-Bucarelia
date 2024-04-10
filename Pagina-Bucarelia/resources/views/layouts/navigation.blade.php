@@ -21,27 +21,45 @@
 <!-- se realiza validacion con el fin de que solo los admin pueden ver la opcion de registrar usuarios -->
      @if(Auth::user() && Auth::user()->is_admin)
 
-     @if(Auth::user() && Auth::user()->is_admin && (Auth::user()->email == 'ingdesarrollo@bucarelia.com.co' || Auth::user()->email == 'lflorez@bucarelia.com.co'))
+     @if(Auth::user() && Auth::user()->is_admin && (Auth::user()->email == 'ingdesarrollo@bucarelia.com.co' || Auth::user()->email == 'lflorez@bucarelia.com.co' || Auth::user()->email == 'cordcomunicaciones@bucarelia.com.co'))
+     @if (Auth::user()->email == 'ingdesarrollo@bucarelia.com.co' || Auth::user()->email == 'lflorez@bucarelia.com.co')
      <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
          <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
             {{ __('Registrar nuevo usuario') }}
         </x-nav-link>
     </div>
     @endif
-      
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-            <x-nav-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
-                {{ __('Vacantes') }}
-            </x-nav-link>
-        </div>
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-            <x-nav-link :href="route('noticias')" :active="request()->routeIs('noticias')">
-                {{ __('Noticias disponibles') }}
-            </x-nav-link>
-        </div>
-        
-       
-      @endif
+          
+    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
+            {{ __('Vacantes') }}
+        </x-nav-link>
+    </div>
+    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('noticias')" :active="request()->routeIs('noticias')">
+            {{ __('Noticias disponibles') }}
+        </x-nav-link>
+    </div>
+    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
+            {{ __('Agregar formatos') }}
+        </x-nav-link>
+    </div>
+    
+    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')">
+            {{ __('Agregar politicas') }}
+        </x-nav-link>
+    </div>
+    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('registrarBienvenida')" :active="request()->routeIs('registrarBienvenida')">
+            {{ __('Agregar bienvenida') }}
+        </x-nav-link>
+    </div>
+    
+    
+    @endif
+    @endif
 
      
    

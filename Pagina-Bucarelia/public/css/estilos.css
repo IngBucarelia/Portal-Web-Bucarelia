@@ -15,11 +15,11 @@ a {
 	color: #0eb044;
     font-weight:bold;
 }
-input[type="file"]::-webkit-file-upload-button {
+#input[type="file"]::-webkit-file-upload-button {
     visibility: hidden;
   }
   
-  input[type="file"]::before {
+#input[type="file"]::before {
     content: 'Insertar Imagen';
     display: inline-block;
     background: #e8eeef;
@@ -71,7 +71,6 @@ body {
     top: 0;
     left: 0%;
     margin-left: 0%;
-   
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
@@ -80,12 +79,10 @@ body {
 
 .popup {
     background-color: #fff;
-    padding: 20px;
     width: auto;
-    max-width: 400px;
+    max-width: 450px;
     height: auto;
     border-radius: 10px;
-    text-align: center;
 }
 
 .popup h2 {
@@ -96,21 +93,35 @@ body {
     font-weight: bolder;
 }
 .popup p{
-   text-align: justify;
+   text-align: center;
    width: auto;
    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
     width: auto;
 }
+.popup img{
+    width: auto;
+    max-width: 450px;
+    height: auto;
+    
+    object-fit: contain;
+    border-radius: 2%;
+}
 
 .popup button {
-    padding: 10px 10px;
+    position: absolute;
     background-color:#005200;
     width: auto;
+    min-width: 30px;
+    min-height: 30px;
+    margin-left: -5px;
+    margin-top: -5px;
     color: #fff;
+    font-size: 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 40%;
     cursor: pointer;
+    z-index: 2;
 }
 
 .popup button:hover {
@@ -349,7 +360,7 @@ video{
     display: none;
     position: fixed;
     left: 3em;
-    top: 40%;
+    top: 35%;
     background-color: #f9f9f9;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
@@ -1132,6 +1143,7 @@ video{
     text-align: center;
     margin-bottom: 20px;
 }
+
 
 .sec_noticias_bucareia {
     justify-content: center;
@@ -2121,7 +2133,7 @@ footer .cards-container .face a:hover{
     
   
 }
-@media (max-width: 1540px){
+@media (max-width: 1560px){
     .contenlogo{
         margin-left: 5%; 
     }
@@ -2130,11 +2142,7 @@ footer .cards-container .face a:hover{
         max-width: 67%;
         margin-right: 5%;
     }
-   
-    
-     #forms h1{
-        font-size: 20px;
-     }
+
      .conten_img_contacto{
         width: 250px;
         max-width: 250px;
@@ -2157,7 +2165,7 @@ footer .cards-container .face a:hover{
     }
 
 }
-@media (max-width: 1320px){
+@media (max-width: 1336px){
     .main-nav{
         min-width: 75%;
         max-width: 75%;
@@ -2182,6 +2190,30 @@ footer .cards-container .face a:hover{
    
 }
 @media(max-width: 1100px){
+    .nav-bar{
+        display: none;
+    }
+    .nav{
+        display: block;
+    }
+    .menu{
+		display: block;
+	}
+	.menu-lateral{
+		display: none;
+	}
+    #opciones a img {
+        width: 50px; /* Cambiar el tamaño de los iconos para dispositivos móviles */
+        height: 50px;
+    }
+	#opciones a img {
+        width: 50px; /* Cambiar el tamaño de los iconos para dispositivos móviles */
+        height: 50px;
+    }
+
+    #opciones a span {
+        font-size: 10px; /* Ajustar el tamaño de fuente del texto para dispositivos móviles */
+    }
     video {
         max-width: 100%;
         margin: 0;
@@ -2203,6 +2235,9 @@ footer .cards-container .face a:hover{
     }
     .columna {
         flex: 0 0 calc(100% - 20px); /* Cambia el ancho de las columnas al 100% menos el espacio entre ellas */
+    }
+    .colum h2{
+        font-size: 40px;
     }
    
    
@@ -2240,14 +2275,6 @@ footer .cards-container .face a:hover{
     margin-left: 2%;
     max-width: 350px;
    }    
-  
-	.nav{
-		display: block;
-	}
-    
-    .nav-bar{
-        display: none;
-    }
 	
 	.carousel-inner{
 		width: 100vw;
@@ -2259,31 +2286,6 @@ footer .cards-container .face a:hover{
 		max-height: 400px;
 		width: 100vw;
 	}
-	#carouselExampleInterval{
-		height: 400px;
-		max-height: 400px;
-        width: 100vw;
-
-	}
-
-	#opciones a img {
-        width: 50px; /* Cambiar el tamaño de los iconos para dispositivos móviles */
-        height: 50px;
-    }
-	#opciones a img {
-        width: 50px; /* Cambiar el tamaño de los iconos para dispositivos móviles */
-        height: 50px;
-    }
-
-    #opciones a span {
-        font-size: 10px; /* Ajustar el tamaño de fuente del texto para dispositivos móviles */
-    }
-	.menu{
-		display: block;
-	}
-	.menu-lateral{
-		display: none;
-	}
 	
 	.conten_inf_empresa {
 		flex-direction: column; /* Cambia a un diseño de columna en dispositivos móviles */
@@ -2294,6 +2296,9 @@ footer .cards-container .face a:hover{
 		margin-left: 0; /* Elimina el espacio entre la segunda imagen y el párrafo en dispositivos móviles */
 		margin-top: 20px; 
 	  }
+      .colum h2{
+        font-size: 30px;
+    }
       .conten_img_text_ac_palmiste img{
         margin-left: 0;
       }
@@ -2303,6 +2308,12 @@ footer .cards-container .face a:hover{
       
 }
 @media (max-width: 768px) {
+    .popup p{width: auto;max-width: 350px;}
+    .conten_popup{width: 100vw;}
+    .popup h2 { max-width: 350px;}
+    .popup{width: auto;max-width: 350; }
+    .popup img{max-width: 350px;}
+    
     .contenlogo{
         width: 250px;
         max-width: 250px;
@@ -2318,6 +2329,9 @@ footer .cards-container .face a:hover{
     }
     .card1 {
         margin-bottom: 20%;
+    }
+    .inner-header h1{
+        font-size: 30px;
     }
     h1 {
       font-size:24px;
@@ -2338,6 +2352,12 @@ footer .cards-container .face a:hover{
         height: 400px; 
         object-fit:initial;
     }
+    #carouselExampleInterval{
+		height: 400px;
+		max-height: 400px;
+        width: 100vw;
+
+	}
     .boton-whatsapp{
       max-width: 200px;
       right: 2%;
@@ -2346,7 +2366,9 @@ footer .cards-container .face a:hover{
         width: 40px;
       height: 40px;
     }
-   
+    #forms h1{
+        font-size: 30px;
+     }
    
    .cards-container{
     margin-top: 10%;
@@ -2505,15 +2527,12 @@ footer .cards-container .face a:hover{
  
 @media (max-width: 350px){
    
-    .popup p{
-        width: auto;
-        max-width: 250px;
-        
-    }
+    .popup p{width: auto;max-width: 250px;}
     .conten_popup{width: 100vw;}
     .popup h2 { max-width: 250px;}
-    .popup{width: auto;max-width: 100; margin-left: -5%; padding-left: 10%; padding-right: 10%;}
-
+    .popup{width: auto;max-width: 250; }
+    .popup img{max-width: 250px;}
+   
 	.nav-bar{
 		width: 50%;
 		right: 10px;

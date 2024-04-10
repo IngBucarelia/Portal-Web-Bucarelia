@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\validacionesFormularios;
 use App\Mail\contactomail;
 use App\Mail\pqrsmail;
+use App\Models\Documentos;
 use App\Models\Noticias;
 use App\Models\Vacantes;
 use Exception;
@@ -29,7 +30,8 @@ class subprocesosController extends Controller
     }
 
     public function consultaDoc(){
-      return view('colaboradores.consultardoc');
+        $doc = Documentos::paginate(10);
+      return view('colaboradores.consultardoc',compact('doc'));
     }
     public function aceitePalmiste(){
       return  view('Productos.AceitePalmiste');

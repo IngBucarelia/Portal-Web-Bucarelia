@@ -51,7 +51,7 @@
          <br>
        
         <label>Seleccione una nueva imagen:</label>
-        <input class="form-control" type="file" name="foto_noticia">
+        <input id="input" class="form-control" type="file" name="foto_noticia">
 
       </div>
 

@@ -9,15 +9,22 @@
 
 <div class="conten_popup" id="overlay">
     <div class="popup" id="popup">
-        <h2>Bienvenido a Palmas Bucarelia</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi quaerat eaque neque quod, libero voluptatum
-             hic dolores? Eaque tempore
-             perferendis officiis optio laudantium! Quaerat voluptatibus iste quisquam doloremque voluptatem voluptates!</p>
-        <button onclick="cerrarPopup()">Cerrar</button>
+        @if ($tarjetaunica)
+        <button onclick="cerrarPopup()">X</button>
+     
+        <img src="{{ asset('storage/img/img_bienvenida/'. $tarjetaunica->getFilename())}}" class="d-block" alt="...">      
+        @else
+        <p>Actualmente no hay avisos nuevos</p>
+        @endif
     </div>
+    @if(session()->has('alerta'))
+        <script>
+            alert('{{ session('alerta') }}');
+        </script>
+   @endif
 </div>
-
 <script>
+    
     // Función para cerrar el popup
     function cerrarPopup() {
         var overlay = document.getElementById("overlay");

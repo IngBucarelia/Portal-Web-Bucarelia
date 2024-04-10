@@ -3,7 +3,7 @@
         'name' => 'laravel/laravel',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '4f57760445b846e4c7aad9f108305e49cc2e7da1',
+        'reference' => '6d0aab8937b5897a966a5c939f4e6362ea02788c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -18,6 +18,15 @@
             'install_path' => __DIR__ . '/../archtechx/enums',
             'aliases' => array(),
             'dev_requirement' => true,
+        ),
+        'bnbwebexpertise/pdf-to-image' => array(
+            'pretty_version' => '1.2.3',
+            'version' => '1.2.3.0',
+            'reference' => '28ccd1971d1f989cd84bac8b4d081e485c94f864',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../bnbwebexpertise/pdf-to-image',
+            'aliases' => array(),
+            'dev_requirement' => false,
         ),
         'brick/math' => array(
             'pretty_version' => '0.11.0',
@@ -553,7 +562,7 @@
         'laravel/laravel' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '4f57760445b846e4c7aad9f108305e49cc2e7da1',
+            'reference' => '6d0aab8937b5897a966a5c939f4e6362ea02788c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

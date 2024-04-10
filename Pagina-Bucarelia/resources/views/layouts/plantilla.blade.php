@@ -71,9 +71,23 @@
             </li>
 
             
-                <li> <a href="{{ route('login') }}">Colaboradores</a></li>
+                <li> 
+                    <span>Colaboradores</span>
+                    <ul>
+
+                     <li>
+
+                         <a href="{{ route('login') }}">Consulta a documentos</a></li>
+                    </li>  
+                    
+                    <li>
+
+                        <a href="https://applloreda.siesacloud.com" target="blank">Siesa</a></li>
+                    </li>
+                    <!--     <li><a href="">Agronómicos</a> </li> -->
+                    </ul>
+
                 
-               <!--     <li><a href="">Agronómicos</a> </li> -->
                
             <li><span>Gestión PQRS</span>
                 <ul>
@@ -103,8 +117,13 @@
         @endif
 
         @if(Auth::user())
-             
-                
+        @if(Auth::user()->area_de_trabajo == 'Agronómico')
+        <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+            <x-nav-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
+                {{ __('Power BI') }}
+            </x-nav-link>
+        </div>
+        @endif
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
 
@@ -120,6 +139,7 @@
             <x-dropdown-link :href="route('profile.edit')">
                 {{ __('Perfil') }}
             </x-dropdown-link>
+            
             @endif
         
         </ul>
@@ -270,6 +290,9 @@
                         <li class="dropdown__li">
                             <a href="{{ route('login') }}" class="dropdown__anchor">Consulta a Documento</a>
                         </li>
+                        <li class="dropdown__li">
+                            <a href="https://applloreda.siesacloud.com" class="dropdown__anchor">Siesa</a>
+                        </li>
 
                     </ul>
 
@@ -363,7 +386,7 @@
 
       @yield('ContainerGlobal')
       @if(!Auth::user())
-      <a class="boton-whatsapp" href="https://wa.me/3228927397?text=Hola,%20estoy%20interesado%20en%20tu%20servicio" target="_blank">
+      <a class="boton-whatsapp" href="https://wa.me/3228927397?text=Hola,%20estoy%20interesado(a)%20en:" target="_blank">
         <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp">
         <p>
             ¿Necesitas ayuda?

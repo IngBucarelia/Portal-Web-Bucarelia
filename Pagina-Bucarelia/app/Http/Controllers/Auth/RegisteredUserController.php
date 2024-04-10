@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\File;
 
 class RegisteredUserController extends Controller
 {
@@ -20,9 +21,26 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
+        
         try {
-            if (!$user = Auth::user())
-                return view('Home.inicio');
+            $us = User::all();
+            if($us::count() < 0){
+                return view('auth.register');
+            }
+            
+            if (!$user = Auth::user()){
+
+                $rutaTarjeta = public_path('storage/img/img_bienvenida');
+                $tarjeta = file::files($rutaTarjeta);
+                if(count($tarjeta) > 0){
+                $tarjetaunica = $tarjeta[0];
+                return view("home/inicio",compact('tarjetaunica'));
+                }else{
+                $tarjetaunica =0;
+                return view("home/inicio",compact('tarjetaunica'));
+                }
+            }
+                
     
             if ($user->isAdmin()) 
                 return view('auth.register');

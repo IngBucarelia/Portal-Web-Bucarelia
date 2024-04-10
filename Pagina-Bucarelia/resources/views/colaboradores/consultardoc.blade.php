@@ -2,127 +2,71 @@
 
 
 
-@section('titulo','CONSULTA DOC.')
+@section('titulo', 'FORMATOS')
 
 @section('ContainerGlobal')
 
+
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_his.png') }}" alt="Historia bucarelia">
+        <img src="{{ asset('storage/img/portada_colaboradores.png') }}" class="d-block" alt="...">
+    </div>
+</div>
+@include('components.barra-de-contacto')
+@inject('user', 'App\Models\User')
+
+
+
+
+<div class="container">
     
-    </div>
+  
+  <div class="table-responsive">
+    <h1 id="titulo_vacantes">Formatos para descargar</h1>
+    <table class="table" id="table">
+        <thead class="thead">
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre del formato</th>
+                <th scope="col">Descargar</th>
+                @if (Auth::user()->is_admin )
+                <th scope="col">Eliminar formato</th>
+                @endif
+            </tr>
+        </thead>
+      <tbody>
+        @foreach ($doc as $do )
+        @if ($do->area_del_documento == Auth::user()->area_de_trabajo)
+          <tr>
+              <th scope="row">{{$do->id}}</th>
+              <td>{{$do->titulo}}</td>
+              <td>
+                <form action="{{route('descargar_formato',$do->id)}}" method="get">
+                  @csrf
+                    <button class="btn btn-primary " type="submit" >Descargar</button>
+                </form>
+            </td>
+            @if (Auth::user()->is_admin )
+            <td>
+                <form action="{{route('eliminar_formato',$do->id)}}" method="get">
+                  @csrf
+                    <button class="btn btn-danger " type="submit" >Eliminar</button>
+                </form>
+            </td>
+            @endif
+          </tr>
+        
+          @endif
+          @endforeach
+      </tbody>
+    </table>
+    {{$doc->links()}}
+  @if(session()->has('alerta'))
+  <script>
+      alert('{{ session('alerta') }}');
+  </script>
+@endif
 </div>
-
-
-<div class="conten_P_corporativas">
-    <div class="cards-container">
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>Tratamiento de datos</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'TratamientoDatos.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_tratamiento_datos.png') }}" alt="Tratamiento de datos">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-        
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>Confiablilidad</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'politica.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_confiabilidad.png') }}" alt="Confiabilidad">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-            </div>
-        </div>
-        
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>Sostenibilidad</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'Politica_Sostenibilidad.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_sostenibilidad.png') }}" alt="Tratamiento de datos">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-       
-
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>Seguridad vial</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'SeguridadVial.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_SeguridadVial.png') }}" alt="Seguridad vial">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>SST</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'sst.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_sst.png') }}" alt="Salud en el trabajo">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>No Consumo Drogas y Alcohol</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'DrogaAlcohol.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_drogaAlcohol.png') }}" alt="Drogas y Alcohol">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>No Al Consumo De Tabaco y Cigarrillo</h3>
-            <div class="face front">
-                <a href="{{ route('verpdf', ['nombre' => 'TabacoCigarrillo.pdf']) }}">
-                    <img src="{{ asset('storage/img/img_politicas/img_tabaco.png') }}" alt="Tabaco y cigarrillo">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
-                    </div>
-                </a>
-                
-            </div>
-        </div>
-        
-        <script>
-            function mostrarIcono(elemento) {
-                var overlay = elemento.querySelector('.overlay');
-                overlay.style.display = 'flex'; // Mostrar el overlay con flexbox
-            }
-        
-            function ocultarIcono(elemento) {
-                var overlay = elemento.querySelector('.overlay');
-                overlay.style.display = 'none'; // Ocultar el overlay
-            }
-        </script>
-        
-
-    </div>
-
 </div>
-
 
 @endsection

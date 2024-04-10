@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\subprocesosController;
 use App\Models\User;
+use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers;
 use App\Http\Controllers\InicioController;
@@ -25,6 +26,12 @@ use App\Http\Controllers\InicioController;
 
 Route::controller(InicioController::class)->group(function () {
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
+
+    // logica para popup de bienvenida
+    Route::get('registrar-Bienvenida',[InicioController::class,'registrarBienvenida'])->Middleware(['auth'])->name('registrarBienvenida');
+    Route::post('agregar-Bienvenida',[InicioController::class,'agregarBienvenida'])->Middleware(['auth'])->name('agregarBienvenida');
+    Route::get('aeliminarTarjeta',[InicioController::class,'eliminar_tarjeta'])->Middleware(['auth'])->name('eliminar_tarjeta');
+
     //Modulo Nosotros
     Route::get('somos', [InicioController::class, 'quienes_somos'])->name('quienes_somos');
     Route::get('historia', [InicioController::class, 'historia'])->name('his');
@@ -32,6 +39,19 @@ Route::controller(InicioController::class)->group(function () {
     Route::get('politicas-corporativas',[InicioController::class,'p_corporativas'])->name('p_corporativas');
     Route::get('verpdf/{nombre}',[InicioController::class,'VerPdf'])->name('verpdf');
 
+    // logica para el administrador de los documentos que se suban a la pagina
+    Route::get('Regitrar-documentos/{tipo}',[InicioController::class,'registrarDocumento'])->Middleware(['auth'])->name('registrarDocumento');
+    Route::post('agregar-documentos',[InicioController::class,'agregarDocumento'])->Middleware(['auth'])->name('agregarDocumento');
+    Route::post('eliminar-documentos',[InicioController::class,'eliminarDocumento'])->Middleware(['auth'])->name('eliminarDocumento');
+    Route::get('actualizar-documentos',[InicioController::class,'actualizarDocumento'])->Middleware(['auth'])->name('actualizarDocumento');
+    Route::post('actualizado-documentos',[InicioController::class,'actualizadoDocumento'])->Middleware(['auth'])->name('actualizadoDocumento');
+   //fin
+
+   //logic para la vista formatos a descargar
+   Route::get('descargar-documentos/{id}',[InicioController::class,'descargar_formato'])->Middleware(['auth'])->name('descargar_formato');
+   Route::get('eliminar-documentos/{id}',[InicioController::class,'eliminar_formato'])->Middleware(['auth'])->name('eliminar_formato');
+
+   
     // Modulo Sostenibilidad
     Route::get('iniciativas-ambientales',[InicioController::class,'ini_ambientales'])->name('ini-amb');
     Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
@@ -78,6 +98,11 @@ Route::get('/auth/redirect',[subprocesosController::class,'redireccion'])->name(
 Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])->name('callbackfacebook');
 Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
 
+/* la validacion de ValidaRol es para verificar que rol tiene el usuario y dependiendo del rol se pueda
+habilitar las vistas, por el momneto ya esta implementada la logia hay que implenetarla en la vista de registro para que se activen mas roles o
+modificar la logica del modelo user para que en vez de validar el rol de si es admin o no valide por area, cualquera de las dos, eso depende del
+requerimineto de agronómico.
+*/
 // rutas para gestionar noticas 
 Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified','VerificarRol:1'])->name('registrar_noticia');
 Route::post('crear-noticia',[subprocesosController::class,'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');

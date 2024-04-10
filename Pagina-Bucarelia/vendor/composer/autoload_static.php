@@ -194,6 +194,7 @@ class ComposerStaticInit9c491b8531eec05ba41a11d9276a5749
         'B' => 
         array (
             'Brick\\Math\\' => 11,
+            'Bnb\\PdfToImage\\' => 15,
         ),
         'A' => 
         array (
@@ -624,6 +625,10 @@ class ComposerStaticInit9c491b8531eec05ba41a11d9276a5749
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
+        'Bnb\\PdfToImage\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/bnbwebexpertise/pdf-to-image/src',
+        ),
         'ArchTech\\Enums\\' => 
         array (
             0 => __DIR__ . '/..' . '/archtechx/enums/src',
@@ -648,9 +653,7 @@ class ComposerStaticInit9c491b8531eec05ba41a11d9276a5749
         'App\\Http\\Controllers\\Auth\\RegisteredUserController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/RegisteredUserController.php',
         'App\\Http\\Controllers\\Auth\\VerifyEmailController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/VerifyEmailController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
-        'App\\Http\\Controllers\\Gestion_pqrsController' => __DIR__ . '/../..' . '/app/Http/Controllers/Gestion_pqrsController.php',
         'App\\Http\\Controllers\\InicioController' => __DIR__ . '/../..' . '/app/Http/Controllers/InicioController.php',
-        'App\\Http\\Controllers\\NoticiasController' => __DIR__ . '/../..' . '/app/Http/Controllers/NoticiasController.php',
         'App\\Http\\Controllers\\ProfileController' => __DIR__ . '/../..' . '/app/Http/Controllers/ProfileController.php',
         'App\\Http\\Controllers\\subprocesosController' => __DIR__ . '/../..' . '/app/Http/Controllers/subprocesosController.php',
         'App\\Http\\Kernel' => __DIR__ . '/../..' . '/app/Http/Kernel.php',
@@ -662,13 +665,17 @@ class ComposerStaticInit9c491b8531eec05ba41a11d9276a5749
         'App\\Http\\Middleware\\TrustHosts' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustHosts.php',
         'App\\Http\\Middleware\\TrustProxies' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustProxies.php',
         'App\\Http\\Middleware\\ValidateSignature' => __DIR__ . '/../..' . '/app/Http/Middleware/ValidateSignature.php',
+        'App\\Http\\Middleware\\VerificarRol' => __DIR__ . '/../..' . '/app/Http/Middleware/VerificarRol.php',
         'App\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyCsrfToken.php',
         'App\\Http\\Requests\\Auth\\LoginRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Auth/LoginRequest.php',
         'App\\Http\\Requests\\ProfileUpdateRequest' => __DIR__ . '/../..' . '/app/Http/Requests/ProfileUpdateRequest.php',
         'App\\Http\\Requests\\validacionesFormularios' => __DIR__ . '/../..' . '/app/Http/Requests/validacionesFormularios.php',
         'App\\Mail\\contactomail' => __DIR__ . '/../..' . '/app/Mail/contactomail.php',
         'App\\Mail\\pqrsmail' => __DIR__ . '/../..' . '/app/Mail/pqrsmail.php',
+        'App\\Models\\Documentos' => __DIR__ . '/../..' . '/app/Models/Documentos.php',
+        'App\\Models\\Noticias' => __DIR__ . '/../..' . '/app/Models/Noticias.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
+        'App\\Models\\Vacantes' => __DIR__ . '/../..' . '/app/Models/Vacantes.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'App\\Providers\\AuthServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AuthServiceProvider.php',
         'App\\Providers\\BroadcastServiceProvider' => __DIR__ . '/../..' . '/app/Providers/BroadcastServiceProvider.php',
@@ -690,6 +697,10 @@ class ComposerStaticInit9c491b8531eec05ba41a11d9276a5749
         'ArchTech\\Enums\\PHPStan\\InvokableCases\\StaticInvokableCaseMethodReflection' => __DIR__ . '/..' . '/archtechx/enums/src/PHPStan/InvokableCases/StaticInvokableCaseMethodReflection.php',
         'ArchTech\\Enums\\Values' => __DIR__ . '/..' . '/archtechx/enums/src/Values.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
+        'Bnb\\PdfToImage\\Exceptions\\InvalidFormat' => __DIR__ . '/..' . '/bnbwebexpertise/pdf-to-image/src/Exceptions/InvalidFormat.php',
+        'Bnb\\PdfToImage\\Exceptions\\PageDoesNotExist' => __DIR__ . '/..' . '/bnbwebexpertise/pdf-to-image/src/Exceptions/PageDoesNotExist.php',
+        'Bnb\\PdfToImage\\Exceptions\\PdfDoesNotExist' => __DIR__ . '/..' . '/bnbwebexpertise/pdf-to-image/src/Exceptions/PdfDoesNotExist.php',
+        'Bnb\\PdfToImage\\Pdf' => __DIR__ . '/..' . '/bnbwebexpertise/pdf-to-image/src/Pdf.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
         'Brick\\Math\\BigInteger' => __DIR__ . '/..' . '/brick/math/src/BigInteger.php',
         'Brick\\Math\\BigNumber' => __DIR__ . '/..' . '/brick/math/src/BigNumber.php',

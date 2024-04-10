@@ -58,4 +58,13 @@ class User extends Authenticatable
         }
 
     }
+   
+    //comento la funcion para en caso de que sea necesario a futuro
+   /* public function area_de_trabajo($area){
+        if($this->arae_de_trabajo == $area){
+            return 1;
+        }else{
+            return 0;
+        }
+    }*/
 }

@@ -23,14 +23,14 @@ class RegisteredUserController extends Controller
     public function create(): Response
     {
         
-        TRY{
+        try{
             $user = Auth::user();
         if($user->is_admin()){ 
             return Inertia::render('Auth/Register');
         }
         return Inertia::render('Auth/Login');
 
-        }CATCH(Exception $e){
+        }catch(Exception $e){
             return Inertia::render('Auth/Login').$e->getMessage();
         }
     }
