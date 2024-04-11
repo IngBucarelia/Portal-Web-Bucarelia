@@ -17,7 +17,7 @@
 <br>
 <br>
 <br>
-<h1>videos de facebook</h1>
+<h1>Videos de facebook</h1>
     <div class="container1">
         <div class="card1">
   {{--  @if (is_array($video['video_url']) && count($video['video_url']) > 0)

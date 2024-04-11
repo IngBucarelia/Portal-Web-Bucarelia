@@ -9,7 +9,10 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/img_portada_contacto.png') }}" class="d-block" alt="...">
+      <video autoplay muted >
+        <source src="{{ asset('storage/img/portada_contacto.mp4') }}" type="video/mp4">
+       
+    </video>
     </div>
 </div>
 @include('components.barra-de-contacto')

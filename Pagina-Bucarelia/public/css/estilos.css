@@ -163,22 +163,20 @@ body {
    
 }
 
-
-#carouselExampleInterval {
-    position: relative; /* Establece la posición relativa para el carrusel */
-    z-index: -1; /* Asegura que el carrusel esté detrás del logo */
-}
-
-#carouselExampleInterval .carousel-item {
+#carouselExampleIndicators .carousel-item {
 	height: 700px;
-	max-height: 700px; 
 	width: 100%;
     background-color: rgba(0, 0, 0, 0.5);
 }
+.carousel-control-next-icon,
+.carousel-control-prev-icon{
+    background-color: #070707;
+    padding: 20px;
+    border-radius: 20px;
+}
 
-#carouselExampleInterval .carousel-inner {
+#carouselExampleIndicators .carousel-inner {
 	height: 700px;
-	max-height: 700px; 
 	width: 100%;
 	
 }
@@ -1397,8 +1395,8 @@ video{
 
    
     .conten_img_portada{
-        height: 500px;
-        max-height: 500px;
+        height: 400px;
+        max-height: 400px;
     }
     .img_portada{
         height: 400px;
@@ -2203,6 +2201,19 @@ footer .cards-container .face a:hover{
     .nav{
         display: block;
     }
+
+    video {
+        width: 100vw;
+        object-fit:initial;
+    }
+    .carousel-inner{
+        width: 100vw;
+        max-height: 400px;
+    }
+    .carousel-item{
+        max-height: 400px;
+        width: 100vw;
+    } 
     .menu{
 		display: block;
 	}
@@ -2276,18 +2287,7 @@ footer .cards-container .face a:hover{
     margin-top: 30px;
     margin-left: 2%;
     max-width: 350px;
-   }    
-	
-	.carousel-inner{
-		width: 100vw;
-		height: auto;
-		max-height: 400px;
-	}
-	.carousel-item{
-		height: auto;
-		max-height: 400px;
-		width: 100vw;
-	}
+   }   
 	
 	.conten_inf_empresa {
 		flex-direction: column; /* Cambia a un diseño de columna en dispositivos móviles */
@@ -2349,17 +2349,6 @@ footer .cards-container .face a:hover{
         
     }
    
-    video {
-        width: 100vw;
-       max-height: 400px; 
-        object-fit:initial;
-    }
-    #carouselExampleInterval{
-		height: 400px;
-		max-height: 400px;
-        width: 100vw;
-
-	}
     .boton-whatsapp{
       max-width: 200px;
       right: 2%;
