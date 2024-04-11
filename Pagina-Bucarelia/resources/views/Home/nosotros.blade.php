@@ -20,14 +20,17 @@
 
  <div class="conten_quienes_somos">
   
-        <img src="{{ asset('storage/img/mision.png') }}" type="mision">
+    <video autoplay muted style="width: 100vw;">
+        <source src="{{ asset('storage/img/Misión.mp4') }}" type="video/mp4">
+    
+    </video>
     
  </div>
 
  <div class="conten_quienes_somos">
 
     <video autoplay muted style="width: 100vw;">
-        <source src="{{ asset('storage/img/vision.mp4') }}" type="video/mp4">
+        <source src="{{ asset('storage/img/Visión.mp4') }}" type="video/mp4">
     
     </video>
 

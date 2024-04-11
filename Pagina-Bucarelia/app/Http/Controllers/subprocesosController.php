@@ -22,8 +22,7 @@ use Illuminate\Http\Response;
 
 class subprocesosController extends Controller
 {
-  public $token_facebook = "EAALGc2BZAc4UBOxn9wMvCnMRtnwJv9lZAe0YApOiZAXHWi3orZAcvUOh3aBZB35pUdKIIOlbWbkQTuQiYpxkxazJF8BoO9h7d6UrlYovH8J3laH3yaZAuihxZAszPgHo8BZBjtW4PgOvs5AnqiEQ3FuOCScfhZA2ZBImfOmcRAf68L3UwTnZAT6v4oE2I0ifrHysIVWAWAm7ZBTuByKS2dZBKi6svzri4BMtZAlW4F0cB7Pj7JkqZAZCw0n0ZAFucI3CqKd9FgckJ
-  ";
+  public $token_facebook;
     //inicio logica productos
     public function aceiteGrudo(){
      return view('Productos.AceiteGrudo');

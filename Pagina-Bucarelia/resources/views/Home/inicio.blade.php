@@ -124,9 +124,8 @@
         </div>
         <div class="face back">
             <h3>RACIMO DE FRUTA FRESCA</h3>
-            <p> Nuestra torta de palmiste es un concentrado proteico obtenido del fruto de palma de aceite.
-                 Se utiliza como suplemento alimenticio para el ganado
-                 o como fertilizante orgánico, contribuyendo a aumentar la productividad de los cultivos de manera sostenible.</p>
+            <p>Nuestro producto consiste en un racimo de fruta fresca de palma de aceite (Elaeis guineensis),
+                 cultivada en nuestras plantaciones siguiendo rigurosos estándares agronómicos.</p>
             <div class="link">
                 <a href="{{route('racimo')}}">VER MAS</a>
             </div>

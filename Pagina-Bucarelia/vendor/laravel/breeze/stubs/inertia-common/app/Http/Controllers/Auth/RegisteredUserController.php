@@ -20,12 +20,12 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): Response
+    public function create()
     {
         
         try{
-            $user = Auth::user();
-        if($user->is_admin()){ 
+            
+        if(Auth::user()->is_admin){ 
             return Inertia::render('Auth/Register');
         }
         return Inertia::render('Auth/Login');

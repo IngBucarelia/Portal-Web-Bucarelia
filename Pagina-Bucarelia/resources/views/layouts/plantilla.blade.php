@@ -50,7 +50,7 @@
 
             <li> <span>Productos</span>
                 <ul>
-                    <li><a href="{{ route('racimo') }}">Racimo de Fruta</a> </li>
+                    <li><a href="{{ route('racimo') }}">Racimo de Fruta Fresca</a> </li>
                     <li> <a href="{{ route('aceitegrudo') }}">Aceite Crudo de Palma</a></li>
                     <li> <a href="{{ route('aceitepalmiste') }}">Aceite de Palmiste</a></li>
                     <li> <a href="{{ route('cascarilla') }}">Cascarilla</a></li>
@@ -210,10 +210,11 @@
                     <ul class="dropdown__sub">
                         
                         <li class="dropdown__li">
-                            <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quiénes Somos</a>
-                        </li>
-                        <li class="dropdown__li">
                             <a href="{{route('his')}}" class="dropdown__anchor">Historia</a>
+                        </li>
+
+                        <li class="dropdown__li">
+                            <a href="{{route('quienes_somos')}}" class="dropdown__anchor">Quiénes Somos</a>
                         </li>
                    <!--     <li class="dropdown__li">
                             <a href="{{ route('equipo') }}" class="dropdown__anchor">Nuestro Equipo</a>
@@ -240,7 +241,7 @@
                     <ul class="dropdown__sub">
                   
                         <li class="dropdown__li">
-                            <a href="{{ route('racimo') }}" class="dropdown__anchor">Racimo de fruta</a>
+                            <a href="{{ route('racimo') }}" class="dropdown__anchor">Racimo de fruta fresca</a>
                         </li>
                         <li class="dropdown__li">
                             <a href="{{ route('aceitegrudo') }}" class="dropdown__anchor">Aceite crudo</a>
@@ -291,7 +292,7 @@
                             <a href="{{ route('login') }}" class="dropdown__anchor">Consulta a Documento</a>
                         </li>
                         <li class="dropdown__li">
-                            <a href="https://applloreda.siesacloud.com" class="dropdown__anchor">Siesa</a>
+                            <a href="https://applloreda.siesacloud.com" target="black" class="dropdown__anchor">Siesa</a>
                         </li>
 
                     </ul>

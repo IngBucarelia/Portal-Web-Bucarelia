@@ -21,34 +21,39 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        
-        try {
-            $us = User::all();
-            if($us::count() < 0){
-                return view('auth.register');
-            }
-            
-            if (!$user = Auth::user()){
 
-                $rutaTarjeta = public_path('storage/img/img_bienvenida');
-                $tarjeta = file::files($rutaTarjeta);
-                if(count($tarjeta) > 0){
+        try {
+            //Esta logica es con el fin de pasarle un valor al parametro
+            // que se pasa en la vista el  0 para que no cause errores.
+            $rutaTarjeta = public_path('storage/img/img_bienvenida');
+            $tarjeta = file::files($rutaTarjeta);
+            if (count($tarjeta) > 0) {
                 $tarjetaunica = $tarjeta[0];
-                return view("home/inicio",compact('tarjetaunica'));
-                }else{
-                $tarjetaunica =0;
-                return view("home/inicio",compact('tarjetaunica'));
-                }
+            } else {
+                $tarjetaunica = 0;
             }
-                
-    
-            if ($user->isAdmin()) 
+
+            if (!Auth::user()) {
+
+                $us = User::all();
+                if ($us->count() < 1) {
+                    return view('auth.register');
+                }
+
+                return view("home/inicio", compact('tarjetaunica'));
+
+            }
+
+
+            if (Auth::user()->isAdmin())
                 return view('auth.register');
-    
-            return view('dashboard');
+
+            return view("home/inicio", compact('tarjetaunica'));
+
         } catch (\Exception $e) {
             echo $e->getMessage();
-            return view('dashboard');
+            return view("home/inicio", compact('tarjetaunica'));
+
         }
     }
     

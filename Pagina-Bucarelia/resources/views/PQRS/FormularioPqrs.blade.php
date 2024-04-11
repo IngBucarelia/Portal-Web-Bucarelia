@@ -9,7 +9,7 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_pqrs.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/portada_pqrs.jpg') }}" class="d-block" alt="...">
     </div>
 </div>
 @include('components.barra-de-contacto')

@@ -89,7 +89,16 @@
             libero beatae laboriosam. At dolorum explicabo voluptatibus id iste possimus nam omnis, saepe magni!</p>
 
     
-            <a href="#">Proyectos actuales</a>
+            <div class="conten_img_usos">
+    
+                <img src="{{ asset('storage/img/img_usos_productos/1.png') }}" class="d-block" alt="...">
+                <img src="{{ asset('storage/img/img_usos_productos/2.png') }}" class="d-block" alt="...">
+                <img src="{{ asset('storage/img/img_usos_productos/3.png') }}" class="d-block" alt="...">
+                <img src="{{ asset('storage/img/img_usos_productos/4.png') }}" class="d-block" alt="...">
+                <img src="{{ asset('storage/img/img_usos_productos/5.png') }}" class="d-block" alt="...">
+              
+            
+            </div>
     </div>
 </div>
 
