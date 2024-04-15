@@ -8,6 +8,8 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Auth;
+
 
 class InicioController extends Controller
 {
@@ -17,7 +19,9 @@ class InicioController extends Controller
     public function inicio(){
   
         $rutaTarjeta = public_path('storage/img/img_bienvenida');
+        if (is_dir($rutaTarjeta)) 
         $tarjeta = file::files($rutaTarjeta);
+
         if(count($tarjeta) > 0){
           $tarjetaunica = $tarjeta[0];
           return view("home/inicio",compact('tarjetaunica'));
@@ -52,17 +56,25 @@ class InicioController extends Controller
     }
 
     public function eliminar_tarjeta(){
-      $rutaTarjeta = public_path('storage/img/img_bienvenida/');
+    $rutaCompleta = null;
+    $rutaTarjeta = public_path('storage/img/img_bienvenida/');
+    if (is_dir($rutaTarjeta)) {
+
       $tarjeta = file::files($rutaTarjeta);
-      $rutaCompleta = $tarjeta[0];
-      if(file_exists($rutaCompleta)){
-        unlink($rutaCompleta);
-        session()->flash('alerta','Se eliminó con éxito la tarjeta');
-        return redirect()->back();
-      }else{
-        session()->flash('alerta','No hay tarjetas para borrar');
-        return redirect()->back();
+      if (!empty((array) $tarjeta)) {
+
+        $rutaCompleta = $tarjeta[0];
+
       }
+    }
+    if (file_exists($rutaCompleta)) {
+      unlink($rutaCompleta);
+      session()->flash('alerta', 'Se eliminó con éxito la tarjeta');
+      return redirect()->back();
+    } else {
+      session()->flash('alerta', 'No hay tarjetas para borrar');
+      return redirect()->back();
+    }
 
     }
 
@@ -159,7 +171,9 @@ class InicioController extends Controller
               Storage::put($rutaImagen, file_get_contents($imagen));
               $doc->pantallazo = $rutaImagen;
             }
-          $doc->save();
+            
+             $doc->creado_por = Auth::user()->email;
+             $doc->save();
      }
       }
 

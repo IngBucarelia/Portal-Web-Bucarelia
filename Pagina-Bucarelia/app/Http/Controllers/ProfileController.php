@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +36,24 @@ class ProfileController extends Controller
         $request->user()->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+    public function inhabilitar_user(Request $request){
+        
+        $request->validate([
+            'email2' => ['required'],
+        ]);
+      $us = User::where('email',$request->email2)->first();
+      if($us->Estado){
+          $us->Estado = 0;
+          $us->save();
+          session()->flash('alerta','Se inhabilitó el usuario con éxito');
+
+      }else{
+        $us->Estado = 1;
+          $us->save();
+        session()->flash('alerta','El usuario se encuentra habilitado');
+      }
+      return redirect()->back();
     }
 
     /**

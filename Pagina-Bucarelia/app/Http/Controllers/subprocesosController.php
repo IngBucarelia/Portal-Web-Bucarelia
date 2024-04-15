@@ -19,6 +19,7 @@ use Mockery\Expectation;
 use PHPUnit\TextUI\Configuration\Source;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 
 class subprocesosController extends Controller
 {
@@ -132,6 +133,7 @@ class subprocesosController extends Controller
             $va->estado = $post->estado_va;
             $va->convocatoria = $post->convocatoria_va;
             $va->descripcion = $post->descripcion;
+            $va->creado_por = Auth::user()->email;
 
             $va->save();
             session()->flash('alerta','Se agregó la vacante con éxito');
@@ -152,8 +154,6 @@ class subprocesosController extends Controller
                 return redirect()->back();
             }
 
-            
-       
      }
 
      public function actualiza_datos_vacante(Request $post, $id){ 
@@ -274,6 +274,7 @@ public function crear_noticia(Request $request)
         $noticia->descripcion =  $request->descripcion;
         $noticia->foto_noticia = $rutaImagen;
         $noticia->texto_noticia = $request->text_noticia;
+        $noticia->creado_por = Auth::user()->email;
         $noticia->save();
 
         session()->flash('alerta', 'Se agregó la noticia con éxito');
@@ -343,6 +344,7 @@ public function actualizado_noticia(Request $post, $id){
         }
 
         $noti->texto_noticia = $post->text_noticia;
+        $noti->creado_por = Auth::user()->email;
         $noti->save();
         session()->flash('alerta','Se actualizo la noticia con éxito');
         return redirect()->back();

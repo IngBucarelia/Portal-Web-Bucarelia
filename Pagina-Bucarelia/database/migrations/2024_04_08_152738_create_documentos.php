@@ -17,6 +17,7 @@ return new class extends Migration
             $table->binary('nombre_doc');
             $table->string('area_del_documento');
             $table->binary('pantallazo')->nullable();
+            $table->string('creado_por');
             $table->timestamps();
         });
     }

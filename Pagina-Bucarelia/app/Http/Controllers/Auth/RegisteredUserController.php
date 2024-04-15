@@ -24,7 +24,7 @@ class RegisteredUserController extends Controller
 
         try {
             //Esta logica es con el fin de pasarle un valor al parametro
-            // que se pasa en la vista el  0 para que no cause errores.
+            // que se pasa en la vista, el  0 para que no cause errores. No toma bien la funcion opcional.
             $rutaTarjeta = public_path('storage/img/img_bienvenida');
             $tarjeta = file::files($rutaTarjeta);
             if (count($tarjeta) > 0) {
@@ -45,7 +45,7 @@ class RegisteredUserController extends Controller
             }
 
 
-            if (Auth::user()->isAdmin())
+            if (Auth::user()->isAdmin() && Auth::user()->area_de_trabajo == 'Sistemas')
                 return view('auth.register');
 
             return view("home/inicio", compact('tarjetaunica'));
@@ -65,31 +65,39 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        
         if($request->tipo_rol == 'on')
             $request->tipo_rol = true;
-
-
-            $request->validate([
-                'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class, 'ends_with:bucarelia.com.co'],
-                'password' => ['required', 'confirmed', Rules\Password::defaults()],
-                'area_trabajo'=>'required',
-            ], [
-                'email.ends_with' => 'El correo electrónico debe terminar con @bucarelia.com.co',
-                'area_trabajo.required' => 'Selecciona un área.',
+            
+        $correo ='';
+        $us = User::all();
+        if ($us->count() < 1) {
+            $correo = $request->email;
+        }else{
+            $correo = Auth::user()->email;
+        }
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class, 'ends_with:bucarelia.com.co'],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'area_trabajo'=>'required',
+        ], [
+            'email.ends_with' => 'El correo electrónico debe terminar con @bucarelia.com.co',
+            'area_trabajo.required' => 'Selecciona un área.',
+        ]);
+        
+            
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'is_admin' => $request->tipo_rol,
+                'area_de_trabajo' => $request->area_trabajo,
+                'creado_por' => $correo,
+                
+                
             ]);
             
-        
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'is_admin' => $request->tipo_rol,
-            'area_de_trabajo' => $request->area_trabajo,
-
-            
-        ]);
-
         event(new Registered($user));
 
        // Auth::login($user);

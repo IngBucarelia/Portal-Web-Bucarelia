@@ -12,7 +12,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('consultaDoc')" :active="request()->routeIs('ini')">
+                    <x-nav-link :href="route('consultaDoc')" :active="request()->routeIs('consultaDoc')">
                         {{ __('Inicio') }}
                     </x-nav-link>
                 </div>
@@ -21,8 +21,8 @@
 <!-- se realiza validacion con el fin de que solo los admin pueden ver la opcion de registrar usuarios -->
      @if(Auth::user() && Auth::user()->is_admin)
 
-     @if(Auth::user() && Auth::user()->is_admin && (Auth::user()->email == 'ingdesarrollo@bucarelia.com.co' || Auth::user()->email == 'lflorez@bucarelia.com.co' || Auth::user()->email == 'cordcomunicaciones@bucarelia.com.co'))
-     @if (Auth::user()->email == 'ingdesarrollo@bucarelia.com.co' || Auth::user()->email == 'lflorez@bucarelia.com.co')
+     @if((Auth::user()->area_de_trabajo == 'Gestión Humana' || Auth::user()->area_de_trabajo == 'Sistemas'))
+     @if (Auth::user()->area_de_trabajo == 'Sistemas')
      <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
          <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
             {{ __('Registrar nuevo usuario') }}
@@ -30,16 +30,7 @@
     </div>
     @endif
           
-    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-        <x-nav-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
-            {{ __('Vacantes') }}
-        </x-nav-link>
-    </div>
-    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-        <x-nav-link :href="route('noticias')" :active="request()->routeIs('noticias')">
-            {{ __('Noticias disponibles') }}
-        </x-nav-link>
-    </div>
+   
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
             {{ __('Agregar formatos') }}
@@ -110,13 +101,43 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
+
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('ini')" :active="request()->routeIs('ini')">
+            <x-responsive-nav-link :href="route('consultaDoc')" :active="request()->routeIs('consultaDoc')">
                 {{ __('Inicio') }}
             </x-responsive-nav-link>
         </div>
+        
+        @if(Auth::user() && Auth::user()->is_admin)
+        @if((Auth::user()->area_de_trabajo == 'Gestión Humana' || Auth::user()->area_de_trabajo == 'Sistemas'))
+        @if (Auth::user()->area_de_trabajo == 'Sistemas')
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('register')" :active="request()->routeIs('register')">
+                {{ __('Agregar usuario') }}
+            </x-responsive-nav-link>
+        </div>
+         @endif
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
+                {{ __('Agregar formato') }}
+            </x-responsive-nav-link>
+        </div>
 
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')" >
+                {{ __('Agregar politica') }}
+            </x-responsive-nav-link>
+        </div>
+
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link :href="route('registrarBienvenida')" :active="request()->routeIs('registrarBienvenida')">
+                {{ __('Agregar bienvenida') }}
+            </x-responsive-nav-link>
+        </div>
+          @endif
+          @endif
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
             <div class="px-4">

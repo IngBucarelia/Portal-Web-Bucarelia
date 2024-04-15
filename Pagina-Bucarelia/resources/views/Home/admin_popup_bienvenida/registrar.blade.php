@@ -28,7 +28,7 @@
       @csrf
       <h1> Agregar Bienvenida </h1>
       <fieldset>
-        <legend><span class="number"></span>Datos de bienvenida</legend>
+        <legend><span class="number"></span>Tarjeta de bienvenida</legend>
       </fieldset>
       
       

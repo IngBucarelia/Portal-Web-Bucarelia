@@ -23,6 +23,8 @@ class User extends Authenticatable
         'password',
         'is_admin',
         'area_de_trabajo',
+        'creado_por',
+        'Estado',
     ];
 
     /**

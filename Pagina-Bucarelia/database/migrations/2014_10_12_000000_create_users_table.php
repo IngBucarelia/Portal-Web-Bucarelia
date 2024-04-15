@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('password');
             $table->boolean('is_admin')->default(false);
             $table->string('area_de_trabajo');
+            $table->string('creado_por');
+            $table->boolean('Estado')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });

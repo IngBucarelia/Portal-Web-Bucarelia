@@ -92,8 +92,21 @@
               </div>
           </div>
           @endforeach
-      </tbody>
-  </table>
+        </tbody>
+    </table>
+    @if (optional(Auth::user())->is_admin && (optional(Auth::user())->area_de_trabajo == 'Gestión Humana' || optional(Auth::user())->area_de_trabajo == 'Sistemas'))
+          @if ($vacantes->count()<1)
+              
+          <form action="{{route('registrar_vacante')}}" method="get">
+            @csrf
+            <center>
+                <br>
+                <br>
+                <button class="btn btn-primary " type="submit" >Agregar</button>
+            </center>
+        </form>
+        @endif
+        @endif
   @if(session()->has('alerta'))
   <script>
       alert('{{ session('alerta') }}');

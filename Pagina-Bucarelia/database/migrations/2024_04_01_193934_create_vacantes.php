@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('estado')->default('Cerrada');
             $table->string('convocatoria');
             $table->string('descripcion',800);
+            $table->string('creado_por');
             $table->timestamps();
         });
     }

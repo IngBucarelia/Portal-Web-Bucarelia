@@ -9,12 +9,11 @@
 
 <div class="conten_popup" id="overlay">
     <div class="popup" id="popup">
-        @if ($tarjetaunica)
         <button onclick="cerrarPopup()">X</button>
-     
+        @if ($tarjetaunica)
         <img src="{{ asset('storage/img/img_bienvenida/'. $tarjetaunica->getFilename())}}" class="d-block" alt="...">      
         @else
-        <p>Actualmente no hay avisos nuevos</p>
+        <p>Actualmente no hay avisos nuevos para mostrar por el momento</p>
         @endif
     </div>
     @if(session()->has('alerta'))

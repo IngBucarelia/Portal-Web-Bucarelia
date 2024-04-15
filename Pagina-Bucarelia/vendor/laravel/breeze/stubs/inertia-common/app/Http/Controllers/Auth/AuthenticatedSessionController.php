@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
                 'status' => session('status'),
             ]);
         }catch(Exception $e){
-            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
+            session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
             return redirect()->back();
  
             
@@ -42,13 +42,17 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         try{
-
-            $request->authenticate();     
-            $request->session()->regenerate();
-            return redirect()->intended(RouteServiceProvider::HOME());
+            $us = User::where(['email'=>$request->email])->first();
+            if($us->Estado){
+                $request->authenticate();     
+                $request->session()->regenerate();
+                return redirect()->intended(RouteServiceProvider::HOME());
+            }
+            session()->flash('alerta',' El usuario esta inactivo');
+            return redirect()->back();
         } catch (QueryException $e){
 
-            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
+            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo '.$e->getMessage());
            return redirect()->back();
 
 

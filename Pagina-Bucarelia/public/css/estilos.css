@@ -2185,11 +2185,14 @@ footer .cards-container .face a:hover{
     
 }
 
-/*logica para tables con mucha altura*/
+
 @media(max-width: 1280px){
 
     footer .cards-container .face h1{
         font-size: 20px;
+    }
+    .conten_img_text_ac_palmiste{
+        max-width: 400px;
     }
     
    

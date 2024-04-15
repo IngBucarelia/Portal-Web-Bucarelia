@@ -127,6 +127,21 @@
             </x-nav-link>
         </div>
         @endif
+        @if(Auth::user()->is_admin && (Auth::user()->area_de_trabajo == 'Gestión Humana' ||
+         Auth::user()->area_de_trabajo == 'Sistemas'))
+        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
+            <x-nav-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
+                {{ __('Vacantes') }}
+            </x-nav-link>
+        </div>
+        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
+            <x-nav-link :href="route('noticias')" :active="request()->routeIs('noticias')">
+                {{ __('Noticias') }}
+            </x-nav-link>
+        </div>
+        @endif
+        
+        
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
 
@@ -165,13 +180,39 @@
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon">
         </a>
         
-        <a href="#" class="nav__menu nav__menu--second">
+        <a class="nav__menu nav__menu--second">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon ">
         </a>
         
         <ul class="dropdown" id="menu">
 
             @if(Auth::user())
+
+            @if(Auth::user()->area_de_trabajo == 'Agronómico')
+           
+                <x-dropdown-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
+                    {{ __('Power BI') }}
+                </x-dropdown-link>
+          
+            @endif
+            
+            @if(Auth::user()->is_admin && (Auth::user()->area_de_trabajo == 'Gestión Humana' ||
+             Auth::user()->area_de_trabajo == 'Sistemas'))
+         
+                <x-dropdown-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
+                    {{ __('Vacantes') }}
+                </x-dropdown-link>
+           
+          
+                <x-dropdown-link :href="route('noticias')" :active="request()->routeIs('noticias')">
+                    {{ __('Noticias') }}
+                </x-dropdown-link>
+        
+            @endif
+
+
+
+
              
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

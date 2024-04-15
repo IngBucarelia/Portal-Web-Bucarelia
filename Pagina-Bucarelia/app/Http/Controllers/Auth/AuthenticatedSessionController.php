@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
@@ -27,11 +28,27 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         try{
-            $request->authenticate();
+           
+            
+            $us = User::where(['email'=>$request->email])->first();
+          
+            if($us){
 
-        $request->session()->regenerate();
+                if($us->Estado){
+                    $request->authenticate();     
+                    $request->session()->regenerate();
+                    return redirect()->intended(RouteServiceProvider::HOME());
+                }
+                session()->flash('alerta',' El usuario esta inactivo');
+                return redirect()->back();
+            }else{
+                $request->authenticate(); 
+            }
 
-        return redirect()->intended(RouteServiceProvider::HOME());
+
+
+
+      
         }catch(QueryException $e){
             session()->flash('alerta','Ha ocurrido un error: '. $e);
             return redirect()->back();
