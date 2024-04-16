@@ -32,9 +32,10 @@ return [
     ],
 
     'facebook' => [
-        'client_id' => env('ID_FACEBOOK'),
-        'client_secret' => env('CLAVE'),
+        'client_id' => '1571935933583355',
+        'client_secret' => 'c09287e79b0bdd3b6bff462b7baae39d',
         'redirect' => 'http://localhost:8000/auth/callback',
     ],
+
 
 ];

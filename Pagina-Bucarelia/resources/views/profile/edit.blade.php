@@ -20,10 +20,15 @@
             </div>
             @inject('user', 'App\Models\User')
             @if (Auth::user()->is_admin && Auth::user()->area_de_trabajo == 'Sistemas')
-                
+
             <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
                 <div class="max-w-xl">
                     @include('profile.partials.inhabilitar-user')
+                </div>
+            </div>
+            <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
+                <div class="max-w-xl">
+                    @include('profile.partials.agregar_token_facebook')
                 </div>
             </div>
             @if (session()->has('alerta'))
@@ -31,23 +36,23 @@
             <script>
                 alert('{{session('alerta')}}')
             </script>
-                
+
             @endif
             @endif
 
-           <!--  
-       
-          
-             
-         
-                  
+           <!--
+
+
+
+
+
                  <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
                     <div class="max-w-xl">
-                   
+
                     </div>
                 </div>
 
-               
+
             -->
 
 
