@@ -29,14 +29,14 @@
         </x-nav-link>
     </div>
     @endif
-          
-   
+
+
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
             {{ __('Agregar formatos') }}
         </x-nav-link>
     </div>
-    
+
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')">
             {{ __('Agregar politicas') }}
@@ -47,14 +47,14 @@
             {{ __('Agregar bienvenida') }}
         </x-nav-link>
     </div>
-    
-    
+
+
     @endif
     @endif
 
-     
-   
-       
+
+
+
             </div>
 
             <!-- Settings Dropdown -->
@@ -62,7 +62,7 @@
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                            <div>{{( Auth::user()->name) }}</div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -109,7 +109,7 @@
                 {{ __('Inicio') }}
             </x-responsive-nav-link>
         </div>
-        
+
         @if(Auth::user() && Auth::user()->is_admin)
         @if((Auth::user()->area_de_trabajo == 'Gestión Humana' || Auth::user()->area_de_trabajo == 'Sistemas'))
         @if (Auth::user()->area_de_trabajo == 'Sistemas')
@@ -146,7 +146,7 @@
             </div>
 
             <div class="mt-3 space-y-1">
-                
+
 
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">

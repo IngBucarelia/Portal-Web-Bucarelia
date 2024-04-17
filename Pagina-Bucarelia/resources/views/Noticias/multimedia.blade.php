@@ -18,24 +18,9 @@
 <br>
 <br>
 <h1>Videos de facebook</h1>
-    <div class="container1">
-        <div class="card1">
-  {{--  @if (is_array($video['video_url']) && count($video['video_url']) > 0)
-            @foreach ($video['video_url'] as $vd)
-                    <video autoplay muted>
-                        <source src="{{$vd }}" type="video/mp4">
-                    </video>
-            @endforeach
+<center>
 
-     @else
-            <p>no hay videos</p>
-     @endif
---}}
-<video autoplay muted>
-    <source src="{{ asset('storage/img/portada.mp4') }}" type="video/mp4">
-</video>
-    </div>
-    </div>
-
+    <div class="tagembed-widget" style="width:100%;height:100%" data-widget-id="146375" view-url="https://widget.tagembed.com/146375"></div><script src="//widget.tagembed.com/embed.min.js" type="text/javascript"></script>
+</center>
 
 @endsection

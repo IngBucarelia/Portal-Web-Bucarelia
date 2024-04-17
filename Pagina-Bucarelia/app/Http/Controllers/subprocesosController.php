@@ -372,7 +372,7 @@ public function actualizado_noticia(Request $post, $id){
         $user = Socialite::driver('facebook')->user();
 
 
-         re
+         
       return $this->genera_token_largo($user->token);
      // return  redirect()->route('datos_face');
   }
