@@ -7,26 +7,20 @@ use App\Mail\contactomail;
 use App\Mail\pqrsmail;
 use App\Models\Documentos;
 use App\Models\Noticias;
-use App\Models\token_facebook;
 use App\Models\Vacantes;
 use Exception;
-use Facebook\Facebook;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
-
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Laravel\Socialite\Facades\Socialite;
 use Mockery\Expectation;
 use PHPUnit\TextUI\Configuration\Source;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-//require 'vendor/autoload.php';
-
 class subprocesosController extends Controller
 {
-  public $token_facebook;
+
     //inicio logica productos
     public function aceiteGrudo(){
      return view('Productos.AceiteGrudo');
@@ -198,7 +192,8 @@ class subprocesosController extends Controller
 
 
      public function docPublicos(){
-      return view('contacto.docPublicos');
+        $doc = Documentos::all();
+      return view('contacto.docPublicos',compact('doc'));
      }
 
      public function datosContacto(Request $datas){
@@ -356,183 +351,6 @@ public function actualizado_noticia(Request $post, $id){
     }
 
 }
-
-
-
-  // logica para consumir la api de facebook
-
-  public function redireccion(){
-    return Socialite::driver('facebook')->redirect();
-  }
-
-
-  public function callbackfacebook(){
-
-
-        $user = Socialite::driver('facebook')->user();
-
-
-         
-      return $this->genera_token_largo($user->token);
-     // return  redirect()->route('datos_face');
-  }
-
-
-  public function token_fb(Request $request){
-      if($request->has('token_fb'))
-        return $this->genera_token_largo($request->token_fb);
-
-     return redirect()->back();
-  }
-
-  public function genera_token_largo($token)
-{
-    try {
-
-   //return dd($token);
-
-        // Crea una instancia de Facebook SDK
-        $fb = new Facebook([
-            'app_id' => '1571935933583355',
-            'app_secret' => 'c09287e79b0bdd3b6bff462b7baae39d',
-            'default_graph_version' => 'v19.0',
-        ]);
-        // Realiza la solicitud para intercambiar tokens
-        $respuesta_solicitud_token = $fb->get('/me/oauth_access_token?grant_type=fb_exchange_token&fb_exchange_token='.$token);
-    } catch (Exception $e) {
-        session()->flash('alerta', 'error '.$e->getMessage());
-        return redirect()->back();
-
-        // Extrae el token de acceso de larga duración
-        $respuesta_token_largo = $respuesta_solicitud_token->getGraphNode();
-        $token_largo = $respuesta_token_largo['access_token'];
-       //  return dd($token_largo);
-
-        $tk = token_facebook::all();
-
-        if ($tk->count() < 1) {
-            // Guarda el token de acceso de corta duración
-            $tokenfb = new token_facebook();
-            $tokenfb->token = $token_largo;
-            $tokenfb->save();
-
-            session()->flash('alerta', 'El token se guardó con éxito');
-        } else {
-            // Actualiza el token de acceso de corta duración
-            $tokenfb = token_facebook::find(1);
-            $tokenfb->token = $token_largo;
-            $tokenfb->save();
-
-            session()->flash('alerta', 'El token se guardó con éxito');
-        }
-
-        return redirect()->back();
-    } catch (Exception $e) {
-        // Captura excepciones específicas de Facebook SDK
-        session()->flash('error', 'Error de Facebook SDK: ' . $e->getMessage());
-        return redirect()->back();
-    } catch (Exception $e) {
-        // Captura excepciones genéricas
-        session()->flash('alerta', 'Error interno: ' . $e->getMessage());
-
-        return redirect()->back();
-    }
-}
-
-
-
-
-  public function trae_Publicaciones($TOKEN_FB)
-  {
-
-      // Inicializar el cliente de Facebook
-      $fb = new Facebook([
-          'app_id' => config('services.facebook.client_id'),
-          'app_secret' => config('services.facebook.client_secret'),
-          'default_graph_version' => 'v9.0',
-          'default_access_token' => $TOKEN_FB,
-      ]);
-
-      try {
-          // Realizar una solicitud para obtener las publicaciones del usuario
-          $response = $fb->get('/me/posts');
-          $posts = $response->getGraphNode()['data'];
-
-          // Manejar las publicaciones, por ejemplo, mostrarlas en una vista
-          return view('facebook.posts', ['posts' => $posts]);
-      } catch (\Facebook\Exceptions\FacebookResponseException $e) {
-          // Manejar errores de la API de Facebook
-          return response()->json(['error' => $e->getMessage()], 500);
-      } catch (\Facebook\Exceptions\FacebookSDKException $e) {
-          // Manejar errores del SDK de Facebook
-          return response()->json(['error' => $e->getMessage()], 500);
-      }
-  }
-
-
-
-
-
-
-
-  public function datos_face($token_fb) {
-    try {
-        $response = Http::get("https://graph.facebook.com/v14.0/me/posts", [
-            'access_token' => $token_fb,
-            'fields' => 'id,message,created_time,type,attachments{media_type,media_url}'
-        ]);
-
-        if ($response->successful()) {
-            $posts = $response->json()['data'];
-
-            $videos = [];
-            foreach ($posts as $post) {
-                if ($post['type'] === 'video') {
-                    $videos[] = $post;
-                }
-            }
-
-            foreach ($videos as &$video) {
-
-                $postId = $video['id'];
-                try {
-                    $videoResponse = Http::get("https://graph.facebook.com/{$postId}", [
-                        'access_token' => $this->token_facebook,
-                        'fields' => 'source,attachments{media_type,media_url}',
-                    ]);
-
-                    if ($videoResponse->successful()) {
-                        $videoData = $videoResponse->json();
-
-
-                        if (isset($videoData['attachments']['data'][0]['media_type']) && $videoData['attachments']['data'][0]['media_type'] === 'video') {
-                            if (isset($videoData['attachments']['data'][0]['media_url'])) {
-                                $videoUrl = $videoData['attachments']['data'][0]['media_url'];
-                            } else {
-                                $videoUrl = null;
-                            }
-                        } else {
-                            $videoUrl = $videoData['source'] ?? null;
-                        }
-
-                        $video['video_url'] = $videoUrl;
-                    }
-                } catch (\Exception $e) {
-
-                    $video['video_url'] = null;
-                }
-            }
-
-            return view('Noticias.multimedia', compact('videos'));
-        } else {
-            return back()->with('error', 'Error al obtener las publicaciones de Facebook.');
-        }
-    } catch (\Exception $e) {
-
-        return back()->with('error', 'Error al obtener las publicaciones de Facebook.');
-    }
-}
-
 
 public function multimedia(){
   return view('Noticias.multimedia');

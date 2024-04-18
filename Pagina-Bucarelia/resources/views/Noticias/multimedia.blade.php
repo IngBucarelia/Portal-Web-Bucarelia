@@ -17,10 +17,17 @@
 <br>
 <br>
 <br>
-<h1>Videos de facebook</h1>
-<center>
+<h1 style="font-weight:bolder; color:
+ #005200; font-family: 'Poppins',
+ sans-serif,Arial, Helvetica;">Página de facebook</h1>
 
-    <div class="tagembed-widget" style="width:100%;height:100%" data-widget-id="146375" view-url="https://widget.tagembed.com/146375"></div><script src="//widget.tagembed.com/embed.min.js" type="text/javascript"></script>
-</center>
+    <div class="tagembed-widget"
+     style="width:100%;height:100%"
+     data-widget-id="146375"
+     view-url="https://widget.tagembed.com/146375"></div>
+     <script src="//widget.tagembed.com/embed.min.js"
+     type="text/javascript">
+    </script>
+
 
 @endsection

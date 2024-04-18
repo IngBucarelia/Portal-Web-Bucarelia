@@ -17,30 +17,39 @@
 <div class="conten_noticias">
 
     <h1>Noticias Bucarelia</h1>
-
-<div class="container1">
+    @if(Auth::user() && Auth::user()->is_admin)
+    <center>
+       
+     <a class="btn btn-primary" href="{{route('registrar_noticia')}}">
+        Agregar nueva noticia
+    </a>
+           
+    </center>
+    @endif
+    <div class="container1">
     @foreach ($noticias as $noti )
-        
-    <div class="card">
-        <div class="face face1">
-            <div class="content">
-                <img src="{{ asset('storage/'.$noti->foto_noticia) }}" alt="{{$noti->titulo}}">
+    <div class="tarjeta">
+        <div class="titulo"><h2>{{$noti->titulo}}</h2></div>
+        <div class="cuerpo">
+            <img src="{{ asset('storage/'.$noti->foto_noticia) }}" alt="{{$noti->titulo}}">
+        </div>
+           <div class="parrafo">
 
-                <h3>{{$noti->titulo}}</h3>
-            </div>
+               <p>{{$noti->descripcion}}</p>
+           </div>
+            
+        <div class="pie">
+            <a class="btn btn-success" href="{{route('detalle_noticia',$noti->id)}}">Ver mas</a>
+            @if(Auth::user() && Auth::user()->is_admin)
+            <a class="btn btn-danger" href="{{route('eliminar_noticia',$noti->id)}}">Eliminar</a>
+            <a class="btn btn-primary" href="{{route('actualizar_noticia',$noti->id)}}">Actualizar</a>
+            @endif
         </div>
-        <div class="face face2">
-            <div class="content">
-                <p>{{$noti->descripcion}}</p>
-                <a href="{{route('detalle_noticia',$noti->id)}}">Ver mas</a>
-                @if(Auth::user() && Auth::user()->is_admin)
-                <a href="{{route('eliminar_noticia',$noti->id)}}">Eliminar</a>
-                <a href="{{route('actualizar_noticia',$noti->id)}}">Actualizar</a>
-                <a class="m-1" href="{{route('registrar_noticia')}}">Agregar noticia</a>
-                @endif
-            </div>
         </div>
-    </div>
+
+
+        
+   
    
     @endforeach
     @if(($noticias->isEmpty()) &&(Auth::user() && Auth::user()->is_admin))

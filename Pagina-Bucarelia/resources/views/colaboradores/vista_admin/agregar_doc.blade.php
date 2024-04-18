@@ -40,7 +40,12 @@
             <label>ingresa pantallazo del documento</label>
             <input class="form-control" id="input" type="file" name="pantallazo" required>
             </div>
-           <input type="hidden" value="Politicas" name="area_trabajo1">
+          
+           <select class="form-select" aria-label="Default select example" name="area_trabajo1"> 
+            <option value="0" selected disabled>Selecciona un área</option>
+            <option value="Politicas">Politicas</option>
+            <option value="Documentos Publicos">Documentos al Publico</option>
+        </select>
        @else     
        <div class="block mt-4">
 
@@ -54,6 +59,7 @@
             <option value="Compra General">Compra General</option>
             <option value="Almacén">Almacén</option>
             <option value="Planta Extractora">Planta Extractora</option>
+            <option value="todas">Todas las áreas</option>
         </select>
 
         @error('area_trabajo1')
@@ -90,6 +96,7 @@
                   <option value="Compra General">Compra General</option>
                   <option value="Almacén">Almacén</option>
                   <option value="Planta Extractora">Planta Extractora</option>
+                  <option value="todas">Todas las áreas</option>
               </select>
       
               @error('area_trabajo2')
@@ -126,6 +133,7 @@
                   <option value="Compra General">Compra General</option>
                   <option value="Almacén">Almacén</option>
                   <option value="Planta Extractora">Planta Extractora</option>
+                  <option value="todas">Todas las áreas</option>
               </select>
       
               @error('area_trabajo3')
@@ -164,6 +172,7 @@
                   <option value="Compra General">Compra General</option>
                   <option value="Almacén">Almacén</option>
                   <option value="Planta Extractora">Planta Extractora</option>
+                  <option value="todas">Todas las áreas</option>
               </select>
       
               @error('area_trabajo4')
@@ -207,6 +216,8 @@
             <option value="Compra General">Compra General</option>
             <option value="Almacén">Almacén</option>
             <option value="Planta Extractora">Planta Extractora</option>
+            
+            <option value="todas">Todas las áreas</option>
 
           </select>
           

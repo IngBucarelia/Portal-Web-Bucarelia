@@ -94,10 +94,6 @@ Route::controller(subprocesosController::class)->group(function () {
 
     // rutas para consumo de facebook
 Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
-Route::get('/auth/redirect',[subprocesosController::class,'redireccion'])->name('redireccion');
-Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])->name('callbackfacebook');
-Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
-Route::patch('/facebook-token', [subprocesosController::class, 'token_fb'])->name('token_fb');
 
 
 /* la validacion de ValidaRol es para verificar que rol tiene el usuario y dependiendo del rol se pueda

@@ -36,7 +36,7 @@
         </thead>
       <tbody>
         @foreach ($doc as $do )
-        @if ($do->area_del_documento == Auth::user()->area_de_trabajo)
+        @if (($do->area_del_documento == Auth::user()->area_de_trabajo) || $do->area_del_documento == 'todas')
           <tr>
               <th scope="row">{{$do->id}}</th>
               <td>{{$do->titulo}}</td>

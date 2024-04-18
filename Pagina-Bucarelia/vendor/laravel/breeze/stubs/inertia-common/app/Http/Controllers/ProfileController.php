@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
-use App\Models\User;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,23 +40,20 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit');
     }
 
-    
-
     /**
      * Delete the user's account.
      */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validate([
-            'password' => ['required'],
+            'password' => ['required', 'current_password'],
         ]);
-            $user = User::find($request->user()->id);
-            $user->delete();
-  
-       
+
+        $user = $request->user();
 
         Auth::logout();
 
+        $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

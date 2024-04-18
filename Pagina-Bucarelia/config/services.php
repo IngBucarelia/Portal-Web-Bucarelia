@@ -31,11 +31,4 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    'facebook' => [
-        'client_id' => '1571935933583355',
-        'client_secret' => 'c09287e79b0bdd3b6bff462b7baae39d',
-        'redirect' => 'http://localhost:8000/auth/callback',
-    ],
-
-
 ];

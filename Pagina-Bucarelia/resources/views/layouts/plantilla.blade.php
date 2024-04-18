@@ -45,7 +45,6 @@
             <li><span>Nosotros</span>
                 <ul>
                     <li> <a href="{{ route('his') }}">Historia</a></li>
-                    <li> <a href="{{ route('redireccion') }}">prueba api</a></li>
                     <li><a href="{{ route('quienes_somos') }}">Quiénes Somos</a> </li>
                  <!--   <li> <a href="{{ route('equipo') }}">Nuestro Equipo</a></li> -->
                     <li> <a href="{{ route('p_corporativas') }}">Políticas Corporativas</a></li>
