@@ -31,9 +31,6 @@ a {
     border-radius: 3px;
   }
   
-
-  
-  
 span{
     font-size: 17px;
 	width: auto;
@@ -57,7 +54,6 @@ body {
     min-height: 100vh;
     background: rgb(255, 255, 255);   
 }
-
 
 /*logica para popup de la vista home*/
 
@@ -180,6 +176,14 @@ body {
 	width: 100%;
 	
 }
+.carousel-control-next{
+    top: 35%;
+    max-height: 200px; 
+ }
+.carousel-control-prev{
+     max-height: 200px;
+     top: 35%;
+ }
 .conten_img_portada{
     display: flex;
     flex-wrap: wrap;
@@ -433,6 +437,8 @@ video{
 }
 
 .nav__menu--second{
+    position: fixed;
+    right: 10px;
     transform: var(--img2);
     z-index: 1004;
 }
@@ -447,7 +453,7 @@ video{
 .dropdown{
     position: fixed;
     background-color: #d9d9d9;
-    width: 75%;
+    width: 85%;
     max-width: 300px;
     right: 0%;
     top: 0;
@@ -470,11 +476,9 @@ video{
     color: #0eb044;
     padding: 1em .7em;
     text-decoration: none;
-    
     display: flex;
     align-items: center;
     gap: .6rem;
-
     position: relative;
     background-color: var(--bg, transparent);
     border-radius: 6px;
@@ -1620,6 +1624,7 @@ video{
     padding: 10px;
     background-color: #e7e7e8;
     font-family: 'Poppins', sans-serif, Arial, Helvetica;
+    font-size: 15px;
     color: #494949;
   }
   
@@ -2436,7 +2441,7 @@ footer .cards-container .face a:hover{
     }
     .boton-whatsapp{
         width: auto;
-        margin-right: 10%;
+        margin-right: 5%;
     }
     .contenlogo{
         width: 200px;

@@ -175,13 +175,11 @@
 
 
 
-
-
         <a href="#menu" class="nav__menu">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon">
         </a>
 
-        <a class="nav__menu nav__menu--second">
+        <a href="#" class="nav__menu nav__menu--second">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon ">
         </a>
 
@@ -217,7 +215,6 @@
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-
 
                 <x-dropdown-link :href="route('logout')"
                         onclick="event.preventDefault();

@@ -25,7 +25,7 @@
      @if (Auth::user()->area_de_trabajo == 'Sistemas')
      <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
          <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
-            {{ __('Registrar nuevo usuario') }}
+            {{ __('Registrar usuario') }}
         </x-nav-link>
     </div>
     @endif
@@ -39,7 +39,7 @@
 
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')">
-            {{ __('Agregar documento') }}
+            {{ __('Agregar documentos publicos') }}
         </x-nav-link>
     </div>
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
@@ -127,7 +127,7 @@
 
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')" >
-                {{ __('Agregar politica') }}
+                {{ __('Agregar documentos publicos') }}
             </x-responsive-nav-link>
         </div>
 

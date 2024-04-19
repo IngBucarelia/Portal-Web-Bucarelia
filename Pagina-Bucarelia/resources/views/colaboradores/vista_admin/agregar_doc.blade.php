@@ -42,7 +42,7 @@
             </div>
           
            <select class="form-select" aria-label="Default select example" name="area_trabajo1"> 
-            <option value="0" selected disabled>Selecciona un área</option>
+            <option value="0" selected disabled>¿Para qué vista?</option>
             <option value="Politicas">Politicas</option>
             <option value="Documentos Publicos">Documentos al Publico</option>
         </select>
