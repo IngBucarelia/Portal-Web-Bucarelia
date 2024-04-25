@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
-    
+
 
     <title> @yield('titulo')</title>
 </head>
@@ -30,14 +30,14 @@
 
 <nav class="nav-bar">
     <div class="contenlogo">
-        
-        <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
-        
-    </div>      
-    
-    
+
+        <img src="{{ asset('storage/img/logo.png') }}" alt="logo">
+
+    </div>
+
+
     <ul class="main-nav ">
-    
+
          @if(!Auth::user())
 
             <li><a href="{{route('ini')}}">Inicio</a></li>
@@ -47,7 +47,7 @@
                     <li><a href="{{ route('quienes_somos') }}">Quiénes Somos</a> </li>
                  <!--   <li> <a href="{{ route('equipo') }}">Nuestro Equipo</a></li> -->
                     <li> <a href="{{ route('p_corporativas') }}">Políticas Corporativas</a></li>
-                    
+
                 </ul>
             </li>
 
@@ -58,31 +58,31 @@
                     <li> <a href="{{ route('aceitepalmiste') }}">Aceite de Palmiste</a></li>
                     <li> <a href="{{ route('cascarilla') }}">Cascarilla</a></li>
                     <li> <a href="{{ route('torta') }}">Torta de Palmiste</a></li>
-                   
+
                 </ul>
 
             </li>
-            
+
             <li><a href="{{ route('ini-amb') }}">Sostenibilidad</a>
            <!--     <ul>
                     <li> <a href="{{ route('ini-amb') }}">Iniciativas Ambientales</a></li>
                     <li> <a href="{{ route('his') }}">Certificaciones</a></li>
                     <li> <a href="{{ route('org') }}">Premios</a></li>
                     <li><a href="{{ route('ini') }}">Reconocimientos</a> </li>
-                  
+
                 </ul> -->
             </li>
 
-            
-                <li> 
+
+                <li>
                     <span>Colaboradores</span>
                     <ul>
 
                      <li>
 
                          <a href="{{ route('login') }}">Consulta a documentos</a></li>
-                    </li>  
-                    
+                    </li>
+
                     <li>
 
                         <a href="https://applloreda.siesacloud.com" target="blank">Siesa</a></li>
@@ -90,8 +90,8 @@
                     <!--     <li><a href="">Agronómicos</a> </li> -->
                     </ul>
 
-                
-               
+
+
             <li><span>Gestión PQRS</span>
                 <ul>
                     <li><a href="{{ route('formpqrs') }}">Formulario de PQRS</a> </li>
@@ -112,7 +112,7 @@
                     <li><a href="{{ route('formContacto') }}">Formulario de Contacto</a> </li>
                     <li> <a href="{{ route('trabajeConNosotros') }}">Trabaje con Nosotros</a></li>
                     <li> <a href="{{ route('docPublicos') }}">Documentos al Público</a></li>
-                   
+
                 </ul>
             </li>
 
@@ -120,7 +120,7 @@
         @endif
 
         @if(Auth::user())
-        @if(Auth::user()->area_de_trabajo == 'Agronómico')
+        @if(Auth::user()->area_de_trabajo == 'Agronómico' || (Auth::user()->area_de_trabajo == 'Sistemas' && Auth::user()->is_admin))
         <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
             <x-nav-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
                 {{ __('Power BI') }}
@@ -140,8 +140,8 @@
             </x-nav-link>
         </div>
         @endif
-        
-        
+
+
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
 
@@ -153,106 +153,106 @@
             </form>
 
 
-            
+
             <x-dropdown-link :href="route('profile.edit')">
                 {{ __('Perfil') }}
             </x-dropdown-link>
-            
+
             @endif
-        
+
         </ul>
-  
-       
-        
+
+
+
 </nav>
 
 <nav class="nav">
     <div class="nav__container">
     <div class="contenlogo">
-        <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
+        <img src="{{ asset('storage/img/logo.png') }}" alt="logo">
     </div>
 
 
-        
-        
-        
+
+
+
         <a href="#menu" class="nav__menu">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon">
         </a>
-        
+
         <a class="nav__menu nav__menu--second">
             <img src="{{ asset('storage/img/icon_home.png') }}" class="nav__icon ">
         </a>
-        
+
         <ul class="dropdown" id="menu">
 
             @if(Auth::user())
 
             @if(Auth::user()->area_de_trabajo == 'Agronómico')
-           
+
                 <x-dropdown-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
                     {{ __('Power BI') }}
                 </x-dropdown-link>
-          
+
             @endif
-            
+
             @if(Auth::user()->is_admin && (Auth::user()->area_de_trabajo == 'Gestión Humana' ||
              Auth::user()->area_de_trabajo == 'Sistemas'))
-         
+
                 <x-dropdown-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
                     {{ __('Vacantes') }}
                 </x-dropdown-link>
-           
-          
+
+
                 <x-dropdown-link :href="route('noticias')" :active="request()->routeIs('noticias')">
                     {{ __('Noticias') }}
                 </x-dropdown-link>
-        
+
             @endif
 
 
 
 
-             
+
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                
-                   
+
+
                 <x-dropdown-link :href="route('logout')"
                         onclick="event.preventDefault();
                                     this.closest('form').submit();">
                     {{ __('Cerrar Sesión') }}
                 </x-dropdown-link>
-          
+
             </form>
 
-            
+
             <x-dropdown-link :href="route('profile.edit')">
                 {{ __('Perfil') }}
             </x-dropdown-link>
             @endif
-            
+
             @if (!auth::user())
             <li class="dropdown__list">
                 <a href="{{ route('ini') }}" class="dropdown__link">
                     <span class="dropdown__span">Inicio</span>
                 </a>
             </li>
-            
-            
-            
+
+
+
             <li class="dropdown__list">
                 <a href="#" class="dropdown__link">
                     <span class="dropdown__span">Nosotros</span>
                     <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon">
-                    
+
                     <input type="checkbox" class="dropdown__check">
                 </a>
 
                 <div class="dropdown__content">
-                    
+
                     <ul class="dropdown__sub">
-                        
+
                         <li class="dropdown__li">
                             <a href="{{route('his')}}" class="dropdown__anchor">Historia</a>
                         </li>
@@ -283,7 +283,7 @@
                 <div class="dropdown__content">
 
                     <ul class="dropdown__sub">
-                  
+
                         <li class="dropdown__li">
                             <a href="{{ route('racimo') }}" class="dropdown__anchor">Racimo de fruta fresca</a>
                         </li>
@@ -310,10 +310,10 @@
             <li class="dropdown__list">
                 <a href="#" class="dropdown__link">
                     <a href="{{route('ini-amb')}}" class="dropdown__anchor">Sostenibilidad</a>
-                    
+
                 </a>
 
-                
+
             </li>
 
             <li class="dropdown__list">
@@ -327,7 +327,7 @@
                 <div class="dropdown__content">
 
                     <ul class="dropdown__sub">
-                   <!--    
+                   <!--
                      <li class="dropdown__li">
                             <a href="" class="dropdown__anchor">Agronómico</a>
                         </li>
@@ -366,7 +366,7 @@
                       <li class="dropdown__li">
                           <a href="{{route('gestionPqrs')}}" class="dropdown__anchor">Proceso de Gestión PQRS</a>
                       </li>
-                      
+
                   </ul>
 
               </div>
@@ -389,7 +389,7 @@
                     <li class="dropdown__li">
                         <a href="{{route('multimedia')}}" class="dropdown__anchor">Multimedia</a>
                     </li>
-                    
+
                 </ul>
 
             </div>
@@ -416,14 +416,14 @@
                     <li class="dropdown__li">
                         <a href="{{route('docPublicos')}}" class="dropdown__anchor">Documentos al Público</a>
                     </li>
-                    
+
                 </ul>
 
             </div>
         </li>
          @endif
         </ul>
-       
+
     </div>
 
 </nav>
@@ -437,12 +437,12 @@
             ¿Necesitas ayuda?
            <br>
             <strong>Escríbenos</strong>
-            
+
         </p>
-        
+
       </a>
       @endif
-      
+
       <footer>
           <div class="cards-container">
 
@@ -453,10 +453,10 @@
                      comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
 
                 </p>
-                
+
               </div>
-              
-              
+
+
               <div class="face front">
                   <h1>Contáctanos</h1>
                   <p>
@@ -468,28 +468,28 @@
                     Puerto Wilches, Santander
 
                   </p>
-                  
+
                 </div>
-    
-            
-              
-    
-            
+
+
+
+
+
                 <div class="face">
                     <h1>Enlaces Rápidos</h1>
-                  
+
                         <a href="{{route('ini')}}">INICIO</a><br>
                         <a href="{{route('noticias')}}">Noticias</a><br>
                         <a href="{{route('formpqrs')}}">Gestión PQRS</a><br>
                         <a href="{{route('formContacto')}}">Contáctenos</a>
-                   
+
 
                 </div>
-            
+
 
                 <div class="face front">
                     <h1>Síguenos en redes sociales</h1>
-                    
+
 
                         <a class="boton-redes" href="https://www.facebook.com/tupagina" target="_blank">
                             <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
@@ -497,18 +497,18 @@
                         <a class="boton-redes" href="https://www.instagram.com/tupagina" target="_blank">
                             <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
                         </a>
-                        
+
                         <a class="boton-redes" href="https://www.instagram.com/tupagina" target="_blank">
                             <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDING">
                         </a>
-                        
+
                 </div>
-    
-              
-        
+
+
+
         </div>
     </footer>
 
-    
+
     </body>
 </html>
