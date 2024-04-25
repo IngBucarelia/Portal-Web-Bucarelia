@@ -32,7 +32,6 @@
                 <th scope="col">Convocatoria</th>
                 <th scope="col">Detalles</th>
                 @if(Auth::user() && Auth::user()->is_admin)
-                <th scope="col">Agregar vacante</th>
                 <th scope="col">Actualizar vacante</th>
                 <th scope="col">Eliminar vacante</th>
                  @endif
@@ -50,13 +49,6 @@
             </td>
               <!-- funcionalidad exclusiva para administrador de vacantes-->
               @if(Auth::user() && Auth::user()->is_admin)
-
-              <td>
-                <form action="{{route('registrar_vacante')}}" method="get">
-                  @csrf
-                    <button class="btn btn-primary " type="submit" >Agregar</button>
-                </form>
-            </td>
 
              <td>
                 <form action="{{route('actualizar_vacante',$va->id)}}" method="get">
@@ -92,21 +84,16 @@
               </div>
           </div>
           @endforeach
-        </tbody>
-    </table>
-    @if (optional(Auth::user())->is_admin && (optional(Auth::user())->area_de_trabajo == 'Gestión Humana' || optional(Auth::user())->area_de_trabajo == 'Sistemas'))
-          @if ($vacantes->count()<1)
-              
+          @if(Auth::user() && Auth::user()->is_admin)
           <form action="{{route('registrar_vacante')}}" method="get">
             @csrf
-            <center>
-                <br>
-                <br>
-                <button class="btn btn-primary " type="submit" >Agregar</button>
-            </center>
-        </form>
-        @endif
-        @endif
+              <button class="btn btn-primary " type="submit" >Agregar vacante</button>
+          </form>
+          @endif
+        </tbody>
+    </table>
+    
+        
   @if(session()->has('alerta'))
   <script>
       alert('{{ session('alerta') }}');

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
-use Exception;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,19 +19,9 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create()
+    public function create(): Response
     {
-        
-        try{
-            
-        if(Auth::user()->is_admin){ 
-            return Inertia::render('Auth/Register');
-        }
-        return Inertia::render('Auth/Login');
-
-        }catch(Exception $e){
-            return Inertia::render('Auth/Login').$e->getMessage();
-        }
+        return Inertia::render('Auth/Register');
     }
 
     /**
@@ -42,10 +31,6 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        if($request->tipo_rol == 'on')
-            $request->tipo_rol = true;
-
-
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
@@ -56,11 +41,11 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'is_admin'=>$request->tipo_rol,
         ]);
+
         event(new Registered($user));
 
-       // Auth::login($user);
+        Auth::login($user);
 
         return redirect(RouteServiceProvider::HOME);
     }

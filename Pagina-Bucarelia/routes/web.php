@@ -51,14 +51,14 @@ Route::controller(InicioController::class)->group(function () {
    Route::get('descargar-documentos/{id}',[InicioController::class,'descargar_formato'])->Middleware(['auth'])->name('descargar_formato');
    Route::get('eliminar-documentos/{id}',[InicioController::class,'eliminar_formato'])->Middleware(['auth'])->name('eliminar_formato');
 
-   
+
     // Modulo Sostenibilidad
     Route::get('iniciativas-ambientales',[InicioController::class,'ini_ambientales'])->name('ini-amb');
     Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
     Route::get('contactanos', [InicioController::class, 'contactanos']);
     // noticias
     Route::get('noticias', [InicioController::class,'noticias'])->name('noticias');
- 
+
 });
 
 Route::controller(subprocesosController::class)->group(function () {
@@ -93,23 +93,21 @@ Route::controller(subprocesosController::class)->group(function () {
     Route::post('eliminar/{id}', [subprocesosController::class,'eliminar_vacante'])->middleware(['auth', 'verified'])->name('eliminar_vacante');
 
     // rutas para consumo de facebook
- Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
-Route::get('/auth/redirect',[subprocesosController::class,'redireccion'])->name('redireccion'); 
-Route::get('/auth/callback', [subprocesosController::class,'callbackfacebook'])->name('callbackfacebook');
-Route::get('/datos', [subprocesosController::class,'datos_face'])->name('datos_face');
+Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
+
 
 /* la validacion de ValidaRol es para verificar que rol tiene el usuario y dependiendo del rol se pueda
-habilitar las vistas, por el momneto ya esta implementada la logia hay que implenetarla en la vista de registro para que se activen mas roles o
+habilitar las vistas, por el momento ya esta implementada la logia hay que implenetarla en la vista de registro para que se activen mas roles o
 modificar la logica del modelo user para que en vez de validar el rol de si es admin o no valide por area, cualquera de las dos, eso depende del
 requerimineto de agronómico.
 */
-// rutas para gestionar noticas 
+// rutas para gestionar noticas
 Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified','VerificarRol:1'])->name('registrar_noticia');
 Route::post('crear-noticia',[subprocesosController::class,'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
 Route::get('detalle-noticia/{id}',[subprocesosController::class,'detalle_noticia'])->name('detalle_noticia');
 Route::get('eliminar-noticia/{id}',[subprocesosController::class,'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');
 Route::get('actualizar-noticia/{id}',[subprocesosController::class,'actualizar_noticia'])->middleware(['auth', 'verified'])->name('actualizar_noticia');
-Route::post('actualizado-noticia/{id}',[subprocesosController::class,'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');   
+Route::post('actualizado-noticia/{id}',[subprocesosController::class,'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');
 });
 
 

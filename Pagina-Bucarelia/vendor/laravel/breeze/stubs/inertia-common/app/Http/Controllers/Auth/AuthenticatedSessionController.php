@@ -4,10 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Models\User;
 use App\Providers\RouteServiceProvider;
-use Exception;
-use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,18 +19,10 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): Response
     {
-        try{
-            return Inertia::render('Auth/Login', [
-                'canResetPassword' => Route::has('password.request'),
-                'status' => session('status'),
-            ]);
-        }catch(Exception $e){
-            session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
-            return redirect()->back();
- 
-            
-        }
-       
+        return Inertia::render('Auth/Login', [
+            'canResetPassword' => Route::has('password.request'),
+            'status' => session('status'),
+        ]);
     }
 
     /**
@@ -41,27 +30,11 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        try{
-            $us = User::where(['email'=>$request->email])->first();
-            if($us->Estado){
-                $request->authenticate();     
-                $request->session()->regenerate();
-                return redirect()->intended(RouteServiceProvider::HOME());
-            }
-            session()->flash('alerta',' El usuario esta inactivo');
-            return redirect()->back();
-        } catch (QueryException $e){
+        $request->authenticate();
 
-            session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo '.$e->getMessage());
-           return redirect()->back();
+        $request->session()->regenerate();
 
-
-        }catch(Exception $e){
-          session()->flash('alerta','Ha ocurrido un error inesperado intenta de nuevo');
-           return redirect()->back();
-
-        }
-        
+        return redirect()->intended(RouteServiceProvider::HOME);
     }
 
     /**

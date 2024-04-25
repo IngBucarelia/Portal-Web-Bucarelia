@@ -45,7 +45,7 @@ class RegisteredUserController extends Controller
             }
 
 
-            if (Auth::user()->isAdmin() && Auth::user()->area_de_trabajo == 'Sistemas')
+            if (Auth::user()->is_admin && Auth::user()->area_de_trabajo == 'Sistemas')
                 return view('auth.register');
 
             return view("home/inicio", compact('tarjetaunica'));
@@ -56,7 +56,7 @@ class RegisteredUserController extends Controller
 
         }
     }
-    
+
 
     /**
      * Handle an incoming registration request.
@@ -65,10 +65,10 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        
+
         if($request->tipo_rol == 'on')
-            $request->tipo_rol = true;
-            
+            $request->merge(['tipo_rol'=>true]);
+
         $correo ='';
         $us = User::all();
         if ($us->count() < 1) {
@@ -85,8 +85,8 @@ class RegisteredUserController extends Controller
             'email.ends_with' => 'El correo electrónico debe terminar con @bucarelia.com.co',
             'area_trabajo.required' => 'Selecciona un área.',
         ]);
-        
-            
+
+
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
@@ -94,10 +94,10 @@ class RegisteredUserController extends Controller
                 'is_admin' => $request->tipo_rol,
                 'area_de_trabajo' => $request->area_trabajo,
                 'creado_por' => $correo,
-                
-                
+
+
             ]);
-            
+
         event(new Registered($user));
 
        // Auth::login($user);
