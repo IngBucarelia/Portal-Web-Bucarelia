@@ -121,7 +121,7 @@
         @endif
 
         @if(Auth::user())
-        @if(Auth::user()->area_de_trabajo == 'Agronómico')
+        @if(Auth::user()->area_de_trabajo == 'Agronómico' || (Auth::user()->area_de_trabajo == 'Sistemas' && Auth::user()->is_admin))
         <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
             <x-nav-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
                 {{ __('Power BI') }}
