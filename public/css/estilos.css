@@ -957,6 +957,7 @@ video{
 /*estilos  para el baner de las noticias*/
 .conten_noticias{
     margin-top: 5%;
+    margin-bottom: 10%;
 }
 .conten_noticias h1{
     font-size: 80px; /* Ocupa todo el ancho disponible */

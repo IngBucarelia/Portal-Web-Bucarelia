@@ -19,8 +19,13 @@ class InicioController extends Controller
     public function inicio(){
   
         $rutaTarjeta = public_path('storage/img/img_bienvenida');
-        if (is_dir($rutaTarjeta)) 
-        $tarjeta = file::files($rutaTarjeta);
+        if (is_dir($rutaTarjeta)) {
+          $tarjeta = file::files($rutaTarjeta);
+
+        }else{
+
+          $tarjeta[] =0;
+        }
 
         if(count($tarjeta) > 0){
           $tarjetaunica = $tarjeta[0];
