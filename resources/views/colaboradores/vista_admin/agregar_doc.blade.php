@@ -30,26 +30,26 @@
         <span class="text-red-500">{{ $message }}</span>
         @enderror
         <br>
-     
+
       <div class="mb-3">
         <label>Seleccione un documento</label>
-        <input class="form-control" type="file" name="doc1">
+        <input class="form-control" type="file" name="doc1" value="{{old('doc1')}}">
       </div>
-      @if ($tipo == 'politicas')  
+      @if ($tipo == 'politicas')
             <div class="mb-3">
             <label>ingresa pantallazo del documento</label>
-            <input class="form-control" id="input" type="file" name="pantallazo" required>
+            <input class="form-control" id="input" type="file" name="pantallazo" value="{{old('pantallazo')}}" required>
             </div>
-          
-           <select class="form-select" aria-label="Default select example" name="area_trabajo1"> 
+
+           <select class="form-select" aria-label="Default select example" name="area_trabajo1" value="{{old('area_trabajo1')}}">
             <option value="0" selected disabled>¿Para qué vista?</option>
             <option value="Politicas">Politicas</option>
             <option value="Documentos Publicos">Documentos al Publico</option>
         </select>
-       @else     
+       @else
        <div class="block mt-4">
 
-        <select class="form-select" aria-label="Default select example" name="area_trabajo1"> 
+        <select class="form-select" aria-label="Default select example" name="area_trabajo1" value="{{old('area_trabajo1')}}">
             <option value="0" selected disabled>Selecciona un área</option>
             <option value="Agronómico">Agronómico</option>
             <option value="Contabilidad">Contabilidad</option>
@@ -81,12 +81,12 @@
         <br>
             <div class="mb-3">
                 <label>Seleccione un documento</label>
-                <input class="form-control" type="file" name="doc2">
+                <input class="form-control" type="file" name="doc2" value="{{old('doc2')}}">
             </div>
 
             <div class="block mt-4">
 
-              <select class="form-select" aria-label="Default select example" name="area_trabajo2"> 
+              <select class="form-select" aria-label="Default select example" name="area_trabajo2" value="{{old('area_trabajo2')}}">
                   <option value="0" selected disabled>Selecciona un área</option>
                   <option value="Agronómico">Agronómico</option>
                   <option value="Contabilidad">Contabilidad</option>
@@ -98,7 +98,7 @@
                   <option value="Planta Extractora">Planta Extractora</option>
                   <option value="todas">Todas las áreas</option>
               </select>
-      
+
               @error('area_trabajo2')
               <span class="text-red-500">{{ $message }}</span>
               @enderror
@@ -123,7 +123,7 @@
 
             <div class="block mt-4">
 
-              <select class="form-select" aria-label="Default select example" name="area_trabajo3"> 
+              <select class="form-select" aria-label="Default select example" name="area_trabajo3" value="{{old('area_trabajo3')}}">
                   <option value="0" selected disabled>Selecciona un área</option>
                   <option value="Agronómico">Agronómico</option>
                   <option value="Contabilidad">Contabilidad</option>
@@ -135,11 +135,11 @@
                   <option value="Planta Extractora">Planta Extractora</option>
                   <option value="todas">Todas las áreas</option>
               </select>
-      
+
               @error('area_trabajo3')
               <span class="text-red-500">{{ $message }}</span>
               @enderror
-      
+
           </div>
           <br>
           <br>
@@ -162,7 +162,7 @@
 
             <div class="block mt-4">
 
-              <select class="form-select" aria-label="Default select example" name="area_trabajo4"> 
+              <select class="form-select" aria-label="Default select example" name="area_trabajo4" value="{{old('area_trabajo4')}}">
                   <option value="0" selected disabled>Selecciona un área</option>
                   <option value="Agronómico">Agronómico</option>
                   <option value="Contabilidad">Contabilidad</option>
@@ -174,11 +174,11 @@
                   <option value="Planta Extractora">Planta Extractora</option>
                   <option value="todas">Todas las áreas</option>
               </select>
-      
+
               @error('area_trabajo4')
               <span class="text-red-500">{{ $message }}</span>
               @enderror
-      
+
           </div>
           <br>
           <br>
@@ -198,15 +198,15 @@
                 <label>Seleccione un documento</label>
                 <input class="form-control" type="file" name="doc5">
             </div>
-            
-           
+
+
 
       <div class="block mt-4">
 
-        <select class="form-select" aria-label="Default select example" name="area_trabajo5">
-            
-           
-          
+        <select class="form-select" aria-label="Default select example" name="area_trabajo5" value="{{old('area_trabajo5')}}">
+
+
+
             <option value="0" selected disabled>Selecciona un área</option>
             <option value="Agronómico">Agronómico</option>
             <option value="Contabilidad">Contabilidad</option>
@@ -216,25 +216,25 @@
             <option value="Compra General">Compra General</option>
             <option value="Almacén">Almacén</option>
             <option value="Planta Extractora">Planta Extractora</option>
-            
+
             <option value="todas">Todas las áreas</option>
 
           </select>
-          
+
           @error('area_trabajo5')
           <span class="text-red-500">{{ $message }}</span>
           @enderror
-          
+
         </div>
         @endif
 
 
   <br>
   <br>
-  
+
   <button class="button" type="submit">Guardar</button>
-  
-  
+
+
 </form>
 
 

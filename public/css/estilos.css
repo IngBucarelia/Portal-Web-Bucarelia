@@ -6,7 +6,7 @@
 	padding: 0;
 	box-sizing: border-box;
 }
- 
+
 a {
 	text-decoration: none;
 	color: inherit;
@@ -18,7 +18,7 @@ a {
 #input[type="file"]::-webkit-file-upload-button {
     visibility: hidden;
   }
-  
+
 #input[type="file"]::before {
     content: 'Insertar Imagen';
     display: inline-block;
@@ -30,14 +30,14 @@ a {
     cursor: pointer;
     border-radius: 3px;
   }
-  
+
 span{
     font-size: 17px;
 	width: auto;
 	font-family: 'Poppins',sans-serif,Arial, Helvetica;
 	color: #0eb044;
     font-weight:bold;
-	
+
 }
 
 ul, li {
@@ -52,7 +52,7 @@ body {
     margin: 0%;
     padding: 0%;
     min-height: 100vh;
-    background: rgb(255, 255, 255);   
+    background: rgb(255, 255, 255);
 }
 
 /*logica para popup de la vista home*/
@@ -99,7 +99,7 @@ body {
     width: auto;
     max-width: 450px;
     height: auto;
-    
+
     object-fit: contain;
     border-radius: 2%;
 }
@@ -129,7 +129,7 @@ body {
 .nav-bar {
     position: relative;
     min-height: 120px;
-   
+
 }
 
 .contenlogo img{
@@ -140,23 +140,23 @@ body {
    object-fit: scale-down;
    object-position: center;
    display: block;
-   
-   
+
+
 }
 .contenlogo {
-    position: absolute; 
+    position: absolute;
     display: flex;
     align-items: center;
   /*  width: 28%;*/
     width: 20%;
     height: auto;
     max-height: 100px;
-    
+
     left: 0%;
     margin-left: 10%;
     margin-top: 10px;
 	background: rgba(0, 0, 0, 0.0);
-   
+
 }
 
 #carouselExampleIndicators .carousel-item {
@@ -174,11 +174,11 @@ body {
 #carouselExampleIndicators .carousel-inner {
 	height: 700px;
 	width: 100%;
-	
+
 }
 .carousel-control-next{
     top: 35%;
-    max-height: 200px; 
+    max-height: 200px;
  }
 .carousel-control-prev{
      max-height: 200px;
@@ -209,8 +209,8 @@ video{
     width: 100%;
     height: 100%;
     object-fit: fill;
-    
- 
+
+
 }
 
 /* block-$ */
@@ -282,7 +282,7 @@ video{
 }
 .menu-lateral {
     position:static;
-    bottom: 0; 
+    bottom: 0;
     height: 200px;
     margin-left: 55%;
     margin-top: -5%;
@@ -429,11 +429,11 @@ video{
     transform: var(--img1);
     z-index: 2005;
     top: 10px;
-	
+
 }
 .nav__menu img{
 	margin-right: 0%;
-    
+
 }
 
 .nav__menu--second{
@@ -555,38 +555,38 @@ video{
     margin-top: 35px;
     margin-right: 10%;
 
-    
+
 }
 
 .main-nav li {
     position: relative;
-    height: auto; 
+    height: auto;
     line-height: 1.5;
-    text-align: center; 
-    margin: 5px; 
+    text-align: center;
+    margin: 5px;
 }
 
 
 .main-nav li a,
 .main-nav li span {
     padding: 10px 10px;
-    border-bottom: 4px solid transparent; 
+    border-bottom: 4px solid transparent;
     display: inline-block;
 }
 
 /* Estilos compartidos para el efecto hover */
 .main-nav li a:hover,
 .main-nav li span:hover {
-    border-bottom-color: #087706; 
+    border-bottom-color: #087706;
 }
 
 /* Estilos para el submenu */
 .main-nav li > ul {
     position: absolute;
-    top: calc(100% + 5px); 
+    top: calc(100% + 5px);
     left: -80%;
-    width: auto; 
-    min-width: 100%; 
+    width: auto;
+    min-width: 100%;
     max-width: 350px;
     white-space: nowrap;
     background-color: white;
@@ -595,13 +595,13 @@ video{
     overflow: hidden;
     transition: max-height 0.5s ease-in-out;
     padding-left: 0%;
-    
-    
+
+
 }
 
 .main-nav li:hover > ul {
     max-height: 250px; /* Altura máxima */
-        
+
 }
 
 .main-nav li > ul li {
@@ -651,21 +651,21 @@ video{
 	font-size: 20px;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
-    
+
 }
-  
+
 .img_logo_parrafo {
     display: flex;
     justify-content: center;
     margin-bottom: 30px;
 }
-  
+
 .img_logo_parrafo img {
     width: 250px; /* Ajusta el tamaño de la imagen */
     height: auto; /* Mantiene la proporción de la imagen */
     border-radius: 10%; /* Aplica un borde redondeado */
 }
-  
+
 .img_labor_empleado {
     flex: 1;
     max-width: 500px; /* Limita el ancho de la segunda imagen */
@@ -673,7 +673,7 @@ video{
     top: 10px;
 	padding: 10px;
 }
-  
+
 .img_labor_empleado img {
     max-width: 100%; /* Ajusta el tamaño máximo de la segunda imagen */
     height: auto; /* Mantiene la proporción de la imagen */
@@ -685,7 +685,7 @@ video{
 @import url(//fonts.googleapis.com/css?family=Lato:300:400);
 
 .face .back h1 {
- 
+
   letter-spacing: 2px;
   font-size:48px;
 }
@@ -702,7 +702,7 @@ video{
   min-height: 100vh;
   margin-bottom:1%;
   background: linear-gradient(60deg, rgb(255, 238, 154) 0%, rgb(0, 82, 0) 100%);
-  
+
 }
 
 .inner-header {
@@ -718,7 +718,7 @@ video{
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    
+
 }
 .banner_contenido{
     background: linear-gradient(60deg, rgb(244, 194, 47) 0%, rgb(0, 82, 0) 100%);
@@ -732,9 +732,9 @@ video{
     margin: 10% auto;
     font-size: 50px;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
-    color:#005200; 
+    color:#005200;
     font-weight:bolder;
-   
+
 }
 
 .conten_historia {
@@ -743,7 +743,7 @@ video{
     padding: 10px;
     padding-top: 10%;
     margin-bottom: 10%;
-    margin-right: -20px; 
+    margin-right: -20px;
 }
 
 .columna,
@@ -751,12 +751,12 @@ video{
     flex: 0 0 calc(33.33% - 20px);
     margin-bottom: 20px;
     padding-right: 80px;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
 
 .columna h1{
     font-size: 50px;
-    font-family: 'Poppins',sans-serif,Arial, Helvetica; 
+    font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200;
     font-weight:bolder;
 }
@@ -765,7 +765,7 @@ video{
     align-items: center;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
-   
+
 }
 .columna:first-child {
     flex-direction: column;
@@ -794,14 +794,14 @@ video{
     border-radius: 40px 0px 40px 0px;
 }
 
-.conten_actualidad .conten_inicios h1{  
-    left: 0%;  
-    margin-left: 20%; 
-    margin-right: 20%;  
+.conten_actualidad .conten_inicios h1{
+    left: 0%;
+    margin-left: 20%;
+    margin-right: 20%;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color:#005200;
     font-weight:bolder;
-    
+
 }
 .conten_actualidad p{
     text-align: justify;
@@ -811,7 +811,7 @@ video{
     font-size: 20px;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
-    
+
 }
 .conten_actualidad .conten_inicios{
     justify-content: center;
@@ -903,19 +903,19 @@ video{
 
 .conten_inf_momentos {
     display: flex;
-    flex-direction: row; 
-    align-items: center; 
-    max-width: 100%; 
-    margin-top: 20px; 
+    flex-direction: row;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 20px;
 }
 
 .conten_inf_momentos p {
-    flex: 1; 
-    text-align: justify; 
+    flex: 1;
+    text-align: justify;
     margin: 10px;
     font-size: 20px;
-    margin-top: 0; 
-    
+    margin-top: 0;
+
 }
 
 .conten_inicios {
@@ -925,7 +925,7 @@ video{
     width: 100%;
     padding: 20px;
     margin-bottom: 10%;
-    
+
 }
 
 .conten_inicios h1{
@@ -935,7 +935,7 @@ video{
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #005200;
     font-weight:bolder;
-   
+
 }
 
 .conten_inicios a{
@@ -965,9 +965,9 @@ video{
     margin-bottom: 30px;
     margin-top: 10%;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
-    color: #005200; 
+    color: #005200;
     font-weight:bolder;
-    
+
 }
 
 .tarjeta{
@@ -996,7 +996,7 @@ video{
   .cuerpo{
     padding: 10px;
     min-height: 400px;
-    
+
   }
 
   .cuerpo img{
@@ -1005,7 +1005,7 @@ video{
     height: 350px;
     transition: opacity 0.3s ease;
   }
- 
+
   .cuerpo:hover img {
     transform: rotate(05deg);
     max-width: 450px;
@@ -1048,13 +1048,13 @@ video{
     background-color: #079207;
     bottom: 30px;
     display: flex;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     margin-top: 10%;
     padding-top: 10%;
     padding-bottom: 10%;
-    
+
 }
 
 
@@ -1065,7 +1065,7 @@ video{
     flex-direction: column;
     align-items: center;
     padding: 0 10px;
-    
+
 }
 
 .conten_sec {
@@ -1088,7 +1088,7 @@ video{
 }
 
 .conten_noticia h2 {
-    font-size: 50px; 
+    font-size: 50px;
     font-weight: bolder;
     margin-bottom: 30px;
     margin-top: 10%;
@@ -1124,15 +1124,15 @@ video{
 .contenido_noticia {
     flex-grow: 1;
     max-width: 400px;
-    margin: 20px;    
+    margin: 20px;
 }
 
 .noticia img {
-    max-width: 100%; 
+    max-width: 100%;
     height: auto;
-    max-height: 450px; 
+    max-height: 450px;
     padding: 20px;
-    margin-bottom: 20px; 
+    margin-bottom: 20px;
 }
 .v_noticia{
     max-width: 550PX;
@@ -1141,7 +1141,7 @@ video{
     max-height: 450px;
     margin-bottom: 20px;
     padding: 20px;
-    border-radius: 20%; 
+    border-radius: 20%;
     align-items: center;
 }
 .v_noticia source{
@@ -1156,15 +1156,15 @@ video{
     width: auto;
     max-width: 300px;
     color: #5b5b5b;
-    margin-bottom: 40px; /* Ajustar margen inferior del párrafo */  
-  
+    margin-bottom: 40px; /* Ajustar margen inferior del párrafo */
+
 }
 
 .contenido_noticia h2{
     max-width: 250px;
     text-align: center;
     margin-left: 10px;
-    
+
 }
 
 .contenido_noticia a{
@@ -1173,7 +1173,7 @@ video{
     padding: 20px;
     font-size: 20px;
     margin-bottom: 20px;
-    
+
     border-radius: 30px;
 }
 .contenido_noticia a:hover{
@@ -1188,11 +1188,11 @@ video{
     .conten_sec {
         flex-direction: column; /* Cambiar a diseño de columna en pantallas pequeñas */
     }
-    
+
     .colum {
         width: 100%; /* Ancho completo en pantallas pequeñas */
     }
-    
+
     .sec_noticias_bucareia {
         margin-top: 20px; /* Ajustar el margen en pantallas pequeñas */
     }
@@ -1200,7 +1200,7 @@ video{
     .noticia {
         flex-direction: column; /* Cambiar a diseño de columna en pantallas pequeñas */
     }
-    
+
     .contenido_noticia {
         margin: 0; /* Eliminar el margen alrededor del contenido en pantallas pequeñas */
     }
@@ -1209,11 +1209,11 @@ video{
     }
 
     .conten_noticia p{
-       
+
         font-family: 'Poppins',sans-serif,Arial, Helvetica;
         font-size: auto;
         color: #494949;
-          
+
     }
 
     .v_noticia {
@@ -1238,7 +1238,7 @@ video{
     font-size: 15px;
    }
 
- 
+
 }
 
 /*logica de noticas vistas admin*/
@@ -1275,7 +1275,7 @@ video{
     height: 100%;
     max-height:600px;
     object-fit:fill;
-    
+
 }
 /*fin noticias*/
 
@@ -1334,7 +1334,7 @@ video{
   0% {
    transform: translate3d(-90px,0,0);
   }
-  100% { 
+  100% {
     transform: translate3d(85px,0,0);
   }
 }
@@ -1365,7 +1365,7 @@ video{
 }
 @media (max-width: 768px) {
 
-   
+
     .conten_img_portada{
         height: 400px;
         max-height: 400px;
@@ -1378,10 +1378,10 @@ video{
         object-fit:initial;
     }
 
-   
-   
+
+
     .conten_historia{
-        
+
        margin-bottom: 10%;
     }
     .conten_historia h1{
@@ -1395,23 +1395,23 @@ video{
        max-width:100vw;
        margin-top:10%;
        margin-bottom:10%;
-        
+
     }
     .conten_inf_momentos {
         flex-direction: column; /* Cambia la dirección a vertical en pantallas pequeñas */
     }
-  
+
     .columna,
     .banner_columna {
       padding-right: 20px;
    }
-  
+
    .conten_actualidad h1{
     font-size: 30px;
      margin-left: 20%;
      margin-right: 20%;
    }
-   
+
    .conten_inicios a{
     font-size: 15px;
    }
@@ -1428,11 +1428,11 @@ video{
 }
 
 .icon-cards__item {
-   
+
     width: 60vw;
     max-width: 380px;
     height: auto;
- 
+
 }
 .h1_his{
     font-size: 30px;
@@ -1457,7 +1457,7 @@ video{
 }
 
 .card1 .front img {
-   
+
     width: 100%;
     height: 100%;
     left: 0;
@@ -1509,7 +1509,7 @@ video{
 .card1 .back p {
     letter-spacing: 1px;
     text-align: justify;
-} 
+}
 
 .card1:hover .front {
     transform: perspective(600px) rotateY(180deg);
@@ -1522,8 +1522,8 @@ video{
 /*inicio logica para las vistas de los productos*/
 .conten_ac_palmiste{
     display: flex;
-    justify-content: center; 
-    align-items: center; 
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     width: 100vw;
     margin-top: 10%;
@@ -1537,21 +1537,21 @@ video{
     margin: 20px;
     left: 0%;
     align-content: center;
-   
+
 }
 .conten_texto_ac_palmiste p{
     text-align: justify;
     font-size: 20px;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
     color: #494949;
-    
-    
+
+
 }
 
 .conten_texto_ac_palmiste h1{
     font-size: 50px;
     font-family: 'Poppins',sans-serif,Arial, Helvetica;
-    color: #005200; 
+    color: #005200;
     font-weight:bolder;
     margin-top: 10%;
     margin-bottom: 10%;
@@ -1578,7 +1578,7 @@ video{
     max-height: 980px;
     justify-content: center;
     align-items: center;
-    
+
 }
 
 
@@ -1613,9 +1613,9 @@ video{
     flex-direction: column;
     align-items: center;
   }
-  
- 
-  
+
+
+
   .boton-whatsapp p {
     max-width: 150px;
     text-align: justify;
@@ -1628,12 +1628,12 @@ video{
     font-size: 15px;
     color: #494949;
   }
-  
+
   .boton-whatsapp p strong {
     color: #07cd07;
     display: block;
   }
-  
+
 
 .boton-whatsapp img{
     display: flex;
@@ -1641,12 +1641,12 @@ video{
 	width: 100%;
 	height: 100%;
     max-width:60px;
-    
+
 }
 .boton-whatsapp img:hover{
     transform: scale(1.2);
 }
-  
+
 
 /*finaliza boton whatsaap*/
 
@@ -1657,6 +1657,7 @@ video{
     height: auto;
     max-height: 110vh;
     margin-top: 10%;
+    margin-bottom: 10%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1685,7 +1686,7 @@ video{
     }
 
     .conten_P_corporativas .cards-container .card1 .front{
-        
+
         transform: none;
     }
 
@@ -1693,7 +1694,7 @@ video{
         color: #f1f1f1;
         align-content: center;
         align-items: center;
-       
+
     }
     .conten_P_corporativas .cards-container{
         display: flex;
@@ -1707,7 +1708,7 @@ video{
         height: 100%;
         max-height: 700px;
         backface-visibility: hidden;
-        border-radius: 10px; 
+        border-radius: 10px;
         margin: 0% 20px;
         overflow: hidden;
         transition: .5s;
@@ -1739,7 +1740,7 @@ video{
     .conten_P_corporativas .cards-container{
         margin-top: 5%;
     }
-    
+
     .overlay {
         position: absolute;
         top: 0;
@@ -1750,7 +1751,7 @@ video{
         justify-content: center;
         align-items: center;
     }
-    
+
     .overlay i {
         color: white;
         font-size: 24px;
@@ -1758,8 +1759,8 @@ video{
         padding: 10px;
         border-radius: 50%;
     }
-    
-    
+
+
 /*fin politicas corporativas*/
 
 /*inicio iniciativa amb*/
@@ -1769,24 +1770,24 @@ video{
     margin-bottom: 10%;
     margin-top: 10%;
     display: flex;
-    justify-content: center; 
-    align-items: center; 
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
 }
 .conten_inf{
-   
+
     box-shadow: 0 0 10px rgba(2, 47, 9, 0.5);
     border-radius: 20px;
     background-color: #b4ff9a;
     width: auto;
     max-width: 500px;
-    min-height: 1400px;    
+    min-height: 1400px;
     margin-left: 20px;
     margin-top: 10%;
     margin-left: 30px;
     margin-right: 30px;
     align-items: center;
-    
+
 }
 .icon_amb{
     position: static;
@@ -1836,17 +1837,17 @@ video{
   #forms p{
     font-size: 10px;
   }
-  
+
   h1 {
     margin: 0 0 30px 0;
     text-align: center;
-    
+
   }
-  
+
   input[type="text"],
   textarea,
   select {
-    
+
     background: rgba(255,255,255,0.1);
     border: none;
     font-size: 16px;
@@ -1860,18 +1861,18 @@ video{
     box-shadow: 0 1px 0 rgba(0,0,0,0.03) inset;
     margin-bottom: 30px;
   }
-  
+
   input[type="radio"],
   input[type="checkbox"] {
     margin: 0 4px 8px 0;
   }
-  
+
   select {
     padding: 6px;
     height: 60px;
     border-radius: 2px;
   }
-  
+
   .button {
     padding: 19px 39px 18px 39px;
     color: #FFF;
@@ -1886,7 +1887,7 @@ video{
     box-shadow: 0 -1px 0 rgba(255,255,255,0.1) inset;
     margin-bottom: 10px;
   }
-  
+
   fieldset {
     margin-bottom: 30px;
     border: none;
@@ -1896,17 +1897,17 @@ video{
     font-size: 1.4em;
     margin-bottom: 10px;
   }
-  
+
   label {
     display: block;
     margin-bottom: 8px;
   }
-  
+
   label.light {
     font-weight: 300;
     display: inline;
   }
-  
+
   .number {
     background-color: #5fcf80;
     color: #fff;
@@ -1920,7 +1921,7 @@ video{
     text-shadow: 0 1px 0 rgba(255,255,255,0.2);
     border-radius: 100%;
   }
-  
+
   .row{
     margin-top: 10%;
     margin-left: 5px;
@@ -1990,7 +1991,7 @@ video{
     color: #005200;
     font-weight: bolder;
   }
- 
+
 /*fin logica contactanos*/
 
 
@@ -2006,7 +2007,7 @@ footer {
     width: 100vw;
     max-width: 100vw;
     height: auto;
-   
+
 }
 
 footer .cards-container .face .boton-redes{
@@ -2035,7 +2036,7 @@ footer .cards-container .face p{
     font-size: 20px;
     font-family: 'Poppins', Arial, Helvetica, sans-serif;
     color: #ffffff;
-    
+
 }
 footer .cards-container .face h1{
     font-size: 30px;
@@ -2052,7 +2053,7 @@ footer .cards-container{
     padding-right: 20px;
 }
 footer .cards-container .face{
-    text-align: start; 
+    text-align: start;
     padding-left: 10px;
     padding-right: 10px;
 }
@@ -2080,8 +2081,8 @@ footer .cards-container .face a:hover{
     a,span{
         font-size: 15px;
     }
-    
-  
+
+
 }
 @media (max-width: 1500px){
     .conten_img_usos img{
@@ -2090,7 +2091,7 @@ footer .cards-container .face a:hover{
 }
 @media (max-width: 1560px){
     .contenlogo{
-        margin-left: 5%; 
+        margin-left: 5%;
     }
     .main-nav{
         min-width: 67%;
@@ -2102,11 +2103,11 @@ footer .cards-container .face a:hover{
         width: 250px;
         max-width: 250px;
      }
-     
+
      footer .cards-container .face{
       margin-top: 10%;
      }
-    
+
 }
 @media (max-width: 1380px){
     .main-nav{
@@ -2125,21 +2126,21 @@ footer .cards-container .face a:hover{
     .conten_img_usos img{
         max-width: 200px;
       }
-  
+
 }
 @media (max-width: 1336px){
     .main-nav{
         min-width: 75%;
         max-width: 75%;
         margin-right: 2%;
-        
+
     }
     .contenlogo{
         width: 17%;
         margin-top: 20px;
         margin-left: 2%;
     }
-    
+
 }
 
 
@@ -2151,8 +2152,8 @@ footer .cards-container .face a:hover{
     .conten_img_text_ac_palmiste{
         max-width: 400px;
     }
-    
-   
+
+
 }
 @media(max-width: 1100px){
     .nav-bar{
@@ -2173,7 +2174,7 @@ footer .cards-container .face a:hover{
     .carousel-item{
         max-height: 400px;
         width: 100vw;
-    } 
+    }
     .menu{
 		display: block;
 	}
@@ -2199,7 +2200,7 @@ footer .cards-container .face a:hover{
 }
 
 @media(max-width: 1050px){
- 
+
     .banner_contenido{
         background: none;
     }
@@ -2209,20 +2210,20 @@ footer .cards-container .face a:hover{
     .colum h2{
         font-size: 40px;
     }
-   
-   
+
+
 	@media(max-height: 1370px){
         .inner-header{
             min-height: 100vh;
         }
-	
+
         .conten_historia{
             margin-top: 20px;
             margin-bottom: 10px;
             height: auto;
             margin-left: 20px;
         }
-       
+
 	}
 
     .conten_noticia h1{
@@ -2238,7 +2239,7 @@ footer .cards-container .face a:hover{
    .conten_img_usos img{
     max-width: 170px;
   }
-  
+
 }
 @media(max-width: 900px) {
 	/* muestra el boton menu movil */
@@ -2247,15 +2248,15 @@ footer .cards-container .face a:hover{
     margin-top: 30px;
     margin-left: 2%;
     max-width: 350px;
-   }   
+   }
 	.conten_inf_empresa {
 		flex-direction: column; /* Cambia a un diseño de columna en dispositivos móviles */
 		align-items: center; /* Centra los elementos en dispositivos móviles */
 	  }
-	
+
 	  .img_labor_empleado {
 		margin-left: 0; /* Elimina el espacio entre la segunda imagen y el párrafo en dispositivos móviles */
-		margin-top: 20px; 
+		margin-top: 20px;
 	  }
       .colum h2{
         font-size: 30px;
@@ -2266,7 +2267,7 @@ footer .cards-container .face a:hover{
       footer{
         height: 100vh;
       }
-      
+
 }
 @media (max-width: 768px) {
     .popup p{width: auto;max-width: 350px;}
@@ -2274,13 +2275,13 @@ footer .cards-container .face a:hover{
     .popup h2 { max-width: 350px;}
     .popup{width: auto;max-width: 350; }
     .popup img{max-width: 350px;}
-    
+
     .contenlogo{
         width: 250px;
         max-width: 250px;
-        margin-top: 10px; 
+        margin-top: 10px;
     }
-   
+
     .waves {
       height:40px;
       min-height:40px;
@@ -2299,11 +2300,11 @@ footer .cards-container .face a:hover{
     }
 
     .conten_somos img {
-        width: 50%; 
+        width: 50%;
         max-width: none;
-        
+
     }
-   
+
     .boton-whatsapp{
       max-width: 200px;
       right: 2%;
@@ -2315,26 +2316,26 @@ footer .cards-container .face a:hover{
     #forms h1{
         font-size: 30px;
      }
-   
+
    .cards-container{
     margin-top: 10%;
     margin-bottom: 10%;
    }
-   
+
    .conten_P_corporativas .cards-container {
     flex-direction: column;
     margin: 0;
     align-items: center;
-    
+
    }
    .conten_P_corporativas  .cards-container .card1 .face{
-   
+
     max-width: 350px;
     margin-left: 0;
     margin-right: 0;
    }
    .conten_P_corporativas  .cards-container .card1{
-    
+
     max-width: 350px;
     margin-left: 0%;
     margin-right: 0%;
@@ -2342,8 +2343,8 @@ footer .cards-container .face a:hover{
    }
 
    .conten_ambientales {
-    flex: 0 0 calc(100% - 20px); 
-    
+    flex: 0 0 calc(100% - 20px);
+
     margin-top: 10px;
     margin-bottom: 10px;
     padding-right: 10px;
@@ -2363,9 +2364,9 @@ footer .cards-container .face a:hover{
     font-size: 30px;
     margin-bottom: 20%;
  }
-  
+
   .icon_amb{
-   
+
     margin-top: -25%;
  }
    .conten_img_usos{
@@ -2389,7 +2390,7 @@ footer .cards-container .face a:hover{
     max-width: 100%;
     height: 100%;
     max-height: 100%;
-   
+
    }
 
    footer .cards-container .face .boton-redes{
@@ -2397,17 +2398,17 @@ footer .cards-container .face a:hover{
      height: 30px;
      margin: 0%;
      padding: 0%;
-     
+
    }
    footer .cards-container .face h1{
     margin-top: 5%;
    }
    footer{
      height: 200vh;
-     
+
    }
    .conten_noticia .sec_noticias_bucareia .noticia .contenido_noticia {
-      
+
     margin: 0%;
     margin-left: 10%;
  }
@@ -2418,7 +2419,7 @@ footer .cards-container .face a:hover{
     margin-right: 10px;
     height: auto;
  }
-   
+
 
   }
   .img_detalle_noticia img{
@@ -2447,7 +2448,7 @@ footer .cards-container .face a:hover{
     .contenlogo{
         width: 200px;
         max-height: 200px;
-        
+
         margin-top: 20px;
     }
     .contenlogo img{
@@ -2458,7 +2459,7 @@ footer .cards-container .face a:hover{
         margin-top: 25%;
     }
     .icon_amb{
-       
+
         margin-top: -35%;
      }
      .conten_P_corporativas .cards-container .card1{
@@ -2467,19 +2468,19 @@ footer .cards-container .face a:hover{
      footer{
         padding-top: 15%;
         height: 250vh;
-        
+
        }
-   
+
   }
- 
+
 @media (max-width: 350px){
-   
+
     .popup p{width: auto;max-width: 250px;}
     .conten_popup{width: 100vw;}
     .popup h2 { max-width: 250px;}
     .popup{width: auto;max-width: 250; }
     .popup img{max-width: 250px;}
-   
+
 	.nav-bar{
 		width: 50%;
 		right: 10px;
@@ -2506,13 +2507,13 @@ footer .cards-container .face a:hover{
 
     }
      .icon_amb{
-       
+
         margin-top: -40%;
      }
      .header .inner-header .cards-container .card1 {
         min-width: 200px;
         max-width: 400px;
-        
+
     }
      .conten_P_corporativas  .cards-container .card1 .face{
         width: 250px;
@@ -2523,18 +2524,18 @@ footer .cards-container .face a:hover{
         max-width: 100vw;
         padding-left: 10px;
         padding-right: 10px;
-        
+
      }
      .conten_noticia h1{
         padding-left: 30px;
         padding-right: 30px;
-        
+
         font-size: 30px;
      }
      .conten_noticias h1{
         font-size: 20px;
      }
-     .v_noticia{ 
+     .v_noticia{
        max-width: 250px;
        min-height: 250px;
      }
@@ -2542,12 +2543,12 @@ footer .cards-container .face a:hover{
         margin-left: 0;
         left: 0;
      }
-     
+
      .formulario_contactanos{
         flex-direction: column;
         width: 100%;
         max-width: 250px;
-        
+
      }
      #forms{
         width: 250px;
@@ -2556,15 +2557,15 @@ footer .cards-container .face a:hover{
      #forms h1{
         font-size: 20px;
 
-     } 
-     
+     }
+
     }
-  
+
     @media (max-width: 290px){
         footer{
             padding-top: 25%;
             height: 280vh;
-           
+
         }
-    
+
       }
