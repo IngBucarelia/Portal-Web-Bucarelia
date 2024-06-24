@@ -121,6 +121,11 @@
         @endif
 
         @if(Auth::user())
+        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
+            <x-nav-link :href="route('consultaDoc')" :active="request()->routeIs('consultaDoc')">
+                {{ __('Inicio') }}
+            </x-nav-link>
+        </div>
         @if(Auth::user()->area_de_trabajo == 'Agronómico' || (Auth::user()->area_de_trabajo == 'Sistemas' && Auth::user()->is_admin))
         <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
             <x-nav-link href="https://app.powerbi.com/view?r=eyJrIjoiYTIyYzA0YWEtOTk2NS00ZmNjLTk1NTUtZjdlNmE2MDFjYTk3IiwidCI6IjU5NzljYmU4LTM0MTctNDdiZi1hNjM0LTlkMjVjN2YyNGYzMiIsImMiOjR9" target="blank" >
@@ -496,7 +501,7 @@
                             <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
                         </a>
 
-                        <a class="boton-redes" href="https://www.instagram.com/tupagina" target="_blank">
+                        <a class="boton-redes" href="https://www.linkedin.com/" target="_blank">
                             <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDING">
                         </a>
 

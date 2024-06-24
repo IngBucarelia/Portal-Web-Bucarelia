@@ -1,6 +1,6 @@
 
 
-@section('titulo','politicas')
+@section('titulo','Bucarelia-POLÍTICAS')
 
 @section('ContainerGlobal')
 

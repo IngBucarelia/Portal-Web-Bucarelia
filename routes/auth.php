@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
     //implemento logica de seguiridad cuando dentro de la funcion 
     Route::get('register', [RegisteredUserController::class, 'create'])
     ->name('register');
-    Route::post('register', [RegisteredUserController::class, 'store'])->name('register');
+    Route::post('register', [RegisteredUserController::class, 'store'])->name('register.store');
 
 
 

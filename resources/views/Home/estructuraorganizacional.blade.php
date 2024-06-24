@@ -2,7 +2,7 @@
 
 
 
-@section('titulo','ORGANIGRAMA')
+@section('titulo','Bucarelia-ORGANIGRAMA')
 
 @section('ContainerGlobal')
 

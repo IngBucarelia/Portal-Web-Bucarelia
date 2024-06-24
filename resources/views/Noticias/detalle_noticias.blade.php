@@ -1,7 +1,7 @@
 @extends('layouts.plantilla')
 
 
-@section('titulo','DETALLE NOTICIA')
+@section('titulo','Bucarelia-DETALLE NOTICIA')
 
 @section('ContainerGlobal')
 

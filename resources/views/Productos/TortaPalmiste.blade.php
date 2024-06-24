@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'TORTA DE PALMISTE')
+@section('titulo', 'Bucarelia-TORTA DE PALMISTE')
 
 @section('ContainerGlobal')
 

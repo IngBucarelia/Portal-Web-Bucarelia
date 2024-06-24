@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'ESTADO PQRS')
+@section('titulo', 'Bucarelia-ESTADO PQRS')
 
 @section('ContainerGlobal')
 

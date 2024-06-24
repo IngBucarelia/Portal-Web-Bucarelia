@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'FORMULARIO ACTUALIZAR')
+@section('titulo', 'Bucarelia-FORMULARIO ACTUALIZAR')
 
 @section('ContainerGlobal')
 

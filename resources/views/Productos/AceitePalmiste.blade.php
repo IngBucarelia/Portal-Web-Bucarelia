@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'ACEITE PALMISTE')
+@section('titulo', 'Bucarelia-ACEITE PALMISTE')
 
 @section('ContainerGlobal')
 

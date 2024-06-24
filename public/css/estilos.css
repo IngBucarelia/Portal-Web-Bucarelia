@@ -2371,6 +2371,11 @@ footer .cards-container .face a:hover{
  }
    .conten_img_usos{
     max-height: 250vh;
+    
+   }
+   .conten_img_usos img{
+    max-height: 200px;
+    
    }
    .conten_texto_ac_palmiste h1{
      font-size: 30px;

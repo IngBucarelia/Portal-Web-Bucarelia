@@ -68,8 +68,8 @@ class subprocesosController extends Controller
             return redirect()->back()->with('error','acepta las politicas')->withInput($data->all());
         }
 
-          mail::to('ingdesarrollo@bucarelia.com.co')->send(new pqrsmail($data->all(),$flag_archivo));
-         session()->flash('alerta','la PQRS se envió con éxito');
+          mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(),$flag_archivo));
+         session()->flash('alerta','la PQRS se envió con éxito.  Su respuesta se dará a mas tardar, 15 días hábiles');
           return redirect()->route('formpqrs');
 
      }
@@ -192,8 +192,13 @@ class subprocesosController extends Controller
 
 
      public function docPublicos(){
-        $doc = Documentos::all();
-      return view('contacto.docPublicos',compact('doc'));
+        try{
+
+            $doc = Documentos::all();
+        return view('contacto.docPublicos',compact('doc'));
+        }catch(Exception $e){
+            return redirect()->back();
+        }
      }
 
      public function datosContacto(Request $datas){
@@ -216,8 +221,8 @@ class subprocesosController extends Controller
               'celularcontacto.regex' => 'El número de celular debe tener 10 dígitos numéricos.',
           ]);
 
-          mail::to('otonieltriana93@gmail.com')->send(new contactomail($datas->all()));
-          session()->flash('alertacontacto','Los datos se enviaron con éxito');
+          mail::to('pqrs@bucarelia.com.co')->send(new contactomail($datas->all()));
+          session()->flash('alertacontacto','Los datos se enviaron con éxito. Nosotros lo contactáremos ');
           return redirect()->route('formContacto');
 
   }

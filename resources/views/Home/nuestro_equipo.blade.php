@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'Nuestro equipo')
+@section('titulo', 'Bucarelia-Nuestro equipo')
 
 @section('ContainerGlobal')
 

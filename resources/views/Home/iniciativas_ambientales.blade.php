@@ -2,7 +2,7 @@
 
 
 
-@section('titulo','INICIATIVAS AMBIENTALES')
+@section('titulo','Bucarelia-INICIATIVAS AMBIENTALES')
 
 @section('ContainerGlobal')
 <div class="conten_img_portadas">

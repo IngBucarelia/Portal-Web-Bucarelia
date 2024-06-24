@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'Racimo')
+@section('titulo', 'Bucarelia-RACIMO')
 
 @section('ContainerGlobal')
 

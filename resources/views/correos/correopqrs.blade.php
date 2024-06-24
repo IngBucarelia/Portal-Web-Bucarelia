@@ -21,6 +21,10 @@
   }
   span{
     text-align: justify;
+    color: rgb(246, 253, 196);
+  }
+  strong,h1{
+    color: white;
   }
   
 
@@ -31,17 +35,17 @@
   <div class="container">
 
     <H1>Tipo De PQRS</H1>
-    @if ($data['peticion'] == 'Peticion')
-    <span><strong>Tipo:</strong> {{$data['peticion']}}</span> <br>
+    @if ($data['peticion'] == 'Petición')
+    <span><strong>Tipo: </strong> {{$data['peticion']}}</span> <br>
     
     @elseif($data['quejareclamo'] == 'Queja reclamo')
-    <span><strong>Tipo:</strong>{{$data['quejareclamo']}}</span> <br>
+    <span><strong>Tipo: </strong>{{$data['quejareclamo']}}</span> <br>
     
     @elseif ($data['sugerencia'] == 'Sugerencia')
-    <span><strong>Tipo:</strong> {{$data['sugerencia']}}</span> <br>
+    <span><strong>Tipo: </strong> {{$data['sugerencia']}}</span> <br>
     
     @elseif ($data['reconocimiento'] == 'Reconocimiento')
-    <span><strong>Tipo:</strong> {{$data['reconocimiento']}}</span> <br>
+    <span><strong>Tipo: </strong> {{$data['reconocimiento']}}</span> <br>
     @endif
     
     <br>
@@ -49,12 +53,12 @@
     
     
     
-    @if ($data['anonimo'] == 'Anonimo')
-    <span> <strong>¿La PQRS es anonima?:</strong> {{$data['anonimo']}}</span> <br>
+    @if ($data['anonimo'] == 'Anónimo')
+    <span> <strong>¿La PQRS es anónima?:</strong> {{$data['anonimo']}}</span> <br>
     
     @else
-    <span><strong>¿La PQRS es anonima?:</strong> Normal</span> <br>
-    <span>Nombre: {{$data['nombre']}}</span> <br>
+    <span><strong>La PQRS no es anónima:</strong> Normal</span> <br>
+    <span> <strong>Nombre:</strong> {{$data['nombre']}}</span> <br>
     @endif
     <br>
     <br>

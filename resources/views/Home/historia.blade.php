@@ -2,7 +2,7 @@
 
 
 
-@section('titulo','HISTORIA')
+@section('titulo','Bucarelia-HISTORIA')
 
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
@@ -76,17 +76,23 @@
          <h1>En la actualidad</h1>
 
 
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, ad amet cum accusantium
-            optio enim dolorum sit quasi iure reprehenderit
-            saepe aut ducimus aliquam et atque! Repellat necessitatibus porro placeat! Lorem ipsum
-            dolor sit amet consectetur adipisicing elit. Minima enim nostrum facilis laborum, inventore culpa sapiente
-            soluta praesentium non doloribus ab laudantium impedit atque aperiam ex eos voluptatum sit ut?
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse ab quidem excepturi nesciunt eaque
-            voluptates corporis, dolorum asperiores molestiae
-            quibusdam illum, praesentium laborum inventore, dolorem explicabo possimus. Aut, velit earum. Lorem ipsum
-            dolor sit amet consectetur adipisicing elit. Omnis quidem exercitationem recusandae voluptatum doloribus.
-            Commodi deleniti
-            libero beatae laboriosam. At dolorum explicabo voluptatibus id iste possimus nam omnis, saepe magni!</p>
+        <p>En BUCARELIA, estamos comprometidos con la renovación constante de nuestras siembras.
+             Apostamos por un cultivo sostenible y renovado que garantiza la calidad desde la semilla 
+             hasta la cosecha.
+             <br>
+             <br>
+              Utilizamos exclusivamente semillas de calidad certificada y operamos un 
+             vivero especializado donde cada planta es cuidadosamente monitoreada bajo los más altos 
+             estándares de calidad.
+             <br>
+             <br>
+            Nos esforzamos por fomentar el conocimiento y asegurar un ambiente de trabajo seguro 
+            en nuestras plantaciones.
+            <br>
+            <br>
+             Esto nos permite contar con un equipo de trabajadores comprometidos
+             con el desarrollo integral de nuestra región y la sostenibilidad a largo plazo de nuestras
+              operaciones.</p>
 
 
             <div class="conten_img_usos">

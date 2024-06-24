@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'ACEITE GRUDO')
+@section('titulo', 'Bucarelia-ACEITE GRUDO')
 
 @section('ContainerGlobal')
 

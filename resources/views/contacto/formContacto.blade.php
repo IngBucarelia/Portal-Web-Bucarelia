@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'FORMULARIO DE CONTACTO')
+@section('titulo', 'Bucarelia-FORMULARIO DE CONTACTO')
 
 @section('ContainerGlobal')
 
@@ -148,6 +148,8 @@ Dar cumplimiento a las normas y leyes vigentes.
     @endif
       </div>
     </div>
+    <br>
+    <br>
 
 @endsection
 

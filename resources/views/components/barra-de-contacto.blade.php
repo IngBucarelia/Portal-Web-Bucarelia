@@ -13,7 +13,7 @@
  </div>
  <div class="opcion">
      <div>
-         <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com" target="blank">
+         <a href="https://mail.google.com/mail/?view=cm&to=pqrs@bucarelia.com.co" target="blank">
              <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
          </a>
      </div>
@@ -40,7 +40,7 @@
      <img src="{{ asset('storage/img/icon_telefono.png') }}" alt="PHONE">
      <span>+57 3228927397</span>
  </a>
- <a href="https://mail.google.com/mail/?view=cm&to=otonieltriana22@gmail.com" target="blank">
+ <a href="https://mail.google.com/mail/?view=cm&to=pqrs@bucarelia.com.co" target="blank">
      <img src="{{ asset('storage/img/icon_gmail.png') }}" alt="GMAIL">
      <span>pqrs@bucarelia.com.co</span>
  </a>

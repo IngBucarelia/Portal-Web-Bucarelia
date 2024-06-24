@@ -1,6 +1,6 @@
 
 
-@section('titulo','premios')
+@section('titulo','Bucarelia-PREMIOS')
 
 @section('ContainerGlobal')
 

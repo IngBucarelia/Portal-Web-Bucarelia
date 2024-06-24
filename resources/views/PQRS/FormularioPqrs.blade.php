@@ -2,7 +2,7 @@
 
 
 
-@section('titulo', 'FORMULARIO')
+@section('titulo', 'Bucarelia-FORMULARIO')
 
 @section('ContainerGlobal')
 
@@ -24,7 +24,7 @@
         <br>
         <label class="light" for="peticion">Petición</label>
         <input type="hidden" name="peticion" value="0">
-        <input type="checkbox" id="peticion" name="peticion" value="Peticion" {{ old('peticion') == 'Peticion' ? 'checked' : '' }}>
+        <input type="checkbox" id="peticion" name="peticion" value="Petición" {{ old('peticion') == 'Petición' ? 'checked' : '' }}>
         
         <label class="light" for="quejareclamo">Quejas o Reclamo</label>
         <input type="hidden" name="quejareclamo" value="0">
@@ -51,8 +51,8 @@
         <legend><span class="number"></span>Marque la casilla si su PQRS es anonima</legend>
         <br>
         <input type="hidden" name="anonimo" value="0">
-        <label class="light" for="anonimo">PQRS anonima.</label>
-        <input type="checkbox" id="anonimo" name="anonimo" value="Anonimo" {{ old('anonimo') == 'Anonimo' ? 'checked' : '' }} onchange="mostrarCampos()">
+        <label class="light" for="anonimo">PQRS anónima.</label>
+        <input type="checkbox" id="anonimo" name="anonimo" value="Anónimo" {{ old('anonimo') == 'Anónimo' ? 'checked' : '' }} onchange="mostrarCampos()">
 
         <br>
         @error('anonimo')

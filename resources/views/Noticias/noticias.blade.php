@@ -2,7 +2,7 @@
 
 
 
-@section('titulo','Nosotros')
+@section('titulo','Bucarelia-Nosotros')
 
 @section('ContainerGlobal')
 @inject('user', 'App\Models\User')

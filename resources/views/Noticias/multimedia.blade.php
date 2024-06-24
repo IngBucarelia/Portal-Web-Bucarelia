@@ -2,7 +2,7 @@
 
 
 
-@section('titulo','Multimedia')
+@section('titulo','Bucarelia-Multimedia')
 
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
@@ -21,13 +21,13 @@
  #005200; font-family: 'Poppins',
  sans-serif,Arial, Helvetica;">Página de facebook</h1>
 
-    <div class="tagembed-widget"
-     style="width:100%;height:100%"
-     data-widget-id="146375"
-     view-url="https://widget.tagembed.com/146375"></div>
-     <script src="//widget.tagembed.com/embed.min.js"
-     type="text/javascript">
-    </script>
+
+<div class="tagembed-widget" style="width:100%;height:100%"
+ data-widget-id="146374" view-url="https://widget.tagembed.com/146374">
+</div>
+<script src="//widget.tagembed.com/embed.min.js"
+ type="text/javascript">
+</script>
 
 
 @endsection

@@ -46,7 +46,7 @@ class validacionesFormularios extends FormRequest
                             $this->input('sugerencia');
         
                         if (!$atLeastOneChecked) {
-                            $fail('Debe seleccionar al menos una opciónr.');
+                            $fail('Debe seleccionar al menos una opción.');
                         }
                     },
                 ],
