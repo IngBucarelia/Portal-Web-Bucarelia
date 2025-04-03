@@ -1,15 +1,15 @@
 @extends('layouts.plantilla')
 
+@section('meta_description', 'Palmas oleaginosas bucarelia una de las empresas mas grande de puerto wilches en el desarrollo sostenible con el medio ambiente')
 
-
-@section('titulo', 'Bucarelia-FORMULARIO ACTUALIZAR')
+@section('titulo', 'Bucarelia-formulario-de-actualizar-noticia')
 
 @section('ContainerGlobal')
 
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/noticias.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/noticias.png') }}" class="d-block" alt="portada de actualizar-noticia">
     </div>
 </div>
 @include('components.barra-de-contacto')
@@ -51,7 +51,7 @@
          <br>
        
         <label>Seleccione una nueva imagen:</label>
-        <input id="input" class="form-control" type="file" name="foto_noticia">
+        <input id="input" class="form-control" type="file" name="foto_noticia[]" multiple>
 
       </div>
 
@@ -67,7 +67,7 @@
   <br>
   
   
-  <button class="button" type="submit">ACTUALIZAR NOTICIA</button>
+  <button class="button rounded-4 py -2 px-4" type="submit">ACTUALIZAR NOTICIA</button>
       
 </form>
     

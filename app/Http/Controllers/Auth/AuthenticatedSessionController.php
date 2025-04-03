@@ -28,25 +28,24 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         try{
-           
+          
             
             $us = User::where(['email'=>$request->email])->first();
-          
             if($us){
-
+           
                 if($us->Estado){
+                   
                     $request->authenticate();     
                     $request->session()->regenerate();
                     return redirect()->intended(RouteServiceProvider::HOME());
                 }
+               
                 session()->flash('alerta',' El usuario esta inactivo');
                 return redirect()->back();
             }else{
+               
                 $request->authenticate(); 
             }
-
-
-
 
       
         }catch(QueryException $e){

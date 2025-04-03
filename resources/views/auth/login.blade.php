@@ -1,6 +1,7 @@
+
+
 <x-guest-layout>
     <!-- Session Status -->
-
     <div>
         <img src="{{ asset('storage/img/logo.png') }}" alt="logo">  
 

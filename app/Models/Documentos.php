@@ -9,4 +9,11 @@ class Documentos extends Model
 {
     use HasFactory;
     protected $table = 'documentos';
+    protected $fillable = [
+        'titulo',
+        'nombre_doc', // Este campo es de tipo BLOB
+        'area_del_documento',
+        'creado_por',
+        'carpeta',
+    ];
 }

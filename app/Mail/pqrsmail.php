@@ -14,14 +14,16 @@ class pqrsmail extends Mailable
     use Queueable, SerializesModels;
      public $data;
      public $flag_archivo;
+     public $numero_radicado;
     /**
      * Create a new message instance.
      */
-    public function __construct($data,$flag_archivo)
+    public function __construct($data,$flag_archivo,$numero_radicado)
     {
         $this->data = $data;
         $this->flag_archivo = $flag_archivo;
-        
+        $this->numero_radicado = $numero_radicado;
+
     }
 
     /**
@@ -30,7 +32,7 @@ class pqrsmail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Datos de PQRS',
+            subject: 'Datos de PQRS'
         );
     }
 
@@ -40,7 +42,7 @@ class pqrsmail extends Mailable
     public function build()
     {
         $correo = $this->view('correos.correopqrs');
-                    
+
         // Adjuntar el archivo si existe
         if ($this->flag_archivo) {
             $correo->attach(

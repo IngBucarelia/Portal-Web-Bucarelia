@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('titulo');
             $table->string('descripcion');
-            $table->binary('foto_noticia');
+            $table->text('foto_noticia');
             $table->text('texto_noticia');
             $table->string('creado_por');
             $table->boolean('Estado')->default(true);

@@ -1,56 +1,81 @@
 @extends('layouts.plantilla')
 
-
-
-@section('titulo', 'Bucarelia-POLÍTICAS')
+@section('meta_description', 'Pensamos en nuestra gente, por ello nuestras políticas están pensadas en nuestros colaboradores y público objetivo')
+@section('titulo', 'Bucarelia - Políticas Corporativas')
 
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
-    <div class="img_portada ">
+    <div class="img_portada">
         <video autoplay muted>
             <source src="{{ asset('storage/img/portada_politicas.mp4') }}" type="video/mp4">
-           
         </video>
     </div>
 </div>
-@include('components.barra-de-contacto')
 
 <div class="conten_P_corporativas">
-    <div class="cards-container">
-        @foreach ($doc as $do )
-            
-        @if ($do->area_del_documento == 'Politicas')
-        <div class="card1" onmouseover="mostrarIcono(this)" onmouseout="ocultarIcono(this)">
-            <h3>{{$do->titulo}}</h3>
-            <div class="face front">
-    
-                <a href="{{ route('verpdf',$do->nombre_doc)}}">
-                    <img src="{{ asset('storage/'.$do->pantallazo) }}" alt="Tratamiento de datos">
-                    <div class="overlay" style="display: none;">
-                        <i class="fas fa-plus"></i> 
+    <div class="accordion custom-accordion" id="accordionPoliticas">
+        @foreach ($doc as $key => $do)
+            @if ($do->area_del_documento == 'Politicas')
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading{{ $key }}">
+                    <button class="accordion-button collapsed custom-accordion-button" type="button" 
+                        data-bs-toggle="collapse" data-bs-target="#collapse{{ $key }}" 
+                        aria-expanded="false" aria-controls="collapse{{ $key }}">
+                        {{ $do->titulo }}
+                    </button>
+                </h2>
+                <div id="collapse{{ $key }}" class="accordion-collapse collapse" aria-labelledby="heading{{ $key }}" data-bs-parent="#accordionPoliticas">
+                    <div class="accordion-body custom-accordion-body">
+                        <iframe src="{{ route('verpdf', $do->nombre_doc) }}" width="100%" height="500px"></iframe>
                     </div>
-                </a>
-                
+                </div>
             </div>
-        </div>
-        @endif
+            @endif
         @endforeach
-        
-        <script>
-            function mostrarIcono(elemento) {
-                var overlay = elemento.querySelector('.overlay');
-                overlay.style.display = 'flex'; // Mostrar el overlay con flexbox
-            }
-        
-            function ocultarIcono(elemento) {
-                var overlay = elemento.querySelector('.overlay');
-                overlay.style.display = 'none'; // Ocultar el overlay
-            }
-        </script>
-        
-
     </div>
+</div>@include('components.barra-de-contacto')
 
-</div>
+
+<style>
+/* Estilos personalizados para el acordeón */
+.custom-accordion {
+    margin: 20px auto;
+    max-width: 800px;
+    border-radius: 10px;
+    background: #c9e3b9; /* Verde oscuro sólido */
+    padding: 15px;
+}
+
+/* Estilo del título de cada acordeón */
+.custom-accordion-button {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    background: #004d00; /* Verde oscuro sólido */
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Hover en los títulos */
+.custom-accordion-button:hover {
+    background: rgba(255, 255, 0, 0.5); /* Amarillo translúcido */
+    color: #000;
+}
+
+/* Bordes redondeados en los ítems del acordeón */
+.accordion-item {
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: none;
+}
+
+/* Fondo del contenido del acordeón */
+.custom-accordion-body {
+    background: rgba(255, 255, 255, 0.8); /* Blanco translúcido */
+    border-radius: 10px;
+    padding: 20px;
+}
+</style>
 
 @endsection

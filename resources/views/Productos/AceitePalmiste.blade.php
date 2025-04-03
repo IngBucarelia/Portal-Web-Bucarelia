@@ -1,20 +1,27 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-ACEITE PALMISTE')
+@section('meta_description', 'Creamos aceite de palmiste para ayudar a la creación de cosmeticos y otros articulos de cran calidad')
+@section('titulo', 'Bucarelia-aceite-de-palmiste')
 
 @section('ContainerGlobal')
 
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/PortadaProductos.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/PortadaProductos.png') }}" class="d-block" alt="portada productos">
     </div>
 </div>
 @include('components.barra-de-contacto')
 <div class="conten_ac_palmiste">
     <div class="conten_texto_ac_palmiste">
+        <h1 style="text-align: center; 
+             font-family: Tahoma  Black; 
+             font-weight: bold; 
+             font-size: 60px; 
+             color: #589f40; 
+             text-shadow: -1px 0 #000, 0 5px #000, 1px 0 #000, 0 -1px #000;">Aceite crudo de Palmiste </h1>
+             
         <p>El aceite de palmiste, extraído del núcleo de la fruta de la palma aceitera, constituye otro componente vital de la riqueza natural que posee una variedad de aplicaciones y beneficios significativos.
             Este aceite, distinguido por su composición y propiedades únicas, ha encontrado su lugar en diversas industrias y aplicaciones especializadas.
             <br>
@@ -45,18 +52,18 @@
     </div>
 
     <div class="conten_img_text_ac_palmiste">
-        <img src="{{ asset('storage/img/aceitepalmiste.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/aceitepalmiste.jpg') }}" class="d-block" alt="imagen de aceite de palmiste">
 
     </div>
 
 </div>
 
 <div class="conten_img_usos">
-    <img src="{{ asset('storage/img/img_usos_productos/1.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/2.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/3.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/4.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/5.png') }}" class="d-block" alt="...">
+    <img src="{{ asset('storage/img/img_usos_productos/1.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/2.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/3.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/4.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/5.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
   
 </div>
 

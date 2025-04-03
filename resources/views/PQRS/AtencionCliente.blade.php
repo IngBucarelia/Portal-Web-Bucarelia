@@ -1,15 +1,15 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-ATENCION AL CLIENTE')
+@section('meta_description', 'Te damos a conocer nuestras politicas al cliente con el fin de que estes informado, bucarelia pinesa en la comunidad')
+@section('titulo', 'Bucarelia-atención-al-cliente')
 
 @section('ContainerGlobal')
 
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_atencion_cliente.jpg') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/portada_atencion_cliente.jpg') }}" class="d-block" alt="portada atención al cliente">
     </div>
 </div>
 @include('components.barra-de-contacto')

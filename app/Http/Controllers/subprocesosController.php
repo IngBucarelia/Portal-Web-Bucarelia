@@ -8,6 +8,10 @@ use App\Mail\pqrsmail;
 use App\Models\Documentos;
 use App\Models\Noticias;
 use App\Models\Vacantes;
+use App\Models\Circular;
+use App\Models\Pqrs;
+use App\Models\Detalle_descarga;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -18,6 +22,8 @@ use PHPUnit\TextUI\Configuration\Source;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+
 class subprocesosController extends Controller
 {
 
@@ -27,9 +33,123 @@ class subprocesosController extends Controller
     }
 
     public function consultaDoc(){
-        $doc = Documentos::paginate(10);
-      return view('colaboradores.consultardoc',compact('doc'));
+          try {
+              $doc = '';
+       if(Auth::user()->is_admin){
+           $doc = Documentos::orderBy('carpeta', 'asc')->get();
+
+       }elseif(Auth::user()->area_de_trabajo == 'Agronómico ing'){
+
+           $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
+            ->orWhere('area_del_documento', 'todas')->orWhere('area_del_documento', 'Agronómico general')->orderBy('carpeta', 'asc')
+            ->get();
+
+       }elseif(Auth::user()->area_de_trabajo == 'Planta ing'){
+
+        $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
+            ->orWhere('area_del_documento', 'todas')->orWhere('area_del_documento', 'Asistentes Planta')->orderBy('carpeta', 'asc')
+            ->get();
+       }else{
+        $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
+            ->orWhere('area_del_documento', 'todas')->orderBy('carpeta', 'asc')
+            ->get();
+       }
+
+        $circulares = Circular::all();
+        return view('colaboradores.consultardoc', compact('doc', 'circulares'));
+
+    } catch (Exception $e) {
+
+        session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
+        return view('auth.login');
     }
+    }
+    public function obtenerDetallesUsuarios($documentoId)
+    {
+        try {
+            $datosUsuarios = Detalle_descarga::where('id_documento', $documentoId)->orderBy('fecha_hora','desc')
+            ->paginate(10);
+            return response()->json($datosUsuarios);
+        } catch (\Exception $e) {
+            session()->flash('alerta','Ha ocurrido un error: '.$e->getMessage());
+             return redirect()->back();
+
+        }
+
+    }
+
+    // inicio circulaes
+    public function crear(){
+        return view('colaboradores.form-circular');
+    }
+
+    public function agregar(Request $request){
+          $documento = $request->file('documento');
+          $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
+          $rutadoc = 'documentos/'. $nombredoc;
+          Storage::put($rutadoc, file_get_contents($documento));
+
+          try{
+            $fecha = Carbon::now();
+            $circular = new Circular();
+            $circular->fecha = $fecha->toDateString();
+            $circular->tema = $request->tema;
+            $circular->nombre_doc = $nombredoc;
+            $circular->save();
+            session()->flash('alerta_circular','Se agrego la circular con éxito');
+            return redirect()->back();
+
+          }catch(Exception $e){
+            session()->flash('alerta_circular','Ha ocurrido un error: '.$e->getMessage());
+             return redirect()->back();
+          }
+
+    }
+
+    public function show($id)
+    {
+        $circular = Circular::findOrFail($id);
+        return response()->json($circular);
+    }
+
+    public function update(Request $request, $id)
+    {
+
+        $fecha = Carbon::now();
+        $circular = Circular::findOrFail($id);
+        $circular->fecha = $fecha->toDateString();
+        $circular->tema = $request->input('tema');
+
+                if($request->documento){
+
+                    $rutaCompleta = public_path('storage/documentos/'.$circular->nombre_doc);
+                    unlink($rutaCompleta);
+
+                    $documento = $request->file('documento');
+                    $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
+                    $rutadoc = 'documentos/'. $nombredoc;
+                    Storage::put($rutadoc, file_get_contents($documento));
+                    $circular->nombre_doc = $nombredoc;
+                }
+                $circular->save();
+                session()->flash('alerta','Se actualizó la circular con éxito');
+                return redirect()->back();
+
+    }
+        public function destroy($id)
+   {
+
+        $circular = Circular::find($id);
+
+        if ($circular) {
+            $circular->delete();
+            return response()->json(['success' => true]);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Documento no encontrado'], 404);
+        }
+   }
+    // fin circulares
+
     public function aceitePalmiste(){
       return  view('Productos.AceitePalmiste');
     }
@@ -51,28 +171,154 @@ class subprocesosController extends Controller
       return view('PQRS.FormularioPqrs');
      }
 
-     public function datapqrs(validacionesFormularios $data){
+         public function datapqrs(validacionesFormularios $data)
+    {
+        $flag_archivo = null;
+
+        // Verificar si se envió un archivo
+        if ($data->hasFile('archivo_pqrs')) {
+            $flag_archivo = $data->file('archivo_pqrs');
+        }
+
+        try {
+            // Lógica para generar el radicado
+            $numero_radicado = Pqrs::generateConsecutiveRadicado();
+
+            // Crear la PQRS en la tabla `pqrs`
+            $pqrs = Pqrs::create([
+                'radicado' => $numero_radicado,
+                'respuesta' => null, // Inicialmente no hay respuesta
+                'respondidoPor' => null, // Inicialmente no hay quien responda
+                'archivo' => $flag_archivo ? $flag_archivo->getClientOriginalName() : null, // Guardar el nombre del archivo si existe
+            ]);
+
+            // Guardar el archivo en la tabla `documentos` si existe
+            if ($flag_archivo) {
+                $nombreArchivo = time() . '_' . $flag_archivo->getClientOriginalName();
+                $rutaArchivo = $flag_archivo->storeAs('documentos', $nombreArchivo);
+
+                Documentos::create([
+                    'titulo' => 'Documento PQRS ' . $numero_radicado,
+                    'nombre_doc' => file_get_contents($flag_archivo->getRealPath()), // Guardar el archivo como BLOB
+                    'area_del_documento' => 'PQRS',
+                    'creado_por' => 'Sistema',
+                    'carpeta' => 'PQRS/' . $numero_radicado,
+                ]);
+            }
+
+            // Validar si se aceptaron las políticas
+            if ($data->politica_ch == 0) {
+                session()->flash('alerta_politica', 'No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
+                return redirect()->back()->with('error', 'acepta las politicas')->withInput($data->all());
+            }
+
+            // Enviar correo electrónico
+            Mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(), $flag_archivo, $numero_radicado));
+
+            // Mensaje de éxito
+            session()->flash('alerta', 'La PQRS se envió con éxito. Su respuesta se dará a más tardar, 15 días hábiles. El número de radicado es: ' . $numero_radicado . ' Con este radicado podrás consultar la respuesta en nuestra página.');
+            return redirect()->route('formpqrs');
+        } catch (Exception $e) {
+            // Registrar el error en los logs
+            Log::error('Error al enviar la PQRS: ' . $e->getMessage());
+            session()->flash('alerta', 'No se ha podido enviar la PQRS');
+            return redirect()->back();
+        }
+    }
+    
+    
+    
+    
+    /*
+    
+    public function datapqrs(validacionesFormularios $data)
+    {
 
         $flag_archivo = null;
 
-         if($data['archivo_pqrs']){
-              $flag_archivo = $data['archivo_pqrs'];
-              unset($data['archivo_pqrs']);
-         }
-
-
-
-
-        if ($data->politica_ch == 0) {
-            session()->flash('alerta_politica','No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
-            return redirect()->back()->with('error','acepta las politicas')->withInput($data->all());
+        if ($data['archivo_pqrs']) {
+            $flag_archivo = $data['archivo_pqrs'];
+            unset($data['archivo_pqrs']);
         }
+        try {
 
-          mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(),$flag_archivo));
-         session()->flash('alerta','la PQRS se envió con éxito.  Su respuesta se dará a mas tardar, 15 días hábiles');
-          return redirect()->route('formpqrs');
 
-     }
+            //logica para el radiado
+            $numero_radicado = Pqrs::generateConsecutiveRadicado();
+            Pqrs::Create([
+                'radicado' => $numero_radicado,
+            ]);
+
+            if ($data->politica_ch == 0) {
+                session()->flash('alerta_politica', 'No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
+                return redirect()->back()->with('error', 'acepta las politicas')->withInput($data->all());
+            }
+
+            mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(), $flag_archivo, $numero_radicado));
+            session()->flash('alerta', 'la PQRS se envió con éxito.  Su respuesta se dará a mas tardar, 15 días hábiles. El numero de radicado es: ' . $numero_radicado . ' Con este radicado podrás consultar la respuesta en nuestra página');
+            return redirect()->route('formpqrs');
+        } catch (Exception $e) {
+            session()->flash('alerta', 'No se ha podido enviar la PQRS');
+            return redirect()->back();
+        }
+    }*/
+
+    public function consultaPqrs()
+    {
+        return view('PQRS.consultaPqrs');
+    }
+
+    public function datosRadicado(Request $request)
+    {
+        $respuestaPqrs = Pqrs::where('radicado', $request->radicado)->first();
+
+        if ($respuestaPqrs) {
+            return response()->json(['respuesta' => $respuestaPqrs->respuesta]);
+        } else {
+            return response()->json(['respuesta' => 'No se encontró el radicado.'], 404);
+        }
+    }
+
+    public function responderPqrs()
+    {
+        $radicados = Pqrs::select('radicado')->orderBy('radicado', 'desc')->get();
+        return view('colaboradores.vista_admin.respuestaPqrs', compact('radicados'));
+    }
+    public function datosResponder(Request $request)
+        {
+            $request->validate([
+                'radicado' => 'required',
+                'respuesta' => 'required|string|min:5', // Reducir el mínimo
+            ], [
+                'radicado.required' => 'Debe seleccionar un radicado.',
+                'respuesta.required' => 'La respuesta es obligatoria.',
+                'respuesta.string' => 'La respuesta debe ser un texto válido.',
+                'respuesta.min' => 'La respuesta debe tener al menos 5 caracteres.', // Mensaje más claro
+            ]);
+
+            try {
+                $pqrs = Pqrs::where('radicado', $request->radicado)->first();
+                if (!$pqrs) {
+                    return redirect()->back()->withErrors(['radicado' => 'El radicado seleccionado no es válido.']);
+                }
+
+                if ($pqrs->respuesta) {
+                    session()->flash('alerta_respuesta_pqrs', 'El radicado ya tiene una respuesta.');
+                    return redirect()->back();
+                }
+
+                $pqrs->update([
+                    'respuesta' => trim($request->respuesta), // Elimina espacios en blanco
+                    'respondidoPor' => Auth::user()->email,
+                ]);
+
+                session()->flash('alerta_respuesta_pqrs', 'Se respondió con éxito la PQRS.');
+                return redirect()->back();
+            } catch (Exception $e) {
+                session()->flash('alerta_respuesta_pqrs', 'No se respondió la PQRS. Ha ocurrido un error: ' . $e->getMessage());
+                return redirect()->back();
+            }
+        }
      public function atencionClientes(){
        return  view('PQRS.AtencionCliente');
      }
@@ -193,39 +439,51 @@ class subprocesosController extends Controller
 
      public function docPublicos(){
         try{
-
-            $doc = Documentos::all();
-        return view('contacto.docPublicos',compact('doc'));
+              $doc = Documentos::where('area_del_documento','Documentos Públicos')->get();
+              return view('contacto.docPublicos',compact('doc'));
         }catch(Exception $e){
             return redirect()->back();
         }
      }
 
-     public function datosContacto(Request $datas){
+      public function getDatos(Request $request)
+     {
+         $carpeta = $request->input('carpeta_nombre');
+         $datos = Documentos::where('carpeta', $carpeta)->paginate(5);
 
-        if ($datas->politica_ch == 0) {
-            session()->flash('alerta_politicas','No se envió los datos. Debes aceptar las políticas de tratamiento de datos.');
-            return redirect()->back()->withInput($datas->all());
+         return response()->json($datos);
+     }
+
+
+       public function datosContacto(Request $request)
+        {
+            try {
+                // Validación de los datos
+                $validatedData = $request->validate([
+                    'user_name' => 'required|max:60',
+                    'correocontacto' => 'required|email',
+                    'celularcontacto' => 'required|regex:/^[0-9]{10}$/',
+                    'motivo' => 'required',
+                    'politica_ch' => 'accepted',
+                ]);
+
+                Log::info('Validación pasada con éxito', $validatedData);
+
+                // Envío de correo
+                Mail::to('pqrs@bucarelia.com.co')->send(new ContactoMail($validatedData));
+
+                Log::info('Correo enviado correctamente');
+
+                session()->flash('alertacontacto', 'Los datos se enviaron con éxito. Nosotros lo contactaremos.');
+                return redirect()->route('formContacto');
+
+            } catch (Exception $e) {
+                Log::error('Error en datosContacto: ' . $e->getMessage());
+
+                // Mostrar el error en la vista
+                return back()->withErrors(['error' => 'Error: ' . $e->getMessage()]);
+            }
         }
-
-          $datas->validate([
-              'user_name' => 'required|max:60',
-              'correocontacto'=>'required|email',
-              'celularcontacto'=>'required|regex:/^[0-9]{10}$/',
-          ], [
-              'user_name.required' => 'ingrese un nombre.',
-              'user_name.max' => 'El nombre de usuario no puede tener más de :max:60.',
-              'correocontacto.required' => 'El correo electrónico es obligatorio.',
-              'correocontacto.email' => 'El correo electrónico debe ser una dirección de correo válida.',
-              'celularcontacto.required' => 'El número de celular es obligatorio.',
-              'celularcontacto.regex' => 'El número de celular debe tener 10 dígitos numéricos.',
-          ]);
-
-          mail::to('pqrs@bucarelia.com.co')->send(new contactomail($datas->all()));
-          session()->flash('alertacontacto','Los datos se enviaron con éxito. Nosotros lo contactáremos ');
-          return redirect()->route('formContacto');
-
-  }
 
   public function agronomico(){
     return view('colaboradores.agronomicos');
@@ -244,49 +502,57 @@ public function registrar_noticia(){
 public function crear_noticia(Request $request)
 {
     $request->validate([
-        'titulo_noticia'=>'required|max:50',
-        'descripcion'=>'required|max:150',
-        'foto_noticia'=>'required|image',
-        'text_noticia'=>'required|max:2800',
-    ],[
-        'titulo_noticia.required'=>'Debe ingresar un título',
-        'titulo_noticia.max'=>'El titulo es muy grande max:50',
-        'descripcion.required'=>'Debe ingresar una breve descripción',
-        'descripcion.max'=>'La descripción es muy grande max:150',
-        'foto_noticia.required'=>'Debe agregar una imagen',
-        'foto_noticia.image'=>'El archivo debe ser una imagen',
-        'text_noticia.required'=>'Debe agregar el texto de la noticia',
-        'text_noticia.max'=>'El texto es muy grande',
+        'titulo_noticia' => 'required|max:50',
+        'descripcion' => 'required|max:150',
+        'foto_noticia' => 'required',
+        'foto_noticia.*' => 'image',
+        'text_noticia' => 'required|max:2800',
+    ], [
+        'titulo_noticia.required' => 'Debe ingresar un título',
+        'titulo_noticia.max' => 'El título es muy grande, max:50',
+        'descripcion.required' => 'Debe ingresar una breve descripción',
+        'descripcion.max' => 'La descripción es muy grande, max:150',
+        'foto_noticia.required' => 'Debe agregar al menos una imagen',
+        'foto_noticia.image' => 'El archivo debe ser una imagen',
+        'text_noticia.required' => 'Debe agregar el texto de la noticia',
+        'text_noticia.max' => 'El texto es muy grande',
     ]);
 
     try {
+        $rutasImagenes = []; 
 
-        $imagen = $request->file('foto_noticia');
-        $nombreImagen = uniqid() . '.' . $imagen->extension();
-        $rutaImagen = 'img_noticias/'. $nombreImagen;
-        Storage::put($rutaImagen, file_get_contents($imagen));
+        $imagenes = is_array($request->file('foto_noticia')) ? $request->file('foto_noticia') : [$request->file('foto_noticia')];
 
-
-
-
-       // return dd($rutaImagen);
-
+        foreach ($imagenes as $imagen) {
+            $nombreImagen = uniqid() . '.' . $imagen->extension();
+            $rutaDestino = public_path('storage/img_noticias/' . $nombreImagen); // Ruta en public
+            $imagen->move(public_path('storage/img_noticias'), $nombreImagen); // Mueve la imagen
+            $rutasImagenes[] = 'img_noticias/' . $nombreImagen; // Guarda la ruta accesible
+        }
 
         $noticia = new Noticias();
         $noticia->titulo = $request->titulo_noticia;
-        $noticia->descripcion =  $request->descripcion;
-        $noticia->foto_noticia = $rutaImagen;
+        $noticia->descripcion = $request->descripcion;
+        $noticia->foto_noticia = json_encode($rutasImagenes);
         $noticia->texto_noticia = $request->text_noticia;
         $noticia->creado_por = Auth::user()->email;
         $noticia->save();
 
         session()->flash('alerta', 'Se agregó la noticia con éxito');
         return redirect()->route('noticias');
-    } catch(\Exception $e) {
-        session()->flash('alerta', 'Ha ocurrido un error al agregar la noticia'. $e->getMessage());
+    } catch (\Exception $e) {
+        session()->flash('alerta', 'Error al agregar la noticia: ' . $e->getMessage());
         return redirect()->back();
     }
 }
+
+public function index()
+    {
+        // Recupera todas las noticias, ordenadas por la fecha de creación de forma descendente
+        $noticias = Noticias::orderBy('created_at', 'desc')->get();
+
+        return view('noticias.index', compact('noticias'));
+    }
 
  public function actualizar_noticia($id){
     $noticia = Noticias::find($id);
@@ -317,45 +583,64 @@ public function crear_noticia(Request $request)
  }
 
 
-public function actualizado_noticia(Request $post, $id){
+ public function actualizado_noticia(Request $post, $id)
+{
     $post->validate([
-        'titulo_noticia'=>'required|max:50',
-        'descripcion'=>'required|max:150',
-    ],[
-        'titulo_noticia.required'=>'Debe ingresar un título',
-        'titulo_noticia.max'=>'El titulo es muy grande max:50',
-        'descripcion.required'=>'Debe ingresar una breve descripción',
-        'descripcion.max'=>'La descripción es muy grande max:150',
+        'titulo_noticia' => 'required|max:50',
+        'descripcion' => 'required|max:150',
+        'foto_noticia.*' => 'image', // Validar que cada archivo sea imagen
+    ], [
+        'titulo_noticia.required' => 'Debe ingresar un título',
+        'titulo_noticia.max' => 'El título es muy grande, máximo 50 caracteres',
+        'descripcion.required' => 'Debe ingresar una breve descripción',
+        'descripcion.max' => 'La descripción es muy grande, máximo 150 caracteres',
+        'foto_noticia.image' => 'Cada archivo debe ser una imagen',
     ]);
 
-    try{
-
-
-
+    try {
         $noti = Noticias::find($id);
-        $rutaCompleta = public_path('storage/'.$noti->foto_noticia);
+
+        // Actualizar título y descripción
         $noti->titulo = $post->titulo_noticia;
         $noti->descripcion = $post->descripcion;
-        if($post->hasFile('foto_noticia')){
-            unlink($rutaCompleta);
-            $imagen = $post->file('foto_noticia');
-            $nombreImagen = uniqid() . '.' . $imagen->extension();
-            $rutaImagen = 'img_noticias/'. $nombreImagen;
-            Storage::put($rutaImagen, file_get_contents($imagen));
-            $noti->foto_noticia = $rutaImagen;
+
+        // Limpiar imágenes antiguas (si es necesario)
+        $imagenesExistentes = json_decode($noti->foto_noticia, true) ?: [];
+        foreach ($imagenesExistentes as $imagen) {
+            $rutaCompleta = public_path('storage/' . $imagen);
+            if (file_exists($rutaCompleta)) {
+                unlink($rutaCompleta); // Eliminar imagen del almacenamiento
+            }
+        }
+
+        // Agregar nuevas imágenes
+        $nuevasImagenes = []; // Arreglo para guardar las nuevas imágenes
+        if ($post->hasFile('foto_noticia')) {
+            foreach ($post->file('foto_noticia') as $imagen) {
+                $nombreImagen = uniqid() . '.' . $imagen->extension();
+                $rutaImagen = 'img_noticias/' . $nombreImagen;
+                Storage::put($rutaImagen, file_get_contents($imagen)); // Guardar la imagen
+                $nuevasImagenes[] = $rutaImagen; // Agregar la nueva imagen a la lista
+            }
+            // Guardar solo las nuevas imágenes en la base de datos
+            $noti->foto_noticia = json_encode($nuevasImagenes);
+        } else {
+            // Si no hay nuevas imágenes, se mantiene la anterior
+            $noti->foto_noticia = json_encode($imagenesExistentes);
         }
 
         $noti->texto_noticia = $post->text_noticia;
         $noti->creado_por = Auth::user()->email;
         $noti->save();
-        session()->flash('alerta','Se actualizo la noticia con éxito');
-        return redirect()->back();
-    }catch(Exception $e){
-        session()->flash('alerta','Ha ocurrido un error'.$e->getMessage());
+
+        session()->flash('alerta', 'La noticia se actualizó con éxito');
+        return redirect()->route('noticias'); // Asegúrate de redirigir a la vista de noticias
+    } catch (Exception $e) {
+        session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
         return redirect()->back();
     }
-
 }
+
 
 public function multimedia(){
   return view('Noticias.multimedia');

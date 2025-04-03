@@ -1,13 +1,22 @@
 <?php
-
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\subprocesosController;
 use App\Models\User;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers;
 use App\Http\Controllers\InicioController;
+use App\Http\Controllers\PowerBIController;
+use Illuminate\Http\Request;
+//Comienzo ingexneider
+use App\Http\Controllers\CarruselController;
+use App\Http\Controllers\ModalController;
+use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\DocumentoPublicoController;
+
+
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -21,105 +30,179 @@ use App\Http\Controllers\InicioController;
 */
 
 
-
-
-
 Route::controller(InicioController::class)->group(function () {
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
+    // logica para documentos publicos administrables 
+    
+    Route::get('/documentos', [DocumentoPublicoController::class, 'documentos'])->name('documentos_publicos.documentoslist');
+    Route::resource('documentos', DocumentoPublicoController::class);
+    Route::get('/documentos/{id}', [DocumentoPublicoController::class, 'detalle'])->name('documentos_publicos.detalle');
+    Route::get('/documentos', [DocumentoPublicoController::class, 'index'])->name('documentos_publicos.index');
+    Route::get('/documentos/create', [DocumentoPublicoController::class, 'create'])->name('documentos_publicos.create');
+    Route::post('/documentos/carrusel/store', [DocumentoPublicoController::class, 'store'])->name('documentos_publicos.store');
+    Route::get('/documentos/{id}/edit', [DocumentoPublicoController::class, 'edit'])->name('documentos_publicos.edit');
+    Route::delete('/documentos/{id}', [DocumentoPublicoController::class, 'destroy'])->name('documentos_publicos.destroy');
+    Route::put('/documentos_publicos/{id}', [DocumentoPublicoController::class, 'update'])->name('documentos_publicos.update');
+    Route::get('/ver-documentos', [DocumentoPublicoController::class, 'mostrarDocumentos'])->name('documentos');
 
-    // logica para popup de bienvenida
-    Route::get('registrar-Bienvenida',[InicioController::class,'registrarBienvenida'])->Middleware(['auth'])->name('registrarBienvenida');
-    Route::post('agregar-Bienvenida',[InicioController::class,'agregarBienvenida'])->Middleware(['auth'])->name('agregarBienvenida');
-    Route::get('aeliminarTarjeta',[InicioController::class,'eliminar_tarjeta'])->Middleware(['auth'])->name('eliminar_tarjeta');
 
-    //Modulo Nosotros
+
+    //logica para productos administrables
+    Route::get('/', [InicioController::class, 'inicio'])->name('ini');
+    Route::get('/productoslist', [ProductoController::class, 'productolist'])->name('productos.productoslist');
+    Route::resource('productos', ProductoController::class);
+    Route::get('/producto/{id}', [ProductoController::class, 'detalle'])->name('producto.detalle');
+
+    //logica para el modal 
+    Route::get('/modalCreate', [ModalController::class, 'create'])->name('modal.create'); // Para mostrar el formulario
+    Route::post('/modalSave', [ModalController::class, 'saveModal'])->name('modal.save'); // Para guardar los datos
+    Route::get('/modales', [ModalController::class, 'index'])->name('modal.index');
+    Route::get('/modales/create', [ModalController::class, 'create'])->name('modal.create');
+    Route::post('/modales', [ModalController::class, 'saveModal'])->name('modal.save');
+    Route::get('/modales/{id}/edit', [ModalController::class, 'edit'])->name('modal.edit');
+    Route::put('/modales/{id}', [ModalController::class, 'update'])->name('modal.update');
+    Route::delete('/modales/{id}', [ModalController::class, 'destroy'])->name('modal.destroy');
+
+
+    //logica para carousel
+
+    Route::get('/admin/carrusel', [CarruselController::class, 'index'])->name('carrusel.index');
+    Route::get('/admin/carrusel/create', [CarruselController::class, 'create'])->name('carrusel.create');
+    Route::post('/admin/carrusel/store', [CarruselController::class, 'store'])->name('carrusel.store');
+    Route::delete('/admin/carrusel/{id}', [CarruselController::class, 'destroy'])->name('carrusel.destroy');
+
+    // L��gica para popup de bienvenida
+
+    Route::get('registrar-Bienvenida', [InicioController::class, 'registrarBienvenida'])->middleware(['auth'])->name('registrarBienvenida');
+    Route::post('agregar-Bienvenida', [InicioController::class, 'agregarBienvenida'])->middleware(['auth'])->name('agregarBienvenida');
+    Route::get('eliminarTarjeta', [InicioController::class, 'eliminar_tarjeta'])->middleware(['auth'])->name('eliminar_tarjeta');
+    Route::get('show-bienvenida', [InicioController::class, 'showBienvenida'])->name('showBienvenida');
+
+
+    // M��dulo Nosotros
     Route::get('somos', [InicioController::class, 'quienes_somos'])->name('quienes_somos');
-    Route::get('historia', [InicioController::class, 'historia'])->name('his');
-    Route::get('equipo',[InicioController::class,'equipo'])->name('equipo');
-    Route::get('politicas-corporativas',[InicioController::class,'p_corporativas'])->name('p_corporativas');
-    Route::get('verpdf/{nombre}',[InicioController::class,'VerPdf'])->name('verpdf');
+    Route::get('historia', [InicioController::class, 'historia'])->name('historia');
+    Route::get('equipo', [InicioController::class, 'equipo'])->name('equipo');
+    Route::get('politicas-corporativas', [InicioController::class, 'p_corporativas'])->name('p_corporativas');
+    Route::get('verpdf/{nombre}', [InicioController::class, 'VerPdf'])->name('verpdf');
 
-    // logica para el administrador de los documentos que se suban a la pagina
-    Route::get('Regitrar-documentos/{tipo}',[InicioController::class,'registrarDocumento'])->Middleware(['auth'])->name('registrarDocumento');
-    Route::post('agregar-documentos',[InicioController::class,'agregarDocumento'])->Middleware(['auth'])->name('agregarDocumento');
-    Route::post('eliminar-documentos',[InicioController::class,'eliminarDocumento'])->Middleware(['auth'])->name('eliminarDocumento');
-    Route::get('actualizar-documentos',[InicioController::class,'actualizarDocumento'])->Middleware(['auth'])->name('actualizarDocumento');
-    Route::post('actualizado-documentos',[InicioController::class,'actualizadoDocumento'])->Middleware(['auth'])->name('actualizadoDocumento');
-   //fin
+    // L��gica para el administrador de los documentos que se suban a la p��gina
+    Route::get('Registrar-documentos/{tipo}', [InicioController::class, 'registrarDocumento'])->middleware(['auth'])->name('registrarDocumento');
+    Route::post('agregar-documentos', [InicioController::class, 'agregarDocumento'])->middleware(['auth'])->name('agregarDocumento');
+    Route::post('eliminar-documentos', [InicioController::class, 'eliminarDocumento'])->middleware(['auth'])->name('eliminarDocumento');
+    Route::get('/actualizar-documento/{id}',[InicioController::class,'showDocumentos'])->middleware('auth')->name('showDocumentos');
+    Route::post('/datos-documento',[InicioController::class,'updateDocumentos'])->middleware('auth')->name('updateDocumentos');
+   // se debe eliminar
+    Route::get('actualizar-documentos', [InicioController::class, 'actualizarDocumento'])->middleware(['auth'])->name('actualizarDocumento');
+    Route::post('actualizado-documentos', [InicioController::class, 'actualizadoDocumento'])->middleware(['auth'])->name('actualizadoDocumento');
 
-   //logic para la vista formatos a descargar
-   Route::get('descargar-documentos/{id}',[InicioController::class,'descargar_formato'])->Middleware(['auth'])->name('descargar_formato');
-   Route::get('eliminar-documentos/{id}',[InicioController::class,'eliminar_formato'])->Middleware(['auth'])->name('eliminar_formato');
+    // L��gica para la vista formatos a descargar
+    Route::get('descargar-documentos/{id}', [InicioController::class, 'descargar_formato'])->middleware(['auth'])->name('descargar_formato');
+    Route::delete('eliminar-documentos/{id}', [InicioController::class, 'eliminar_formato'])->middleware(['auth'])->name('eliminar_formato');
 
-
-    // Modulo Sostenibilidad
-    Route::get('iniciativas-ambientales',[InicioController::class,'ini_ambientales'])->name('ini-amb');
+    // M��dulo Sostenibilidad
+    Route::get('iniciativas-ambientales', [InicioController::class, 'ini_ambientales'])->name('ini-amb');
     Route::get('estructuraorganizacional', [InicioController::class, 'estructuraorganizacional'])->name('org');
     Route::get('contactanos', [InicioController::class, 'contactanos']);
-    // noticias
-    Route::get('noticias', [InicioController::class,'noticias'])->name('noticias');
+    // Noticias
+    Route::get('noticias', [InicioController::class, 'noticias'])->name('noticias');
+
 
 });
 
 Route::controller(subprocesosController::class)->group(function () {
-    // rutas de productos
-   route::get('aceite-grudo', [subprocesosController::class,'aceiteGrudo'])->name('aceitegrudo');
-   route::get('aceite-palmiste', [subprocesosController::class,'aceitePalmiste'])->name('aceitepalmiste');
-   route::get('torta-palmiste', [subprocesosController::class,'tortaPalmiste'])->name('torta');
-   route::get('cascarilla', [subprocesosController::class,'cascarilla'])->name('cascarilla');
-   route::get('racimo', [subprocesosController::class,'racimo'])->name('racimo');
-   //fin rutas productos
+    // Rutas de productos
+    Route::get('aceite-grudo', [subprocesosController::class, 'aceiteGrudo'])->name('aceitegrudo');
+    Route::get('aceite-palmiste', [subprocesosController::class, 'aceitePalmiste'])->name('aceitepalmiste');
+    Route::get('torta-palmiste', [subprocesosController::class, 'tortaPalmiste'])->name('torta');
+    Route::get('cascarilla', [subprocesosController::class, 'cascarilla'])->name('cascarilla');
+    Route::get('racimo', [subprocesosController::class, 'racimo'])->name('racimo');
+    // Fin rutas productos
 
-    // rutas de PQRS
-    route::get('formulario-pgrs', [subprocesosController::class,'formPqrs'])->name('formpqrs');
-    route::get('atencion-a-clientes', [subprocesosController::class,'atencionClientes'])->name('atencionCliente');
-    route::get('gestion-pgrs', [subprocesosController::class,'gestionPqrs'])->name('gestionPqrs');
-    Route::post('datos-enviados',[subprocesosController::class,'datapqrs'])->name('datapqrs');
-    //fin rutas PQRS
+    // Rutas de PQRS
+    Route::get('formulario-pqrs', [subprocesosController::class, 'formPqrs'])->name('formpqrs');
+    Route::get('/consultar-pqrs', [subprocesosController::class, 'consultaPqrs'])->name('consultaPqrs');
+    Route::get('/respuesta-pqrs', [subprocesosController::class, 'responderPqrs'])->name('responderPqrs');
+    Route::post('/datos-respuesta', [subprocesosController::class, 'datosResponder'])->name('datosResponder');
+    Route::get('/datos-radicado', [subprocesosController::class, 'datosRadicado'])->name('datosRadicado');
+    Route::get('atencion-a-clientes', [subprocesosController::class, 'atencionClientes'])->name('atencionCliente');
+    Route::get('gestion-pgrs', [subprocesosController::class, 'gestionPqrs'])->name('gestionPqrs');
+    Route::post('datos-enviados', [subprocesosController::class, 'datapqrs'])->name('datapqrs');
+    // Fin rutas PQRS
 
-    //rutas contactanos
-    Route::get('formulario-contacto', [subprocesosController::class,'formContacto'])->name('formContacto');
-    Route::get('trabaje-con-nosotros', [subprocesosController::class,'trabajeConNosotros'])->name('trabajeConNosotros');
-    Route::get('documentos-publicos',[subprocesosController::class,'docPublicos'])->name('docPublicos');
-    Route::post('datos-registrados',[subprocesosController::class,'datosContacto'])->name('datosContacto');
+    // Rutas contactanos
+    Route::get('formulario-contacto', [subprocesosController::class, 'formContacto'])->name('formContacto');
+    Route::get('trabaje-con-nosotros', [subprocesosController::class, 'trabajeConNosotros'])->name('trabajeConNosotros');
+    Route::get('documentos-publicos', [subprocesosController::class, 'docPublicos'])->name('docPublicos');
+    Route::post('datos-registrados', [subprocesosController::class, 'datosContacto'])->name('datosContacto');
 
-    //rutas colaboradores
-    Route::get('/agronomico',[subprocesosController::class,'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
-    Route::get('consulta-de-documentos', [subprocesosController::class,'consultaDoc'])->middleware('auth')->name('consultaDoc');
-    Route::get('registrar-vacante', [subprocesosController::class,'registrar_vacante'])->middleware(['auth', 'verified'])->name('registrar_vacante');
-    Route::post('agregar-vacante', [subprocesosController::class,'vacante'])->middleware(['auth', 'verified'])->name('vacante');
-    Route::get('actualizar/{id}', [subprocesosController::class,'actualizar_vacante'])->middleware(['auth', 'verified'])->name('actualizar_vacante');
-    Route::post('actualizar-datos/{id}', [subprocesosController::class,'actualiza_datos_vacante'])->middleware(['auth', 'verified'])->name('actualiza_datos_vacante');
-    Route::post('eliminar/{id}', [subprocesosController::class,'eliminar_vacante'])->middleware(['auth', 'verified'])->name('eliminar_vacante');
+    // Rutas colaboradores
+    Route::get('/agronomico', [subprocesosController::class, 'agronomico'])->middleware(['auth', 'verified'])->name('agronomico');
+    Route::get('consulta-de-documentos', [subprocesosController::class, 'consultaDoc'])->middleware('auth')->name('consultaDoc');
+    Route::get('get-datos',[subprocesosController::class, 'getDatos']);
+    Route::get('/obtener-detalles/{documentoId}', [subprocesosController::class, 'obtenerDetallesUsuarios'])
+    ->name('obtener.detalles.usuarios')->middleware('auth');
+    Route::get('/circular',[subprocesosController::class, 'crear'])->name('circular.crear');
+    Route::post('/circular',[subprocesosController::class, 'agregar'])->name('circular.agregar');
+    Route::get('/circular/{id}', [subprocesosController::class, 'show'])->name('show');
+    Route::put('/circular/{id}', [subprocesosController::class, 'update'])->name('circular.update');
+    Route::delete('/circular/{id}', [subprocesosController::class, 'destroy'])->name('circular.destroy');
 
-    // rutas para consumo de facebook
-Route::get('multimedia',[subprocesosController::class,'multimedia'])->name('multimedia');
+    Route::get('registrar-vacante', [subprocesosController::class, 'registrar_vacante'])->middleware(['auth', 'verified'])->name('registrar_vacante');
+    Route::post('agregar-vacante', [subprocesosController::class, 'vacante'])->middleware(['auth', 'verified'])->name('vacante');
+    Route::get('actualizar/{id}', [subprocesosController::class, 'actualizar_vacante'])->middleware(['auth', 'verified'])->name('actualizar_vacante');
+    Route::post('actualizar-datos/{id}', [subprocesosController::class, 'actualiza_datos_vacante'])->middleware(['auth', 'verified'])->name('actualiza_datos_vacante');
+    Route::post('eliminar/{id}', [subprocesosController::class, 'eliminar_vacante'])->middleware(['auth', 'verified'])->name('eliminar_vacante');
 
+    // Rutas para consumo de Facebook
+    Route::get('multimedia', [subprocesosController::class, 'multimedia'])->name('multimedia');
 
-/* la validacion de ValidaRol es para verificar que rol tiene el usuario y dependiendo del rol se pueda
-habilitar las vistas, por el momento ya esta implementada la logia hay que implenetarla en la vista de registro para que se activen mas roles o
-modificar la logica del modelo user para que en vez de validar el rol de si es admin o no valide por area, cualquera de las dos, eso depende del
-requerimineto de agronómico.
-*/
-// rutas para gestionar noticas
-Route::get('registrar-noticia',[subprocesosController::class,'registrar_noticia'])->middleware(['auth', 'verified','VerificarRol:1'])->name('registrar_noticia');
-Route::post('crear-noticia',[subprocesosController::class,'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
-Route::get('detalle-noticia/{id}',[subprocesosController::class,'detalle_noticia'])->name('detalle_noticia');
-Route::get('eliminar-noticia/{id}',[subprocesosController::class,'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');
-Route::get('actualizar-noticia/{id}',[subprocesosController::class,'actualizar_noticia'])->middleware(['auth', 'verified'])->name('actualizar_noticia');
-Route::post('actualizado-noticia/{id}',[subprocesosController::class,'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');
+    // Rutas para gestionar noticias
+    Route::get('registrar-noticia', [subprocesosController::class, 'registrar_noticia'])->middleware(['auth', 'verified', 'VerificarRol:1'])->name('registrar_noticia');
+    Route::post('crear-noticia', [subprocesosController::class, 'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
+    Route::get('detalle-noticia/{id}', [subprocesosController::class, 'detalle_noticia'])->name('detalle_noticia');
+    Route::get('eliminar-noticia/{id}', [subprocesosController::class, 'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');
+    Route::get('actualizar-noticia/{id}', [subprocesosController::class, 'actualizar_noticia'])->middleware(['auth', 'verified'])->name('actualizar_noticia');
+    Route::post('actualizado-noticia/{id}', [subprocesosController::class, 'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');
+    Route::get('/admin/powerbi', [PowerbiController::class, 'index'])->name('admin.powerbi');
+    Route::post('/admin/powerbi/update', [PowerbiController::class, 'update'])->name('admin.powerbi.update');
+
 });
-
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile-inhabilitar', [ProfileController::class, 'inhabilitar_user'])->name('inhabilitar');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile/users', [ProfileController::class, 'users'])->name('profile.users');
+   
+   
+    Route::get('profile/{id}/updateusers', function ($id) {
+        $user = User::findOrFail($id);
+        return view('profile.updateusers' , compact('user'));
+        })->name('profile.updateusers');
+    
+    Route::put('profile/{id}', function (Request $request, $id) {
+        $user = User::findOrFail($id);
+        $user -> name = $request -> input('name');
+        $user -> email = $request -> input('email');
+        $user -> area_de_trabajo = $request -> input('area_trabajo');
+        $user -> save();
+        return redirect() -> route('profile.users') -> with('info' , 'Usuario actualizado correctamente');
+        })->name('profile.users_edit');
+
+    
+    Route::patch('profile/users/{id}', function($id){
+        $user = User::findOrFail($id);
+        $user->Estado = $user->Estado == 1 ? 0 : 1; // Cambiar el estado dinámicamente
+        $user->save();
+        return redirect()->route('profile.users')->with('info', 'Estado del usuario actualizado con éxito');
+    })->name('users.status');
 });
 
 require __DIR__.'/auth.php';

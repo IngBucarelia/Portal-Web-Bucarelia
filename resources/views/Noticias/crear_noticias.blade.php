@@ -1,24 +1,22 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-FORMULARIO')
+@section('meta_description', 'Pensamos en ti por ello, ya puedes visualizar nuestras noticias mas relebantes relacionadas con bucarelia')
+@section('titulo', 'Bucarelia-formulario-de-agregar-noticia')
 
 @section('ContainerGlobal')
-
-
-<div class="conten_img_portadas">
-    <div class="img_portada ">
-        <img src="{{ asset('storage/img/noticias.png') }}" class="d-block" alt="...">
-    </div>
-</div>
 @include('components.barra-de-contacto')
 
 <div class="row">
-  <div class="formulario_pqrs">
+  <div class="formulario_pqrs" style="margin-top: -140px;">
     <form id="forms" action="{{route('crear_noticia')}}" method="post" enctype="multipart/form-data">
       @csrf
-      <h1> Crear noticia </h1>
+      <h1 style="text-align: center; 
+      font-family: Arial Black; 
+      font-weight: bold; 
+      font-size: 40px; 
+      color: #9bf17c; 
+      text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;"> Crear noticia </h1>
       <fieldset>
         <legend><span class="number"></span>Datos de la noticia</legend>
         <br>
@@ -33,7 +31,7 @@
          <br>
          
         <label for="descripcion">Descripción breve</label>
-        <textarea id="descripcion" name="descripcion" rows="3" maxlength="150"> @if (!old('descripcion'))Resume brevemente la noticia @endif{{old('descripcion')}}</textarea>
+        <textarea id="descripcion" name="descripcion" placeholder="Resume brevemente la noticia" rows="3" maxlength="150"> </textarea>
        
         @error('descripcion')
         <span class="text-red-500">{{ $message }}</span>
@@ -41,8 +39,8 @@
       </fieldset>
      
       <div class="mb-3">
-        <label>Seleccione una imagen</label>
-        <input class="form-control" type="file" name="foto_noticia">
+        <label >Seleccione una imagen</label>
+        <input class="form-control" type="file" name="foto_noticia[]" multiple >
         
       </div>
 

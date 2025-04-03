@@ -1,29 +1,13 @@
 @extends('layouts.plantilla')
 
+@section('meta_description', 'Palmas de aceite, como las que se pueden extraer de los suelos de Bucarelia, te dan la sensación de maravilla al probar su sabor.')
 
-
-@section('titulo', 'Bucarelia-INICIO')
+@section('titulo', 'Bucarelia-inicio')
 
 @section('ContainerGlobal')
-    
 
-<div class="conten_popup" id="overlay">
-    <div class="popup" id="popup">
-        <button onclick="cerrarPopup()">X</button>
-        @if ($tarjetaunica)
-        <img src="{{ asset('storage/img/img_bienvenida/'. $tarjetaunica->getFilename())}}" class="d-block" alt="...">      
-        @else
-        <p>Actualmente no hay avisos nuevos para mostrar por el momento</p>
-        @endif
-    </div>
-    @if(session()->has('alerta'))
-        <script>
-            alert('{{ session('alerta') }}');
-        </script>
-   @endif
-</div>
+
 <script>
-    
     // Función para cerrar el popup
     function cerrarPopup() {
         var overlay = document.getElementById("overlay");
@@ -33,81 +17,200 @@
     // Función para mostrar el popup cuando la página se carga
     window.onload = function() {
         var overlay = document.getElementById("overlay");
-        overlay.style.display = "flex"; // Muestra el overlay y el popup
+        @if ($tarjetaunica)
+        overlay.style.display = "flex"; // Muestra el overlay y el popup si tarjetaunica tiene contenido
+        @endif
     };
 </script>
-
-
-
-<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
-    </div>
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
-      <div class="carousel-item active">
-        <video autoplay muted >
-            <source src="{{ asset('storage/img/portada.mp4') }}" type="video/mp4">
-           
-        </video>
-      </div>
-      <div class="carousel-item">
-        <video autoplay muted >
-            <source src="{{ asset('storage/img/portada2.mp4') }}" type="video/mp4">
-           
-        </video>
-      </div>
-      <div class="carousel-item">
-        <video autoplay muted>
-            <source src="{{ asset('storage/img/portada3.mp4') }}" type="video/mp4">
-           
-        </video>
-      </div>
-
-      <div class="carousel-item">
-        <video autoplay muted>
-            <source src="{{ asset('storage/img/portada4.mp4') }}" type="video/mp4">
-           
-        </video>
-      </div>
-
-      
+        @foreach ($slides as $key => $slide)
+            <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                @if ($slide['tipo'] == 'imagen')
+                    <img src="{{ $slide['archivo'] }}" class="d-block w-100 slider-img" alt="Slide">
+                @elseif ($slide['tipo'] == 'video')
+                    <video class="d-block w-100 slider-img" autoplay loop muted>
+                        <source src="{{ $slide['archivo'] }}" type="video/mp4">
+                    </video>
+                @endif
+                <div class="carousel-caption"><br><br>
+                    <h1 class="titulocarusel">{{ $slide['titulo'] }}</h1>
+                    <h2 class="textocarusel">{{ $slide['texto'] }}</h2>
+                </div>
+            </div>
+        @endforeach
     </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Anterior</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">siguinte</span>
-    </button>
-  </div>
     
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+</div>
+<style>
+    .carousel {
+        max-width: 100%;
+        height: 700px ; /* Ajusta la altura del slider */
+        overflow: hidden;
+    }
 
-    @include('components.barra-de-contacto')
+    .slider-img {
+        object-fit: cover; /* Hace que la imagen cubra el área */
+        height: 700px; /* Mantiene la altura */
+    }
 
+    .carousel-caption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        background: rgba(89, 94, 75, 0.585);
+        padding: 15px;
+        border-radius: 30px;
+        margin-top:50px;
+    }
+
+    
+    .titulocarusel {
+        margin-top: -40px;text-align: center; 
+        font-family: Tahoma  Black; 
+        font-weight: bold; 
+        font-size: 50px; 
+        color: #fff; 
+        text-shadow: -1px 0 #000, 0 5px #000, 1px 0 #000, 0 -1px #000;
+    }
+
+    .textocarusel {
+       text-align: center; 
+        font-family: Times New Roman Black; 
+        font-weight: bold; 
+        font-size: 30px; 
+        color: #f0f5b7; 
+    }
+
+    .producto-img {
+    width: 100%;  /* Ocupa el 100% del ancho */
+    height: 100%; /* Ocupa el 100% de la altura */
+    object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin deformarse */
+    border-radius: 10px; 
+    }
+    .descripcion-corta {
+        display: -webkit-box;
+        -webkit-line-clamp: 7; /* Muestra solo 7 líneas */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .ver-mas {
+        color: rgb(192, 240, 189);
+        cursor: pointer;
+        font-weight: bold;
+        text-decoration: underline;
+    }
+
+
+    /* responsive*/
+    @media screen and (max-width: 1200px) {
+    .conten_inf_empresa {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .conten_parrafo p {
+        width: 90% !important;
+    }
+
+    .img_labor_empleado img {
+        width: 100% !important;
+        max-width: 400px !important;
+    }
+
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card1 {
+       width: 100%;  /* Asegura que la tarjeta ocupe todo el ancho disponible */
+    height: 100%; /* Ocupa todo el alto disponible */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .conten_inf_empresa {
+        padding: 10px;
+    }
+
+    .conten_parrafo p {
+        width: 100% !important;
+    }
+
+    .img_labor_empleado img {
+        max-width: 300px !important;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card1 {
+        width: 90% !important;
+    }
+
+    h1 {
+        font-size: 30px !important;
+    }
+
+    h2 {
+        font-size: 25px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .card1 {
+        width: 100% !important;
+    }
+
+    .conten_noticia h1 {
+        font-size: 40px !important;
+    }
+
+    .colum h3 {
+        font-size: 20px !important;
+    }
+
+    .colum h2 {
+        font-size: 30px !important;
+    }
+}    
+</style>
     <div class="conten_inf_empresa">
-       <div class="conten_parrafo">
-        
         <div class="img_logo_parrafo">
-            <img src="{{ asset('storage/img/logo_portada.png') }}" alt="...">
-            
+            <img src="{{ asset('storage/img/logo_portada.png') }}" alt="logo">
         </div>
-           <p>
-            Somos una empresa agroindustrial dedicada al cultivo y procesamiento de palma de aceite.
-             Impulsamos prácticas sostenibles en todas nuestras operaciones, 
-            estamos comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
-            
-           </p>
-            
+    
+        <div class="conten_parrafo">
+            <p style="width: 400px; " >
+                Somos una empresa agroindustrial dedicada al cultivo y procesamiento de palma de aceite.
+                Impulsamos prácticas sostenibles en todas nuestras operaciones, estamos comprometidos 
+                con el bienestar de las comunidades locales y con el medio ambiente.
+            </p>
         </div>
-
-        <div class="img_labor_empleado">
-            <img src="{{ asset('storage/img/descripcion_act.png') }}" alt="...">
+    
+        <div class="img_labor_empleado" style="width: 300px">
+            <img  style="width: 650px !important" src="{{ asset('storage/img/descripcion_act.jpg') }}" alt="descripcion_act" loading="lazy">
         </div>
     </div>
+    
 
 
 
@@ -120,149 +223,105 @@
     <div class="inner-header">
     <!--Just the logo.. Don't mind this-->
    
-    <h1>PRODUCTOS</h1>
-    <H2>PALMA DE ACEITE</H2>
-   
-<div class="cards-container">
+    <h1 style="margin-top: 20px;text-align: center; 
+        font-family: Tahoma  Black; 
+        font-weight: bold; 
+        font-size: 60px; 
+        color: #ffffff; 
+        ">PRODUCTOS</h1>
+        <h2 style="text-align: center; 
+        font-family: Arial Black; 
+        font-weight: bold; 
+        font-size: 40px; 
+        color: #fffff;">Palma de Aceite</h2>
+   <div class="cards-container" >
+    @foreach($productos as $producto)
+        <div class="card1">
+            <div class="face front">
+                <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel">
+                   <div class="carousel-inner">
+                        @php
+                            // Filtramos imágenes vacías y extraemos solo la parte correcta de la ruta
+                            $imagenes = array_filter([
+                                str_replace('/home2/bucareli/public_html/paginabucarelia/public/', '', $producto->imagen1),
+                                str_replace('/home2/bucareli/public_html/paginabucarelia/public/', '', $producto->imagen2),
+                                str_replace('/home2/bucareli/public_html/paginabucarelia/public/', '', $producto->imagen3),
+                            ]);
+                        @endphp
+                    
+                        @foreach($imagenes as $key => $imagen)
+                            @if($imagen && file_exists(public_path($imagen)))
+                                <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                                    <img src="{{ asset($imagen) }}" class="d-block w-100 h-100 producto-img" alt="{{ $producto->titulo }}" loading="lazy">
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
 
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <h3>{{ $producto->titulo }}</h3>
+            </div>
+            <div class="face back">
+                <h3>{{ $producto->titulo }}</h3>
+                <p class="descripcion-corta">{{ $producto->descripcion }}</p>
+                <a href="{{ route('producto.detalle', $producto->id) }}" class="ver-mas">Ver más</a>
 
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/racimo.jpg')}}" alt="Palmiste">
-            <h3>RACIMO DE FRUTA FRESCA</h3>
-        </div>
-        <div class="face back">
-            <h3>RACIMO DE FRUTA FRESCA</h3>
-            <p>Nuestro producto consiste en un racimo de fruta fresca de palma de aceite (Elaeis guineensis),
-                 cultivada en nuestras plantaciones siguiendo rigurosos estándares agronómicos.</p>
-            <div class="link">
-                <a href="{{route('racimo')}}">VER MAS</a>
+               
             </div>
         </div>
-    </div>
-
-
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/aceitepalma.jpg')}}" alt="Aceite De Palma">
-            <h3>ACEITE CRUDO</h3>
-        </div>
-        <div class="face back">
-            <h3>ACEITE CRUDO</h3>
-            <p>El aceite crudo de palma se extrae del mesocarpio de
-                 la fruta de palma con alta calidad y métodos de extracción mecánica o solventes.</p>
-            <div class="link">
-                <a href="{{route('aceitegrudo')}}">VER MAS</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/aceitepalmiste.png')}}" alt="Aceite Palmiste">
-            <h3>ACEITE PALMISTE</h3>
-        </div>
-        <div class="face back">
-            <h3>ACEITE DE PALMISTE</h3>
-            <p>Aceite crudo de palmiste: extraído de la almendra de la palma,
-                 ideal para cosméticos y cocina, promueve vida saludable y sostenible.</p>
-            <div class="link">
-                <a href="{{route('aceitepalmiste')}}">VER MAS</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/cascara.png')}}" alt="cascara">
-            <h3>CASCARILLA</h3>
-        </div>
-        <div class="face back">
-            <h3>CASCARILLA</h3>
-            <p>Cascarilla de palmiste: subproducto valioso,
-                 úsalo como fibra orgánica o combustible ecológico para necesidades energéticas.</p>
-            <div class="link">
-                <a href="{{route('cascarilla')}}">VER MAS</a>
-            </div>
-        </div>
-    </div>
-    
-    
-    <div class="card1">
-        <div class="face front">
-            <img src="{{asset('storage/img/palmiste.jpg')}}" alt="Palmiste">
-            <h3>TORTA DE PALMISTE</h3>
-        </div>
-        <div class="face back">
-            <h3>TORTA DE PALMISTE</h3>
-            <p> Torta de palmiste: concentrado proteico del fruto de palma. Suplemento para ganado o fertilizante orgánico,
-                 aumenta productividad de cultivos sostenible.</p>
-            <div class="link">
-                <a href="{{route('torta')}}">VER MAS</a>
-            </div>
-        </div>
-    </div>
-    
-    
+    @endforeach
 </div>
-    
-    
 
     
     </div>
-
-
+    <br><br>
     
-    <!--Waves Container-->
-    <div>
-        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-    viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-    <defs>
-    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
-    </defs>
-    <g class="parallax">
-    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
-    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
-    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
-    <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
-    </g>
-    </svg>
-    </div>
+    
     <!--Waves end-->
     
     </div>
+    <style>
+        
 
-
-
-
-    <div class="conten_noticia">
-        <h1>Noticias Bucarelia</h1>
-        <div class="conten_sec">
-            <div class="colum">
-                <h2>Años de historia</h2>
-                <h1 class="contador" data-final="64">0</h1>
-            </div>
-            <div class="colum">
-                <h2>Empleados</h2>
-                <h1 class="contador" data-final="364">0</h1>
-            </div>
-            <div class="colum">
-                <h2>Hectáreas en producción</h2>
-                <h1 class="contador" data-final="3180">0</h1>
-            </div>
-        </div>
+    </style>
+    <div class="conten_noticia" >
+        <h1 style="margin-top: 20px;text-align: center; 
+        font-family: Tahoma  Black; 
+        font-weight: bold; 
+        font-size: 70px; 
+        color: #09812b; ">Noticias Bucarelia</h1>
+        
     
-        <div class="sec_noticias_bucareia">
+        <div class="sec_noticias_bucareia" style="margin-top: -60px">
             <div class="noticia">
                 <div class="contenido_noticia">
-                    <h2>Últimas noticias</h2>
-                    <p>
+                    <h2 style="text-align: center; 
+                    font-family: Arial Black; 
+                    font-weight: bold; 
+                    font-size: 60px; 
+                    color: #09812b; 
+                    ">Últimas noticias</h2>
+                    
+                </div>
+                <div class="contenido_noticia">
+                   
+                   <br><br> <p>
                         Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
                          Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
                           que impulsan nuestra misión. Explora nuestro
                          mundo en constante evolución y sé parte de la conversación. ¡Bienvenido a nuestra comunidad informativa!
                     </p>
-                    <a href="{{route('noticias')}}">Ver Noticias</a>
+                   
+                </div>
+                <div class="contenido_noticia">
+                    <a style:" background-color: #c5ebc8 !important;" href="{{route('noticias')}}">Ver Noticias</a>
+                    
                 </div>
                 
                 <video autoplay muted class="v_noticia">
@@ -271,9 +330,66 @@
                 </video>
             </div>
         </div>
+        <div class="conten_sec" style="margin-bottom: -10px !important:margin-top:-50px;">
+            <div class="colum">
+                <h3 style="text-align: center; 
+                font-family: Arial Black; 
+                font-weight: bold; 
+                font-size: 30px; 
+                color: #194509; 
+                ">Años de historia</h3>
+                <h2 class="contador" data-final="64" style="text-align: center; font-family: Arial Black; font-weight: bold; font-size: 50px; color: #19eb4e; text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000; margin-top:-3px">0</h2>
+            </div>
+            <div class="colum">
+                <h3 style="text-align: center; 
+                font-family: Arial Black; 
+                font-weight: bold; 
+                font-size: 30px; 
+                color: #194509; 
+                ">Empleados</h3>
+                <h2 class="contador" data-final="364" style="text-align: center; font-family: Arial Black; font-weight: bold; font-size: 50px; color: #19eb4e; text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000; margin-top:-3px">0</h2>
+            </div>
+            <div class="colum">
+                <h3 style="text-align: center; 
+                font-family: Arial Black; 
+                font-weight: bold; 
+                font-size: 30px; 
+                color: #194509; 
+                ">Hectáreas en producción</h3>
+                <h2 class="contador" data-final="3180" style="text-align: center; font-family: Arial Black; font-weight: bold; font-size: 50px; color: #19eb4e; text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000; margin-top:-3px" >0</h2>
+            </div>
+        </div>
     </div>
+    @if(isset($modal) && $modal) 
+        <div class="modal fade" id="popupModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg"> 
+                <div class="modal-content p-3">
+                    <div class="modal-header text-white" style="background-color: #014b06">
+                        <h3 class="modal-title text-center w-100 "  >{{ $modal->titulo }}</h3>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img src="{{ asset('storage/' . $modal->imagen) }}" class="img-fluid  rounded " style="width: 570px !important;padding:-50px !important;" alt="Imagen del Modal">
+                        <p class="mt-3 fs-5">{{ $modal->texto }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        @include('components.barra-de-contacto')
+
     
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var modal = new bootstrap.Modal(document.getElementById('popupModal'));
+            modal.show();
+        });
+    </script>
+    @endif
+    
+
+    <script defer>
+
         function iniciarContador() {
             var contadores = document.querySelectorAll('.contador');
             contadores.forEach(function(elemento) {
@@ -312,6 +428,7 @@
     
         iniciarContador();
     </script>
+
     
     
 @endsection

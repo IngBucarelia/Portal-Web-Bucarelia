@@ -42,18 +42,26 @@
         <div class="block mt-4">
 
             <select class="form-select" aria-label="Default select example" name="area_trabajo" required autocomplete="area_trabajo">
-                
+
                 <option value="0" selected disabled>Selecciona un área</option>
-                <option value="Agronómico">Agronómico</option>
+                <option value="Agronómico ing">Agronómico ing</option>
+                <option value="Agronómico general">Agronómico general</option>
                 <option value="Contabilidad">Contabilidad</option>
+                <option value="Nomina y contratación">Nomina y contratación</option>
+                <option value="Servicios generales">Servicios generales</option>
+                <option value="Selección y formación">Selección y formación</option>
+                <option value="Bienestar social">Bienestar social</option>
+                <option value="Comunicaciones">Comunicaciones</option>
+                <option value="SST">SST</option>
                 <option value="Sistemas">Sistemas</option>
                 <option value="Gestión Humana">Gestión Humana</option>
                 <option value="Compra de Frutos">Compra de Frutos</option>
                 <option value="Compra General">Compra General</option>
                 <option value="Almacén">Almacén</option>
-                <option value="Planta Extractora">Planta Extractora</option>
+                <option value="Planta ing">Planta ing</option>
+                <option value="Asistentes Planta">Asistentes Planta</option>
             </select>
-    
+
             <x-input-error :messages="$errors->get('area_trabajo')" class="mt-2" />
 
         </div>
@@ -65,7 +73,7 @@
                 <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('¿Administrador?') }}</span>
             </label>
         </div>
-     
+
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
                 {{ __('Already registered?') }}

@@ -1,15 +1,15 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-ACTUALIZAR')
+@section('meta_description', 'Contamos con vacantes para nuestras necesidades y con el fin de generar empleo en nuestra regi¨®n de puerto wilches')
+@section('titulo', 'Bucarelia-actualizar-vacante')
 
 @section('ContainerGlobal')
 
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/img_portada_vacante.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/img_portada_vacante.png') }}" class="d-block" alt="portada de actualizar vacante">
     </div>
 </div>
 @include('components.barra-de-contacto')

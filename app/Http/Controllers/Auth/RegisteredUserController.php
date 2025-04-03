@@ -40,19 +40,19 @@ class RegisteredUserController extends Controller
                     return view('auth.register');
                 }
 
-                return view("home/inicio", compact('tarjetaunica'));
+                return view("home.inicio", compact('tarjetaunica'));
 
             }
 
 
-            if (Auth::user()->is_admin && Auth::user()->area_de_trabajo == 'Sistemas')
+            if (Auth::user()->is_admin)
                 return view('auth.register');
 
-            return view("home/inicio", compact('tarjetaunica'));
+            return view("home.inicio", compact('tarjetaunica'));
 
         } catch (\Exception $e) {
             echo $e->getMessage();
-            return view("home/inicio", compact('tarjetaunica'));
+            return view("home.inicio", compact('tarjetaunica'));
 
         }
     }

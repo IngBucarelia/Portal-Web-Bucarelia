@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Gestionamos tu solicitud por medio de nuestro correo, palmas bucarelia siempre piensa en ti">
 
     <style>
        
@@ -36,6 +37,7 @@
         <span><strong>Nombre:</strong> {{$data['user_name']}}</span> <br>
         <span><strong> Correo</strong> {{$data['correocontacto']}}</span> <br>
         <span><Strong>Celular:</Strong> {{$data['celularcontacto']}}</span> <br>
+        <span><Strong>Motivo:</Strong> {{$data['motivo']}}</span> <br>
 
     </div>
     

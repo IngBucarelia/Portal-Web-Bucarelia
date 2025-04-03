@@ -1,21 +1,16 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-VACANTES')
+@section('meta_description', 'Estamos comprometidos con el desarrollo de nuestra regi��n, por ello desarrollamos mas empleos para la comunidad')
+@section('titulo', 'Bucarelia-formulario de agregar vacante')
 
 @section('ContainerGlobal')
 
 
-<div class="conten_img_portadas">
-    <div class="img_portada ">
-        <img src="{{ asset('storage/img/img_portada_vacante.png') }}" class="d-block" alt="...">
-    </div>
-</div>
 @include('components.barra-de-contacto')
 
 <div class="row">
-    <div class="formulario_pqrs">
+    <div class="formulario_pqrs" style="margin-top: -180px">
 
       <form id="forms" action="{{route('vacante')}}" method="post">
     

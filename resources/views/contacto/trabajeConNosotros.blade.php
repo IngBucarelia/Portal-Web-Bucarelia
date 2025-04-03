@@ -1,29 +1,29 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-VACANTES')
+@section('meta_description', 'Pensamos en ti, por eso tedamos la oportunidad de que puedas saber de nuestras vacantes')
+@section('titulo', 'Bucarelia-vacantes')
 
 @section('ContainerGlobal')
 
 
-<div class="conten_img_portadas">
-    <div class="img_portada ">
-        <img src="{{ asset('storage/img/img_portada_vacante.png') }}" class="d-block" alt="...">
-    </div>
-</div>
-@include('components.barra-de-contacto')
+
 @inject('user', 'App\Models\User')
 
 
 
 
-<div class="container">
+<div class="container" style="margin-top: 120px">
     
   
   <div class="table-responsive">
-    <h1 id="titulo_vacantes">Vacantes Bucarelia</h1>
-    <table class="table" id="table">
+    <h1 id="titulo_vacantes" style="text-align: center; 
+    font-family: Arial Black; 
+    font-weight: bold; 
+    font-size: 60px; 
+    color: #194509; 
+    text-shadow: -1px 0 #f6f3f3, 0 5px #e2daab, 1px 0 #e2daab, 0 -1px #f5f0f0;">Vacantes Bucarelia</h1>
+    <table class="table table-bordered table-hover align-middle" id="table">
         <thead class="thead">
             <tr>
                 <th scope="col">Vacante</th>
@@ -99,10 +99,11 @@
       alert('{{ session('alerta') }}');
   </script>
 @endif
-</div>
+</div>@include('components.barra-de-contacto')
+
 </div>
 
-<script>
+<script defer>
   var botonesMostrarModal = document.querySelectorAll('.mostrarModal');
 
   botonesMostrarModal.forEach(function(boton) {
@@ -113,6 +114,44 @@
       });
   });
 </script>
+<style>
+    body {
+        background-color: #f8f9fa !important;
+    }
+    .container {
+        max-width: 90% !important;
+    }
+    .accordion-button {
+        font-weight: bold !important;
+        font-size: 18px !important;
+        background-color: #6e866e !important;
+      
+    }
+    .form-control {
+        width: 100% !important;
+    }
+    .text-red-500 {
+        color: red !important;
+        font-size: 14px !important;
+    }
+    .button {
+        background: #026702 !important;
+        color: white !important;
+        border: none !important;
+        padding: 10px 15px !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        border-radius: 5px !important;
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+    .button:hover {
+        background: #4ef507 !important;
+    }
+    .modal-backdrop {
+    display: none !important;
+}
 
+</style>
 
 @endsection

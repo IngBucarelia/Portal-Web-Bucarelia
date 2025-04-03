@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\PowerbiUrl;
+
+class PowerbiController extends Controller
+{
+    public function index()
+    {
+        $powerbi = PowerbiUrl::first();
+        return view('admin.powerbi', compact('powerbi'));
+    }
+
+    public function update(Request $request)
+    {
+        $request->validate([
+            'url' => 'required|url'
+        ]);
+
+        $powerbi = PowerbiUrl::first();
+        if (!$powerbi) {
+            $powerbi = new PowerbiUrl();
+        }
+
+        $powerbi->url = $request->url;
+        $powerbi->save();
+
+        return redirect()->route('admin.powerbi')->with('success', 'URL actualizada con éxito.');
+    }
+}

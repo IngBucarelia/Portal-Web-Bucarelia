@@ -21,25 +21,22 @@
 <!-- se realiza validacion con el fin de que solo los admin pueden ver la opcion de registrar usuarios -->
      @if(Auth::user() && Auth::user()->is_admin)
 
-     @if((Auth::user()->area_de_trabajo == 'Gestión Humana' || Auth::user()->area_de_trabajo == 'Sistemas'))
-     @if (Auth::user()->area_de_trabajo == 'Sistemas')
+
      <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
          <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
             {{ __('Registrar usuario') }}
         </x-nav-link>
     </div>
-    @endif
-
 
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
-            {{ __('Agregar formatos') }}
+            {{ __('Agregar documentos') }}
         </x-nav-link>
     </div>
 
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','politicas')" :active="request()->routeIs('registrarDocumento','politicas')">
-            {{ __('Agregar documentos publicos') }}
+            {{ __('Agregar documentos públicos') }}
         </x-nav-link>
     </div>
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
@@ -47,13 +44,9 @@
             {{ __('Agregar bienvenida') }}
         </x-nav-link>
     </div>
-
+    
 
     @endif
-    @endif
-
-
-
 
             </div>
 
@@ -111,14 +104,13 @@
         </div>
 
         @if(Auth::user() && Auth::user()->is_admin)
-        @if((Auth::user()->area_de_trabajo == 'Gestión Humana' || Auth::user()->area_de_trabajo == 'Sistemas'))
-        @if (Auth::user()->area_de_trabajo == 'Sistemas')
+
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('register')" :active="request()->routeIs('register')">
                 {{ __('Agregar usuario') }}
             </x-responsive-nav-link>
         </div>
-         @endif
+
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
                 {{ __('Agregar formato') }}
@@ -136,7 +128,7 @@
                 {{ __('Agregar bienvenida') }}
             </x-responsive-nav-link>
         </div>
-          @endif
+        
           @endif
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">

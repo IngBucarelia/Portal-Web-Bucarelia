@@ -12,6 +12,32 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+
+
+    public function users(Request $request)
+    {
+        $users = User::all();
+        return view('profile.users', ['users' => $users]);
+    }
+    
+
+    public function updateUser(Request $request, $id) {
+        // Validar los campos
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,' . $id,
+            'area_trabajo' => 'required|string',
+        ]);
+    
+        // Buscar al usuario que será actualizado
+        $usuario = User::findOrFail($id);
+    
+        // Actualizar los datos del usuario
+        $usuario->update($validatedData);
+    
+        // Redirigir con mensaje de éxito
+        return redirect()->route('profile.users')->with('success', 'Usuario actualizado correctamente.');
+    }
     /**
      * Display the user's profile form.
      */

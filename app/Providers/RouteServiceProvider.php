@@ -26,8 +26,10 @@ class RouteServiceProvider extends ServiceProvider
     public static function HOME() {
         // Verificar si el usuario está autenticado y es un administrador
         if(Auth::check() && Auth::user()->is_a_admin) {
+            
             return '/dashboard';
         }
+       
         return '/consulta-de-documentos';
     }
 

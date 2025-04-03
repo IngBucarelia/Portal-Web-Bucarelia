@@ -1,20 +1,27 @@
 @extends('layouts.plantilla')
 
 
-
-@section('titulo', 'Bucarelia-CASCARILLA')
+@section('meta_description', 'Generamos la mejor cascarilla de la región para poder generar energía en las calderas de las empresas que lo necesiten')
+@section('titulo', 'Bucarelia-cascarilla')
 
 @section('ContainerGlobal')
 
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/PortadaProductos.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/PortadaProductos.png') }}" class="d-block" alt="porta productos">
     </div>
 </div>
 @include('components.barra-de-contacto')
 <div class="conten_ac_palmiste">
     <div class="conten_texto_ac_palmiste">
+        <h1 style="text-align: center; 
+             font-family: Tahoma  Black; 
+             font-weight: bold; 
+             font-size: 60px; 
+             color: #589f40; 
+             text-shadow: -1px 0 #000, 0 5px #000, 1px 0 #000, 0 -1px #000;">Cascarilla </h1>
+          
         <p>La cascarilla derivada del proceso de extracción del aceite de palma y palmiste es un subproducto valioso que encuentra aplicación en diversas áreas, destacando su versatilidad y utilidad en múltiples sectores.
             <br>
             <br>  
@@ -29,7 +36,12 @@
             <br>
             En resumen, la cascarilla derivada del proceso de extracción del aceite de palma y palmiste representa un recurso valioso con múltiples aplicaciones. Su aprovechamiento en la generación de energía, agricultura y alimentación animal resalta su importancia como componente integral de la industria agroindustrial y su contribución a la economía circular y sostenibilidad ambiental.
             </p>
-             <h1>Usos de la Cascarilla</h1>
+             <h1 style="text-align: center; 
+             font-family: Tahoma  Black; 
+             font-weight: bold; 
+             font-size: 60px; 
+             color: #589f40; 
+             text-shadow: -1px 0 #000, 0 5px #000, 1px 0 #000, 0 -1px #000;">Usos de la Cascarilla</h1>
              <p>
                 Se usa como fuente de combustión en calderas, es una biomasa usada para la elaboración de carbón activado, papel moneda, entre otros.
                  <br>
@@ -40,18 +52,18 @@
     </div>
 
     <div class="conten_img_text_ac_palmiste">
-        <img src="{{ asset('storage/img/cascara.png') }}" class="d-block" alt="...">
+        <img src="{{ asset('storage/img/cascara.png') }}" class="d-block" alt="imagen de cascarilla" loading="lazy">
 
     </div>
 
 </div>
 
 <div class="conten_img_usos">
-    <img src="{{ asset('storage/img/img_usos_productos/1.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/2.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/3.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/4.png') }}" class="d-block" alt="...">
-    <img src="{{ asset('storage/img/img_usos_productos/5.png') }}" class="d-block" alt="...">
+    <img src="{{ asset('storage/img/img_usos_productos/1.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/2.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/3.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/4.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
+    <img src="{{ asset('storage/img/img_usos_productos/5.png') }}" class="d-block" alt="usos del aceite de aplma" loading="lazy">
   
 </div>
 
