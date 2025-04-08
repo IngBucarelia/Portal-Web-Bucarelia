@@ -21,8 +21,8 @@
         padding: 20px;
         border-radius: 10px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        margin-top: 130px;
-        margin-bottom: 30px
+        margin-top: 170px;
+        margin-bottom: 70px !important;
     }
 
     h2 {
@@ -83,13 +83,13 @@
     }
 </style>
 <div class="container"> 
-    <div class="table-responsive" style="margin-top: -80px">
+    <div class="table-responsive" >
         <h1 id="titulo_vacantes" style="text-align: center; 
         font-family: Arial Black; 
         font-weight: bold; 
         font-size: 60px; 
         color: #194509; 
-        text-shadow: -1px 0 #e1f909, 0 1px #e4c813, 1px 0 #000, 0 -1px #000; margin-bottom:-100px;margin-top:55px">Formatos para descargar</h1>
+        ">Formatos para descargar</h1>
         <div class="col">
             <div class="row">
                 <!-- Columna para el Select -->

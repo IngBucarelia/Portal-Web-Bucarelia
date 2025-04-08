@@ -11,7 +11,8 @@
     font-weight: bold; 
     font-size: 60px; 
     color: #194509; 
-    text-shadow: -1px 0 #e1f909, 0 1px #e4c813, 1px 0 #000, 0 -1px #000; margin-bottom:12px;">{{ isset($modal) ? 'Editar Modal' : 'Crear Modal' }}</h2>
+    margin-top:100px; 
+    margin-bottom:12px;">{{ isset($modal) ? 'Editar Modal' : 'Crear Modal' }}</h2>
     
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

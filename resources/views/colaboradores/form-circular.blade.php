@@ -15,7 +15,7 @@
         font-weight: bold; 
         font-size: 60px; 
         color: #194509; 
-        text-shadow: -1px 0 #e1f909, 0 1px #e4c813, 1px 0 #000, 0 -1px #000; margin-bottom:-2px;">Agregar Circular</h1>
+        ">Agregar Circular</h1>
         <form id="forms" action="{{ route('circular.agregar') }}" method="post" enctype="multipart/form-data">
             @csrf
            

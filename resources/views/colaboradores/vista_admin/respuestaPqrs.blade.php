@@ -17,7 +17,7 @@
             font-weight: bold; 
             font-size: 40px; 
             color: #194509; 
-            text-shadow: -1px 0 #e1f909, 0 1px #e4c813, 1px 0 #000, 0 -1px #000; margin-bottom:80px;">Respuesta PQRS por medio del radicado</h1>
+            ">Respuesta PQRS por medio del radicado</h1>
             <fieldset>
                 <legend><span class="number"></span>Responder PQRS</legend>
             </fieldset>

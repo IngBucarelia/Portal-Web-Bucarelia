@@ -8,7 +8,7 @@
         font-weight: bold; 
         font-size: 70px; 
         color: #185504; 
-        text-shadow: -1px 0 #f6f3f3, 0 5px #e2daab, 1px 0 #e2daab, 0 -1px #f5f0f0;">Documentos al Público</h1>
+        ">Documentos al Público</h1>
         <meta charset="UTF-8">
 
 <h3>A continuaci&oacute;n encontrar&aacute; un listado de los Documentos P&uacute;blicos</h3><br>
