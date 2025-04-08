@@ -13,6 +13,8 @@ use App\Http\Controllers\CarruselController;
 use App\Http\Controllers\ModalController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\DocumentoPublicoController;
+use App\Http\Controllers\UserController;
+
 
 
 
@@ -203,6 +205,24 @@ Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')
         $user->save();
         return redirect()->route('profile.users')->with('info', 'Estado del usuario actualizado con éxito');
     })->name('users.status');
+
+
+
+    // ruta usuarios nueva ex ____________________________
+
+    Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios.index');
+    Route::get('/crear', [UserController::class, 'create'])->name('usuarios.create');
+    Route::post('/guardar', [UserController::class, 'store'])->name('usuarios.store');
+    Route::get('/editar/{id}', [UserController::class, 'edit'])->name('usuarios.edit');
+    Route::put('/actualizar/{id}', [UserController::class, 'update'])->name('usuarios.update');
+    Route::delete('/eliminar/{id}', [UserController::class, 'destroy'])->name('usuarios.destroy');
+
+    // Mostrar el formulario para ingresar el email
+    Route::get('/usuarios/inhabilitar', [UserController::class, 'irinhabilitar'])->name('usuarios.irinhabilitar');
+
+    // Procesar el formulario que cambia el estado
+    Route::post('/usuarios/inhabilitar', [UserController::class, 'inhabilitar'])->name('usuarios.inhabilitar');
+
 });
 
 require __DIR__.'/auth.php';

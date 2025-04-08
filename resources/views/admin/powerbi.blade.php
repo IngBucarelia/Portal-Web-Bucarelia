@@ -28,7 +28,7 @@ color: #146606;margin-top:120px !important">Actualizar URL de Power BI</h1>
 
 <style>
     body {
-        background-color: #e8f5e9; /* Fondo verde claro */
+        background-color: #05480b; /* Fondo verde claro */
         font-family: 'Arial', sans-serif;
     }
 

@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
+<nav style="margin-top:100px !important" x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700;">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -21,13 +21,18 @@
 <!-- se realiza validacion con el fin de que solo los admin pueden ver la opcion de registrar usuarios -->
      @if(Auth::user() && Auth::user()->is_admin)
 
-
+     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+        <x-nav-link :href="route('usuarios.index')" :active="request()->routeIs('register')">
+           {{ __('Listar Usuarios') }}
+       </x-nav-link>
+     </div>
      <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
          <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
             {{ __('Registrar usuario') }}
         </x-nav-link>
     </div>
-
+   
+<!--
     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
         <x-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
             {{ __('Agregar documentos') }}
@@ -44,7 +49,7 @@
             {{ __('Agregar bienvenida') }}
         </x-nav-link>
     </div>
-    
+-->
 
     @endif
 
@@ -111,7 +116,7 @@
             </x-responsive-nav-link>
         </div>
 
-        <div class="pt-2 pb-3 space-y-1">
+       <!-- <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('registrarDocumento','doc')" :active="request()->routeIs('registrarDocumento','doc')">
                 {{ __('Agregar formato') }}
             </x-responsive-nav-link>
@@ -127,7 +132,7 @@
             <x-responsive-nav-link :href="route('registrarBienvenida')" :active="request()->routeIs('registrarBienvenida')">
                 {{ __('Agregar bienvenida') }}
             </x-responsive-nav-link>
-        </div>
+        </div> -->
         
           @endif
         <!-- Responsive Settings Options -->

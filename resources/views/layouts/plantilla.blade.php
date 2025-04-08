@@ -190,6 +190,17 @@
 
                 </ul>
             </li>
+            <li><span>Admin Usuarios</span>
+                <ul>
+                    <li><a href="{{ route('usuarios.index') }}">Listar Usuarios</a> </li>
+                    <li>
+                        <a href="{{ route('usuarios.irinhabilitar') }}" class="btn btn-warning">
+                            Cambiar estado de usuario
+                        </a>
+                    </li>
+                  
+                </ul>
+            </li>
 
             
         </div>

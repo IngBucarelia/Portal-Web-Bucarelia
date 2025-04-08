@@ -29,7 +29,7 @@ a {
 #input[type="file"]::before {
     content: 'Insertar Imagen';
     display: inline-block;
-    background: #e8eeef;
+    background: #e8efea;
     padding: 5px 8px;
     outline: none;
     white-space: nowrap;

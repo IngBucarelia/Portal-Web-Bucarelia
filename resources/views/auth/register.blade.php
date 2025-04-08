@@ -1,24 +1,32 @@
 <x-guest-layout>
+    <div class="text-center mb-4">
+    <h1 style="color: white; font-size: 2rem; font-weight: bold; text-shadow: 1px 1px 2px #000;margin-botton:-299px !important">Registrar Usuario</h1>
+</div>
+
+    <!-- Logo -->
+    <div class="text-center">
+        <img style="width: 250px; height: auto;display: block; margin: 0 auto;" src="{{ asset('storage/img/logo.png') }}" alt="logo">
+    </div>
     <form method="POST" action="{{ route('register.store') }}">
         @csrf
 
         <!-- Name -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
+            <x-input-label style="color:withe;font-size:22px" for="name" :value="__('Name')" />
             <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
         <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
+            <x-input-label style="color:withe;font-size:22px" for="email" :value="__('Email')" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label style="color:withe;font-size:22px" for="password" :value="__('Password')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
@@ -30,7 +38,7 @@
 
         <!-- Confirm Password -->
         <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+            <x-input-label style="color:withe;font-size:22px" for="password_confirmation" :value="__('Confirm Password')" />
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full"
                             type="password"
@@ -70,7 +78,7 @@
             <label for="tipo_rol" class="inline-flex items-center">
                 <input type="hidden" name="tipo_rol" value="0">
                 <input id="tipo_rol" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="tipo_rol">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('¿Administrador?') }}</span>
+                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400" style="color:withe;font-size:22px">{{ __('¿Administrador?') }}</span>
             </label>
         </div>
 
@@ -84,4 +92,5 @@
             </x-primary-button>
         </div>
     </form>
+    <a href="{{ route('profile.edit') }}" class="btn " style="font-optical-sizing: 32px">Cancelar</a>
 </x-guest-layout>

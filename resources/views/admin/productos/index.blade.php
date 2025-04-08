@@ -6,7 +6,7 @@
     font-weight: bold; 
     font-size: 60px; 
     color: #194509; 
-    text-shadow: -1px 0 #e1f909, 0 1px #e4c813, 1px 0 #000, 0 -1px #000; margin-bottom:12px;">Administrar Productos</h2><br><br>
+    ">Administrar Productos</h2><br><br>
     
     <table class="table table-bordered table-hover align-middle">
         <tr>

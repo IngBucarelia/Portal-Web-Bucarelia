@@ -1,4 +1,7 @@
 <x-guest-layout>
+    <div class="text-center mb-4">
+        <h1 style="color: white; font-size: 2rem; font-weight: bold; text-shadow: 1px 1px 2px #000;">Restablecer Password</h1>
+    </div>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

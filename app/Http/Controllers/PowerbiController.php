@@ -9,7 +9,7 @@ class PowerbiController extends Controller
 {
     public function index()
     {
-        $powerbi = PowerbiUrl::first();
+        $powerbi = PowerbiUrl::orderBy('id', 'desc')->first();
         return view('admin.powerbi', compact('powerbi'));
     }
 
