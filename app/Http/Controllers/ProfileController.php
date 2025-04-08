@@ -36,7 +36,7 @@ class ProfileController extends Controller
         $usuario->update($validatedData);
     
         // Redirigir con mensaje de éxito
-        return redirect()->route('profile.users')->with('success', 'Usuario actualizado correctamente.');
+        return redirect()->route('profile.users')->with('alerta', 'Usuario actualizado correctamente.');
     }
     /**
      * Display the user's profile form.

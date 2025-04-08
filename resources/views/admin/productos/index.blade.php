@@ -1,5 +1,9 @@
 @extends('layouts.plantilla')
 @section('ContainerGlobal')
+
+
+
+
 <div class="container" style="margin-top: 115px;">
     <h2 style="text-align: center; 
     font-family: Arial Black; 
@@ -7,6 +11,7 @@
     font-size: 60px; 
     color: #194509; 
     ">Administrar Productos</h2><br><br>
+    
     
     <table class="table table-bordered table-hover align-middle">
         <tr>
@@ -38,14 +43,16 @@
             </td>
             <td>
                 <a href="{{ route('productos.edit', $producto->id) }}" class="btn btn-warning">Editar</a>
-                <form action="{{ route('productos.destroy', $producto->id) }}" method="POST" style="display:inline;">
-                    @csrf @method('DELETE')
+                <form action="{{ route('productos.destroy', $producto->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto?')">
+                    @csrf
+                    @method('DELETE')
                     <button type="submit" class="btn btn-danger">Eliminar</button>
                 </form>
+                
             </td>
         </tr>
         @endforeach
-    </table> <br><br><br>
+    </table><br><br><br>
     <a href="{{ route('productos.create') }}" class="btn btn-success mb-3 w-100">Agregar Producto</a><br><br>
     <a href="{{ url()->previous() }}" class="btn btn-secondary w-100">Atrás</a>
 </div>

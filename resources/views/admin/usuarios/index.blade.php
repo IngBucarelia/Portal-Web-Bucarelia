@@ -1,7 +1,7 @@
 @extends('layouts.plantilla')
 
-@section('meta_description', 'Administración de Modales')
-@section('titulo', 'Administrar Modales')
+@section('meta_description', 'Administración de Usuarios')
+@section('titulo', 'Administrar Usuarios')
 
 @section('ContainerGlobal')
 

@@ -56,7 +56,8 @@ public function store(Request $request)
         'imagen3' => $imagenes['imagen3'],
     ]);
 
-    return redirect()->route('productos.index')->with('success', 'Producto agregado correctamente.');
+    return redirect()->route('productos.index')->with('alerta', 'Producto agregado correctamente.');
+
 }
 
 
@@ -82,13 +83,15 @@ public function update(Request $request, Producto $producto)
     }
 
     $producto->update($data);
-    return redirect()->route('productos.index')->with('success', 'Producto actualizado');
+    return redirect()->route('productos.index')->with('alerta', 'Producto actualizado');
+
 }
 
 public function destroy(Producto $producto)
 {
     $producto->delete();
-    return redirect()->route('productos.index')->with('success', 'Producto eliminado');
+    return redirect()->route('productos.index')->with('alerta', 'Producto eliminado');
+    
 }
 
 public function detalle($id) {

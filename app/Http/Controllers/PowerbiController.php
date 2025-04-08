@@ -1,7 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
-
+namespace App\Http\Controllers;              
 use Illuminate\Http\Request;
 use App\Models\PowerbiUrl;
 
@@ -27,6 +26,6 @@ class PowerbiController extends Controller
         $powerbi->url = $request->url;
         $powerbi->save();
 
-        return redirect()->route('admin.powerbi')->with('success', 'URL actualizada con éxito.');
+        return redirect()->route('admin.powerbi')->with('alerta', 'URL actualizada con éxito.');
     }
 }

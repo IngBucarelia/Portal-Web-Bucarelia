@@ -41,7 +41,7 @@
         </div>
 
         <div class="d-flex justify-content-end">
-            <a href="{{ url()->previous() }}" class="btn btn-secondary me-2">Cancelar</a>
+            <a href="{{ route('usuarios.index') }}" class="btn btn-secondary me-2">Cancelar</a>
             <button type="submit" class="btn btn-danger">Cambiar estado</button>
         </div>
     </form>

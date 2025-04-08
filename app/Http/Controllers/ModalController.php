@@ -45,7 +45,7 @@ class ModalController extends Controller
             'imagen' => $imagenPath,
         ]);
 
-        return redirect()->route('modal.index')->with('success', 'Modal guardado correctamente');
+        return redirect()->route('modal.index')->with('alerta', 'Modal guardado correctamente');
     }
 
     public function create()
@@ -65,7 +65,7 @@ class ModalController extends Controller
 
         $modal->delete();
 
-        return redirect()->route('modal.index')->with('success', 'Modal eliminado correctamente.');
+        return redirect()->route('modal.index')->with('alerta', 'Modal eliminado correctamente.');
     }
     public function edit($id)
     {
@@ -102,7 +102,7 @@ class ModalController extends Controller
         $modal->texto = $request->texto;
         $modal->save();
     
-        return redirect()->route('modal.index')->with('success', 'Modal actualizado correctamente');
+        return redirect()->route('modal.index')->with('alerta', 'Modal actualizado correctamente');
     }
     
 

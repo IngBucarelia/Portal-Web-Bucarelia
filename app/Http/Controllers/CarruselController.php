@@ -42,7 +42,7 @@ class CarruselController extends Controller
             'texto' => $request->texto,
         ]);
     
-        return redirect()->route('carrusel.index')->with('success', 'Slide agregado correctamente.');
+        return redirect()->route('carrusel.index')->with('alerta', 'Slide agregado correctamente.');
     }
     
 
@@ -56,6 +56,6 @@ class CarruselController extends Controller
         // Eliminar el registro de la base de datos
         $slide->delete();
     
-        return redirect()->route('carrusel.index')->with('success', 'Slide eliminado.');
+        return redirect()->route('carrusel.index')->with('alerta', 'Slide eliminado.');
     }
 }

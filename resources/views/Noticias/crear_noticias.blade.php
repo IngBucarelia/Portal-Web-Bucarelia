@@ -8,14 +8,14 @@
 @include('components.barra-de-contacto')
 
 <div class="row">
-  <div class="formulario_pqrs" style="margin-top: -140px;">
+  <div class="formulario_pqrs" style="margin-top: 120px !important">
     <form id="forms" action="{{route('crear_noticia')}}" method="post" enctype="multipart/form-data">
       @csrf
       <h1 style="text-align: center; 
       font-family: Arial Black; 
       font-weight: bold; 
       font-size: 40px; 
-      color: #9bf17c; 
+      color: #195304; 
       text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;"> Crear noticia </h1>
       <fieldset>
         <legend><span class="number"></span>Datos de la noticia</legend>

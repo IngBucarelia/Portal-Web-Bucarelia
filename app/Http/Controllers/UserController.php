@@ -53,7 +53,7 @@ class UserController extends Controller
             'creado_por' => auth()->user()->id
         ]);
 
-        return redirect()->route('usuarios.index')->with('success', 'Usuario creado correctamente.');
+        return redirect()->route('usuarios.index')->with('alerta', 'Usuario creado correctamente.');
     }
 
     public function edit($id)
@@ -75,17 +75,17 @@ class UserController extends Controller
         $usuario->update([
             'name' => $request->name,
             'email' => $request->email,
-            'is_admin' => $request->is_admin ? 1 : 0,
+            'is_admin' => $request->tipo_rol  ? 1 : 0,
             'area_de_trabajo' => $request->area_de_trabajo
         ]);
 
-        return redirect()->route('usuarios.index')->with('success', 'Usuario actualizado correctamente.');
+        return redirect()->route('usuarios.index')->with('alerta', 'Usuario actualizado correctamente.');
     }
 
     public function destroy($id)
     {
         User::destroy($id);
-        return redirect()->route('usuarios.index')->with('success', 'Usuario eliminado.');
+        return redirect()->route('usuarios.index')->with('alerta', 'Usuario eliminado.');
     }
 
     public function toggleEstado($id)
@@ -94,7 +94,7 @@ class UserController extends Controller
         $usuario->Estado = $usuario->Estado === 'activo' ? 'inhabilitado' : 'activo';
         $usuario->save();
 
-        return redirect()->route('usuarios.index')->with('success', 'Estado actualizado.');
+        return redirect()->route('usuarios.index')->with('alerta', 'Estado actualizado.');
     }
 
     
@@ -118,7 +118,7 @@ class UserController extends Controller
     $user->Estado = $user->Estado === 'activo' ? 'inactivo' : 'activo';
     $user->save();
 
-    return back()->with('success', 'Estado actualizado correctamente.');
+    return back()->with('alerta', 'Estado actualizado correctamente.');
 }
 
 }

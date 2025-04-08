@@ -506,6 +506,18 @@
 <!-- fin nav -->
 
       @yield('ContainerGlobal')
+      @if (session('alerta'))
+      <div class="alert alert-success alert-dismissible fade show mt-3 mx-4" role="alert">
+          {{ session('alerta') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+      </div>
+  @endif
+  
+  
+
+
+
+
       @if(!Auth::user())
       <a class="boton-whatsapp" href="https://wa.me/+573228927397?text=Hola,%20estoy%20interesado(a)%20en:" target="_blank">
         <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp" alt="icon whatsapp">

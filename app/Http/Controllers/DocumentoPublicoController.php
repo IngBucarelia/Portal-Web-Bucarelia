@@ -33,7 +33,7 @@ class DocumentoPublicoController extends Controller {
             'archivo' => 'storage/documentos_publicos/' . $archivoNombre, // Ruta pública
         ]);
     
-        return redirect()->route('documentos_publicos.index')->with('success', 'Documento agregado correctamente');
+        return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento agregado correctamente');
     }
     
 
@@ -75,7 +75,7 @@ class DocumentoPublicoController extends Controller {
         $documento->descripcion = $request->descripcion;
         $documento->save();
     
-        return redirect()->route('documentos_publicos.index')->with('success', 'Documento actualizado correctamente.');
+        return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento actualizado correctamente.');
     }
     
     
@@ -90,7 +90,7 @@ class DocumentoPublicoController extends Controller {
     // Eliminar el registro de la base de datos
     $documento->delete();
 
-    return redirect()->route('documentos_publicos.index')->with('success', 'Documento eliminado correctamente.');
+    return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento eliminado correctamente.');
 }
 
 public function mostrarDocumentos()

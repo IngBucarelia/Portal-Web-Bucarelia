@@ -143,9 +143,9 @@ class subprocesosController extends Controller
 
         if ($circular) {
             $circular->delete();
-            return response()->json(['success' => true]);
+            return response()->json(['alerta' => true]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Documento no encontrado'], 404);
+            return response()->json(['alerta' => false, 'message' => 'Documento no encontrado'], 404);
         }
    }
     // fin circulares
