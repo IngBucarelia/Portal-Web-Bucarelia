@@ -12,7 +12,7 @@
 </div>
 
 <div class="row">
-    <div class="formulario_pqrs" style="margin-top: -180px;">
+    <div class="formulario_pqrs" style="margin-top: -140px;">
         <form id="forms" action="{{ route('datapqrs') }}" method="post" enctype="multipart/form-data">
             @csrf
             <h1>Formulario De PQRS</h1>

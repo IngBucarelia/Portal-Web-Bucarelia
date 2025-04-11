@@ -545,7 +545,7 @@
         </svg>
     </div>
       <footer>
-          <div class="cards-container">
+          <div class="cards-container" style="margin-top: 100px !important">
 
             <div class="face"  >
                 <h1 class="footer-title" >Acerca de Nosotros</h1>

@@ -9,10 +9,10 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-      <video autoplay muted >
-        <source src="{{ asset('storage/img/portada_contacto.mp4') }}" type="video/mp4">
-       
-    </video>
+        <div class="img_portada">
+            <img src="{{ asset('storage/img/portada_contacto.jpg') }}" alt="Historia bucarelia">
+        </div>
+    
     </div>
 </div>
 <h1 style="text-align: center; 

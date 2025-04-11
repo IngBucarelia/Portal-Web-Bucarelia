@@ -6,9 +6,9 @@
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
     <div class="img_portada">
-        <video autoplay muted>
-            <source src="{{ asset('storage/img/portada_politicas.mp4') }}" type="video/mp4">
-        </video>
+       
+            <img src="{{ asset('storage/img/portada_politicas.jpg') }}" class="d-block" alt="politicas corporativas">
+        
     </div>
 </div>
 

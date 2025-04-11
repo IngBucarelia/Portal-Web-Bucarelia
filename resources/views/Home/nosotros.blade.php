@@ -11,9 +11,10 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <video autoplay muted>
-            <source src="{{ asset('storage/img/portada_somos.mp4') }}" type="video/mp4">
-        </video>
+      
+
+        <img src="{{ asset('storage/img/portada_somos.jpg') }}" class="d-block" alt="Nosotros">
+        
     </div>
 </div>
 

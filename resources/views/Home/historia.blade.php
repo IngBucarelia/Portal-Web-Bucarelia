@@ -7,7 +7,7 @@
 @section('ContainerGlobal')
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_his.png') }}" alt="Historia bucarelia">
+        <img src="{{ asset('storage/img/portada_his.jpg') }}" alt="Historia bucarelia">
 
     </div>
 </div>

@@ -16,15 +16,13 @@
     <div class="contenedores">
         <div class="conten_inf">
             <div class="icon_amb">
-                 <lottie-player src="{{ asset('lottie/agua.json') }}" 
-        background="transparent"  
-        speed="1"  
-        style="width: 150px; height: 150px;margin-top:100px;"  
-        loop  
-        autoplay>
-    </lottie-player>
+                <img src="{{ asset('storage/img/agua.jpg') }}"   style="width: 390px;
+                max-width: 900px !important;
+                height: 400px;
+                margin-top: 80px;
+                object-fit: fill;" class="d-block" alt="Gestion Agua ">
             </div>
-            <div class="conten_inf_amb" style="margin-top:67px !important">
+            <div class="conten_inf_amb" style="margin-top:67px !important"><br>
                 <h2>Gestión del Agua</h2>
                 <p class="texto-corto">
                     Estamos comprometidos con la protección y conservación del recurso hídrico. Participamos en proyectos como "Bosques para el Agua" y la red ABC en colaboración con la DWA.
@@ -42,11 +40,11 @@
 
         <div class="conten_inf">
             <div class="icon_amb">
-                <lottie-player src="{{ asset('lottie/solido.json') }}"  background="transparent"  
-        speed="1"  
-        style="width: 200px; height: 200px;margin-top:75px;margin-left:-40px"  
-        loop  
-        autoplay>
+                <img src="{{ asset('storage/img/residuos.jpg') }}"  style="width: 390px;
+                max-width: 900px !important;
+                height: 400px;
+                margin-top: 80px;
+                object-fit: fill;" class="d-block" alt="Residuos Splidos">
             </div>
             <div class="conten_inf_amb">
                 <h2>Gestión de residuos sólidos</h2>
@@ -66,11 +64,11 @@
 
         <div class="conten_inf">
             <div class="icon_amb">
-                 <lottie-player src="{{ asset('lottie/biodiversidad.json') }}"  background="transparent"  
-        speed="1"  
-        style="width: 200px; height: 200px;margin-top:75px"  
-        loop  
-        autoplay>
+                <img src="{{ asset('storage/img/diversidad.jpg') }}" style="width: 390px;
+    max-width: 900px !important;
+    height: 400px;
+    margin-top: 80px;
+    object-fit: fill;" class="d-block" alt="Biodiversidad">
             </div>
             <div class="conten_inf_amb">
                 <h2>Gestión de la biodiversidad</h2>

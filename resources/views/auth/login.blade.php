@@ -1,7 +1,6 @@
 <x-guest-layout>
     <style>
  body {
-                background-image: url('{{ asset('storage/img/palmiste.jpg') }}') !important;
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-position: center;

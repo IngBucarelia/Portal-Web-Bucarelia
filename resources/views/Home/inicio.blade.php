@@ -207,7 +207,7 @@
         </div>
     
         <div class="img_labor_empleado" style="width: 300px">
-            <img  style="width: 650px !important" src="{{ asset('storage/img/descripcion_act.jpg') }}" alt="descripcion_act" loading="lazy">
+            <img  style="width: 750px !important" src="{{ asset('storage/img/descripcion_act.jpg') }}" alt="descripcion_act" loading="lazy">
         </div>
     </div>
     
@@ -324,10 +324,8 @@
                     
                 </div>
                 
-                <video autoplay muted class="v_noticia">
-                    <source src="{{ asset('storage/img/inicio_noticia.mp4') }}" type="video/mp4">
-                
-                </video>
+                    <img  style="width: 750px !important" src="{{ asset('storage/img/noticiainicio.jpg') }}" alt="descripcion_act" loading="lazy">
+            
             </div>
         </div>
         <div class="conten_sec" style="margin-bottom: -10px !important:margin-top:-50px;">
