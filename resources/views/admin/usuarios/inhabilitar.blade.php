@@ -3,7 +3,7 @@
 @section('titulo', 'Cambiar estado de una cuenta')
 
 @section('ContainerGlobal')
-<div class="container py-5" style="margin-top: 100px">
+<div class="container py-5" style="margin-top: 100px; margin-bottom:-40px">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <h2 class="text-lg font-medium text-gray-900">
@@ -63,6 +63,13 @@
 
 </script>
 <style>
+    body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
     .container {
         max-width: 600px;
         background: #f9f9f9;

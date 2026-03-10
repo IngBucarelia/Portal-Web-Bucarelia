@@ -1,10 +1,12 @@
 <x-guest-layout>
     <style>
- body {
-                background-size: cover;
-                background-repeat: no-repeat;
-                background-position: center;
-            }
+ body.home-bg {
+         background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    }
 input, button, select, textarea {
     background-color: white !important;
     color: black !important;

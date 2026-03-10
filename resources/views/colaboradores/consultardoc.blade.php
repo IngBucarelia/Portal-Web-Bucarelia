@@ -10,10 +10,13 @@
 @include('components.barra-de-contacto')
 @inject('user', 'App\Models\User')
 <style>
-    body {
-        background-color: #e8f5e9; /* Fondo verde claro */
-        font-family: 'Arial', sans-serif;
-    }
+    body{
+    background-image:url('{{ asset('storage/img/fondo_intra.jpg') }}') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 
     .container {
         max-width: 1200px;
@@ -88,78 +91,88 @@
         font-family: Arial Black; 
         font-weight: bold; 
         font-size: 60px; 
-        color: #194509; 
+        color: #194509;
+        margin-bottom:-200px 
         ">Formatos para descargar</h1>
         <div class="col">
             <div class="row">
                 <!-- Columna para el Select -->
-                <div class="col-md-6">
-                    <h4 class="mb-2">Buscar Por Carpeta</h4>
-                    <select id="carpetas" class="form-select" name="carpeta" required>
-                        <option value="0" selected disabled>Selecciona una carpeta</option>
+               
                         @php
                             $carpetas = [];
                         @endphp
-                        @foreach ($doc as $documento)
-                            @if (!in_array($documento->carpeta, $carpetas))
-                                <option value="{{ $documento->carpeta }}">{{ $documento->carpeta }}</option>
-                                @php
-                                    $carpetas[] = $documento->carpeta;
-                                @endphp
-                            @endif
-                        @endforeach
-                    </select>
-                </div>
+                       
         
                 <!-- Columna para el Input -->
-                <div class="col-md-6">
-                    <h4 class="mb-2">Buscar por Palabra Clave</h4>
-                    <input type="text" id="buscador" class="form-control" placeholder="Buscar por palabra clave...">
+               
+                   <form method="GET" action="{{ url()->current() }}">
+    <div class="row">
+
+       
+
+        {{-- BUSCAR POR TEXTO --}}
+        <div class="col-md-6">
+            <h4 class="mb-2">Buscar por Palabra Clave</h4>
+            <input type="text"
+                   name="buscar"
+                   value="{{ request('buscar') }}"
+                   class="form-control"
+                   placeholder="Buscar por palabra clave..."
+                   onkeyup="this.form.submit()">
+        </div>
+
+    </div>
+</form>
                 </div>
             </div>
         </div>
         
-        <table class="table" id="table">
-            <thead class="thead">
+        <div class="table-responsive glass-card">
+        <table class="table table-hover align-middle text-center">
+            <thead class="table-head">
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Nombre del Documento</th>
-                    <th scope="col">Descargar</th>
-                    @if (Auth::user()->is_admin)
-                    <th scope="col">Eliminar Documento</th>
-                    <th scope="col">Actualizar Documento</th>
-                    <th scope="col">Detalle Descarga</th>
-                    @endif
+                    <th>#</th>
+                    <th>Carpeta</th>
+                    <th>Nombre</th>
+                    <th>Área</th>
+                    <th>Acción</th>
                 </tr>
             </thead>
+
             <tbody id="tbody-documentos">
-                @foreach ($doc as $do)
-              
-                <tr id="documento-{{ $do->id }}">
-                    <th scope="row">{{ $do->id }}</th>
-                    <td>{{ $do->titulo }}</td>
-                    <td>
-                        <form action="{{ route('descargar_formato', $do->id) }}" method="get">
-                            @csrf
-                            <button class="btn btn-primary" type="submit">Descargar</button>
-                        </form>
-                    </td>
-                    @if (Auth::user()->is_admin)
-                    <td>
-                        <button class="btn btn-danger delete-button" data-id="{{ $do->id }}">Eliminar</button>
-                    </td>
-                     <td>
-                        <button class="btn btn-info actualizar-button" data-id="{{ $do->id }}">Actualizar</button>
-                    </td>
-                    <td>
-                        <button class="btn btn-info detalle-button" data-id="{{ $do->id }}">Detalle Descargas</button>
-                    </td>
-                    @endif
-                </tr>
-                
-                @endforeach
+                @forelse($doc as $d)
+                    <tr>
+                        <td>{{ $d->id }}</td>
+                        <td class="fw-semibold">{{ $d->carpeta }}</td>
+                        <td class="text-break">{{ $d->nombre_documento }}</td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ $d->area_del_documento }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ asset('storage/'.$d->archivo) }}"
+                               target="_blank"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-file-earmark-pdf"></i> Ver
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">
+                            No hay documentos disponibles
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
+    </div>
+
+    {{-- PAGINACIÓN --}}
+    <div class="d-flex justify-content-center mt-4">
+        {{ $doc->links('pagination::bootstrap-5') }}
+    </div>
 <div id="paginado-principal" class="mt-3">
     <!-- Aquí se añadirán los botones de paginación dinámicamente -->
 </div>
@@ -204,7 +217,35 @@
     </div>
   </div>
 
+<style>
 
+/* Card efecto glass */
+.glass-card{
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+
+/* Cabecera */
+.table-head{
+    background: linear-gradient(135deg, #0f4c1f, #1f7a3b);
+    color: white;
+}
+
+/* Texto largo */
+.text-break{
+    word-break: break-word;
+    max-width: 300px;
+}
+
+/* Hover */
+.table tbody tr:hover{
+    background-color: rgba(31,122,59,0.1);
+    transition: .3s;
+}
+</style>
 
 {{-- fin modal actualizar --}}
 
@@ -251,7 +292,9 @@
             alert('{{ session('alerta') }}');
         </script>
         @endif
+        <a href="{{ route('eventos.home') }}" class="btn btn-secondary w-100">Terminar</a>
     </div>
+    
 </div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
@@ -565,12 +608,7 @@ $('#updateForm').submit(function(e) {
     });
 
     $(document).ready(function () {
-    $("#buscador").on("keyup", function () {
-        var valor = $(this).val().toLowerCase();
-        $("#tbody-documentos tr").filter(function () {
-            $(this).toggle($(this).find("td:first").text().toLowerCase().indexOf(valor) > -1);
-        });
-    });
+   
 });
 });
 </script>

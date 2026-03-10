@@ -1,5 +1,8 @@
 <?php
+
+use App\Http\Controllers\AsignacionRolController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\BoletinController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\subprocesosController;
 use App\Models\User;
@@ -10,25 +13,32 @@ use App\Http\Controllers\PowerBIController;
 use Illuminate\Http\Request;
 //Comienzo ingexneider
 use App\Http\Controllers\CarruselController;
+use App\Http\Controllers\CumpleanoTrabajadorController;
+use App\Http\Controllers\DocumentoDescargaController;
 use App\Http\Controllers\ModalController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\DocumentoPublicoController;
+use App\Http\Controllers\DocumentoSGCController;
 use App\Http\Controllers\UserController;
-
-
-
-
+//rutas nuevas funcionalidades intranet 
+//calendario de eventos  
+use App\Http\Controllers\EventoController;
+use App\Http\Controllers\ProcesoController;
+use App\Http\Controllers\RecursoController;
+use App\Http\Controllers\ReservaController;
+use App\Http\Controllers\ReservaSalaController;
+use App\Http\Controllers\RolController;
+use App\Http\Controllers\SalaController;
+use App\Http\Controllers\SolicitudAjusteController;
+use Faker\Guesser\Name;
+use App\Http\Controllers\MultimediaController;
 
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
+aca estan todas las rutas del portal web de bucarelia 
 */
 
 
@@ -168,6 +178,8 @@ Route::controller(subprocesosController::class)->group(function () {
     Route::post('actualizado-noticia/{id}', [subprocesosController::class, 'actualizado_noticia'])->middleware(['auth', 'verified'])->name('actualizado_noticia');
     Route::get('/admin/powerbi', [PowerbiController::class, 'index'])->name('admin.powerbi');
     Route::post('/admin/powerbi/update', [PowerbiController::class, 'update'])->name('admin.powerbi.update');
+        Route::get('/powerbi', [PowerbiController::class, 'verPowerBI'])->name('verPowerBI');
+
 
 });
 
@@ -223,7 +235,169 @@ Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')
     // Procesar el formulario que cambia el estado
     Route::post('/usuarios/inhabilitar', [UserController::class, 'inhabilitar'])->name('usuarios.inhabilitar');
 
-});
+// comienza funcionalidades de intranet 18/02/2026
+Route::get('/eventos/home', [EventoController::class, 'home'])
+    ->name('eventos.home');
+    //calendario de eventos
+    Route::get('/eventos/calendario', [EventoController::class, 'calendario'])->name('eventos.calendario');
+    Route::resource('eventos', EventoController::class);
+    Route::post('/eventos', [EventoController::class, 'store'])->name('eventos.store');
+    Route::get('/eventos-feed', [EventoController::class, 'feed'])->name('eventos.feed');
+    
+    // ======================
+    // CUMPLEAÑOS
+    // ======================
+    Route::resource('cumpleanos', CumpleanoTrabajadorController::class)
+        ->except(['show']);
+
+    // Calendario
+    Route::get('cumpleanos/calendario', [CumpleanoTrabajadorController::class, 'calendario'])
+        ->name('cumpleanos.calendario');
+
+    Route::get('cumpleanos/calendario-data', [CumpleanoTrabajadorController::class, 'calendarioData'])
+        ->name('cumpleanos.calendario.data');
+
+     // ======================
+    // BOLETIN
+    // ======================
+    Route::resource('boletines', BoletinController::class)
+    ->parameters([
+        'boletines' => 'boletin'
+    ]);
+
+    Route::get(
+        'boletines/{boletin}/descargar',
+        [BoletinController::class, 'descargar']
+    )->name('boletines.descargar');
+
+    });
+     // ======================
+    // Reservas Salas yy Componentes
+    // ======================
+    Route::resource('reservas', ReservaSalaController::class);
+    Route::post('reservas/{reserva}/aprobar', [ReservaSalaController::class,'aprobar'])
+    ->name('reservas.aprobar');
+
+    Route::post('reservas/{reserva}/rechazar', [ReservaSalaController::class,'rechazar'])
+        ->name('reservas.rechazar');
+
+    Route::get('reservas-calendario', [ReservaSalaController::class,'calendarioData']) ->name('reservas.calendario');
+
+    Route::resource('salas', SalaController::class);
+    Route::resource('recursos', RecursoController::class)->only(['index','store','destroy']);
+    Route::resource('reservas', ReservaController::class);
+
+    Route::put('reservas/{reserva}/aprobar',[ReservaController::class,'aprobar'])
+        ->name('reservas.aprobar');
+    Route::put('reservas/{reserva}/rechazar',[ReservaController::class,'rechazar'])
+        ->name('reservas.rechazar');
+
+    Route::get('reservas/{reserva}/atender', [ReservaController::class, 'atender'])
+    ->name('reservas.atender');
+    Route::post('reservas/{reserva}/atender', [ReservaController::class, 'guardarAtencion'])
+        ->name('reservas.atender.guardar');
+
+
+
+    // Modulo de gestion documental 
+
+        Route::prefix('sgc')
+        ->name('sgc.')
+        ->group(function () {
+
+            // CRUD DOCUMENTOS SGC
+            Route::resource('documentos', DocumentoSGCController::class);
+
+            // DESCARGAR DOCUMENTO
+            Route::get(
+                'documentos/{documento}/descargar',
+                [DocumentoSGCController::class, 'descargar']
+            )->name('documentos.descargar');
+
+            // SOLICITAR AJUSTE
+            Route::post(
+                'ajustes',
+                [SolicitudAjusteController::class, 'store']
+            )->name('ajustes.store');
+
+            // ASIGNAR ROLES
+            Route::post(
+                'documentos/{documento}/roles',
+                [DocumentoSGCController::class, 'asignarRoles']
+            )->name('documentos.roles');
+    });
+//rutas proceso dentro de sgc
+    Route::resource('procesos', ProcesoController::class);
+
+// rutas de roles 
+    Route::resource('roles', RolController::class);
+
+// rutas atender solicitudes 
+
+    Route::prefix('sgc/ajustes')
+        ->name('sgc.ajustes.')
+        ->middleware('auth')
+        ->group(function () {
+
+            Route::get('/', [SolicitudAjusteController::class, 'index'])
+                ->name('index');
+
+            Route::get('{ajuste}', [SolicitudAjusteController::class, 'show'])
+                ->name('show');
+
+            Route::put('{ajuste}/atender', [SolicitudAjusteController::class, 'atender'])
+                ->name('atender');
+            Route::get('documentos/{documento}/solicitudes',[SolicitudAjusteController::class, 'porDocumento']
+                )->name('documentos.solicitudes');
+    });
+
+    //asignacion de roles 
+    Route::prefix('seguridad')
+        ->middleware('auth')
+        ->name('seguridad.')
+        ->group(function () {
+
+            Route::get('asignacion-roles', 
+                [AsignacionRolController::class, 'index']
+            )->name('roles.index');
+
+            Route::post('asignacion-roles', 
+                [AsignacionRolController::class, 'store']
+            )->name('roles.store');
+    });
+
+    //historial de descargas de sgc 
+    Route::middleware('auth')->group(function () {
+
+    Route::get(
+        'sgc/descargas',
+        [DocumentoDescargaController::class, 'index']
+            )->name('sgc.descargas.index');
+
+        });
+
+// Rutas de Multimedia 
+
+    Route::middleware(['auth'])->group(function () {
+
+    Route::get('/multimedias',[MultimediaController::class,'index'])
+    ->name('multimedias.index');
+
+    Route::get('/multimedias/create',[MultimediaController::class,'create'])
+    ->name('multimedias.create');
+
+    Route::post('/multimedias/store',[MultimediaController::class,'store'])
+    ->name('multimedias.store');
+
+    Route::get('/multimedias/descargar/{multimedia}',
+    [MultimediaController::class,'descargar'])
+    ->name('multimedias.descargar');
+
+    Route::delete('/multimedias/{multimedia}',
+    [MultimediaController::class,'destroy'])
+    ->name('multimedias.destroy');
+
+    });
 
 require __DIR__.'/auth.php';
 

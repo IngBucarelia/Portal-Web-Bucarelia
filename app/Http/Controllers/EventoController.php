@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CumpleanoTrabajador;
+use App\Models\DocumentoDescarga;
 use App\Models\Evento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -20,10 +21,10 @@ class EventoController extends Controller
     }
     public function feed()
     {
-        $eventos = Evento::orderBy('created_at', 'desc')->get();
+        $eventos = Evento::orderBy('created_at', 'desc')->paginate(4);
+    
         return view('eventos.feed', compact('eventos'));
     }
-
 
     public function calendario()
     {
@@ -39,13 +40,14 @@ class EventoController extends Controller
     public function home()
     {
         $hoy = Carbon::now();
+        $contadorDescargas = DocumentoDescarga::count();
 
         $cumpleanosHoy = CumpleanoTrabajador::where('activo', 1)
             ->where('mes_nacimiento', $hoy->month)
             ->where('dia_nacimiento', $hoy->day)
             ->get();
 
-        return view('eventos.home', compact('cumpleanosHoy'));
+        return view('eventos.home', compact('cumpleanosHoy','contadorDescargas'));
     }
 
    public function store(Request $request)

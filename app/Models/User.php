@@ -22,6 +22,7 @@ class User extends Authenticatable
         'email',
         'password',
         'is_admin',
+        'rol_id',
         'area_de_trabajo',
         'creado_por',
         'Estado',
@@ -51,6 +52,19 @@ class User extends Authenticatable
     {
         return $this->is_admin;
     }
+
+    // 🔗 RELACIÓN CON ROL
+    public function rol()
+    {
+        return $this->belongsTo(Rol::class);
+    }
+
+    // ✔️ Helper opcional
+    public function tieneRol($slug)
+    {
+        return $this->rol && $this->rol->slug === $slug;
+    }
+
     public function rol_usuario($rol_user){
 
         if($this->is_admin == $rol_user){
@@ -59,6 +73,17 @@ class User extends Authenticatable
             return 0;
         }
 
+    }
+
+
+    public function descargasSGC()
+    {
+        return $this->hasMany(DocumentoDescarga::class);
+    }
+
+    public function solicitudesAjuste()
+    {
+        return $this->hasMany(SolicitudAjuste::class);
     }
    
     //comento la funcion para en caso de que sea necesario a futuro

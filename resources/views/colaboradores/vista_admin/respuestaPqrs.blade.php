@@ -9,7 +9,7 @@
 @include('components.barra-de-contacto')
 
 <div class="row">
-    <div class="formulario_pqrs" style="margin-top: 50px">
+    <div class="formulario_pqrs" style="margin-top: -65px">
         <form id="forms" action="{{ route('datosResponder') }}" method="post">
             @csrf
             <h1 style="text-align: center; 
@@ -78,5 +78,13 @@
         });
     });
 </script>
-
+<style>
+     body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+</style>
 @endsection

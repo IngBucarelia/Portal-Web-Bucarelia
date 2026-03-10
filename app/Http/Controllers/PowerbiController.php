@@ -28,4 +28,11 @@ class PowerbiController extends Controller
 
         return redirect()->route('admin.powerbi')->with('alerta', 'URL actualizada con éxito.');
     }
+    
+    public function verPowerBI()
+        {
+            $powerbi = PowerbiUrl::first(); // Asegúrate que haya una URL válida
+            return view('admin.embed', compact('powerbi'));
+        }
+
 }

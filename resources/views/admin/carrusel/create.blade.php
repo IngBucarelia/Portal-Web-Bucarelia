@@ -44,10 +44,13 @@
 </div>
 
 <style>
-    body {
-        background-color: #e8f5e9; /* Fondo verde claro */
-        font-family: 'Arial', sans-serif;
-    }
+    body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 
     .container {
         max-width: 1200px;

@@ -6,7 +6,26 @@
 
 @section('ContainerGlobal')
 
+<style>
+    @media (max-width: 768px) {
+     .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+    }
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Opcional: centra horizontalmente los elementos */
+        width: 100%;
+    }
 
+    .contenedor > div {
+        width: 100%; /* Hace que cada div hijo ocupe todo el ancho disponible */
+        margin-bottom: 10px; /* Espacio entre elementos */
+    }
+}
+</style>
 <div class="conten_img_portadas">
     <div class="img_portada ">
         <img src="{{ asset('storage/img/portada_atencion_cliente.jpg') }}" class="d-block" alt="portada atención al cliente">

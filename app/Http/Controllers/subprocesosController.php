@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB; // Añade esto al inicio del controlador
+
 
 class subprocesosController extends Controller
 {
@@ -32,38 +34,82 @@ class subprocesosController extends Controller
      return view('Productos.AceiteGrudo');
     }
 
-    public function consultaDoc(){
-          try {
-              $doc = '';
-       if(Auth::user()->is_admin){
-           $doc = Documentos::orderBy('carpeta', 'asc')->get();
+    public function consultaDoc(Request $request)
+        {
+            try {
 
-       }elseif(Auth::user()->area_de_trabajo == 'Agronómico ing'){
+                $query = Documentos::query();
 
-           $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
-            ->orWhere('area_del_documento', 'todas')->orWhere('area_del_documento', 'Agronómico general')->orderBy('carpeta', 'asc')
-            ->get();
+                /* =====================================================
+                FILTRO POR ROL / ÁREA
+                ===================================================== */
 
-       }elseif(Auth::user()->area_de_trabajo == 'Planta ing'){
+                if (!Auth::user()->is_admin) {
 
-        $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
-            ->orWhere('area_del_documento', 'todas')->orWhere('area_del_documento', 'Asistentes Planta')->orderBy('carpeta', 'asc')
-            ->get();
-       }else{
-        $doc = Documentos::where('area_del_documento', Auth::user()->area_de_trabajo)
-            ->orWhere('area_del_documento', 'todas')->orderBy('carpeta', 'asc')
-            ->get();
-       }
+                    $area = Auth::user()->area_de_trabajo;
 
-        $circulares = Circular::all();
-        return view('colaboradores.consultardoc', compact('doc', 'circulares'));
+                    $query->where(function ($q) use ($area) {
 
-    } catch (Exception $e) {
+                        if ($area === 'Agronómico ing') {
+                            $q->whereIn('area_del_documento', [
+                                'Agronómico ing',
+                                'todas',
+                                'Agronómico general'
+                            ]);
 
-        session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
-        return view('auth.login');
-    }
-    }
+                        } elseif ($area === 'Planta ing') {
+                            $q->whereIn('area_del_documento', [
+                                'Planta ing',
+                                'todas',
+                                'Asistentes Planta'
+                            ]);
+
+                        } else {
+                            $q->whereIn('area_del_documento', [
+                                $area,
+                                'todas'
+                            ]);
+                        }
+                    });
+                }
+
+                /* =====================================================
+                FILTRO DE BÚSQUEDA GLOBAL
+                ===================================================== */
+
+                if ($request->filled('buscar')) {
+
+                    $buscar = $request->buscar;
+
+                    $query->where(function ($q) use ($buscar) {
+                        $q->where('titulo', 'like', "%{$buscar}%")
+                        ->orWhere('carpeta', 'like', "%{$buscar}%")
+                        ->orWhere('area_del_documento', 'like', "%{$buscar}%");
+                    });
+                }
+
+                /* =====================================================
+                ORDEN + PAGINACIÓN
+                ===================================================== */
+
+                $doc = $query
+                    ->orderBy('carpeta', 'asc')
+                    ->paginate(7)
+                    ->withQueryString(); // mantiene filtros al paginar
+
+                $circulares = Circular::all();
+
+                return view('colaboradores.consultardoc', compact('doc', 'circulares'));
+
+            } catch (\Exception $e) {
+
+                session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
+                return view('auth.login');
+            }
+        }
+
+
+
     public function obtenerDetallesUsuarios($documentoId)
     {
         try {
@@ -495,39 +541,54 @@ public function detalle_noticia($id){
     $noticia = Noticias::find($id);
     return view('Noticias.detalle_noticias',compact('noticia'));
  }
+ 
 
 public function registrar_noticia(){
     return view('Noticias.crear_noticias');
 }
+
+
 public function crear_noticia(Request $request)
 {
     $request->validate([
         'titulo_noticia' => 'required|max:50',
         'descripcion' => 'required|max:150',
         'foto_noticia' => 'required',
-        'foto_noticia.*' => 'image',
+        'foto_noticia.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048', // Añadido tipos y tamaño máximo
         'text_noticia' => 'required|max:2800',
     ], [
         'titulo_noticia.required' => 'Debe ingresar un título',
-        'titulo_noticia.max' => 'El título es muy grande, max:50',
+        'titulo_noticia.max' => 'El título es muy grande, max:50 caracteres',
         'descripcion.required' => 'Debe ingresar una breve descripción',
-        'descripcion.max' => 'La descripción es muy grande, max:150',
+        'descripcion.max' => 'La descripción es muy grande, max:150 caracteres',
         'foto_noticia.required' => 'Debe agregar al menos una imagen',
-        'foto_noticia.image' => 'El archivo debe ser una imagen',
+        'foto_noticia.*.image' => 'El archivo debe ser una imagen (jpeg, png, jpg, gif)',
+        'foto_noticia.*.max' => 'La imagen no debe pesar más de 2MB',
         'text_noticia.required' => 'Debe agregar el texto de la noticia',
-        'text_noticia.max' => 'El texto es muy grande',
+        'text_noticia.max' => 'El texto es muy grande, max:2800 caracteres',
     ]);
 
     try {
         $rutasImagenes = []; 
 
+        // Asegurarnos de que siempre trabajamos con un array
         $imagenes = is_array($request->file('foto_noticia')) ? $request->file('foto_noticia') : [$request->file('foto_noticia')];
 
+        // Crear el directorio si no existe
+        $directorio = public_path('storage/img_noticias');
+        if (!file_exists($directorio)) {
+            mkdir($directorio, 0755, true);
+        }
+
         foreach ($imagenes as $imagen) {
-            $nombreImagen = uniqid() . '.' . $imagen->extension();
-            $rutaDestino = public_path('storage/img_noticias/' . $nombreImagen); // Ruta en public
-            $imagen->move(public_path('storage/img_noticias'), $nombreImagen); // Mueve la imagen
-            $rutasImagenes[] = 'img_noticias/' . $nombreImagen; // Guarda la ruta accesible
+            // Nombre más único con timestamp
+            $nombreImagen = 'noticia_'.time().'_'.uniqid().'.'.$imagen->extension();
+            $rutaRelativa = 'img_noticias/'.$nombreImagen;
+            
+            // Mover la imagen
+            $imagen->move(public_path('storage/img_noticias'), $nombreImagen);
+            
+            $rutasImagenes[] = $rutaRelativa;
         }
 
         $noticia = new Noticias();
@@ -538,11 +599,21 @@ public function crear_noticia(Request $request)
         $noticia->creado_por = Auth::user()->email;
         $noticia->save();
 
-        session()->flash('alerta', 'Se agregó la noticia con éxito');
-        return redirect()->route('noticias');
+        return redirect()->route('noticias')->with('alerta', 'Se agregó la noticia con éxito');
     } catch (\Exception $e) {
-        session()->flash('alerta', 'Error al agregar la noticia: ' . $e->getMessage());
-        return redirect()->back();
+        // Log del error para debugging
+        Log::error('Error al crear noticia: '.$e->getMessage());
+        
+        // Eliminar imágenes que pudieron haberse subido antes del error
+        if (!empty($rutasImagenes)) {
+            foreach ($rutasImagenes as $ruta) {
+                if (file_exists(public_path('storage/'.$ruta))) {
+                    unlink(public_path('storage/'.$ruta));
+                }
+            }
+        }
+
+        return redirect()->back()->withInput()->with('alerta', 'Error al agregar la noticia: '.$e->getMessage());
     }
 }
 

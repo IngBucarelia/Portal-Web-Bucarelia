@@ -45,73 +45,112 @@
 <style>
     body {
         background-color: #e8f5e9;
-        font-family: 'Arial', sans-serif; 
-        border-style: 20px;
+        font-family: 'Arial', sans-serif;
     }
-                   
+
     .container {
         max-width: 1000px;
         background: white;
         padding: 20px;
-        border-radius: 10px;
+        border-radius: 20px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        margin-top: 30px;
+        margin: 20px auto;
         text-align: center;
-        margin-bottom: -40px;
-        margin-top: 5px;
-        border-radius:40px;
     }
 
     h1 {
         color: #2e7d32;
         font-weight: bold;
+        font-family: Tahoma Black;
+        font-size: 50px;
+        margin-top: 100px;
     }
 
     .carousel {
-        max-width: 100%;
-        
+        width: 100%;
     }
 
     .imagen-producto {
-        height: 500px; /* Tamaño fijo para imágenes */
-        object-fit: cover; /* Asegura que la imagen llene el espacio sin deformarse */
-        border-radius:40px;
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .descripcion-container {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: justify;
+        margin-top: 20px;
+        border-radius: 20px;
     }
 
     .descripcion-producto {
         text-align: justify;
-        max-height: 150px; /* Limita la altura para que no sea muy larga */
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 7; /* Limita a 7 líneas */
-        -webkit-box-orient: vertical;
-        
+        overflow: visible;
+        display: block;
     }
 
     .btn-primary {
         background: #66bb6a;
         border: none;
         font-weight: bold;
+        width: 100%;
     }
 
     .btn-primary:hover {
         background: #388e3c;
     }
 
-    .descripcion-producto {
-    text-align: justify;
-    overflow: visible; /* Asegura que el contenido no se oculte */
-    display: block; /* Evita restricciones en el texto */
+    /* Responsividad */
+   @media (max-width: 768px) {
+    .producto-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .carousel {
+        width: 100% !important;
+        margin-bottom: 15px;
+    }
+
+    .descripcion-container {
+        width: 100% !important;
+        max-height: none;
+        overflow: visible;
+        text-align: justify;
+    }
+
+    .titulo-producto {
+        font-size: 24px;
+    }
+
+    .imagen-producto {
+        height: auto;
+        max-height: 300px;
+        width:70% !important;
+        margin-left:30px;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
 }
 
-.descripcion-container {
-    max-height: 200px; /* Altura fija */
-    overflow-y: auto; /* Activa el scroll vertical */
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: justify;
-    margin-top: 10px;
-    border-radius:20px;
-}
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 26px;
+            margin-top: 40px;
+        }
+
+        .imagen-producto {
+            max-height: 250px;
+        }
+    }
 </style>
+
 @endsection

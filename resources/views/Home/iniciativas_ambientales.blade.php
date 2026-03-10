@@ -20,7 +20,7 @@
                 max-width: 900px !important;
                 height: 400px;
                 margin-top: 80px;
-                object-fit: fill;" class="d-block" alt="Gestion Agua ">
+                object-fit: fill;margin-right: 20px !important;" class="d-block" alt="Gestion Agua ">
             </div>
             <div class="conten_inf_amb" style="margin-top:67px !important"><br>
                 <h2>Gestión del Agua</h2>
@@ -142,6 +142,34 @@
     .leer-mas:hover {
         background-color: #0056b3;
     }
+    
+    @media (max-width: 768px) {
+    .contenedores {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 0 !important;
+    }
+
+    .conten_inf {
+        max-width: 100%;
+        margin-top: -50px;
+    }
+
+    .icon_amb img {
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+        object-fit: contain;
+        margin-left:-40px;
+    }
+
+    .img_portada img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+}
+
 </style>
 
 <script>

@@ -5,7 +5,27 @@
 @section('titulo', 'Bucarelia-gestión-de-pqrs')
 
 @section('ContainerGlobal')
+<style>
+    @media (max-width: 768px) {
+     .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+    }
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Opcional: centra horizontalmente los elementos */
+        width: 100%;
+    }
 
+    .conten_gestion_pqrs {
+        width: 100%; /* Hace que cada div hijo ocupe todo el ancho disponible */
+        margin-bottom: -410px; /* Espacio entre elementos */
+        margin-top:-100px;
+    }
+}
+</style>
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
@@ -14,10 +34,12 @@
 </div>
 
 <div class="conten_gestion_pqrs">
-    
-    <img src="{{ asset('storage/img/img_proceso_pgrs.png') }}" class="d-block" alt="mapa de proceso">
+    <video autoplay loop muted playsinline class="d-block w-100" style="max-width: 100%; height: auto;margin-bottom: 20px !important">
+        <source src="{{ asset('storage/img/procesopqrs.mp4') }}" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+    </video>
+</div><br><br><br><br><br><br><br><br>
 
-</div>
 @include('components.barra-de-contacto')
 
 @endsection

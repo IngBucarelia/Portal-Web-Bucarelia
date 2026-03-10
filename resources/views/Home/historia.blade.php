@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<div class="conten_historia">
+<div class="conten_historia"><br><br>
     <div class="columna" style="margin-top: -50px !important">
         <h1 style="margin-top: -30px;text-align: center; 
         font-family: Tahoma  Black; 
@@ -33,7 +33,7 @@
     </div>
     <div class="columna">
         <div class="conten_img_historia">
-            <img src="{{ asset('storage/img/his2.jpg') }}" alt="Historia bucarelia">
+            <img src="{{ asset('storage/img/his2.webp') }}" alt="Historia bucarelia">
             <p><strong>Historia bucarelia</strong> Bienvenidos a Palmas Oleaginosas Bucarelia,
                  una empresa con una historia arraigada en el corazón del Magdalena Medio.
                   Desde nuestra fundación el 7 de noviembre de 1960,
@@ -51,10 +51,10 @@
                  Sin embargo, gracias al ingenio y la dedicación de nuestros colaboradores, hemos superado la adversidad. Hemos implementado nuevas estrategias, establecido relaciones comerciales sólidas y reavivado procesos de siembra para asegurar la continuidad de nuestra producción.
                   Actualmente, contamos con aproximadamente 170 proveedores de fruto, ubicados en diversas áreas,
                    y seguimos fortaleciendo nuestras relaciones comerciales para contribuir al desarrollo económico regional.</p>
-            <img src="{{ asset('storage/img/his1.jpg') }}" alt="Historia bucarelia">
+            <img src="{{ asset('storage/img/his1.webp') }}" alt="Historia bucarelia">
         </div>
     </div>
-</div>
+</div><br><br><br><br>
 
 <h1 class="h1_his" style="text-align: center; 
 font-family: Tahoma  Black; 
@@ -95,7 +95,7 @@ color: #26552d;
          margin-top:220px">En la actualidad</h1>
 
 
-        <p style=" width: 1690px !important; max-width:1500px !important">En BUCARELIA, estamos comprometidos con la renovación constante de nuestras siembras.
+        <p style=" width: 1690px !important; max-width:1500px !important; text-align: justify;">En BUCARELIA, estamos comprometidos con la renovación constante de nuestras siembras.
              Apostamos por un cultivo sostenible y renovado que garantiza la calidad desde la semilla 
              hasta la cosecha.
             
@@ -127,7 +127,18 @@ color: #26552d;
     </div>@include('components.barra-de-contacto')
 
 </div>
-
+<style>
+    /* Tablet (768px en adelante) */
+    @media (max-width: 768px) {
+        .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        margin-left:30px;
+        margin-bottom:-150px;
+    }
+    }
+</style>
 
 
 

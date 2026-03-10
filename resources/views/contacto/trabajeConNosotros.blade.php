@@ -26,7 +26,7 @@
     <table class="table table-bordered table-hover align-middle" id="table">
         <thead class="thead">
             <tr>
-                <th scope="col">Vacante</th>
+                
                 <th scope="col">Cargo</th>
                 <th scope="col">Estado de la vacante</th>
                 <th scope="col">Convocatoria</th>
@@ -40,7 +40,7 @@
       <tbody>
           @foreach ($vacantes as $va)
           <tr>
-              <th scope="row">{{$va->id}}</th>
+              
               <td>{{$va->cargo}}</td>
               <td>{{$va->estado}}</td>
               <td>{{$va->convocatoria}}</td>

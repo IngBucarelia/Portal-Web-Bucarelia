@@ -1,9 +1,10 @@
 <x-guest-layout>
     <h1 style="color: white; font-size: 2rem; font-weight: bold; text-shadow: 1px 1px 2px #000;">Recordar Contrase&ntilde;a</h1>
 
-    <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('¿Olvidaste tu contraseña? Ningún problema. Simplemente háganos saber su dirección de correo electrónico y le enviaremos un enlace para restablecer su contraseña que le permitirá elegir una nueva.') }}
-    </div>
+  <div class="mb-4 text-sm text-white">
+    {{ __('¿Olvidaste tu contraseña? Ningún problema. Simplemente háganos saber su dirección de correo electrónico y le enviaremos un enlace para restablecer su contraseña que le permitirá elegir una nueva.') }}
+</div>
+
 
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />

@@ -7,7 +7,27 @@
 @section('titulo', 'Bucarelia-Consulta-pqrs')
 
 @section('ContainerGlobal')
+<style>
+    @media (max-width: 768px) {
+     .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        margin-bottom:-150px;
+    }
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Opcional: centra horizontalmente los elementos */
+        width: 100%;
+    }
 
+    .contenedor > div {
+        width: 100%; /* Hace que cada div hijo ocupe todo el ancho disponible */
+        margin-bottom: 10px; /* Espacio entre elementos */
+    }
+}
+</style>
     <div class="img_portada ">
         <img src="{{ asset('storage/img/portada_pqrs.jpg') }}" class="d-block" alt="portada de pqrs">
     </div>

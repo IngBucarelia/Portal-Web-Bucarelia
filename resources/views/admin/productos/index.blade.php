@@ -9,7 +9,7 @@
     font-family: Arial Black; 
     font-weight: bold; 
     font-size: 60px; 
-    color: #194509; 
+    color: #dbf8d0; 
     ">Administrar Productos</h2><br><br>
     
     
@@ -58,14 +58,17 @@
 </div>
 
 <style>
-    body {
-        background-color: #e8f5e9; /* Fondo verde claro */
-        font-family: 'Arial', sans-serif;
-    }
+    body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 
     .container {
         max-width: 1200px;
-        background: white;
+        background: rgba(25, 79, 2, 0.212);
         padding: 20px;
         border-radius: 10px;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -129,5 +132,75 @@
         font-size: 16px;
         font-weight: bold;
     }
+    
+    
+    @media (max-width: 768px) {
+    table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table.table tr {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+    table.table th {
+        display: none;
+    }
+
+    table.table td {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        border: none;
+    }
+
+    table.table td:nth-child(1)::before {
+        content: "Consecutivo: ";
+        font-weight: bold;
+    }
+
+    table.table td:nth-child(2)::before {
+        content: "Título: ";
+        font-weight: bold;
+    }
+
+    table.table td:nth-child(6)::before {
+        content: "Acciones: ";
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    /* Carrusel visual simulado */
+    table.table td:nth-child(3),
+    table.table td:nth-child(4),
+    table.table td:nth-child(5) {
+        display: inline-block;
+        width: 30%;
+    }
+
+    table.table tr td img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Centrar acciones */
+    table.table td:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
+
 </style>
 @endsection

@@ -763,8 +763,8 @@ video {
     /* Mantiene la proporción de la imagen */
     border-radius: 10%;
     /* Aplica un borde redondeado */
-    margin-right: 200px;
-    margin-left: 20px;
+    margin-right: 40px;
+    margin-left: -200px;
     margin-bottom: 20px;
 }
 
@@ -1556,7 +1556,7 @@ video {
     max-width: 300px;
     /* Establece un ancho máximo para las tarjetas */
     height: 250px;
-    margin: 20px;
+    margin: 5px;
     
 }
 
@@ -2233,7 +2233,6 @@ label.light {
 
 
 footer {
-   background-image: url('../storage/img/footer.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -2243,15 +2242,17 @@ footer {
     width: 100vw;
     max-width: 100vw;
     height: 500px;
+ background-image: url("/paginabucarelia/public/storage/img/footer.jpg");
 
 }
 
 footer .cards-container .face .boton-redes {
+    
     position: relative;
     max-width: 70px;
     max-height: 70px;
     z-index: 0;
-    background-color: #000;
+
 }
 
 .cards-container .face .boton-redes img {
@@ -2259,7 +2260,7 @@ footer .cards-container .face .boton-redes {
     height: 60px;
     margin-left: 5px;
     margin-bottom: 10%;
-    margin-top: 50px;
+    margin-top: -50px;
 
 }
 
@@ -2301,6 +2302,8 @@ footer .cards-container .face {
     text-align: start;
     padding-left: 10px;
     padding-right: 10px;
+    
+    
 }
 
 footer .cards-container .face a {

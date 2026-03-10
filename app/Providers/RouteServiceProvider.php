@@ -23,16 +23,15 @@ class RouteServiceProvider extends ServiceProvider
    // Importar la clase Auth
 
 
-    public static function HOME() {
-        // Verificar si el usuario está autenticado y es un administrador
-        if(Auth::check() && Auth::user()->is_a_admin) {
-            
-            return '/dashboard';
-        }
-       
-        return '/consulta-de-documentos';
+
+public static function HOME()
+{
+    if (Auth::check() && Auth::user()->is_a_admin) {
+        return route('eventos.home');
     }
 
+    return route('eventos.home');
+}
 
 
     /**

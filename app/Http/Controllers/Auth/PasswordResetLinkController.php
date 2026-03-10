@@ -44,7 +44,7 @@ class PasswordResetLinkController extends Controller
                     ->withErrors(['email' => __($status)]);
 
         } catch (\Exception $e) {
-              session()->flash('alerta','Ha ocurrido un error imprevisto, posiblemente porque ya te enviamos el código de validación.');
+              session()->flash('alerta','Ha ocurrido un error imprevisto, posiblemente porque ya teeeeeeeeeeee enviamos el código de validación.');
 
             return redirect()->back();
         }

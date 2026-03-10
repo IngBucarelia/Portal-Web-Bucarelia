@@ -117,6 +117,42 @@ color: #146606;">Lista de Productos Bucarelia</h1>
     .btn-primary:hover {
         background: #388e3c;
     }
+    
+    @media (max-width: 768px) {
+    .producto-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .carousel {
+        width: 100% !important;
+        margin-bottom: 15px;
+    }
+
+    .descripcion-container {
+        width: 100% !important;
+        max-height: none;
+        overflow: visible;
+        text-align: justify;
+    }
+
+    .titulo-producto {
+        font-size: 24px;
+    }
+
+    .imagen-producto {
+        height: auto;
+        max-height: 300px;
+        width:70% !important;
+        margin-left:10px;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+}
+
 
 </style>
 @endsection

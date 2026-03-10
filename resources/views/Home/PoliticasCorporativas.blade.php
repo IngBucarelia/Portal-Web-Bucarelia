@@ -4,6 +4,19 @@
 @section('titulo', 'Bucarelia - Políticas Corporativas')
 
 @section('ContainerGlobal')
+
+
+<style>
+    /* Tablet (768px en adelante) */
+    @media (max-width: 768px) {
+        .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        margin-bottom:-150px;
+    }
+    }
+</style>
 <div class="conten_img_portadas">
     <div class="img_portada">
        

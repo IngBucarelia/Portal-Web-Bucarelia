@@ -6,6 +6,53 @@
 
 @section('ContainerGlobal')
 
+<style>
+@media (max-width: 768px) {
+
+    .conten_img_portadas img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: cover;
+        margin: 0 auto !important;
+        display: block;
+    }
+
+    h1 {
+        font-size: 2.5rem !important;
+        text-align: center !important;
+        margin: 20px auto !important;
+    }
+
+    #forms {
+        margin-top:-200px;
+        margin-left: 0 !important;
+        padding: 10px !important;
+    }
+
+    .accordion-button {
+        font-size: 1rem !important;
+        text-align: left !important;
+        padding: 10px !important;
+    }
+
+    .accordion-body {
+        padding: 10px !important;
+    }
+
+    .form-label, .form-control, textarea {
+        font-size: 1rem !important;
+    }
+
+    #panelPoliticas {
+        margin-left: 0 !important;
+    }
+
+    .button {
+        font-size: 1rem !important;
+        padding: 10px !important;
+    }
+}
+</style>
 
 <div class="conten_img_portadas">
     <div class="img_portada ">

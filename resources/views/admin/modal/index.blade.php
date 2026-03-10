@@ -9,7 +9,8 @@
     font-family: Arial Black; 
     font-weight: bold; 
     font-size: 60px; 
-    color: #194509; 
+    color: #194509;
+    margin-top:120px 
     ">Administrar Modales</h2><br><br>
 
     @if (session('success'))
@@ -54,10 +55,13 @@
     <a href="{{ url()->previous() }}" class="btn btn-secondary w-100">Cancelar</a>
 </div>
 <style>
-    body {
-        background-color: #e8f5e9; /* Fondo verde claro */
-        font-family: 'Arial', sans-serif;
-    }
+    body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
 
     .container {
         max-width: 1200px;

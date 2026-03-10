@@ -18,7 +18,7 @@
 <br>
 <br>
 <div class="conten_titulo_redes">
-    <h1 class="titulo-facebook">
+    <h1 class="titulo-facebook" style="color: #dbf8d0">
     Publicaciones en Redes Sociales</h1>
     <div class="conten_icon_redes">
         <a class="boton-redes" href="https://www.facebook.com/BucareliaOficial?mibextid=LQQJ4d" target="_blank">
@@ -30,9 +30,25 @@
         <a class="boton-redes" href="https://www.linkedin.com/" target="_blank">
             <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDIN">
         </a>
+        <a class="boton-redes" href=" https://www.youtube.com/channel/UCIwV_RDmlgXyeeMxktGkspA" target="_blank">
+            <img style="width:60px !important;height: 85px; margin-top:-23px; margin-left:-12px" src="{{asset('storage/img/youtube.png')}}" alt="YOUTUBE">
+        </a>
+        <a class="boton-redes" href="https://www.tiktok.com/@palmasbucarelia?_r=1&_t=ZS-940K1jpiOcE" target="_blank">
+            <img style="width:65px !important;height: 68px; margin-top:-13px; margin-left:-27px"  src="{{asset('storage/img/tiktock.png')}}" alt="TICTOK">
+        </a>
+        <a class="boton-redes" href="https://whatsapp.com/channel/0029VaoQB80GU3BG1C068026" target="_blank">
+            <img style="width:45px !important;height: 47px; margin-top:-7px; margin-left:-24px"  src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WHATSAPP">
+        </a>
     </div>
 </div>
 <style>
+       body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
     .conten_titulo_redes {
     display: flex;
     align-items: center;  /* Alinea verticalmente */
@@ -76,8 +92,34 @@
 </div>
 
 <style>
-    
+    /* Solo para pantallas de 768px o menos */
+    @media (max-width: 768px) {
+        .conten_img_portadas img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            margin-left: 30px;
+            margin-bottom: -150px;
+        }
+
+        .titulo-facebook {
+            font-size: 3rem;
+            margin-left: 0; /* Quitamos el margen para centrar */
+            text-align: center;
+        }
+
+        .conten_titulo_redes {
+            flex-direction: column; /* Cambia de fila a columna */
+            align-items: center;
+            text-align: center;
+        }
+
+        .conten_icon_redes {
+            justify-content: center; /* Centra los íconos */
+        }
+    }
 </style>
+
 @include('components.barra-de-contacto')
 
 @endsection

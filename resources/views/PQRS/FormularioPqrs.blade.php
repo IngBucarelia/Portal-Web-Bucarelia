@@ -361,7 +361,25 @@ function mostrarCamposEscrito() {
 }
 </script>
 <style>
+@media (max-width: 768px) {
+     .img_portada img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        margin-bottom:-150px;
+    }
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Opcional: centra horizontalmente los elementos */
+        width: 100%;
+    }
 
+    .contenedor > div {
+        width: 100%; /* Hace que cada div hijo ocupe todo el ancho disponible */
+        margin-bottom: 10px; /* Espacio entre elementos */
+    }
+}
 /* Aquí van los estilos */
 .aceptacion {
     margin-top: 30px;

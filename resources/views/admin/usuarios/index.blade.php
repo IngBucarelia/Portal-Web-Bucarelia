@@ -5,7 +5,7 @@
 
 @section('ContainerGlobal')
 
-<div class="container py-4" style="margin-top: 120px !important">
+<div class="container py-4" style="margin-top:115px; background-color:rgba(250, 235, 215, 0.692); padding:20px; border-radius:30px;">
     <h2 style="text-align: center; 
     font-family: Arial Black; 
     font-weight: bold; 
@@ -107,10 +107,13 @@
 
 
 <style>
-    body {
-        background-color: #e8f5e9;
-        font-family: 'Arial', sans-serif;
-    }
+    body{
+    background-image: url('/storage/img/fondo_intra.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
     .container {
         max-width: 1200px;
         background: white;

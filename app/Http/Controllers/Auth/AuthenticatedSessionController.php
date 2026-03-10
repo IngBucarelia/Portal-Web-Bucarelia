@@ -49,7 +49,7 @@ class AuthenticatedSessionController extends Controller
 
       
         }catch(QueryException $e){
-            session()->flash('alerta','Ha ocurrido un error: '. $e);
+            session()->flash('alerta555','Ha ocurrido un error: '. $e);
             return redirect()->back();
         }
     }

@@ -161,99 +161,70 @@ public function eliminar_tarjeta(){
 
   }
 
-  public function agregarDocumento(Request $post){
-
-    $alerta = 0;
-    $reglas = [
-
-      'area_trabajo1' => 'required_if:doc1,true|array',
-      'area_trabajo2' => 'required_if:doc2,true|array',
-      'area_trabajo3' => 'required_if:doc3,true|array',
-      'area_trabajo4' => 'required_if:doc4,true|array',
-      'area_trabajo5' => 'required_if:doc5,true|array',
-  ];
-
-  for ($i = 1; $i <= 5; $i++) {
-      if ($post->hasFile('doc'.$i)) {
-          if(!$post->carpeta){
-            $reglas['carpeta'.$i] = 'required|max:204800';
-          }
-          $reglas['titulo'.$i] = 'required|max:200';
-          $reglas['area_trabajo'.$i] = 'required';
-      }else{
-         if($i){
-          $alerta++;
-         }
-      }
-  }
-
-  $post->validate($reglas, [
-    'max' => 'El titulo o el nombre de la carpeta es muy grande max: 100',
-    'area_trabajo1.required' => 'Seleccione el área del documento.',
-    'area_trabajo2.required' => 'Seleccione el área del documento.',
-    'area_trabajo3.required' => 'Seleccione el área del documento.',
-    'area_trabajo4.required' => 'Seleccione el área del documento.',
-    'area_trabajo5.required' => 'Seleccione el área del documento.',
-
-  ]);
-  if($alerta == 5){
-    session()->flash('alerta_doc','Debes agregar un documento. ');
-    return redirect()->back();
-  }
-
-    try{
-
-    for($i = 1; $i<6; $i++){
-      if($post->hasFile('doc'.$i)){
-
-          $documento = $post->file('doc'.$i);
-          $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
-          $rutadoc = 'documentos/'. $nombredoc;
-          Storage::put($rutadoc, file_get_contents($documento));
-          $doc = new Documentos();
-          $doc->titulo = $post->input('titulo'.$i);
-          $doc->nombre_doc = $nombredoc;
-          $doc->area_del_documento = $post->input('area_trabajo'.$i);
-          if ($post->carpeta) {
-                $doc->carpeta = $post->carpeta;
-            }else{
-                $doc->carpeta = $post->input('carpeta'.$i);
-          }
-
-        if($post->hasFile('pantallazo')){
-              $imagen = $post->file('pantallazo');
-              $nombreImagen = uniqid() . '.' . $imagen->extension();
-              $rutaImagen = 'img/img_politicas/'. $nombreImagen;
-              Storage::put($rutaImagen, file_get_contents($imagen));
-              $doc->pantallazo = $rutaImagen;
-            }
-
-             $doc->creado_por = Auth::user()->email;
-             $doc->save();
-     }
-      }
-
-      session()->flash('alerta_doc','Se ha guardado con éxito. ');
-      return redirect()->back();
-
-      }catch(\Exception $e){
-        session()->flash('alerta_doc','Ha ocurrido un error'.$e->getMessage());
-        return redirect()->back();
-
-      }
-
-  }
-
-    public function showDocumentos($id)
+  public function agregarDocumento(Request $request)
     {
+        // 1. Validación general
+        $request->validate([
+            'documentos' => 'required|array|min:1',
+            'documentos.*.titulo' => 'required|string|max:200',
+            'documentos.*.archivo' => 'required|file|max:204800',
+            'documentos.*.area' => 'required|string',
+            'documentos.*.carpeta' => 'nullable|string|max:200',
+        ], [
+            'documentos.required' => 'Debes agregar al menos un documento.',
+        ]);
+
         try {
 
-            $doc = Documentos::find($id);
-            return response()->json($doc);
-        } catch (Exception $e) {
-            return response()->json(['success' => false]);
+            foreach ($request->documentos as $docData) {
+
+                /* ===============================
+                * GUARDAR DOCUMENTO
+                * =============================== */
+                $archivo = $docData['archivo'];
+                $nombreDoc = uniqid() . '.' . $archivo->getClientOriginalExtension();
+                $rutaDoc = 'documentos/' . $nombreDoc;
+
+                Storage::put($rutaDoc, file_get_contents($archivo));
+
+                $doc = new Documentos();
+                $doc->titulo = $docData['titulo'];
+                $doc->nombre_doc = $nombreDoc;
+                $doc->area_del_documento = $docData['area'];
+                $doc->carpeta = $docData['carpeta'] ?? null;
+                $doc->creado_por = Auth::user()->email;
+
+                /* ===============================
+                * PANTALLAZO SOLO PARA POLÍTICAS
+                * =============================== */
+                if ($request->hasFile('pantallazo')) {
+                    $imagen = $request->file('pantallazo');
+                    $nombreImagen = uniqid() . '.' . $imagen->extension();
+                    $rutaImagen = 'img/img_politicas/' . $nombreImagen;
+                    Storage::put($rutaImagen, file_get_contents($imagen));
+                    $doc->pantallazo = $rutaImagen;
+                }
+
+                $doc->save();
+            }
+
+            return back()->with('alerta_doc', 'Se ha guardado con éxito.');
+
+        } catch (\Exception $e) {
+            return back()->with('alerta_doc', 'Error al guardar documentos: '.$e->getMessage());
         }
     }
+
+        public function showDocumentos($id)
+        {
+            try {
+
+                $doc = Documentos::find($id);
+                return response()->json($doc);
+            } catch (Exception $e) {
+                return response()->json(['success' => false]);
+            }
+        }
 
     public function updateDocumentos(Request $request)
     {

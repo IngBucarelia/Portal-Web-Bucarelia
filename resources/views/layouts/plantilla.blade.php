@@ -15,7 +15,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
    <link rel="icon" type="image/png" href="{{ asset('storage/img/logo.png') }}" alt="icon titulo">
    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
 
 
@@ -52,7 +52,7 @@
                 </ul>
             </li>
 
-            <li> <li><a href="{{ route('productos.productoslist') }}">Productos</a>
+             <li><a href="{{ route('productos.productoslist') }}">Productos</a>
 
             </li>
 
@@ -115,54 +115,19 @@
 
         @if(Auth::user())
         <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
-            <li><x-nav-link :href="route('consultaDoc')" :active="request()->routeIs('consultaDoc')">
+            <li><x-nav-link :href="route('eventos.home')" :active="request()->routeIs('eventos.home')">
                 {{ __('Inicio') }}
             </x-nav-link></li>
         </div>
         
         @if(Auth::user()->area_de_trabajo == 'Agronómico ing' || Auth::user()->is_admin)
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-            <x-nav-link href="{{ $powerbi->url ?? '#' }}" target="blank">
-                {{ __('Power BI') }}
-            </x-nav-link>
-        </div>
-    @endif
+        <x-nav-link href="{{ route('verPowerBI') }}" target="blank">
+            {{ __('Power BI') }}
+        </x-nav-link>
+        @endif
+    
         @if(Auth::user()->is_admin)
-        <!--
-
-            <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
-            <x-nav-link :href="route('circular.crear')" :active="request()->routeIs('circular.crear')">
-                {{ __('circular') }}
-            </x-nav-link>
-        </div>
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
-            <x-nav-link :href="route('responderPqrs')" :active="request()->routeIs('responderPqrs')">
-                {{ __('PQRS') }}
-            </x-nav-link>
-        </div>
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
-            <x-nav-link :href="route('trabajeConNosotros')" :active="request()->routeIs('trabajeConNosotros')">
-                {{ __('Vacantes') }}
-            </x-nav-link>
-        </div>
-        <div class="hidden space-x-8 sm:-my-px sm:ms-10 m-2 sm:flex">
-            <x-nav-link :href="route('noticias')" :active="request()->routeIs('noticias')">
-                {{ __('Noticias') }}
-            </x-nav-link>
-            <x-dropdown-link :href="route('carrusel.index')" :active="request()->routeIs('carrusel.index')">
-                {{ __('Sliders') }}
-            </x-dropdown-link>
-            <x-dropdown-link :href="route('modal.index')" :active="request()->routeIs('modal.index')">
-                {{ __('Modals') }} 
-            </x-dropdown-link>
-            <x-dropdown-link :href="route('productos.index')" :active="request()->routeIs('productos.index')">
-                {{ __('Productos') }} 
-            </x-dropdown-link>
-            <x-dropdown-link :href="route('productos.index')" :active="request()->routeIs('productos.index')">
-                {{ __('Docs') }} 
-            </x-dropdown-link>
-
-        -->
+        
 
         <li><span>Noticias</span>
             <ul>
@@ -172,10 +137,20 @@
         </li>
             <li><span>Admin Documentos</span>
                 <ul>
-                    <li><a href="{{ route('circular.crear') }}">Circular</a> </li>
-                    <li> <a href="{{route('responderPqrs')}}"> PQRS</a></li>
+                    
                     <li> <a href="{{ route('trabajeConNosotros') }}">Vacantes</a></li>
                     <li> <a href="{{ route('documentos_publicos.index') }}">Documentos Publicos</a></li>
+                   
+                    <li>
+                        <a href="{{ route('registrarDocumento', 'doc') }}">
+                            Agregar doscumentos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('registrarDocumento', 'politicas') }}">
+                            Agregar politicas
+                        </a>
+                    </li>
                     <li> <a href="{{ route('admin.powerbi') }}">Crear url Power BI</a></li>
                 </ul>
             </li>
@@ -187,7 +162,10 @@
                     <li><a href="{{ route('productos.index') }}">Productos</a> </li>
                     <li> <a href="{{ route('modal.index') }}">Modales</a></li>
                     <li> <a href="{{ route('carrusel.index') }}">Sliders</a></li>
-
+                   
+                    <li><a href="{{ route('circular.crear') }}">Circular</a> </li>
+                    <li> <a href="{{route('responderPqrs')}}"> PQRS</a></li>
+                    
                 </ul>
             </li>
             <li><span>Admin Usuarios</span>
@@ -201,6 +179,23 @@
                   
                 </ul>
             </li>
+
+            <li><span>Admin Eventos</span>
+                <ul>
+                    
+                    <li> <a href="{{ route('eventos.index') }}">Listado de Eventos</a></li>
+                    <li> <a href="{{ route('eventos.calendario') }}">Calendario</a></li>
+                   
+                    <li>
+                        <a href="{{ route('eventos.create') }}">
+                           Crear Evento
+                        </a>
+                    </li>
+                  
+                    
+                </ul>
+            </li>
+
 
             
         </div>
@@ -345,37 +340,8 @@
                 </div>
             </li>
 
-            <li class="dropdown__list">
-                <a href="#" class="dropdown__link">
-                    <span class="dropdown__span">Productos</span>
-                    <img src="{{ asset('storage/img/icon_flecha_abajo.png') }}" class="dropdown__icon" alt="icon flecha">
+            <li><a href="{{ route('productos.productoslist') }}">Productos</a>
 
-                    <input type="checkbox" class="dropdown__check">
-                </a>
-
-                <div class="dropdown__content">
-
-                    <ul class="dropdown__sub">
-
-                        <li class="dropdown__li">
-                            <a href="{{ route('racimo') }}" class="dropdown__anchor">Racimo de fruta fresca</a>
-                        </li>
-                        <li class="dropdown__li">
-                            <a href="{{ route('aceitegrudo') }}" class="dropdown__anchor">Aceite crudo</a>
-                        </li>
-                        <li class="dropdown__li">
-                            <a href="{{ route('aceitepalmiste') }}" class="dropdown__anchor">Aceite palmiste</a>
-                        </li>
-                        <li class="dropdown__li">
-                            <a href="{{ route('cascarilla') }}" class="dropdown__anchor">Cascarilla</a>
-                        </li>
-                        <li class="dropdown__li">
-                            <a href="{{ route('torta') }}" class="dropdown__anchor">Torta palmiste</a>
-                        </li>
-
-                    </ul>
-
-                </div>
             </li>
 
 
@@ -519,16 +485,27 @@
 
 
       @if(!Auth::user())
-      <a class="boton-whatsapp" href="https://wa.me/+573228927397?text=Hola,%20estoy%20interesado(a)%20en:" target="_blank">
-        <img src="{{asset('storage/img/icon_whatsapp.png')}}" alt="WhatsApp" alt="icon whatsapp">
-        <p>
-            ¿Necesitas ayuda?
-           <br>
-            <strong>Escríbenos</strong>
+      <a class="boton-whatsapp" href="https://wa.me/573228927397" target="_blank">
+    <img src="{{ asset('storage/img/icon_whatsapp.png') }}" class="icon-whatsapp">
+    <p>
+        ¿Necesitas ayuda?<br>
+        <strong>Escríbenos</strong>
+    </p>
+</a>
+<style>
+.boton-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        </p>
+.icon-whatsapp {
+    width: 40px;            /* tamaño base */
+    height: auto;
+    transform: scale(1.8);  /* 👈 AGRANDA */
+}
 
-      </a>
+</style>
       @endif
     <div class="waves-container" >
         <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -545,7 +522,8 @@
         </svg>
     </div>
       <footer>
-          <div class="cards-container" style="margin-top: 100px !important">
+          <div class="cards-container" style="margin-top: 10px !important; background-image: url("/paginabucarelia/public/storage/img/footer.jpg");   
+">
 
             <div class="face"  >
                 <h1 class="footer-title" >Acerca de Nosotros</h1>
@@ -582,7 +560,7 @@
                 </div>
 
                 <div class="face">
-                    <h1 class="footer-title">Síguenos en redes sociales</h1>
+                    <h1 class="footer-title">Síguenos en redes sociales</h1><br> <br>
 
                   <div class="conten_icon_redes">
 
