@@ -12,7 +12,7 @@
 
 <style>
      body {
-    background-image:url('{{ asset('storage/img/fondo_intra.jpg') }}');
+     background-image:url('{{ asset('storage/img/fondo_intra.jpg') }}');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

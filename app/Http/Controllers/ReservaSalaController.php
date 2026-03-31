@@ -104,15 +104,6 @@ class ReservaSalaController extends Controller
         return back()->with('success','Reserva cancelada');
     }
 
-    public function aprobar(Reserva $reserva)
-    {
-        $this->authorize('approve', $reserva);
-
-        $reserva->update(['estado'=>'aprobada']);
-
-        return back()->with('success','Reserva aprobada');
-    }
-
     public function rechazar(Reserva $reserva)
     {
         $this->authorize('approve', $reserva);
@@ -135,5 +126,63 @@ class ReservaSalaController extends Controller
                     'color' => $r->sala->color
                 ];
             });
+    }
+
+
+
+    public function pendientes()
+    {
+        
+        $reservas = Reserva::where('estado','pendiente')->get();
+
+        return view('reservas.pendientes', compact('reservas'));
+    }
+
+    public function aprobadas()
+    {
+       
+
+        $reservas = Reserva::where('estado','aprobada')->get();
+
+        return view('reservas.aprobadas', compact('reservas'));
+    }
+
+    public function atendidas()
+    {
+        $reservas = Reserva::where('estado','atendida')->get();
+
+        return view('reservas.atendidas', compact('reservas'));
+    }
+
+    public function aprobar(Reserva $reserva)
+    {
+       
+
+        $reserva->update([
+            'estado' => 'aprobada'
+        ]);
+
+        return back()->with('success','Aprobada correctamente');
+    }
+    public function guardarAtencion(Request $request, Reserva $reserva)
+    {
+       
+
+        $reserva->update([
+            'estado' => 'atendida',
+            'atendida' => 1,
+            'atendido_por' => auth()->id(),
+            'observaciones_atencion' => $request->observaciones_atencion
+        ]);
+
+        return back()->with('success','Reserva atendida');
+    }
+
+    
+    public function show(Reserva $reserva)
+    {
+        $reserva->load(['sala', 'user', 'recursos', 'atendidoPor']);
+
+        return view('reservas.show', compact('reserva'));
     }
 }

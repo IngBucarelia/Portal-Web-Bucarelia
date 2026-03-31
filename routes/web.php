@@ -32,7 +32,9 @@ use App\Http\Controllers\SalaController;
 use App\Http\Controllers\SolicitudAjusteController;
 use Faker\Guesser\Name;
 use App\Http\Controllers\MultimediaController;
-
+use App\Http\Controllers\PostulacionAdminController;
+use App\Http\Controllers\PostulacionController;
+use App\Http\Controllers\VacanteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,6 +45,27 @@ aca estan todas las rutas del portal web de bucarelia
 
 
 Route::controller(InicioController::class)->group(function () {
+    // ======================
+    // TRABAJE CON NOSOTROS (PÚBLICO)
+    // ======================
+    Route::get('consultar-postulacion', [PostulacionController::class,'formConsulta'])
+        ->name('postulacion.consulta.form');
+
+    Route::post('consultar-postulacion', [PostulacionController::class,'consultar'])
+        ->name('postulacion.consulta');
+        
+    Route::get('trabaja-con-nosotros', [PostulacionController::class,'vacantesPublic'])
+        ->name('vacantes.public');
+
+    Route::post('vacantes/{vacante}/desactivar', [VacanteController::class,'desactivar'])
+    ->name('vacantes.desactivar');
+
+    Route::get('postularse/{id}', [PostulacionController::class,'create'])
+        ->name('postular.create');
+
+    Route::post('postularse', [PostulacionController::class,'store'])
+        ->name('postular.store');
+
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
     // logica para documentos publicos administrables 
     
@@ -274,7 +297,6 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
      // ======================
     // Reservas Salas yy Componentes
     // ======================
-    Route::resource('reservas', ReservaSalaController::class);
     Route::post('reservas/{reserva}/aprobar', [ReservaSalaController::class,'aprobar'])
     ->name('reservas.aprobar');
 
@@ -287,15 +309,21 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     Route::resource('recursos', RecursoController::class)->only(['index','store','destroy']);
     Route::resource('reservas', ReservaController::class);
 
-    Route::put('reservas/{reserva}/aprobar',[ReservaController::class,'aprobar'])
-        ->name('reservas.aprobar');
+   
     Route::put('reservas/{reserva}/rechazar',[ReservaController::class,'rechazar'])
         ->name('reservas.rechazar');
 
-    Route::get('reservas/{reserva}/atender', [ReservaController::class, 'atender'])
-    ->name('reservas.atender');
+    
     Route::post('reservas/{reserva}/atender', [ReservaController::class, 'guardarAtencion'])
         ->name('reservas.atender.guardar');
+
+    Route::resource('reservas', ReservaSalaController::class)->where(['reserva' => '[0-9]+']);
+    Route::get('reservas/pendientes', [ReservaSalaController::class,'pendientes'])->name('reservas.pendientes');
+    Route::get('reservas/aprobadas', [ReservaSalaController::class,'aprobadas'])->name('reservas.aprobadas');
+    Route::get('reservas/atendidas', [ReservaSalaController::class,'atendidas'])->name('reservas.atendidas');
+
+    Route::post('reservas/{reserva}/aprobar', [ReservaSalaController::class,'aprobar'])->name('reservas.aprobar');
+    Route::post('reservas/{reserva}/atender', [ReservaSalaController::class,'guardarAtencion'])->name('reservas.atender');
 
 
 
@@ -399,5 +427,52 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
 
     });
 
+    
+// rutas zona de vacantes
+
+    // VACANTES (ADMIN)
+    Route::resource('vacantes', VacanteController::class);
+    Route::get('vacantes/{vacante}/postulaciones', [PostulacionAdminController::class,'porVacante'])
+    ->name('vacantes.postulaciones');
+
+    // POSTULACIONES
+    Route::get('postularse/{id}', [PostulacionController::class,'create'])->name('postular.create');
+    Route::post('postularse', [PostulacionController::class,'store'])->name('postular.store');
+    Route::prefix('admin/postulaciones')->group(function(){
+        // LISTAS
+    Route::get('admin/postulaciones/pendientes',[PostulacionAdminController::class,'pendientes'])->name('post.admin.pendientes');
+    Route::get('admin/postulaciones/en-revision',[PostulacionAdminController::class,'enRevision'])->name('post.admin.revision');
+    Route::get('admin/postulaciones/en-proceso',[PostulacionAdminController::class,'enProceso'])->name('post.admin.proceso');
+    Route::get('admin/postulaciones/finalistas',[PostulacionAdminController::class,'finalistas'])->name('post.admin.finalistas');
+    Route::get('admin/postulaciones/aceptados',[PostulacionAdminController::class,'aceptados'])->name('post.admin.aceptados');
+    Route::get('admin/postulaciones/rechazados',[PostulacionAdminController::class,'rechazados'])->name('post.admin.rechazados');
+
+    // DETALLE
+    Route::get('admin/postulacion/{postulacion}',[PostulacionAdminController::class,'show'])->name('post.admin.show');
+
+    // ACCIONES
+    Route::post('admin/postulacion/{postulacion}/proceso',[PostulacionAdminController::class,'pasarProceso'])->name('post.admin.proceso');
+    Route::post('admin/postulacion/{postulacion}/finalista',[PostulacionAdminController::class,'pasarFinalista'])->name('post.admin.finalista');
+    Route::post('admin/postulacion/{postulacion}/aceptar',[PostulacionAdminController::class,'aceptar'])->name('post.admin.aceptar');
+    Route::post('admin/postulacion/{postulacion}/rechazar',[PostulacionAdminController::class,'rechazar'])->name('post.admin.rechazar');
+// ADMIN POSTULACIONES
+
+
+    Route::get('dashboard', [PostulacionAdminController::class,'dashboard'])->name('post.dashboard');
+
+    Route::get('pendientes', [PostulacionAdminController::class,'pendientes'])->name('post.pendientes');
+    Route::get('revision', [PostulacionAdminController::class,'revision'])->name('post.revision');
+    Route::get('proceso', [PostulacionAdminController::class,'proceso'])->name('post.proceso');
+    Route::get('finalistas', [PostulacionAdminController::class,'finalistas'])->name('post.finalistas');
+    Route::get('aceptados', [PostulacionAdminController::class,'aceptados'])->name('post.aceptados');
+    Route::get('rechazados', [PostulacionAdminController::class,'rechazados'])->name('post.rechazados');
+
+    Route::get('{postulacion}', [PostulacionAdminController::class,'show'])->name('post.show');
+
+    Route::post('{postulacion}/estado', [PostulacionAdminController::class,'cambiarEstado'])->name('post.estado');
+    Route::get('admin/postulaciones/{postulacion}', [PostulacionAdminController::class,'show'])
+    ->name('post.admin.show');
+
+});
 require __DIR__.'/auth.php';
 

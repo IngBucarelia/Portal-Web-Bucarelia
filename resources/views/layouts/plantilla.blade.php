@@ -108,7 +108,7 @@
 
                 </ul>
             </li>
-            <li><a href="{{ route('trabajeConNosotros') }}" ">Trabaje con Nosotros</a></li>
+            <li><a href="{{ route('vacantes.public') }}" ">Trabaje con Nosotros</a></li>
 
 
         @endif

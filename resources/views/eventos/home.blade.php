@@ -193,6 +193,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                 <li><a href="{{ route('registrarDocumento','doc') }}">Agregar documentos</a></li>
                 <li><a href="{{ route('registrarDocumento','politicas') }}">Agregar políticas</a></li>
                 <li><a href="{{ route('admin.powerbi') }}">Power BI</a></li>
+                 <li><a href="{{ route('circular.crear') }}">Circulares</a></li>
                 @endif
             </ul>
         </div>
@@ -238,7 +239,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                     <li><a href="{{ route('productos.index') }}">Productos</a></li>
                     <li><a href="{{ route('modal.index') }}">Modales</a></li>
                     <li><a href="{{ route('carrusel.index') }}">Sliders</a></li>
-                    <li><a href="{{ route('circular.crear') }}">Circulares</a></li>
+                   
                     <li><a href="{{ route('responderPqrs') }}">PQRS</a></li>
                 </ul>
         </div>
@@ -250,6 +251,19 @@ document.addEventListener('DOMContentLoaded',()=>{
                 <li><a href="{{ route('usuarios.irinhabilitar') }}">Cambiar Estado a Usuario</a></li>
             </ul>
         </div>
+
+        <div class="home-card">
+                <h4>💼 Vacantes Admin</h4>
+                <ul>
+                    <li><a href="{{ route('vacantes.index') }}">Listado</a></li>
+                    @if(auth()->user()->isAdmin())
+                    <li><a href="{{ route('vacantes.create') }}">Registrar</a></li>
+                    @endif
+                    
+                        
+                    </li>
+                </ul>
+            </div>
          @endif
         <div class="home-card">
                 <h4>🎂 Cumpleaños Admin</h4>
@@ -259,6 +273,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                     <li><a href="{{ route('cumpleanos.create') }}">Registrar</a></li>
                     @endif
                     <li><a href="{{ route('cumpleanos.calendario') }}">Calendario</a></li>
+                    
                 </ul>
             </div>
         
@@ -267,6 +282,19 @@ document.addEventListener('DOMContentLoaded',()=>{
         <ul>
             <li><a href="{{ route('reservas.index') }}">Ver reservas</a></li>
             <li><a href="{{ route('reservas.create') }}">Nueva reserva</a></li>
+            <li>@if(auth()->user()->rol_id == 5)
+                <a href="{{ route('reservas.pendientes') }}" class="btn btn-warning">
+                    📋 Reservas Pendientes
+                </a>
+            @endif
+            </li>
+            <li>
+                @if(auth()->user()->rol_id == 6)
+                    <a href="{{ route('reservas.aprobadas') }}" class="btn btn-info">
+                        🛠 Reservas Aprobadas
+                    </a>
+                @endif
+            </li>
             @if(auth()->user()->isAdmin())
             <li><a href="{{ route('salas.index') }}">Administrar salas</a></li>
             <li><a href="{{ route('recursos.index') }}">Administrar recursos</a></li>

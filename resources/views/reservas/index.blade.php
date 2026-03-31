@@ -191,21 +191,10 @@
                 @else
                     <span class="badge bg-secondary">{{ $r->estado }}</span>
                 @endif
-            </td>
-            
+            </td>          
 
             {{-- ACCIONES --}}
-            <td>
-                @if($r->estado === 'pendiente' && !$r->atendida)
-                    <a href="{{ route('reservas.atender', $r) }}"
-                       class="btn btn-sm btn-atender">
-                        🛠 Atender
-                    </a>
-                @endif
-
-                @if($r->atendida)
-                    <span class="badge bg-success">Atendida</span>
-                @endif
+            <td><span class="text-muted">—</span>
             </td>
 
             {{-- ATENDIDO POR --}}
