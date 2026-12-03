@@ -1145,18 +1145,42 @@
 
     .buc-products-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
-        gap: 1.35rem;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.85rem;
         align-items: stretch;
+    }
+
+    @media (max-width: 1199px) {
+        .buc-products-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 991px) {
+        .buc-products-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 767px) {
+        .buc-products-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 480px) {
+        .buc-products-grid {
+            grid-template-columns: 1fr;
+        }
     }
 
     .buc-prod-card {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 0.6rem;
         min-inline-size: 0;
-        padding: 0.92rem;
+        padding: 0.72rem;
         border-radius: 1.2rem;
         background: #ffffff;
         color: #132817;
@@ -1267,7 +1291,7 @@
         margin: 0;
         padding-inline: 0.2rem;
         font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-        font-size: 1.06rem;
+        font-size: 0.96rem;
         font-weight: 700;
         line-height: 1.3;
         color: #0e3817;
@@ -1284,8 +1308,8 @@
         letter-spacing: normal;
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
         overflow: hidden;
         overflow-wrap: anywhere;
     }
@@ -1374,7 +1398,7 @@
                 @endphp
                 <article class="buc-prod-card">
                     <div class="buc-prod-card__media media">
-                        <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="false">
+                        <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="hover">
                             <div class="carousel-inner">
                                 @foreach($imagenes as $key => $img)
                                     @php
