@@ -18,23 +18,28 @@ class RolController extends Controller
     {
         $this->ensureCanManageRoles();
 
-        $roles = Rol::with('permisos:id,clave,nombre,modulo')
+        $roles = Rol::with('permisos:id,clave,nombre,modulo,orden')
             ->orderBy('nombre')
             ->get();
 
-        // Contar usuarios vinculados vía rol_id o area_de_trabajo numérico
+        // Agrupar usuarios y conteos vinculados vía rol_id o area_de_trabajo numérico
         $userCounts = [];
-        foreach (User::select('id', 'rol_id', 'area_de_trabajo')->get() as $u) {
+        $usersByRole = [];
+        foreach (User::select('id', 'name', 'Estado', 'rol_id', 'area_de_trabajo')->orderBy('name')->get() as $u) {
             $effId = $u->rol_id ?: (is_numeric($u->area_de_trabajo) ? (int) $u->area_de_trabajo : null);
             if ($effId) {
                 $userCounts[$effId] = ($userCounts[$effId] ?? 0) + 1;
+                $usersByRole[$effId][] = [
+                    'name' => $u->name,
+                    'activo' => (int) $u->Estado === 1,
+                ];
             }
         }
 
         $permisosAgrupados = Permiso::orderBy('orden')->get()->groupBy('modulo');
         $totalPermisos = Permiso::count();
 
-        return view('roles.index', compact('roles', 'userCounts', 'permisosAgrupados', 'totalPermisos'));
+        return view('roles.index', compact('roles', 'userCounts', 'usersByRole', 'permisosAgrupados', 'totalPermisos'));
     }
 
     public function create()

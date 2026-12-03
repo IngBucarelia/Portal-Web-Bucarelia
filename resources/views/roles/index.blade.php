@@ -203,14 +203,42 @@
     .rol-users-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        padding: 0.22rem 0.65rem;
+        gap: 0.38rem;
+        padding: 0.28rem 0.72rem;
         border-radius: 999px;
         background: #f1f5f9;
-        color: #334155;
-        font-size: 0.78rem;
+        color: #475569;
+        border: 1px solid rgba(100, 116, 139, 0.16);
+        font-size: 0.79rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+    }
+
+    .rol-users-pill--empty {
+        color: #64748b;
+        background: #f8fafc;
+    }
+
+    button.rol-trigger-pill {
+        appearance: none;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+
+    button.rol-users-pill--trigger {
+        background: #eef6f0;
+        color: #164e24;
+        border-color: rgba(21, 128, 61, 0.22);
+    }
+
+    button.rol-users-pill--trigger:hover,
+    button.rol-users-pill--trigger[aria-expanded="true"] {
+        background: #dff0e4;
+        border-color: rgba(21, 128, 61, 0.42);
+        box-shadow: 0 4px 10px -6px rgba(15, 58, 24, 0.45);
+        transform: translateY(-1px);
     }
 
     .rol-perms-summary {
@@ -223,25 +251,253 @@
     .rol-perms-count {
         display: inline-flex;
         align-items: center;
-        padding: 0.24rem 0.65rem;
+        gap: 0.35rem;
+        padding: 0.28rem 0.72rem;
         border-radius: 999px;
         background: #dcfce7;
         color: #15803d;
-        border: 1px solid rgba(22, 163, 74, 0.20);
-        font-size: 0.78rem;
+        border: 1px solid rgba(22, 163, 74, 0.24);
+        font-size: 0.79rem;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
+        line-height: 1.25;
     }
 
-    .rol-perms-chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.18rem 0.55rem;
-        border-radius: 999px;
-        background: #fef3c7;
-        color: #92400e;
-        font-size: 0.71rem;
+    .rol-perms-count--empty {
+        background: #f1f5f9;
+        color: #64748b;
+        border-color: rgba(100, 116, 139, 0.18);
         font-weight: 600;
+    }
+
+    button.rol-perms-count--trigger:hover,
+    button.rol-perms-count--trigger[aria-expanded="true"] {
+        background: #bbf7d0;
+        border-color: rgba(21, 128, 61, 0.46);
+        box-shadow: 0 4px 10px -6px rgba(21, 128, 61, 0.45);
+        transform: translateY(-1px);
+    }
+
+    button.rol-trigger-pill:focus-visible {
+        outline: 2px solid #15803d;
+        outline-offset: 2px;
+    }
+
+    .rol-trigger-hint-dot {
+        inline-size: 6px;
+        block-size: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.55;
+    }
+
+    [interestfor] {
+        --interest-delay-start: 0.08s;
+        interest-delay-start: var(--interest-delay-start);
+        --interest-delay-end: 0.14s;
+        interest-delay-end: var(--interest-delay-end);
+    }
+
+    .rol-table:has([interestfor]:is(:interest-source, .interest-source)) [interestfor] {
+        --interest-delay-start: 0s;
+    }
+
+    @supports not selector(:popover-open) {
+        [popover]:not(.\:popover-open) {
+            display: none;
+        }
+    }
+
+    .rol-hovercard {
+        inline-size: min(310px, calc(100vw - 1.5rem));
+        max-block-size: 320px;
+        padding: 0;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(16, 62, 24, 0.16);
+        background: #ffffff;
+        color: #132817;
+        box-shadow: 0 20px 44px -14px rgba(7, 30, 12, 0.30), 0 4px 12px -4px rgba(7, 30, 12, 0.12);
+        overflow: hidden;
+        text-align: left;
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+        transform-origin: top center;
+    }
+
+    .rol-hovercard--wide {
+        inline-size: min(360px, calc(100vw - 1.5rem));
+    }
+
+    .rol-hovercard:is(:popover-open, .\:popover-open) {
+        display: block;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+        .rol-hovercard:is(:popover-open, .\:popover-open) {
+            opacity: 0;
+            transform: translateY(-4px) scale(0.98);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .rol-hovercard {
+            transition: opacity 140ms ease, transform 140ms ease, display 140ms ease, overlay 140ms ease;
+            transition-behavior: allow-discrete;
+        }
+    }
+
+    @supports (position-area: block-end) {
+        .rol-hovercard {
+            inset: auto;
+            margin-block: 6px;
+            margin-inline: 0;
+            position-area: block-end span-inline-end;
+            position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        }
+    }
+
+    @supports not (position-area: block-end) {
+        .rol-hovercard.is-js-positioned {
+            position: fixed;
+            inset: auto;
+            margin: 0;
+        }
+    }
+
+    .rol-hovercard__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.62rem 0.85rem;
+        background: linear-gradient(135deg, #f3faf5 0%, #eaf5ed 100%);
+        border-block-end: 1px solid rgba(16, 62, 24, 0.09);
+    }
+
+    .rol-hovercard__title {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0f3a18;
+    }
+
+    .rol-hovercard__badge {
+        font-size: 0.71rem;
+        font-weight: 700;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #147a2d;
+        border: 1px solid rgba(20, 122, 45, 0.2);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+    }
+
+    .rol-hovercard__body {
+        padding: 0.55rem 0.85rem 0.72rem;
+        max-block-size: 252px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(20, 122, 45, 0.24) transparent;
+    }
+
+    .rol-hc-users {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+    }
+
+    .rol-hc-user {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.28rem 0.42rem;
+        border-radius: 0.55rem;
+        background: #f8fbf9;
+        border: 1px solid rgba(16, 62, 24, 0.06);
+        font-size: 0.81rem;
+        color: #132817;
+    }
+
+    .rol-hc-user__left {
+        display: flex;
+        align-items: center;
+        gap: 0.48rem;
+        min-inline-size: 0;
+    }
+
+    .rol-hc-user__dot {
+        inline-size: 7px;
+        block-size: 7px;
+        border-radius: 50%;
+        background: #16a34a;
+        flex-shrink: 0;
+    }
+
+    .rol-hc-user__dot--inactive {
+        background: #94a3b8;
+    }
+
+    .rol-hc-user__name {
+        font-weight: 500;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .rol-hc-user__state {
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.08rem 0.42rem;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
+    .rol-hc-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 0.58rem;
+    }
+
+    .rol-hc-group__title {
+        font-size: 0.69rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #4f6b55;
+        margin-block-end: 0.24rem;
+    }
+
+    .rol-hc-perms {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.22rem;
+    }
+
+    .rol-hc-perm {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.42rem;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #132817;
+    }
+
+    .rol-hc-perm svg {
+        color: #16a34a;
+        flex-shrink: 0;
+        margin-top: 0.14rem;
     }
 
     .rol-actions {
@@ -778,19 +1034,11 @@
                     @forelse($roles as $r)
                         @php
                             $usersCount = $userCounts[$r->id] ?? 0;
-                            $permIds = $r->permisos->pluck('id')->values()->all();
-                            $specialBadges = $r->permisos->filter(function ($p) {
-                                return in_array($p->clave, [
-                                    'powerbi.view',
-                                    'reservas.approve',
-                                    'reservas.attend',
-                                    'usuarios.manage',
-                                    'roles.manage',
-                                    'sitio_publico.manage',
-                                    'vacantes.manage',
-                                    'sgc.manage',
-                                ], true);
-                            })->take(3);
+                            $roleUsers = $usersByRole[$r->id] ?? [];
+                            $rolePermsOrdered = $r->permisos->sortBy('orden');
+                            $rolePermsGrouped = $rolePermsOrdered->groupBy('modulo');
+                            $permIds = $rolePermsOrdered->pluck('id')->values()->all();
+                            $permCount = count($permIds);
 
                             $rolPayload = [
                                 'id' => $r->id,
@@ -820,16 +1068,104 @@
                                 </div>
                             </td>
                             <td data-label="Usuarios">
-                                <span class="rol-users-pill">
-                                    {{ $usersCount }} {{ $usersCount === 1 ? 'usuario' : 'usuarios' }}
-                                </span>
+                                @if($usersCount > 0)
+                                    <button
+                                        type="button"
+                                        class="rol-users-pill rol-users-pill--trigger rol-trigger-pill"
+                                        interestfor="rol-users-pop-{{ $r->id }}"
+                                        popovertarget="rol-users-pop-{{ $r->id }}"
+                                        popovertargetaction="show"
+                                        style="anchor-name: --rol-u-{{ $r->id }};"
+                                        aria-label="Ver {{ $usersCount }} {{ $usersCount === 1 ? 'usuario asignado' : 'usuarios asignados' }} al rol {{ $r->nombre }}"
+                                    >
+                                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                            <circle cx="9" cy="7" r="4" />
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                        </svg>
+                                        <span>{{ $usersCount }} {{ $usersCount === 1 ? 'usuario' : 'usuarios' }}</span>
+                                    </button>
+                                    <div
+                                        id="rol-users-pop-{{ $r->id }}"
+                                        popover="hint"
+                                        role="tooltip"
+                                        class="rol-hovercard"
+                                        style="position-anchor: --rol-u-{{ $r->id }};"
+                                    >
+                                        <div class="rol-hovercard__head">
+                                            <span class="rol-hovercard__title">Usuarios asignados</span>
+                                            <span class="rol-hovercard__badge">{{ $usersCount }}</span>
+                                        </div>
+                                        <div class="rol-hovercard__body">
+                                            <ul class="rol-hc-users">
+                                                @foreach($roleUsers as $userItem)
+                                                    <li class="rol-hc-user">
+                                                        <span class="rol-hc-user__left">
+                                                            <span class="rol-hc-user__dot {{ $userItem['activo'] ? '' : 'rol-hc-user__dot--inactive' }}" aria-hidden="true"></span>
+                                                            <span class="rol-hc-user__name">{{ $userItem['name'] }}</span>
+                                                        </span>
+                                                        @if(!$userItem['activo'])
+                                                            <span class="rol-hc-user__state">Inactivo</span>
+                                                        @endif
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    </div>
+                                @else
+                                    <span class="rol-users-pill rol-users-pill--empty">0 usuarios</span>
+                                @endif
                             </td>
                             <td data-label="Permisos">
                                 <div class="rol-perms-summary">
-                                    <span class="rol-perms-count">{{ count($permIds) }} de {{ $totalPermisos }}</span>
-                                    @foreach($specialBadges as $sp)
-                                        <span class="rol-perms-chip">{{ $sp->nombre }}</span>
-                                    @endforeach
+                                    @if($permCount > 0)
+                                        <button
+                                            type="button"
+                                            class="rol-perms-count rol-perms-count--trigger rol-trigger-pill"
+                                            interestfor="rol-perms-pop-{{ $r->id }}"
+                                            popovertarget="rol-perms-pop-{{ $r->id }}"
+                                            popovertargetaction="show"
+                                            style="anchor-name: --rol-p-{{ $r->id }};"
+                                            aria-label="Ver {{ $permCount }} permisos activos de {{ $r->nombre }}"
+                                        >
+                                            <span>{{ $permCount }} de {{ $totalPermisos }}</span>
+                                            <span class="rol-trigger-hint-dot" aria-hidden="true"></span>
+                                        </button>
+                                        <div
+                                            id="rol-perms-pop-{{ $r->id }}"
+                                            popover="hint"
+                                            role="tooltip"
+                                            class="rol-hovercard rol-hovercard--wide"
+                                            style="position-anchor: --rol-p-{{ $r->id }};"
+                                        >
+                                            <div class="rol-hovercard__head">
+                                                <span class="rol-hovercard__title">Permisos activos</span>
+                                                <span class="rol-hovercard__badge">{{ $permCount }} de {{ $totalPermisos }}</span>
+                                            </div>
+                                            <div class="rol-hovercard__body">
+                                                <div class="rol-hc-groups">
+                                                    @foreach($rolePermsGrouped as $moduloNombre => $permsDelModulo)
+                                                        <div>
+                                                            <div class="rol-hc-group__title">{{ $moduloNombre }}</div>
+                                                            <ul class="rol-hc-perms">
+                                                                @foreach($permsDelModulo as $pAct)
+                                                                    <li class="rol-hc-perm">
+                                                                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                                            <polyline points="20 6 9 17 4 12" />
+                                                                        </svg>
+                                                                        <span>{{ $pAct->nombre }}</span>
+                                                                    </li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @else
+                                        <span class="rol-perms-count rol-perms-count--empty">0 de {{ $totalPermisos }}</span>
+                                    @endif
                                 </div>
                             </td>
                             <td data-label="Acciones" class="text-end">
@@ -1259,6 +1595,199 @@
                         : `${rows.length} roles registrados`;
                 }
             });
+        }
+
+        // Tarjetas emergentes hover/foco accesibles para usuarios y permisos activos
+        const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+        const supportsAnchorArea = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('position-area: block-end');
+        const hasNativeInterest = 'interestForElement' in HTMLButtonElement.prototype;
+
+        const hintProbe = document.createElement('div');
+        if (supportsPopover) {
+            hintProbe.popover = 'hint';
+        }
+        const supportsPopoverHint = hintProbe.popover === 'hint';
+
+        const expandedOwnedTriggers = new WeakSet();
+        const triggerByPopId = new Map();
+
+        const wireHintAccessibility = () => {
+            document.querySelectorAll('[interestfor]').forEach((trigger) => {
+                const targetId = trigger.getAttribute('interestfor');
+                if (!targetId) return;
+                const target = document.getElementById(targetId);
+                if (!target || target.getAttribute('popover') !== 'hint') return;
+
+                triggerByPopId.set(targetId, trigger);
+                if (!target.hasAttribute('role')) {
+                    target.setAttribute('role', 'tooltip');
+                }
+
+                const opensOnClick = trigger.getAttribute('popovertarget') === targetId || trigger.getAttribute('commandfor') === targetId;
+                if (opensOnClick && !trigger.hasAttribute('aria-expanded')) {
+                    trigger.setAttribute('aria-expanded', supportsPopover && target.matches(':popover-open') ? 'true' : 'false');
+                    expandedOwnedTriggers.add(trigger);
+                }
+            });
+        };
+
+        wireHintAccessibility();
+
+        // Sincronizar aria-expanded desde el evento toggle en fase de captura (toggle no burbujea)
+        document.addEventListener('toggle', (e) => {
+            const pop = e.target;
+            if (!(pop instanceof HTMLElement) || !pop.classList.contains('rol-hovercard')) return;
+            const isOpen = e.newState === 'open';
+            const trigger = triggerByPopId.get(pop.id);
+            if (trigger && expandedOwnedTriggers.has(trigger)) {
+                trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+        }, true);
+
+        // Fallback para navegadores donde popover="hint" degrada a manual
+        if (supportsPopover && !supportsPopoverHint) {
+            document.addEventListener('beforetoggle', (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLElement)) return;
+                const isToggletip = target.getAttribute('popover') === 'hint'
+                    && document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
+                if (e.newState === 'open' && isToggletip) {
+                    target.popover = 'auto';
+                }
+            }, true);
+        }
+
+        const positionHovercardFallback = (trigger, pop) => {
+            if (supportsAnchorArea || !trigger || !pop) return;
+            pop.classList.add('is-js-positioned');
+            const rect = trigger.getBoundingClientRect();
+            const margin = 8;
+            const popWidth = Math.min(pop.classList.contains('rol-hovercard--wide') ? 360 : 310, window.innerWidth - margin * 2);
+            const estHeight = Math.min(pop.scrollHeight || 260, 320);
+
+            let left = rect.left;
+            if (left + popWidth > window.innerWidth - margin) {
+                left = Math.max(margin, window.innerWidth - popWidth - margin);
+            }
+            if (left < margin) left = margin;
+
+            let top = rect.bottom + 6;
+            if (top + estHeight > window.innerHeight - margin && rect.top - estHeight - 6 > margin) {
+                top = rect.top - estHeight - 6;
+            }
+
+            pop.style.left = `${Math.round(left)}px`;
+            pop.style.top = `${Math.round(top)}px`;
+        };
+
+        if (supportsPopover) {
+            let activeHovercard = null;
+            let openTimer = null;
+            let closeTimer = null;
+
+            const cancelTimers = () => {
+                clearTimeout(openTimer);
+                clearTimeout(closeTimer);
+                openTimer = null;
+                closeTimer = null;
+            };
+
+            const closeHovercard = (pop) => {
+                if (!pop) return;
+                try {
+                    if (pop.matches(':popover-open')) {
+                        pop.hidePopover();
+                    }
+                } catch {}
+                if (activeHovercard === pop) activeHovercard = null;
+            };
+
+            const openHovercard = (trigger, pop) => {
+                if (!trigger || !pop) return;
+                if (activeHovercard && activeHovercard !== pop) {
+                    closeHovercard(activeHovercard);
+                }
+                if (!supportsAnchorArea) {
+                    positionHovercardFallback(trigger, pop);
+                }
+                try {
+                    if (!pop.matches(':popover-open')) {
+                        pop.showPopover();
+                    }
+                    activeHovercard = pop;
+                } catch {}
+            };
+
+            const scheduleClose = (pop) => {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(() => {
+                    if (pop.matches(':hover')) return;
+                    closeHovercard(pop);
+                }, 160);
+            };
+
+            document.addEventListener('beforetoggle', (e) => {
+                const pop = e.target;
+                if (!(pop instanceof HTMLElement) || !pop.classList.contains('rol-hovercard')) return;
+                if (e.newState === 'open') {
+                    const trigger = triggerByPopId.get(pop.id);
+                    if (!supportsAnchorArea && trigger) {
+                        requestAnimationFrame(() => positionHovercardFallback(trigger, pop));
+                    }
+                    activeHovercard = pop;
+                } else if (activeHovercard === pop) {
+                    activeHovercard = null;
+                }
+            }, true);
+
+            if (!hasNativeInterest) {
+                document.querySelectorAll('.rol-trigger-pill[interestfor]').forEach((trigger) => {
+                    const pop = document.getElementById(trigger.getAttribute('interestfor'));
+                    if (!pop) return;
+
+                    trigger.addEventListener('pointerenter', (e) => {
+                        if (e.pointerType === 'touch') return;
+                        clearTimeout(closeTimer);
+                        const delay = activeHovercard ? 0 : 85;
+                        clearTimeout(openTimer);
+                        openTimer = setTimeout(() => openHovercard(trigger, pop), delay);
+                    });
+
+                    trigger.addEventListener('pointerleave', (e) => {
+                        if (e.pointerType === 'touch') return;
+                        clearTimeout(openTimer);
+                        scheduleClose(pop);
+                    });
+
+                    trigger.addEventListener('focusin', () => {
+                        cancelTimers();
+                        openHovercard(trigger, pop);
+                    });
+
+                    trigger.addEventListener('focusout', (e) => {
+                        const next = e.relatedTarget;
+                        if (next instanceof Node && (trigger.contains(next) || pop.contains(next))) return;
+                        scheduleClose(pop);
+                    });
+
+                    pop.addEventListener('pointerenter', () => {
+                        clearTimeout(closeTimer);
+                    });
+
+                    pop.addEventListener('pointerleave', (e) => {
+                        if (e.pointerType === 'touch') return;
+                        scheduleClose(pop);
+                    });
+                });
+            }
+
+            // Cerrar hovercards abiertas si se desplaza la tabla o la página (sin cerrar al hacer scroll interno en la tarjeta)
+            document.addEventListener('scroll', (e) => {
+                if (!activeHovercard) return;
+                if (e.target instanceof Node && activeHovercard.contains(e.target)) return;
+                cancelTimers();
+                closeHovercard(activeHovercard);
+            }, { capture: true, passive: true });
         }
 
         const failedModal = @json(old('_modal'));
