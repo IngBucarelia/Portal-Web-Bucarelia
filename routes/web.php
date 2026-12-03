@@ -9,7 +9,7 @@ use App\Models\User;
 use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InicioController;
-use App\Http\Controllers\PowerBIController;
+use App\Http\Controllers\PowerbiController;
 use Illuminate\Http\Request;
 //Comienzo ingexneider
 use App\Http\Controllers\CarruselController;
