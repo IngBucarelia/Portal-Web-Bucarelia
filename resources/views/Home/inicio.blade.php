@@ -1052,6 +1052,17 @@
         box-sizing: border-box;
     }
 
+    :where(.buc-products-sec) span {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+    }
+
+    :where(.buc-products-sec) a {
+        font-family: inherit;
+    }
+
     .buc-products-wrap {
         max-inline-size: 1240px;
         margin-inline: auto;
@@ -1134,15 +1145,17 @@
 
     .buc-products-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
         gap: 1.35rem;
+        align-items: stretch;
     }
 
     .buc-prod-card {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 0.72rem;
+        gap: 0.75rem;
+        min-inline-size: 0;
         padding: 0.92rem;
         border-radius: 1.2rem;
         background: #ffffff;
@@ -1151,15 +1164,6 @@
         box-shadow: 0 22px 44px -22px rgba(4, 18, 7, 0.65);
         transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
         text-align: left;
-    }
-
-    @supports (grid-template-rows: subgrid) {
-        .buc-prod-card {
-            display: grid;
-            grid-row: span 4;
-            grid-template-rows: subgrid;
-            row-gap: 0.72rem;
-        }
     }
 
     .buc-prod-card:has(a.card-link:hover) {
@@ -1174,25 +1178,34 @@
 
     .buc-prod-card__media {
         position: relative;
-        inline-size: 100%;
-        aspect-ratio: 4 / 3;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        flex-shrink: 0;
         border-radius: 0.9rem;
         overflow: hidden;
         background: #e9f4ec;
     }
 
-    .buc-prod-card__media .carousel,
+    .buc-prod-card__media > .carousel {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
     .buc-prod-card__media .carousel-inner,
     .buc-prod-card__media .carousel-item {
-        inline-size: 100%;
-        width: 100%;
-        block-size: 100%;
-        height: 100%;
+        position: relative;
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
     }
 
     .buc-prod-card__img {
-        inline-size: 100%;
-        block-size: 100%;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         display: block;
     }
@@ -1389,7 +1402,7 @@
 
                     <p class="buc-prod-card__desc">{{ $producto->descripcion }}</p>
 
-                    <footer class="buc-prod-card__foot">
+                    <div class="buc-prod-card__foot">
                         <a href="{{ route('producto.detalle', $producto->id) }}" class="buc-prod-card__cta card-link">
                             <span>Ver más</span>
                             <span class="visually-hidden"> sobre {{ $producto->titulo }}</span>
@@ -1399,7 +1412,7 @@
                             </svg>
                         </a>
                         <span class="buc-prod-card__badge">Bucarelia</span>
-                    </footer>
+                    </div>
                 </article>
             @endforeach
         </div>

@@ -12,6 +12,17 @@
         padding-inline: clamp(1rem, 3vw, 2rem);
     }
 
+    :where(.plist-page) span {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+    }
+
+    :where(.plist-page) a {
+        font-family: inherit;
+    }
+
     .plist-wrap {
         max-inline-size: 1220px;
         margin-inline: auto;
@@ -72,6 +83,7 @@
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
+        min-inline-size: 0;
         padding: 1rem;
         border-radius: 1.2rem;
         background: #ffffff;
@@ -81,41 +93,41 @@
         text-align: left;
     }
 
-    @supports (grid-template-rows: subgrid) {
-        .plist-card {
-            display: grid;
-            grid-row: span 4;
-            grid-template-rows: subgrid;
-            row-gap: 0.82rem;
-        }
-    }
-
     .plist-card:has(a.card-link:hover) {
         transform: translateY(-3px);
         box-shadow: 0 22px 40px -20px rgba(8, 36, 14, 0.34);
     }
 
     .plist-card__media {
-        inline-size: 100%;
+        width: 100%;
         aspect-ratio: 4 / 3;
+        flex-shrink: 0;
         border-radius: 0.92rem;
         overflow: hidden;
         background: #eaf3ec;
         position: relative;
     }
 
-    .plist-card__media .carousel,
+    .plist-card__media > .carousel {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
     .plist-card__media .carousel-inner,
     .plist-card__media .carousel-item {
-        inline-size: 100%;
-        width: 100%;
-        block-size: 100%;
-        height: 100%;
+        position: relative;
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
     }
 
     .plist-card__img {
-        inline-size: 100%;
-        block-size: 100%;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         display: block;
     }
@@ -238,7 +250,7 @@
 
                     <p class="plist-card__desc">{{ $producto->descripcion }}</p>
 
-                    <footer class="plist-card__foot">
+                    <div class="plist-card__foot">
                         <a href="{{ route('producto.detalle', $producto->id) }}" class="plist-card__cta card-link">
                             <span>Ver ficha completa</span>
                             <span class="visually-hidden"> de {{ $producto->titulo }}</span>
@@ -247,7 +259,7 @@
                                 <polyline points="12 5 19 12 12 19" />
                             </svg>
                         </a>
-                    </footer>
+                    </div>
                 </article>
             @empty
                 <div class="bg-white rounded-4 p-5 text-center text-muted">No hay productos registrados por el momento.</div>

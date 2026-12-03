@@ -25,6 +25,17 @@
         padding-inline: clamp(1rem, 3vw, 2rem);
     }
 
+    :where(.pdet-page) span {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+    }
+
+    :where(.pdet-page) a {
+        font-family: inherit;
+    }
+
     .pdet-wrap {
         max-inline-size: 1140px;
         margin-inline: auto;
@@ -78,7 +89,7 @@
 
     .pdet-stage {
         position: relative;
-        inline-size: 100%;
+        width: 100%;
         aspect-ratio: 4 / 3;
         border-radius: 1rem;
         overflow: hidden;
@@ -86,18 +97,26 @@
         border: 1px solid rgba(16, 62, 24, 0.08);
     }
 
-    .pdet-stage .carousel,
+    .pdet-stage > .carousel {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
     .pdet-stage .carousel-inner,
     .pdet-stage .carousel-item {
-        inline-size: 100%;
-        width: 100%;
-        block-size: 100%;
-        height: 100%;
+        position: relative;
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
     }
 
     .pdet-stage img {
-        inline-size: 100%;
-        block-size: 100%;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
         display: block;
     }
