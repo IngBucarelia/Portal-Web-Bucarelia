@@ -944,14 +944,40 @@
         $userInitials = 'U';
     }
 
-    $isAdmin = $authUser?->isAdmin() ?? false;
+    $isAdmin = (bool) ($authUser?->isAdmin() ?? false);
+    $effectiveRol = $authUser?->effectiveRol();
     $userRoleLabel = $isAdmin
         ? 'Administrador'
-        : ($authUser?->rol?->nombre ?? ($authUser?->area_de_trabajo ?: 'Colaborador'));
+        : ($effectiveRol?->nombre ?? 'Colaborador');
 
-    $canSeePowerBi = $isAdmin || ($authUser?->area_de_trabajo === 'Agronómico ing');
-    $canApproveReservas = $isAdmin || in_array((int) ($authUser?->rol_id ?? 0), [5], true);
-    $canAttendReservas = $isAdmin || in_array((int) ($authUser?->rol_id ?? 0), [10], true);
+    $canSeePowerBi = $authUser?->tienePermiso('powerbi.view') ?? false;
+    $canViewDocs = $authUser?->tienePermiso('documentos.view') ?? false;
+    $canManageDocs = $authUser?->tienePermiso('documentos.manage') ?? false;
+    $canViewSgc = $authUser?->tienePermiso('sgc.view') ?? false;
+    $canManageSgc = $authUser?->tienePermiso('sgc.manage') ?? false;
+    $canViewReservas = $authUser?->tienePermiso('reservas.view') ?? false;
+    $canApproveReservas = $authUser?->tienePermiso('reservas.approve') ?? false;
+    $canAttendReservas = $authUser?->tienePermiso('reservas.attend') ?? false;
+    $canAdminReservas = $authUser?->tienePermiso('reservas.admin') ?? false;
+    $canViewEventos = $authUser?->tienePermiso('eventos.view') ?? false;
+    $canManageEventos = $authUser?->tienePermiso('eventos.manage') ?? false;
+    $canViewCumple = $authUser?->tienePermiso('cumpleanos.view') ?? false;
+    $canManageCumple = $authUser?->tienePermiso('cumpleanos.manage') ?? false;
+    $canViewMulti = $authUser?->tienePermiso('multimedia.view') ?? false;
+    $canManageMulti = $authUser?->tienePermiso('multimedia.manage') ?? false;
+    $canManageVacantes = $authUser?->tienePermiso('vacantes.manage') ?? false;
+    $canManagePublicSite = $authUser?->tienePermiso('sitio_publico.manage') ?? false;
+    $canManagePqrs = $authUser?->tienePermiso('pqrs.manage') ?? false;
+    $canManageUsers = $authUser?->tienePermiso('usuarios.manage') ?? false;
+    $canManageRoles = $authUser?->tienePermiso('roles.manage') ?? false;
+
+    $hasOperacionMenu = $canViewDocs || $canManageDocs || $canViewSgc || $canManageSgc
+        || $canViewReservas || $canApproveReservas || $canAttendReservas || $canAdminReservas
+        || $canViewEventos || $canManageEventos || $canViewCumple || $canManageCumple
+        || $canViewMulti || $canManageMulti;
+
+    $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManagePqrs
+        || $canManageUsers || $canManageRoles;
 
     $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi');
     $sgcOpen = request()->routeIs('sgc.*', 'procesos.*');
@@ -1008,224 +1034,264 @@
                 </a>
             @endif
 
-            <div class="adm-nav-section">Operación e Intranet</div>
+            @if($hasOperacionMenu)
+                <div class="adm-nav-section">Operación e Intranet</div>
+            @endif
 
-            <details class="adm-nav-group" @if($docsOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Documentos">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
-                    </svg>
-                    <span class="adm-nav-text">Documentos</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('consultaDoc') }}" class="adm-sub-link" @if(request()->routeIs('consultaDoc')) aria-current="page" @endif>Ver documentos</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('registrarDocumento', 'doc') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'doc'))) aria-current="page" @endif>Agregar documentos</a></li>
-                        <li><a href="{{ route('registrarDocumento', 'politicas') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'politicas'))) aria-current="page" @endif>Agregar políticas</a></li>
-                        <li><a href="{{ route('circular.crear') }}" class="adm-sub-link" @if(request()->routeIs('circular.crear')) aria-current="page" @endif>Circulares</a></li>
-                        <li><a href="{{ route('admin.powerbi') }}" class="adm-sub-link" @if(request()->routeIs('admin.powerbi')) aria-current="page" @endif>URL Power BI</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewDocs || $canManageDocs)
+                <details class="adm-nav-group" @if($docsOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Documentos">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <span class="adm-nav-text">Documentos</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewDocs || $canManageDocs)
+                            <li><a href="{{ route('consultaDoc') }}" class="adm-sub-link" @if(request()->routeIs('consultaDoc')) aria-current="page" @endif>Ver documentos</a></li>
+                        @endif
+                        @if($canManageDocs)
+                            <li><a href="{{ route('registrarDocumento', 'doc') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'doc'))) aria-current="page" @endif>Agregar documentos</a></li>
+                            <li><a href="{{ route('registrarDocumento', 'politicas') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'politicas'))) aria-current="page" @endif>Agregar políticas</a></li>
+                            <li><a href="{{ route('circular.crear') }}" class="adm-sub-link" @if(request()->routeIs('circular.crear')) aria-current="page" @endif>Circulares</a></li>
+                            <li><a href="{{ route('admin.powerbi') }}" class="adm-sub-link" @if(request()->routeIs('admin.powerbi')) aria-current="page" @endif>URL Power BI</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            <details class="adm-nav-group" @if($sgcOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Calidad (SGC)">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <polyline points="9 12 11 14 15 10" />
-                    </svg>
-                    <span class="adm-nav-text">Calidad (SGC)</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('sgc.documentos.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.index')) aria-current="page" @endif>Documentos SGC</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('sgc.documentos.create') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.create')) aria-current="page" @endif>Cargar documento</a></li>
-                        <li><a href="{{ route('sgc.descargas.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.descargas.index')) aria-current="page" @endif>Historial descargas</a></li>
-                        <li><a href="{{ route('procesos.index') }}" class="adm-sub-link" @if(request()->routeIs('procesos.*')) aria-current="page" @endif>Procesos</a></li>
-                        <li><a href="{{ route('sgc.ajustes.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.ajustes.*')) aria-current="page" @endif>Solicitudes de ajuste</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewSgc || $canManageSgc)
+                <details class="adm-nav-group" @if($sgcOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Calidad (SGC)">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <polyline points="9 12 11 14 15 10" />
+                        </svg>
+                        <span class="adm-nav-text">Calidad (SGC)</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewSgc || $canManageSgc)
+                            <li><a href="{{ route('sgc.documentos.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.index')) aria-current="page" @endif>Documentos SGC</a></li>
+                        @endif
+                        @if($canManageSgc)
+                            <li><a href="{{ route('sgc.documentos.create') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.create')) aria-current="page" @endif>Cargar documento</a></li>
+                            <li><a href="{{ route('sgc.descargas.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.descargas.index')) aria-current="page" @endif>Historial descargas</a></li>
+                            <li><a href="{{ route('procesos.index') }}" class="adm-sub-link" @if(request()->routeIs('procesos.*')) aria-current="page" @endif>Procesos</a></li>
+                            <li><a href="{{ route('sgc.ajustes.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.ajustes.*')) aria-current="page" @endif>Solicitudes de ajuste</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            <details class="adm-nav-group" @if($reservasOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Reservas de Salas">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                    <span class="adm-nav-text">Reservas de Salas</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('reservas.index') }}" class="adm-sub-link" @if(request()->routeIs('reservas.index')) aria-current="page" @endif>Ver reservas</a></li>
-                    <li><a href="{{ route('reservas.create') }}" class="adm-sub-link" @if(request()->routeIs('reservas.create')) aria-current="page" @endif>Nueva reserva</a></li>
-                    <li><a href="{{ route('reservas.calendario') }}" class="adm-sub-link" @if(request()->routeIs('reservas.calendario')) aria-current="page" @endif>Calendario salas</a></li>
-                    @if($canApproveReservas)
-                        <li><a href="{{ route('reservas.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('reservas.pendientes')) aria-current="page" @endif>Pendientes aprobar</a></li>
-                    @endif
-                    @if($canAttendReservas)
-                        <li><a href="{{ route('reservas.aprobadas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.aprobadas')) aria-current="page" @endif>Aprobadas atender</a></li>
-                        <li><a href="{{ route('reservas.atendidas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.atendidas')) aria-current="page" @endif>Atendidas</a></li>
-                    @endif
-                    @if($isAdmin)
-                        <li><a href="{{ route('salas.index') }}" class="adm-sub-link" @if(request()->routeIs('salas.*')) aria-current="page" @endif>Salas</a></li>
-                        <li><a href="{{ route('recursos.index') }}" class="adm-sub-link" @if(request()->routeIs('recursos.*')) aria-current="page" @endif>Recursos</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewReservas || $canApproveReservas || $canAttendReservas || $canAdminReservas)
+                <details class="adm-nav-group" @if($reservasOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Reservas de Salas">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span class="adm-nav-text">Reservas de Salas</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewReservas)
+                            <li><a href="{{ route('reservas.index') }}" class="adm-sub-link" @if(request()->routeIs('reservas.index')) aria-current="page" @endif>Ver reservas</a></li>
+                            <li><a href="{{ route('reservas.create') }}" class="adm-sub-link" @if(request()->routeIs('reservas.create')) aria-current="page" @endif>Nueva reserva</a></li>
+                            <li><a href="{{ route('reservas.calendario') }}" class="adm-sub-link" @if(request()->routeIs('reservas.calendario')) aria-current="page" @endif>Calendario salas</a></li>
+                        @endif
+                        @if($canApproveReservas)
+                            <li><a href="{{ route('reservas.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('reservas.pendientes')) aria-current="page" @endif>Pendientes aprobar</a></li>
+                        @endif
+                        @if($canAttendReservas)
+                            <li><a href="{{ route('reservas.aprobadas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.aprobadas')) aria-current="page" @endif>Aprobadas atender</a></li>
+                            <li><a href="{{ route('reservas.atendidas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.atendidas')) aria-current="page" @endif>Atendidas</a></li>
+                        @endif
+                        @if($canAdminReservas)
+                            <li><a href="{{ route('salas.index') }}" class="adm-sub-link" @if(request()->routeIs('salas.*')) aria-current="page" @endif>Salas</a></li>
+                            <li><a href="{{ route('recursos.index') }}" class="adm-sub-link" @if(request()->routeIs('recursos.*')) aria-current="page" @endif>Recursos</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            <details class="adm-nav-group" @if($eventosOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Eventos y Boletines">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                    </svg>
-                    <span class="adm-nav-text">Eventos y Boletines</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('eventos.index') }}" class="adm-sub-link" @if(request()->routeIs('eventos.index')) aria-current="page" @endif>Listado eventos</a></li>
-                    <li><a href="{{ route('eventos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('eventos.calendario')) aria-current="page" @endif>Calendario eventos</a></li>
-                    <li><a href="{{ route('eventos.feed') }}" class="adm-sub-link" @if(request()->routeIs('eventos.feed')) aria-current="page" @endif>Muro de eventos</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('eventos.create') }}" class="adm-sub-link" @if(request()->routeIs('eventos.create')) aria-current="page" @endif>Registrar evento</a></li>
-                    @endif
-                    <li><a href="{{ route('boletines.index') }}" class="adm-sub-link" @if(request()->routeIs('boletines.index')) aria-current="page" @endif>Boletines</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('boletines.create') }}" class="adm-sub-link" @if(request()->routeIs('boletines.create')) aria-current="page" @endif>Registrar boletín</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewEventos || $canManageEventos)
+                <details class="adm-nav-group" @if($eventosOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Eventos y Boletines">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span class="adm-nav-text">Eventos y Boletines</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewEventos || $canManageEventos)
+                            <li><a href="{{ route('eventos.index') }}" class="adm-sub-link" @if(request()->routeIs('eventos.index')) aria-current="page" @endif>Listado eventos</a></li>
+                            <li><a href="{{ route('eventos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('eventos.calendario')) aria-current="page" @endif>Calendario eventos</a></li>
+                            <li><a href="{{ route('eventos.feed') }}" class="adm-sub-link" @if(request()->routeIs('eventos.feed')) aria-current="page" @endif>Muro de eventos</a></li>
+                        @endif
+                        @if($canManageEventos)
+                            <li><a href="{{ route('eventos.create') }}" class="adm-sub-link" @if(request()->routeIs('eventos.create')) aria-current="page" @endif>Registrar evento</a></li>
+                        @endif
+                        @if($canViewEventos || $canManageEventos)
+                            <li><a href="{{ route('boletines.index') }}" class="adm-sub-link" @if(request()->routeIs('boletines.index')) aria-current="page" @endif>Boletines</a></li>
+                        @endif
+                        @if($canManageEventos)
+                            <li><a href="{{ route('boletines.create') }}" class="adm-sub-link" @if(request()->routeIs('boletines.create')) aria-current="page" @endif>Registrar boletín</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            <details class="adm-nav-group" @if($cumpleOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Cumpleaños">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-                        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-                        <path d="M2 21h20" />
-                        <path d="M7 8v3" />
-                        <path d="M12 8v3" />
-                        <path d="M17 8v3" />
-                    </svg>
-                    <span class="adm-nav-text">Cumpleaños</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('cumpleanos.index') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.index')) aria-current="page" @endif>Listado</a></li>
-                    <li><a href="{{ route('cumpleanos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.calendario')) aria-current="page" @endif>Calendario</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('cumpleanos.create') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.create')) aria-current="page" @endif>Registrar cumpleaños</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewCumple || $canManageCumple)
+                <details class="adm-nav-group" @if($cumpleOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Cumpleaños">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                            <path d="M2 21h20" />
+                            <path d="M7 8v3" />
+                            <path d="M12 8v3" />
+                            <path d="M17 8v3" />
+                        </svg>
+                        <span class="adm-nav-text">Cumpleaños</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewCumple || $canManageCumple)
+                            <li><a href="{{ route('cumpleanos.index') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.index')) aria-current="page" @endif>Listado</a></li>
+                            <li><a href="{{ route('cumpleanos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.calendario')) aria-current="page" @endif>Calendario</a></li>
+                        @endif
+                        @if($canManageCumple)
+                            <li><a href="{{ route('cumpleanos.create') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.create')) aria-current="page" @endif>Registrar cumpleaños</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            <details class="adm-nav-group" @if($multiOpen) open data-has-active="1" @endif>
-                <summary class="adm-group-summary" title="Multimedia">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <polyline points="21 15 16 10 5 21" />
-                    </svg>
-                    <span class="adm-nav-text">Multimedia</span>
-                    <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <ul class="adm-group-list">
-                    <li><a href="{{ route('multimedias.index') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.index')) aria-current="page" @endif>Biblioteca multimedia</a></li>
-                    @if($isAdmin)
-                        <li><a href="{{ route('multimedias.create') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.create')) aria-current="page" @endif>Cargar archivo</a></li>
-                    @endif
-                </ul>
-            </details>
+            @if($canViewMulti || $canManageMulti)
+                <details class="adm-nav-group" @if($multiOpen) open data-has-active="1" @endif>
+                    <summary class="adm-group-summary" title="Multimedia">
+                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <span class="adm-nav-text">Multimedia</span>
+                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <ul class="adm-group-list">
+                        @if($canViewMulti || $canManageMulti)
+                            <li><a href="{{ route('multimedias.index') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.index')) aria-current="page" @endif>Biblioteca multimedia</a></li>
+                        @endif
+                        @if($canManageMulti)
+                            <li><a href="{{ route('multimedias.create') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.create')) aria-current="page" @endif>Cargar archivo</a></li>
+                        @endif
+                    </ul>
+                </details>
+            @endif
 
-            @if($isAdmin)
+            @if($hasAdminMenu)
                 <div class="adm-nav-section">Administración</div>
 
-                <details class="adm-nav-group" @if($vacantesOpen) open data-has-active="1" @endif>
-                    <summary class="adm-group-summary" title="Vacantes y Talento">
-                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                        </svg>
-                        <span class="adm-nav-text">Vacantes y Talento</span>
-                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </summary>
-                    <ul class="adm-group-list">
-                        <li><a href="{{ route('vacantes.index') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.index')) aria-current="page" @endif>Listado vacantes</a></li>
-                        <li><a href="{{ route('vacantes.create') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.create')) aria-current="page" @endif>Nueva vacante</a></li>
-                        <li><a href="{{ route('post.dashboard') }}" class="adm-sub-link" @if(request()->routeIs('post.dashboard')) aria-current="page" @endif>Panel postulaciones</a></li>
-                        <li><a href="{{ route('post.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('post.pendientes')) aria-current="page" @endif>Pendientes</a></li>
-                        <li><a href="{{ route('post.revision') }}" class="adm-sub-link" @if(request()->routeIs('post.revision')) aria-current="page" @endif>En revisión</a></li>
-                        <li><a href="{{ route('post.proceso') }}" class="adm-sub-link" @if(request()->routeIs('post.proceso')) aria-current="page" @endif>En proceso</a></li>
-                        <li><a href="{{ route('post.finalistas') }}" class="adm-sub-link" @if(request()->routeIs('post.finalistas')) aria-current="page" @endif>Finalistas</a></li>
-                        <li><a href="{{ route('post.aceptados') }}" class="adm-sub-link" @if(request()->routeIs('post.aceptados')) aria-current="page" @endif>Aceptados</a></li>
-                        <li><a href="{{ route('post.rechazados') }}" class="adm-sub-link" @if(request()->routeIs('post.rechazados')) aria-current="page" @endif>Rechazados</a></li>
-                    </ul>
-                </details>
+                @if($canManageVacantes)
+                    <details class="adm-nav-group" @if($vacantesOpen) open data-has-active="1" @endif>
+                        <summary class="adm-group-summary" title="Vacantes y Talento">
+                            <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            <span class="adm-nav-text">Vacantes y Talento</span>
+                            <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <ul class="adm-group-list">
+                            <li><a href="{{ route('vacantes.index') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.index')) aria-current="page" @endif>Listado vacantes</a></li>
+                            <li><a href="{{ route('vacantes.create') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.create')) aria-current="page" @endif>Nueva vacante</a></li>
+                            <li><a href="{{ route('post.dashboard') }}" class="adm-sub-link" @if(request()->routeIs('post.dashboard')) aria-current="page" @endif>Panel postulaciones</a></li>
+                            <li><a href="{{ route('post.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('post.pendientes')) aria-current="page" @endif>Pendientes</a></li>
+                            <li><a href="{{ route('post.revision') }}" class="adm-sub-link" @if(request()->routeIs('post.revision')) aria-current="page" @endif>En revisión</a></li>
+                            <li><a href="{{ route('post.proceso') }}" class="adm-sub-link" @if(request()->routeIs('post.proceso')) aria-current="page" @endif>En proceso</a></li>
+                            <li><a href="{{ route('post.finalistas') }}" class="adm-sub-link" @if(request()->routeIs('post.finalistas')) aria-current="page" @endif>Finalistas</a></li>
+                            <li><a href="{{ route('post.aceptados') }}" class="adm-sub-link" @if(request()->routeIs('post.aceptados')) aria-current="page" @endif>Aceptados</a></li>
+                            <li><a href="{{ route('post.rechazados') }}" class="adm-sub-link" @if(request()->routeIs('post.rechazados')) aria-current="page" @endif>Rechazados</a></li>
+                        </ul>
+                    </details>
+                @endif
 
-                <details class="adm-nav-group" @if($publicSiteOpen) open data-has-active="1" @endif>
-                    <summary class="adm-group-summary" title="Sitio Web Público">
-                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="2" y1="12" x2="22" y2="12" />
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                        </svg>
-                        <span class="adm-nav-text">Sitio Web Público</span>
-                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </summary>
-                    <ul class="adm-group-list">
-                        <li><a href="{{ route('productos.index') }}" class="adm-sub-link" @if(request()->routeIs('productos.*')) aria-current="page" @endif>Productos</a></li>
-                        <li><a href="{{ route('modal.index') }}" class="adm-sub-link" @if(request()->routeIs('modal.*')) aria-current="page" @endif>Modales</a></li>
-                        <li><a href="{{ route('carrusel.index') }}" class="adm-sub-link" @if(request()->routeIs('carrusel.*')) aria-current="page" @endif>Sliders</a></li>
-                        <li><a href="{{ route('documentos_publicos.index') }}" class="adm-sub-link" @if(request()->routeIs('documentos_publicos.*')) aria-current="page" @endif>Documentos públicos</a></li>
-                        <li><a href="{{ route('registrar_noticia') }}" class="adm-sub-link" @if(request()->routeIs('registrar_noticia')) aria-current="page" @endif>Crear noticia</a></li>
-                        <li><a href="{{ route('noticias') }}" target="_blank" rel="noopener noreferrer" class="adm-sub-link"><span>Ver noticias (Web)</span><span aria-hidden="true">↗</span></a></li>
-                        <li><a href="{{ route('responderPqrs') }}" class="adm-sub-link" @if(request()->routeIs('responderPqrs')) aria-current="page" @endif>Responder PQRS</a></li>
-                    </ul>
-                </details>
+                @if($canManagePublicSite || $canManagePqrs)
+                    <details class="adm-nav-group" @if($publicSiteOpen) open data-has-active="1" @endif>
+                        <summary class="adm-group-summary" title="Sitio Web Público">
+                            <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                            <span class="adm-nav-text">Sitio Web Público</span>
+                            <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <ul class="adm-group-list">
+                            @if($canManagePublicSite)
+                                <li><a href="{{ route('productos.index') }}" class="adm-sub-link" @if(request()->routeIs('productos.*')) aria-current="page" @endif>Productos</a></li>
+                                <li><a href="{{ route('modal.index') }}" class="adm-sub-link" @if(request()->routeIs('modal.*')) aria-current="page" @endif>Modales</a></li>
+                                <li><a href="{{ route('carrusel.index') }}" class="adm-sub-link" @if(request()->routeIs('carrusel.*')) aria-current="page" @endif>Sliders</a></li>
+                                <li><a href="{{ route('documentos_publicos.index') }}" class="adm-sub-link" @if(request()->routeIs('documentos_publicos.*')) aria-current="page" @endif>Documentos públicos</a></li>
+                                <li><a href="{{ route('registrar_noticia') }}" class="adm-sub-link" @if(request()->routeIs('registrar_noticia')) aria-current="page" @endif>Crear noticia</a></li>
+                                <li><a href="{{ route('noticias') }}" target="_blank" rel="noopener noreferrer" class="adm-sub-link"><span>Ver noticias (Web)</span><span aria-hidden="true">↗</span></a></li>
+                            @endif
+                            @if($canManagePqrs)
+                                <li><a href="{{ route('responderPqrs') }}" class="adm-sub-link" @if(request()->routeIs('responderPqrs')) aria-current="page" @endif>Responder PQRS</a></li>
+                            @endif
+                        </ul>
+                    </details>
+                @endif
 
-                <details class="adm-nav-group" @if($usersOpen) open data-has-active="1" @endif>
-                    <summary class="adm-group-summary" title="Usuarios y Roles">
-                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                        </svg>
-                        <span class="adm-nav-text">Usuarios y Roles</span>
-                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </summary>
-                    <ul class="adm-group-list">
-                        <li><a href="{{ route('usuarios.index') }}" class="adm-sub-link" @if(request()->routeIs('usuarios.index')) aria-current="page" @endif>Listar usuarios</a></li>
-                        <li><a href="{{ route('usuarios.irinhabilitar') }}" class="adm-sub-link" @if(request()->routeIs('usuarios.irinhabilitar')) aria-current="page" @endif>Estado de usuarios</a></li>
-                        <li><a href="{{ route('seguridad.roles.index') }}" class="adm-sub-link" @if(request()->routeIs('seguridad.*')) aria-current="page" @endif>Asignación de roles</a></li>
-                        <li><a href="{{ route('roles.index') }}" class="adm-sub-link" @if(request()->routeIs('roles.*')) aria-current="page" @endif>Administrar roles</a></li>
-                    </ul>
-                </details>
+                @if($canManageUsers || $canManageRoles)
+                    <details class="adm-nav-group" @if($usersOpen) open data-has-active="1" @endif>
+                        <summary class="adm-group-summary" title="Usuarios y Roles">
+                            <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            <span class="adm-nav-text">Usuarios y Roles</span>
+                            <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <ul class="adm-group-list">
+                            @if($canManageUsers)
+                                <li><a href="{{ route('usuarios.index') }}" class="adm-sub-link" @if(request()->routeIs('usuarios.index')) aria-current="page" @endif>Listar usuarios</a></li>
+                            @endif
+                            @if($canManageRoles)
+                                <li><a href="{{ route('roles.index') }}" class="adm-sub-link" @if(request()->routeIs('roles.*')) aria-current="page" @endif>Administrar roles</a></li>
+                            @endif
+                        </ul>
+                    </details>
+                @endif
             @endif
         </nav>
 
@@ -1318,6 +1384,18 @@
             @if (session('alerta'))
                 <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
                     {{ session('alerta') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            @endif
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                    {{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                 </div>
             @endif

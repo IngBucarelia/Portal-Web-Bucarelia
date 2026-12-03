@@ -23,12 +23,19 @@
         position: absolute;
         top: 50%;
         left: 50%;
+        right: auto;
+        bottom: auto;
         transform: translate(-50%, -50%);
         text-align: center;
         background: rgba(89, 94, 75, 0.585);
-        padding: 15px;
-        border-radius: 30px;
-        width: 30%;
+        padding: 15px 22px;
+        border-radius: 24px;
+        width: min(560px, 82%);
+    }
+
+    .carousel-caption:not(:has(.titulocarusel, .textocarusel)),
+    .carousel-caption:empty {
+        display: none;
     }
 
     .titulocarusel {
@@ -230,12 +237,14 @@
         position: absolute;
         top: 50%;
         left: 50%;
+        right: auto;
+        bottom: auto;
         transform: translate(-50%, -50%);
         text-align: center;
         background: rgba(89, 94, 75, 0.585);
-        padding: 15px;
-        border-radius: 30px;
-        width: 70%;
+        padding: 12px 16px;
+        border-radius: 20px;
+        width: 78%;
     }
 
         .titulocarusel {
@@ -405,18 +414,28 @@
 <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
         @foreach ($slides as $key => $slide)
+            @php
+                $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
+                $slideTexto = trim((string) ($slide['texto'] ?? ''));
+            @endphp
             <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
                 @if ($slide['tipo'] == 'imagen')
-                    <img src="{{ $slide['archivo'] }}" class="d-block w-100 slider-img" alt="Slide">
+                    <img src="{{ $slide['archivo'] }}" class="d-block w-100 slider-img" alt="{{ $slideTitulo !== '' ? $slideTitulo : 'Slide Bucarelia' }}">
                 @elseif ($slide['tipo'] == 'video')
-                    <video class="d-block w-100 slider-img" autoplay loop muted>
+                    <video class="d-block w-100 slider-img" autoplay loop muted playsinline>
                         <source src="{{ $slide['archivo'] }}" type="video/mp4">
                     </video>
                 @endif
-                <div class="carousel-caption">
-                    <h1 class="titulocarusel">{{ $slide['titulo'] }}</h1>
-                    <h2 class="textocarusel">{{ $slide['texto'] }}</h2>
-                </div>
+                @if ($slideTitulo !== '' || $slideTexto !== '')
+                    <div class="carousel-caption">
+                        @if ($slideTitulo !== '')
+                            <h1 class="titulocarusel">{{ $slideTitulo }}</h1>
+                        @endif
+                        @if ($slideTexto !== '')
+                            <h2 class="textocarusel">{{ $slideTexto }}</h2>
+                        @endif
+                    </div>
+                @endif
             </div>
         @endforeach
     </div>

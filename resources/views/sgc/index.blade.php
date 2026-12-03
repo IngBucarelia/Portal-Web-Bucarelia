@@ -46,7 +46,7 @@
 
     @endif
 
-@if(auth()->user()->isAdmin())
+@if(auth()->user()->tienePermiso('sgc.manage'))
 
 <a href="{{ route('sgc.documentos.create') }}">
 
@@ -90,7 +90,7 @@
 
             <th>Acciones</th>
 
-            @if(auth()->user()->isAdmin()) 
+            @if(auth()->user()->tienePermiso('sgc.manage')) 
 
                 <th>Solicitudes de Ajuste</th>
 
@@ -168,7 +168,7 @@
 
                     {{-- ACCIONES ADMIN --}}
 
-                    @if(auth()->user()->isAdmin())
+                    @if(auth()->user()->tienePermiso('sgc.manage'))
 
                         <a href="{{ route('documentos.edit', $d) }}" class="btn btn-sm btn-primary">
 
@@ -200,7 +200,7 @@
 
 
 
-            @if(auth()->user()->isAdmin())
+            @if(auth()->user()->tienePermiso('sgc.manage'))
 
             <td class="text-center">
 

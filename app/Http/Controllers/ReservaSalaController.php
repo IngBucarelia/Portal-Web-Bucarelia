@@ -137,7 +137,8 @@ class ReservaSalaController extends Controller
 
     public function pendientes()
     {
-        
+        abort_unless((bool) auth()->user()?->tienePermiso('reservas.approve'), 403);
+
         $reservas = Reserva::where('estado','pendiente')->get();
 
         return view('reservas.pendientes', compact('reservas'));
@@ -145,7 +146,7 @@ class ReservaSalaController extends Controller
 
     public function aprobadas()
     {
-       
+        abort_unless((bool) auth()->user()?->tienePermiso('reservas.attend'), 403);
 
         $reservas = Reserva::where('estado','aprobada')->get();
 
@@ -154,6 +155,8 @@ class ReservaSalaController extends Controller
 
     public function atendidas()
     {
+        abort_unless((bool) auth()->user()?->tienePermiso('reservas.attend'), 403);
+
         $reservas = Reserva::where('estado','atendida')->get();
 
         return view('reservas.atendidas', compact('reservas'));
@@ -161,7 +164,7 @@ class ReservaSalaController extends Controller
 
     public function aprobar(Reserva $reserva)
     {
-       
+        abort_unless((bool) auth()->user()?->tienePermiso('reservas.approve'), 403);
 
         $reserva->update([
             'estado' => 'aprobada'
@@ -171,7 +174,7 @@ class ReservaSalaController extends Controller
     }
     public function guardarAtencion(Request $request, Reserva $reserva)
     {
-       
+        abort_unless((bool) auth()->user()?->tienePermiso('reservas.attend'), 403);
 
         $reserva->update([
             'estado' => 'atendida',

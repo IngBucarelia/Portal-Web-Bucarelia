@@ -144,7 +144,7 @@
 <div class="form-container">
 
     <h3>Recursos Multimedia</h3>
-    @if(auth()->user()->isAdmin())
+    @if(auth()->user()->tienePermiso('multimedia.manage'))
     <a href="{{ route('multimedias.create') }}" class="btn btn-primary mb-3">
     Subir recurso
     </a>

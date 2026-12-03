@@ -44,7 +44,7 @@ class subprocesosController extends Controller
                 FILTRO POR ROL / ÁREA
                 ===================================================== */
 
-                if (!Auth::user()->is_admin) {
+                if (!Auth::user()->tienePermiso('documentos.manage')) {
 
                     $area = Auth::user()->area_de_trabajo;
 

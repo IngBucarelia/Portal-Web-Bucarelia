@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
- use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -13,8 +12,13 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * Caché por petición de permisos resueltos.
      *
+     * @var array<string, bool>|null
+     */
+    protected ?array $resolvedPermisosCache = null;
+
+    /**
      * @var array<int, string>
      */
     protected $fillable = [
@@ -29,8 +33,6 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
      * @var array<int, string>
      */
     protected $hidden = [
@@ -39,8 +41,6 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast.
-     *
      * @var array<string, string>
      */
     protected $casts = [
@@ -53,28 +53,121 @@ class User extends Authenticatable
         return $this->is_admin;
     }
 
-    // 🔗 RELACIÓN CON ROL
     public function rol()
     {
         return $this->belongsTo(Rol::class);
     }
 
-    // ✔️ Helper opcional
+    public function permisosDirectos()
+    {
+        return $this->belongsToMany(Permiso::class, 'usuario_permiso', 'user_id', 'permiso_id')
+            ->withPivot('permitido')
+            ->withTimestamps();
+    }
+
+    /**
+     * Obtiene el rol efectivo usando rol_id o el respaldo numérico area_de_trabajo.
+     */
+    public function effectiveRol(): ?Rol
+    {
+        if ($this->rol_id) {
+            return $this->relationLoaded('rol') ? $this->getRelation('rol') : $this->rol()->first();
+        }
+
+        if (is_numeric($this->area_de_trabajo) && (int) $this->area_de_trabajo > 0) {
+            return Rol::find((int) $this->area_de_trabajo);
+        }
+
+        return null;
+    }
+
+    /**
+     * Mapa de permisos efectivos (usuario sobrescribe rol; is_admin conserva acceso completo).
+     *
+     * @return array<string, bool>
+     */
+    public function permisosEfectivos(): array
+    {
+        if ($this->resolvedPermisosCache !== null) {
+            return $this->resolvedPermisosCache;
+        }
+
+        $map = [];
+        $rol = $this->effectiveRol();
+
+        if ($rol) {
+            $roleClaves = $rol->permisos()->pluck('clave')->all();
+            foreach ($roleClaves as $clave) {
+                $map[$clave] = true;
+            }
+        }
+
+        // Compatibilidad con registros heredados marcados como texto agronómico
+        if ($this->area_de_trabajo === 'Agronómico ing') {
+            $map['powerbi.view'] = true;
+        }
+
+        $overrides = $this->permisosDirectos()->get(['permisos.clave']);
+        foreach ($overrides as $perm) {
+            $map[$perm->clave] = (bool) $perm->pivot->permitido;
+        }
+
+        $this->resolvedPermisosCache = $map;
+
+        return $this->resolvedPermisosCache;
+    }
+
+    public function tienePermiso(string $clave): bool
+    {
+        if ((bool) $this->is_admin) {
+            return true;
+        }
+
+        $map = $this->permisosEfectivos();
+
+        return !empty($map[$clave]);
+    }
+
+    /**
+     * @param  array<int, string>  $claves
+     */
+    public function tieneAlgunPermiso(array $claves): bool
+    {
+        if ((bool) $this->is_admin) {
+            return true;
+        }
+
+        foreach ($claves as $clave) {
+            if ($this->tienePermiso($clave)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function clearPermisosCache(): void
+    {
+        $this->resolvedPermisosCache = null;
+    }
+
     public function tieneRol($slug)
     {
         return $this->rol && $this->rol->slug === $slug;
     }
 
-    public function rol_usuario($rol_user){
-
-        if($this->is_admin == $rol_user){
+    public function rol_usuario($rol_user)
+    {
+        if ($this->is_admin == $rol_user) {
             return 1;
-        }else{
-            return 0;
         }
 
-    }
+        if ((string) $rol_user === '1' && $this->tienePermiso('sitio_publico.manage')) {
+            return 1;
+        }
 
+        return 0;
+    }
 
     public function descargasSGC()
     {
@@ -85,13 +178,4 @@ class User extends Authenticatable
     {
         return $this->hasMany(SolicitudAjuste::class);
     }
-   
-    //comento la funcion para en caso de que sea necesario a futuro
-   /* public function area_de_trabajo($area){
-        if($this->arae_de_trabajo == $area){
-            return 1;
-        }else{
-            return 0;
-        }
-    }*/
 }

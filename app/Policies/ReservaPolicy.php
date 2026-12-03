@@ -10,6 +10,6 @@ class ReservaPolicy
 {
     public function approve(User $user)
     {
-        return in_array($user->rol, ['admin','jefe']);
+        return $user->tienePermiso('reservas.approve');
     }
 }

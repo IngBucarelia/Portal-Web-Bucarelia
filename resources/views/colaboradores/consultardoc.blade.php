@@ -302,7 +302,7 @@
     $(document).ready(function() {
 
         var baseUrl = "{{ url('/') }}";
-        var isAdmin = "{{ Auth::user()->is_admin }}";
+        var isAdmin = "{{ Auth::user()->tienePermiso('documentos.manage') ? 1 : 0 }}";
 
 
         $(document).on('click', '.delete-button', function(e) {

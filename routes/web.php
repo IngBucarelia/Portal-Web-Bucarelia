@@ -250,6 +250,8 @@ Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')
     Route::post('/guardar', [UserController::class, 'store'])->name('usuarios.store');
     Route::get('/editar/{id}', [UserController::class, 'edit'])->name('usuarios.edit');
     Route::put('/actualizar/{id}', [UserController::class, 'update'])->name('usuarios.update');
+    Route::put('/usuarios/{id}/permisos', [UserController::class, 'updatePermisos'])->name('usuarios.permisos.update');
+    Route::patch('/usuarios/{id}/estado', [UserController::class, 'toggleEstado'])->name('usuarios.toggleEstado');
     Route::delete('/eliminar/{id}', [UserController::class, 'destroy'])->name('usuarios.destroy');
 
     // Mostrar el formulario para ingresar el email
@@ -360,7 +362,10 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     Route::resource('procesos', ProcesoController::class);
 
 // rutas de roles 
-    Route::resource('roles', RolController::class);
+    Route::resource('roles', RolController::class)->middleware('auth');
+    Route::put('/roles/{role}/permisos', [RolController::class, 'updatePermisos'])
+        ->middleware('auth')
+        ->name('roles.permisos.update');
 
 // rutas atender solicitudes 
 

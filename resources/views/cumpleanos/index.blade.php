@@ -37,7 +37,7 @@
         <div class="col-md-2">
             <button class="btn btn-primary">Filtrar</button>
         </div>
-        @if(auth()->user()->isAdmin())
+        @if(auth()->user()->tienePermiso('cumpleanos.manage'))
         <div class="col-md-3 text-end">
             <a href="{{ route('cumpleanos.create') }}" class="btn btn-success">➕ Nuevo</a>
         </div>
@@ -51,7 +51,7 @@
     <th>Cargo</th>
     <th>Área</th>
     <th>Día</th>
-     @if(auth()->user()->isAdmin())
+     @if(auth()->user()->tienePermiso('cumpleanos.manage'))
     <th>Acciones</th>
     @endif
 </tr>
@@ -63,7 +63,7 @@
     <td>{{ $c->cargo }}</td>
     <td>{{ $c->area }}</td>
     <td>{{ $c->dia_nacimiento }}</td>
-     @if(auth()->user()->isAdmin())
+     @if(auth()->user()->tienePermiso('cumpleanos.manage'))
     <td>
         <a href="{{ route('cumpleanos.edit',$c) }}" class="btn btn-sm btn-warning">Editar</a>
         <form action="{{ route('cumpleanos.destroy',$c) }}"

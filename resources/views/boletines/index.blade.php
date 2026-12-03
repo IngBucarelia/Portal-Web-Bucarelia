@@ -4,7 +4,7 @@
 
 <div class="container" style="margin-top:115px; background-color:rgba(247, 244, 240, 0.692); padding:20px; border-radius:30px;">
     <h2>📄 Boletines Mensuales</h2>
-    @if(auth()->user()->isAdmin())
+    @if(auth()->user()->tienePermiso('eventos.manage'))
     <a href="{{ route('boletines.create') }}" class="btn btn-success mb-3">
         ➕ Nuevo Boletín
     </a>
@@ -41,7 +41,7 @@
    class="btn btn-primary">
     📄 Ver PDF
 </a>
-                        @if(auth()->user()->isAdmin())
+                        @if(auth()->user()->tienePermiso('eventos.manage'))
                         {{-- EDITAR --}}
                         <a href="{{ route('boletines.edit', $b) }}"
                         class="btn btn-warning btn-sm">

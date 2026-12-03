@@ -676,6 +676,8 @@
                     </span>
                     @if(auth()->user()->isAdmin())
                         <span class="hero-meta-pill">Administrador</span>
+                    @elseif(auth()->user()->effectiveRol())
+                        <span class="hero-meta-pill">{{ auth()->user()->effectiveRol()->nombre }}</span>
                     @endif
                 </div>
 
@@ -726,52 +728,58 @@
                 <span>Noticias</span>
             </a>
 
-            <a href="{{ route('boletines.index') }}" class="glass-panel quick-tile">
-                <span class="icon-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <polyline points="14 2 14 8 20 8" />
-                        <line x1="16" y1="13" x2="8" y2="13" />
-                        <line x1="16" y1="17" x2="8" y2="17" />
-                    </svg>
-                </span>
-                <span>Boletines</span>
-            </a>
+            @if(auth()->user()->tieneAlgunPermiso(['eventos.view', 'eventos.manage']))
+                <a href="{{ route('boletines.index') }}" class="glass-panel quick-tile">
+                    <span class="icon-badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </span>
+                    <span>Boletines</span>
+                </a>
 
-            <a href="{{ route('eventos.index') }}" class="glass-panel quick-tile">
-                <span class="icon-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                </span>
-                <span>Eventos</span>
-            </a>
+                <a href="{{ route('eventos.index') }}" class="glass-panel quick-tile">
+                    <span class="icon-badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </span>
+                    <span>Eventos</span>
+                </a>
+            @endif
 
-            <a href="{{ route('consultaDoc') }}" class="glass-panel quick-tile">
-                <span class="icon-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                    </svg>
-                </span>
-                <span>Documentos</span>
-            </a>
+            @if(auth()->user()->tieneAlgunPermiso(['documentos.view', 'documentos.manage']))
+                <a href="{{ route('consultaDoc') }}" class="glass-panel quick-tile">
+                    <span class="icon-badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                        </svg>
+                    </span>
+                    <span>Documentos</span>
+                </a>
+            @endif
 
-            <a href="{{ route('cumpleanos.index') }}" class="glass-panel quick-tile">
-                <span class="icon-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-                        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-                        <path d="M2 21h20" />
-                        <path d="M7 8v3" />
-                        <path d="M12 8v3" />
-                        <path d="M17 8v3" />
-                    </svg>
-                </span>
-                <span>Cumpleaños</span>
-            </a>
+            @if(auth()->user()->tieneAlgunPermiso(['cumpleanos.view', 'cumpleanos.manage']))
+                <a href="{{ route('cumpleanos.index') }}" class="glass-panel quick-tile">
+                    <span class="icon-badge" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                            <path d="M2 21h20" />
+                            <path d="M7 8v3" />
+                            <path d="M12 8v3" />
+                            <path d="M17 8v3" />
+                        </svg>
+                    </span>
+                    <span>Cumpleaños</span>
+                </a>
+            @endif
         </div>
     </section>
 
@@ -783,96 +791,100 @@
         </div>
 
         <div id="modules-grid" class="modules-grid">
-            <article class="glass-panel module-card" data-search="documentos politicas power bi circulares">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Documentos</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('consultaDoc') }}" class="module-link">
-                            <span class="module-link-text">Ver documentos</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
+            @if(auth()->user()->tieneAlgunPermiso(['documentos.view', 'documentos.manage']))
+                <article class="glass-panel module-card" data-search="documentos politicas power bi circulares">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Documentos</h3>
+                    </header>
+                    <ul class="module-list">
                         <li>
-                            <a href="{{ route('registrarDocumento','doc') }}" class="module-link">
-                                <span class="module-link-text">Agregar documentos</span>
+                            <a href="{{ route('consultaDoc') }}" class="module-link">
+                                <span class="module-link-text">Ver documentos</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
-                        <li>
-                            <a href="{{ route('registrarDocumento','politicas') }}" class="module-link">
-                                <span class="module-link-text">Agregar políticas</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.powerbi') }}" class="module-link">
-                                <span class="module-link-text">Power BI</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('circular.crear') }}" class="module-link">
-                                <span class="module-link-text">Circulares</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                    @endif
-                </ul>
-            </article>
-
-            <article class="glass-panel module-card" data-search="sistema gestion calidad sgc documentos descargas procesos">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <polyline points="9 12 11 14 15 10" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Sistema de Gestión de la Calidad</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('sgc.documentos.index') }}" class="module-link">
-                            <span class="module-link-text">Ver documentos SGC</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
-                        <li>
-                            <a href="{{ route('sgc.documentos.create') }}" class="module-link">
-                                <span class="module-link-text">Cargar documento SGC</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('sgc.descargas.index') }}" class="module-link">
-                                <span class="module-link-text">Historial de descargas</span>
-                                @if($contadorDescargas > 0)
-                                    <span class="status-pill status-pill--count">{{ $contadorDescargas }}</span>
-                                @else
+                        @if(auth()->user()->tienePermiso('documentos.manage'))
+                            <li>
+                                <a href="{{ route('registrarDocumento','doc') }}" class="module-link">
+                                    <span class="module-link-text">Agregar documentos</span>
                                     <span class="module-chevron" aria-hidden="true">›</span>
-                                @endif
-                            </a>
-                        </li>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('registrarDocumento','politicas') }}" class="module-link">
+                                    <span class="module-link-text">Agregar políticas</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.powerbi') }}" class="module-link">
+                                    <span class="module-link-text">Power BI</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('circular.crear') }}" class="module-link">
+                                    <span class="module-link-text">Circulares</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </article>
+            @endif
+
+            @if(auth()->user()->tieneAlgunPermiso(['sgc.view', 'sgc.manage']))
+                <article class="glass-panel module-card" data-search="sistema gestion calidad sgc documentos descargas procesos">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <polyline points="9 12 11 14 15 10" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Sistema de Gestión de la Calidad</h3>
+                    </header>
+                    <ul class="module-list">
                         <li>
-                            <a href="{{ route('procesos.index') }}" class="module-link">
-                                <span class="module-link-text">Administrar Procesos</span>
+                            <a href="{{ route('sgc.documentos.index') }}" class="module-link">
+                                <span class="module-link-text">Ver documentos SGC</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
-                    @endif
-                </ul>
-            </article>
+                        @if(auth()->user()->tienePermiso('sgc.manage'))
+                            <li>
+                                <a href="{{ route('sgc.documentos.create') }}" class="module-link">
+                                    <span class="module-link-text">Cargar documento SGC</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('sgc.descargas.index') }}" class="module-link">
+                                    <span class="module-link-text">Historial de descargas</span>
+                                    @if($contadorDescargas > 0)
+                                        <span class="status-pill status-pill--count">{{ $contadorDescargas }}</span>
+                                    @else
+                                        <span class="module-chevron" aria-hidden="true">›</span>
+                                    @endif
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('procesos.index') }}" class="module-link">
+                                    <span class="module-link-text">Administrar Procesos</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </article>
+            @endif
 
-            @if(auth()->user()->isAdmin())
+            @if(auth()->user()->tieneAlgunPermiso(['sitio_publico.manage', 'pqrs.manage']))
                 <article class="glass-panel module-card" data-search="admin vistas publico productos modales sliders carrusel pqrs">
                     <header class="module-header">
                         <span class="icon-badge" aria-hidden="true">
@@ -882,37 +894,43 @@
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                             </svg>
                         </span>
-                        <h3 class="module-title">Admin Vistas Público</h3>
+                        <h3 class="module-title">Sitio Web Público y PQRS</h3>
                     </header>
                     <ul class="module-list">
-                        <li>
-                            <a href="{{ route('productos.index') }}" class="module-link">
-                                <span class="module-link-text">Productos</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('modal.index') }}" class="module-link">
-                                <span class="module-link-text">Modales</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('carrusel.index') }}" class="module-link">
-                                <span class="module-link-text">Sliders</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('responderPqrs') }}" class="module-link">
-                                <span class="module-link-text">PQRS</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
+                        @if(auth()->user()->tienePermiso('sitio_publico.manage'))
+                            <li>
+                                <a href="{{ route('productos.index') }}" class="module-link">
+                                    <span class="module-link-text">Productos</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('modal.index') }}" class="module-link">
+                                    <span class="module-link-text">Modales</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('carrusel.index') }}" class="module-link">
+                                    <span class="module-link-text">Sliders</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if(auth()->user()->tienePermiso('pqrs.manage'))
+                            <li>
+                                <a href="{{ route('responderPqrs') }}" class="module-link">
+                                    <span class="module-link-text">PQRS</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </article>
+            @endif
 
-                <article class="glass-panel module-card" data-search="usuarios listar cambiar estado inhabilitar cuentas">
+            @if(auth()->user()->tieneAlgunPermiso(['usuarios.manage', 'roles.manage']))
+                <article class="glass-panel module-card" data-search="usuarios roles permisos cuentas listar administrar">
                     <header class="module-header">
                         <span class="icon-badge" aria-hidden="true">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -922,24 +940,30 @@
                                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                             </svg>
                         </span>
-                        <h3 class="module-title">Usuarios</h3>
+                        <h3 class="module-title">Usuarios y Roles</h3>
                     </header>
                     <ul class="module-list">
-                        <li>
-                            <a href="{{ route('usuarios.index') }}" class="module-link">
-                                <span class="module-link-text">Listar</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('usuarios.irinhabilitar') }}" class="module-link">
-                                <span class="module-link-text">Cambiar Estado a Usuario</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
+                        @if(auth()->user()->tienePermiso('usuarios.manage'))
+                            <li>
+                                <a href="{{ route('usuarios.index') }}" class="module-link">
+                                    <span class="module-link-text">Listar usuarios</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if(auth()->user()->tienePermiso('roles.manage'))
+                            <li>
+                                <a href="{{ route('roles.index') }}" class="module-link">
+                                    <span class="module-link-text">Administrar roles</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </article>
+            @endif
 
+            @if(auth()->user()->tienePermiso('vacantes.manage'))
                 <article class="glass-panel module-card" data-search="vacantes admin postulaciones empleo registrar listado">
                     <header class="module-header">
                         <span class="icon-badge" aria-hidden="true">
@@ -948,7 +972,7 @@
                                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                             </svg>
                         </span>
-                        <h3 class="module-title">Vacantes Admin</h3>
+                        <h3 class="module-title">Vacantes y Postulaciones</h3>
                     </header>
                     <ul class="module-list">
                         <li>
@@ -967,198 +991,39 @@
                 </article>
             @endif
 
-            <article class="glass-panel module-card" data-search="cumpleanos colaboradores listado registrar calendario">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-                            <path d="M2 21h20" />
-                            <path d="M7 8v3" />
-                            <path d="M12 8v3" />
-                            <path d="M17 8v3" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Cumpleaños</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('cumpleanos.index') }}" class="module-link">
-                            <span class="module-link-text">Listado</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
-                        <li>
-                            <a href="{{ route('cumpleanos.create') }}" class="module-link">
-                                <span class="module-link-text">Registrar</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                    @endif
-                    <li>
-                        <a href="{{ route('cumpleanos.calendario') }}" class="module-link">
-                            <span class="module-link-text">Calendario</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="glass-panel module-card" data-search="reservas salas recursos pendientes aprobadas administrar">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 21h18" />
-                            <path d="M5 21V7l8-4v18" />
-                            <path d="M19 21V11l-6-4" />
-                            <path d="M9 9v.01" />
-                            <path d="M9 12v.01" />
-                            <path d="M9 15v.01" />
-                            <path d="M9 18v.01" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Reservas de Salas</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('reservas.index') }}" class="module-link">
-                            <span class="module-link-text">Ver reservas</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('reservas.create') }}" class="module-link">
-                            <span class="module-link-text">Nueva reserva</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(in_array(auth()->user()->rol_id, [5]) or auth()->user()->is_admin == 1)
-                        <li>
-                            <a href="{{ route('reservas.pendientes') }}" class="module-link">
-                                <span class="module-link-text">Reservas Pendientes</span>
-                                <span class="status-pill status-pill--gold">Aprobar</span>
-                            </a>
-                        </li>
-                    @endif
-                    @if(in_array(auth()->user()->rol_id, [10]) or auth()->user()->is_admin == 1)
-                        <li>
-                            <a href="{{ route('reservas.aprobadas') }}" class="module-link">
-                                <span class="module-link-text">Reservas Aprobadas</span>
-                                <span class="status-pill status-pill--emerald">Atender</span>
-                            </a>
-                        </li>
-                    @endif
-                    @if(auth()->user()->isAdmin())
-                        <li>
-                            <a href="{{ route('salas.index') }}" class="module-link">
-                                <span class="module-link-text">Administrar salas</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('recursos.index') }}" class="module-link">
-                                <span class="module-link-text">Administrar recursos</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                    @endif
-                </ul>
-            </article>
-
-            <article class="glass-panel module-card" data-search="boletines pdf listado registrar">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="16" y1="13" x2="8" y2="13" />
-                            <line x1="16" y1="17" x2="8" y2="17" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Boletines</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('boletines.index') }}" class="module-link">
-                            <span class="module-link-text">Listado</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
-                        <li>
-                            <a href="{{ route('boletines.create') }}" class="module-link">
-                                <span class="module-link-text">Registrar</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                    @endif
-                </ul>
-            </article>
-
-            <article class="glass-panel module-card" data-search="zona eventos calendario muro registrar">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Zona de Eventos</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('eventos.index') }}" class="module-link">
-                            <span class="module-link-text">Ver Eventos</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
-                        <li>
-                            <a href="{{ route('eventos.create') }}" class="module-link">
-                                <span class="module-link-text">Registrar Evento</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                    @endif
-                    <li>
-                        <a href="{{ route('eventos.calendario') }}" class="module-link">
-                            <span class="module-link-text">Ver Calendario</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('eventos.feed') }}" class="module-link">
-                            <span class="module-link-text">Muro de Eventos</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                </ul>
-            </article>
-
-            @if(auth()->user()->isAdmin())
-                <article class="glass-panel module-card" data-search="roles usuario seguridad asignacion administrar">
+            @if(auth()->user()->tieneAlgunPermiso(['cumpleanos.view', 'cumpleanos.manage']))
+                <article class="glass-panel module-card" data-search="cumpleanos colaboradores listado registrar calendario">
                     <header class="module-header">
                         <span class="icon-badge" aria-hidden="true">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                                <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                                <path d="M2 21h20" />
+                                <path d="M7 8v3" />
+                                <path d="M12 8v3" />
+                                <path d="M17 8v3" />
                             </svg>
                         </span>
-                        <h3 class="module-title">Roles de Usuario</h3>
+                        <h3 class="module-title">Cumpleaños</h3>
                     </header>
                     <ul class="module-list">
                         <li>
-                            <a href="{{ route('seguridad.roles.index') }}" class="module-link">
-                                <span class="module-link-text">Asignación de Roles</span>
+                            <a href="{{ route('cumpleanos.index') }}" class="module-link">
+                                <span class="module-link-text">Listado</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
+                        @if(auth()->user()->tienePermiso('cumpleanos.manage'))
+                            <li>
+                                <a href="{{ route('cumpleanos.create') }}" class="module-link">
+                                    <span class="module-link-text">Registrar</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
                         <li>
-                            <a href="{{ route('roles.index') }}" class="module-link">
-                                <span class="module-link-text">Administrar Roles</span>
+                            <a href="{{ route('cumpleanos.calendario') }}" class="module-link">
+                                <span class="module-link-text">Calendario</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
@@ -1166,33 +1031,174 @@
                 </article>
             @endif
 
-            <article class="glass-panel module-card" data-search="multimedia biblioteca videos imagenes cargar">
-                <header class="module-header">
-                    <span class="icon-badge" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="23 7 16 12 23 17 23 7" />
-                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                        </svg>
-                    </span>
-                    <h3 class="module-title">Zona Multimedia</h3>
-                </header>
-                <ul class="module-list">
-                    <li>
-                        <a href="{{ route('multimedias.index') }}" class="module-link">
-                            <span class="module-link-text">Biblioteca Multimedia</span>
-                            <span class="module-chevron" aria-hidden="true">›</span>
-                        </a>
-                    </li>
-                    @if(auth()->user()->isAdmin())
+            @if(auth()->user()->tieneAlgunPermiso(['reservas.view', 'reservas.approve', 'reservas.attend', 'reservas.admin']))
+                <article class="glass-panel module-card" data-search="reservas salas recursos pendientes aprobadas administrar">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18" />
+                                <path d="M5 21V7l8-4v18" />
+                                <path d="M19 21V11l-6-4" />
+                                <path d="M9 9v.01" />
+                                <path d="M9 12v.01" />
+                                <path d="M9 15v.01" />
+                                <path d="M9 18v.01" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Reservas de Salas</h3>
+                    </header>
+                    <ul class="module-list">
+                        @if(auth()->user()->tienePermiso('reservas.view'))
+                            <li>
+                                <a href="{{ route('reservas.index') }}" class="module-link">
+                                    <span class="module-link-text">Ver reservas</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('reservas.create') }}" class="module-link">
+                                    <span class="module-link-text">Nueva reserva</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if(auth()->user()->tienePermiso('reservas.approve'))
+                            <li>
+                                <a href="{{ route('reservas.pendientes') }}" class="module-link">
+                                    <span class="module-link-text">Reservas Pendientes</span>
+                                    <span class="status-pill status-pill--gold">Aprobar</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if(auth()->user()->tienePermiso('reservas.attend'))
+                            <li>
+                                <a href="{{ route('reservas.aprobadas') }}" class="module-link">
+                                    <span class="module-link-text">Reservas Aprobadas</span>
+                                    <span class="status-pill status-pill--emerald">Atender</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if(auth()->user()->tienePermiso('reservas.admin'))
+                            <li>
+                                <a href="{{ route('salas.index') }}" class="module-link">
+                                    <span class="module-link-text">Administrar salas</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('recursos.index') }}" class="module-link">
+                                    <span class="module-link-text">Administrar recursos</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </article>
+            @endif
+
+            @if(auth()->user()->tieneAlgunPermiso(['eventos.view', 'eventos.manage']))
+                <article class="glass-panel module-card" data-search="boletines pdf listado registrar">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Boletines</h3>
+                    </header>
+                    <ul class="module-list">
                         <li>
-                            <a href="{{ route('multimedias.create') }}" class="module-link">
-                                <span class="module-link-text">Cargar Video o Imagen</span>
+                            <a href="{{ route('boletines.index') }}" class="module-link">
+                                <span class="module-link-text">Listado</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
-                    @endif
-                </ul>
-            </article>
+                        @if(auth()->user()->tienePermiso('eventos.manage'))
+                            <li>
+                                <a href="{{ route('boletines.create') }}" class="module-link">
+                                    <span class="module-link-text">Registrar</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </article>
+
+                <article class="glass-panel module-card" data-search="zona eventos calendario muro registrar">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Zona de Eventos</h3>
+                    </header>
+                    <ul class="module-list">
+                        <li>
+                            <a href="{{ route('eventos.index') }}" class="module-link">
+                                <span class="module-link-text">Ver Eventos</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </a>
+                        </li>
+                        @if(auth()->user()->tienePermiso('eventos.manage'))
+                            <li>
+                                <a href="{{ route('eventos.create') }}" class="module-link">
+                                    <span class="module-link-text">Registrar Evento</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                        <li>
+                            <a href="{{ route('eventos.calendario') }}" class="module-link">
+                                <span class="module-link-text">Ver Calendario</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('eventos.feed') }}" class="module-link">
+                                <span class="module-link-text">Muro de Eventos</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+            @endif
+
+            @if(auth()->user()->tieneAlgunPermiso(['multimedia.view', 'multimedia.manage']))
+                <article class="glass-panel module-card" data-search="multimedia biblioteca videos imagenes cargar">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="23 7 16 12 23 17 23 7" />
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Zona Multimedia</h3>
+                    </header>
+                    <ul class="module-list">
+                        <li>
+                            <a href="{{ route('multimedias.index') }}" class="module-link">
+                                <span class="module-link-text">Biblioteca Multimedia</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </a>
+                        </li>
+                        @if(auth()->user()->tienePermiso('multimedia.manage'))
+                            <li>
+                                <a href="{{ route('multimedias.create') }}" class="module-link">
+                                    <span class="module-link-text">Cargar Video o Imagen</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                        @endif
+                    </ul>
+                </article>
+            @endif
         </div>
 
         <div id="modules-empty" class="glass-panel empty-filter" role="status" aria-live="polite" hidden>

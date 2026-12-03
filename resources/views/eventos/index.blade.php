@@ -9,7 +9,7 @@
     font-size: 60px; 
     color: #1e480f; 
     ">Listado Eventos Bucarelia</h2><br><br>
-@if(auth()->user()->isAdmin())<button><a style="color: rgb(245, 248, 245)" href="{{ route('eventos.create') }}">Nuevo Evento</a></button>@endif
+@if(auth()->user()->tienePermiso('eventos.manage'))<button><a style="color: rgb(245, 248, 245)" href="{{ route('eventos.create') }}">Nuevo Evento</a></button>@endif
 <button><a style="color: rgb(245, 248, 245)" href="{{ route('eventos.calendario') }}">Ver Calendario</a></button>
 <button><a style="color: rgb(245, 248, 245)" href="{{ route('eventos.feed') }}">Ver Muro </a></button><br><br>
 
@@ -32,7 +32,7 @@
       </a>
 
       {{-- EDITAR --}}
-      @if(auth()->user()->isAdmin())
+      @if(auth()->user()->tienePermiso('eventos.manage'))
       <a href="{{ route('eventos.edit', $evento->id) }}"
         class="btn btn-warning btn-sm btn-animated">
           <i class="bi bi-pencil-square"></i>

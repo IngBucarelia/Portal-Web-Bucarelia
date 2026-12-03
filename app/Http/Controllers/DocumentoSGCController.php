@@ -15,14 +15,14 @@ class DocumentoSGCController extends Controller
 {
     $user = auth()->user();
 
-    if ($user->is_admin == 1) {
+    if ($user->tienePermiso('sgc.manage')) {
         $documentos = DocumentoSGC::with('proceso', 'roles')->get();
         return view('sgc.index', compact('documentos'));
     }
     
 
     // El ID del área/rol del usuario actual
-    $rolId = $user->area_de_trabajo;
+    $rolId = $user->effectiveRol()?->id ?? $user->area_de_trabajo;
 
     $documentos = DocumentoSGC::with('proceso', 'roles')
         ->where('activo', true) // 1. Primero: Solo documentos activos
