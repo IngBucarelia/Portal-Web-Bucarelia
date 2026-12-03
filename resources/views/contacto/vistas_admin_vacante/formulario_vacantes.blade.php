@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 
 @section('meta_description', 'Estamos comprometidos con el desarrollo de nuestra regi��n, por ello desarrollamos mas empleos para la comunidad')

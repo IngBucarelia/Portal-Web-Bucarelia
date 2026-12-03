@@ -41,7 +41,7 @@ class AuthenticatedSessionController extends Controller
                 }
                
                 session()->flash('alerta',' El usuario esta inactivo');
-                return redirect()->back();
+                return redirect()->back()->withInput($request->only('email', 'remember'));
             }else{
                
                 $request->authenticate(); 

@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Pensamos en ti por ello, ya puedes visualizar nuestras noticias mas relevantes relacionadas con bucarelia')
 @section('titulo', 'Bucarelia-formulario-de-agregar-noticia')

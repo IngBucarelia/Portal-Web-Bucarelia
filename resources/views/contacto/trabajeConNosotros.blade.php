@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 
 @section('meta_description', 'Pensamos en ti, por eso tedamos la oportunidad de que puedas saber de nuestras vacantes')

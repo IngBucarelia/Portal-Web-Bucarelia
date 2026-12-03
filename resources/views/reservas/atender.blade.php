@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('ContainerGlobal')
 <div class="container" style="margin-top: 115px;">

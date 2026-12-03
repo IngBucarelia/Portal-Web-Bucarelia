@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'La Empresa que piensa en ti, bucarelia responde tu pqrs')
 @section('titulo','Bucarelia-responder-pqrs')

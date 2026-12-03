@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Podremos descargar todos los formatos de nuestra empresa bucarelia')
 

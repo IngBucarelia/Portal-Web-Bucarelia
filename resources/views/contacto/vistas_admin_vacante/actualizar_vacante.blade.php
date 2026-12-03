@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 
 @section('meta_description', 'Contamos con vacantes para nuestras necesidades y con el fin de generar empleo en nuestra regi¨®n de puerto wilches')

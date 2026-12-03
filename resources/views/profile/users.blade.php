@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Administrar usuarios en la plataforma')
 

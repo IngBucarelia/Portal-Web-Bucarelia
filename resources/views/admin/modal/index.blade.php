@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Administración de Modales')
 @section('titulo', 'Administrar Modales')

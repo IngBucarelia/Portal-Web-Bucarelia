@@ -1,3 +1,5 @@
+@props(['variant' => 'default'])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -17,24 +19,29 @@
     <body class="font-sans text-gray-900 antialiased">
         <style>
             body {
-                background-image: url('/storage/img/fondo_intra.jpg');
+                background-image: url('{{ asset('storage/img/fondo_intra.jpg') }}');
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-position: center;
+                background-attachment: fixed;
             }
         </style>
-<div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0" >
-       <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 shadow-md overflow-hidden sm:rounded-lg" style="background-color: #446a57;">
-
-
+        @if ($variant === 'login')
+            <main class="min-h-screen flex flex-col justify-center items-center px-4 py-8">
                 {{ $slot }}
-            </div>
-        </div>
+            </main>
+        @else
+            <main class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
+                <div>
+                    <a href="/">
+                        <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                    </a>
+                </div>
+
+                <div class="w-full sm:max-w-md mt-6 px-6 py-4 shadow-md overflow-hidden sm:rounded-lg" style="background-color: #446a57;">
+                    {{ $slot }}
+                </div>
+            </main>
+        @endif
     </body>
 </html>

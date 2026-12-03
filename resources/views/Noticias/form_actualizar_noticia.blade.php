@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Palmas oleaginosas bucarelia una de las empresas mas grande de puerto wilches en el desarrollo sostenible con el medio ambiente')
 

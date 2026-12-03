@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Nuestras circulares potencia en información a nuestros colaboradores')
 @section('titulo','Bucarelia-formulario-circular')

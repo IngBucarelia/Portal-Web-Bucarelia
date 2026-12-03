@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 
 @section('meta_description', 'Documentos para las politicas de la empresa numero uno en palmas de aceite bucarelia')

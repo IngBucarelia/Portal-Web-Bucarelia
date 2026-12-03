@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 
 @section('meta_description', 'Nuestros trabajadores agronomos son los mejores de palmas de aciete que bucarelia puede tener')
 

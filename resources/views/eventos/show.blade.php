@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.admin')
 @section('ContainerGlobal')
 @php use Illuminate\Support\Facades\Storage; @endphp
 
