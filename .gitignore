@@ -48,3 +48,11 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Laravel environment, server error logs, and temporary PHP info
+.env
+.env.backup
+.env.production
+error_log
+public/info.php
+
+
