@@ -21,7 +21,11 @@
 
 .EXAMPLE
     .\deploy.ps1 -Migrate
-    Ejecuta tambien 'php artisan migrate --force' en el servidor.
+    Sincroniza migraciones historicas existentes y ejecuta 'php artisan migrate --force'.
+
+.EXAMPLE
+    .\deploy.ps1 -Migrate -MigrationPath database/migrations/archivo.php
+    Ejecuta solo una migracion especifica en produccion.
 
 .EXAMPLE
     .\deploy.ps1 -DryRun
@@ -32,6 +36,7 @@ param(
     [switch]$Build,
     [switch]$ForceComposer,
     [switch]$Migrate,
+    [string]$MigrationPath = '',
     [switch]$DryRun,
     [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\id_rsa_bucarelia')
 )
@@ -127,7 +132,12 @@ try {
     }
 
     if ($Migrate) {
-        $remoteSteps += 'php artisan migrate --force'
+        if ($MigrationPath) {
+            $remoteSteps += "php artisan migrate --path=$MigrationPath --force"
+        } else {
+            $remoteSteps += 'php artisan migrations:sync-legacy'
+            $remoteSteps += 'php artisan migrate --force'
+        }
     }
 
     $remoteSteps += 'php artisan view:clear'

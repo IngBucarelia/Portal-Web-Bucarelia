@@ -95,21 +95,44 @@ class User extends Authenticatable
         $map = [];
         $rol = $this->effectiveRol();
 
-        if ($rol) {
-            $roleClaves = $rol->permisos()->pluck('clave')->all();
-            foreach ($roleClaves as $clave) {
-                $map[$clave] = true;
-            }
-        }
-
         // Compatibilidad con registros heredados marcados como texto agronómico
         if ($this->area_de_trabajo === 'Agronómico ing') {
             $map['powerbi.view'] = true;
         }
 
-        $overrides = $this->permisosDirectos()->get(['permisos.clave']);
-        foreach ($overrides as $perm) {
-            $map[$perm->clave] = (bool) $perm->pivot->permitido;
+        try {
+            if ($rol) {
+                $roleClaves = $rol->permisos()->pluck('clave')->all();
+                foreach ($roleClaves as $clave) {
+                    $map[$clave] = true;
+                }
+            }
+
+            $overrides = $this->permisosDirectos()->get(['permisos.clave']);
+            foreach ($overrides as $perm) {
+                $map[$perm->clave] = (bool) $perm->pivot->permitido;
+            }
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Respaldo mientras la migración de permisos aún no se haya ejecutado en algún entorno
+            if ($e->getCode() !== '42S02' && !str_contains($e->getMessage(), '1146')) {
+                throw $e;
+            }
+
+            foreach (['documentos.view', 'sgc.view', 'reservas.view', 'eventos.view', 'cumpleanos.view', 'multimedia.view'] as $baseClave) {
+                $map[$baseClave] = true;
+            }
+            $rolId = $rol ? (int) $rol->id : (is_numeric($this->area_de_trabajo) ? (int) $this->area_de_trabajo : 0);
+            if (in_array($rolId, [1, 2], true)) {
+                $map['powerbi.view'] = true;
+            }
+            if ($rolId === 5) {
+                $map['reservas.approve'] = true;
+            }
+            if ($rolId === 10) {
+                $map['reservas.attend'] = true;
+            }
+
+            return $map;
         }
 
         $this->resolvedPermisosCache = $map;
