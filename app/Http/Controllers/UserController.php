@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Rol;
 
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -31,7 +32,9 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('admin.usuarios.create');
+        
+        $roles = Rol::all();
+        return view('admin.usuarios.create',compact('roles'));
     }
 
     public function store(Request $request)
@@ -40,7 +43,7 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6',
-            'area_de_trabajo' => 'nullable|string'
+            'rol_id' => 'required'
         ]);
 
         User::create([
@@ -48,9 +51,10 @@ class UserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'is_admin' => $request->is_admin ? 1 : 0,
-            'area_de_trabajo' => $request->area_de_trabajo,
-            'Estado' => 'activo',
-            'creado_por' => auth()->user()->id
+            'rol_id' => $request->rol_id,
+            'Estado' => '1',
+            'creado_por' => auth()->user()->id,
+            'area_de_trabajo' => $request->rol_id,
         ]);
 
         return redirect()->route('usuarios.index')->with('alerta', 'Usuario creado correctamente.');
@@ -59,7 +63,8 @@ class UserController extends Controller
     public function edit($id)
     {
         $usuario = User::findOrFail($id);
-        return view('admin.usuarios.edit', compact('usuario'));
+         $roles = Rol::all();
+        return view('admin.usuarios.edit', compact('usuario','roles'));
     }
 
     public function update(Request $request, $id)
@@ -69,14 +74,14 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$usuario->id,
-            'area_de_trabajo' => 'nullable|string'
+            'rol_id' => 'required'
         ]);
 
         $usuario->update([
             'name' => $request->name,
             'email' => $request->email,
             'is_admin' => $request->tipo_rol  ? 1 : 0,
-            'area_de_trabajo' => $request->area_de_trabajo
+            'rol_id' => $request->rol_id,
         ]);
 
         return redirect()->route('usuarios.index')->with('alerta', 'Usuario actualizado correctamente.');

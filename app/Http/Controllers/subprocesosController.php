@@ -618,13 +618,29 @@ public function crear_noticia(Request $request)
 }
 
 public function index()
-    {
-        // Recupera todas las noticias, ordenadas por la fecha de creación de forma descendente
-        $noticias = Noticias::orderBy('created_at', 'desc')->get();
+{
+    $añoActual = now()->year;
 
-        return view('noticias.index', compact('noticias'));
-    }
+    // 1. Vamos a forzar el filtro y ver qué nos trae la base de datos
+    $query = Noticias::whereYear('created_at', $añoActual)
+                     ->orderBy('created_at', 'desc');
+    
+    // DEBUG: Descomenta la siguiente línea para ver la consulta SQL exacta que se está ejecutando
+    // dd($query->toSql(), $query->getBindings());
 
+    $noticiasBase = $query->get();
+
+    // 2. Si aquí te siguen saliendo noticias de otros años, es que 'created_at' 
+    // en tu DB no es de tipo timestamp/date o tiene un formato raro.
+    
+    $noticias = $noticiasBase->groupBy(function($item) {
+        return \Carbon\Carbon::parse($item->created_at)->format('Y-m');
+    });
+
+    $mesActual = now()->format('Y-m');
+
+    return view('noticias.index', compact('noticias', 'mesActual'));
+}
  public function actualizar_noticia($id){
     $noticia = Noticias::find($id);
 

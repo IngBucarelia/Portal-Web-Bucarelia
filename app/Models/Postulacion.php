@@ -18,7 +18,8 @@ class Postulacion extends Model
         'referencia_nombre','referencia_telefono','referencia_parentesco',
         'familiares_empresa',
         'cv',
-        'estado'
+        'estado',
+        'experiencia_laboral'
     ];
 
     public function vacante()

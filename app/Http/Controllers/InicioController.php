@@ -320,16 +320,22 @@ public function eliminar_tarjeta(){
   /*noticias */
 
   public function noticias(){
-    try {
-        $noticias = Noticias::orderBy('created_at', 'desc')->get()->groupBy(function($noticia) {
-            return \Carbon\Carbon::parse($noticia->created_at)->format('Y-m');
+    // 1. Año actual dinámico
+    $añoActual = now()->year;
+
+    // 2. Filtramos, ordenamos y AGRUPAMOS
+    $noticias = Noticias::whereYear('created_at', $añoActual)
+        ->orderBy('created_at', 'desc')
+        ->get()
+        ->groupBy(function($item) {
+            // Esto crea las llaves "2026-04", "2026-03", etc. que el acordeón necesita
+            return $item->created_at->format('Y-m');
         });
 
-        return view('Noticias.noticias', compact('noticias'));
-    } catch (\Exception $e) {
-        session()->flash('alerta', 'Ha ocurrido un error: '.$e->getMessage());
-        return redirect()->back();
-    }
+    // 3. Importante: La vista también pide el "mesActual" para saber qué acordeón abrir
+    $mesActual = now()->format('Y-m');
+
+    return view('Noticias.noticias', compact('noticias', 'mesActual'));
 }
 
 

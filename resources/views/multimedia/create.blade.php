@@ -143,52 +143,104 @@
 
     <div class="form-container">
 
-    <h3>Subir recurso multimedia</h3>
-
+    <h3>Subir recurso multimedia</h3><br>
+<ul class="mb-0">
+            <li><strong>Formatos permitidos:</strong> Videos (MP4, MOV, AVI) e Im&aacute;genes (JPG, PNG).</li>
+            <li><strong>Tama&ntilde;o m&aacute;ximo:</strong> 500 MB por archivo.</li>
+            <li><strong>Recomendaci&oacute;n:</strong> Si el video es muy pesado, debes tener una conexi&oacute;n estable a internet.</li>
+        </ul><br>
         <form method="POST"
-        action="{{ route('multimedias.store') }}"
-        enctype="multipart/form-data">
+    action="{{ route('multimedias.store') }}"
+    enctype="multipart/form-data"
+    id="formMultimedia">
 
-        @csrf
+    @csrf
 
-            <div class="mb-3">
+    {{-- Área de Alertas --}}
+    <div id="alertContainer"></div>
 
-            <label>Titulo</label>
+    <div class="mb-3">
+        <label>T&iacute;tulo</label>
+        <input type="text" name="titulo" class="form-control" required>
+    </div>
 
-            <input type="text"
-            name="titulo"
-            class="form-control"
-            required>
+    <div class="mb-3">
+        <label>Descripci&oacute;n</label>
+        <textarea name="descripcion" class="form-control"></textarea>
+    </div>
 
-            </div>
+    <div class="mb-3">
+        <label>Archivo (Video o Imagen)</label>
+        <input type="file" name="archivo" class="form-control" required id="inputArchivo">
+        <small class="text-muted">M&aacute;ximo 500MB</small>
+    </div>
 
-            <div class="mb-3">
+    <button type="submit" class="btn btn-primary" id="btnGuardar">
+        <span id="btnText">Guardar</span>
+        <span id="btnLoader" style="display: none;">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Subiendo archivo...
+        </span>
+    </button>
+</form>
+<div class="modal fade" id="modalCarga" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-5">
+            <div class="spinner-border text-primary mx-auto mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+            <h4 class="fw-bold">Subiendo archivo...</h4>
+            <p class="text-muted">Por favor, no cierre la ventana ni recargue la p&aacutegina. Esto puede tardar varios minutos dependiendo del tamaño del video.</p>
+        </div>
+    </div>
+</div>
 
-            <label>Descripci贸n</label>
+<script>
+document.getElementById('formMultimedia').addEventListener('submit', function(e) {
+    const fileInput = document.getElementById('inputArchivo');
+    
+    if (fileInput.files.length > 0) {
+        const fileSize = fileInput.files[0].size / 1024 / 1024; // MB
+        
+        // Validación en JS para no intentar subir algo de más de 500MB
+        if (fileSize > 500) {
+            e.preventDefault();
+            alert("El archivo es demasiado pesado (" + fileSize.toFixed(2) + "MB). El límite es 500MB.");
+            return;
+        }
 
-            <textarea name="descripcion"
-            class="form-control"></textarea>
+        // Si todo está bien, mostramos el modal de Bootstrap
+        var myModal = new bootstrap.Modal(document.getElementById('modalCarga'));
+        myModal.show();
+    }
+});
+</script>
+<script>
+document.getElementById('formMultimedia').addEventListener('submit', function(e) {
+    const fileInput = document.getElementById('inputArchivo');
+    const btnGuardar = document.getElementById('btnGuardar');
+    const btnText = document.getElementById('btnText');
+    const btnLoader = document.getElementById('btnLoader');
+    const alertContainer = document.getElementById('alertContainer');
 
-            </div>
+    // Validar tamaño en el cliente antes de subir (50MB)
+    if (fileInput.files.length > 0) {
+        const fileSize = fileInput.files[0].size / 1024 / 1024; // en MB
+        if (fileSize > 500) {
+            e.preventDefault();
+            alertContainer.innerHTML = `
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <strong>¡Error!</strong> El archivo pesa ${fileSize.toFixed(2)}MB. El límite es 50MB.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>`;
+            return;
+        }
+    }
 
-            <div class="mb-3">
-
-            <label>Archivo</label>
-
-            <input type="file"
-            name="archivo"
-            class="form-control"
-            required>
-
-            </div>
-
-            <button class="btn btn-primary">
-
-            Guardar
-
-            </button>
-
-        </form><br><br>
+    // Mostrar Loader
+    btnGuardar.disabled = true;
+    btnText.style.display = 'none';
+    btnLoader.style.display = 'inline-block';
+});
+</script><br><br>
         <a href="{{ route('multimedias.index') }}" class="btn btn-secondary">Volver</a>
     </div>
     

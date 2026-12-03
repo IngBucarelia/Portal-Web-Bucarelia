@@ -13,11 +13,13 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 <div class="container" style="margin-top:115px; background-color:rgba(250, 250, 250, 0.692); padding:20px; border-radius:30px;">
 
-    <h3 style="text-align: center; 
+   <h3 style="text-align: center; 
     font-family: Arial Black; 
     font-weight: bold; 
     font-size: 60px; 
-    color: #16370a; ">🎂 Cumpleaños del mes</h3>
+    color: #16370a; ">
+    🎂 Cumpleaños de {{ ucfirst(now()->translatedFormat('F')) }}
+</h3>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -49,7 +51,9 @@
     <th>Cargo</th>
     <th>Área</th>
     <th>Día</th>
+     @if(auth()->user()->isAdmin())
     <th>Acciones</th>
+    @endif
 </tr>
 </thead>
 <tbody>
@@ -59,6 +63,7 @@
     <td>{{ $c->cargo }}</td>
     <td>{{ $c->area }}</td>
     <td>{{ $c->dia_nacimiento }}</td>
+     @if(auth()->user()->isAdmin())
     <td>
         <a href="{{ route('cumpleanos.edit',$c) }}" class="btn btn-sm btn-warning">Editar</a>
         <form action="{{ route('cumpleanos.destroy',$c) }}"
@@ -67,6 +72,7 @@
             <button class="btn btn-sm btn-danger">Eliminar</button>
         </form>
     </td>
+    @endif
 </tr>
 @endforeach
 </tbody>

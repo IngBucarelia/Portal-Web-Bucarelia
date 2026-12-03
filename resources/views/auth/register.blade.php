@@ -2,12 +2,17 @@
     <div class="text-center mb-4">
     <h1 style="color: white; font-size: 2rem; font-weight: bold; text-shadow: 1px 1px 2px #000;margin-botton:-299px !important">Registrar Usuario</h1>
 </div>
-
+@if(session('alerta'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        ✅ {{ session('alerta') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
     <!-- Logo -->
     <div class="text-center">
         <img style="width: 250px; height: auto;display: block; margin: 0 auto;" src="{{ asset('storage/img/logo.png') }}" alt="logo">
     </div>
-    <form method="POST" action="{{ route('register.store') }}">
+    <form method="POST" action="{{ route('usuarios.store') }}">
         @csrf
 
         <!-- Name -->
@@ -49,38 +54,25 @@
 
         <div class="block mt-4">
 
-            <select class="form-select" aria-label="Default select example" name="area_trabajo" required autocomplete="area_trabajo">
-
-                <option value="0" selected disabled>Selecciona un área</option>
-                <option value="Agronómico ing">Agronómico ing</option>
-                <option value="Agronómico general">Agronómico general</option>
-                <option value="Contabilidad">Contabilidad</option>
-                <option value="Nomina y contratación">Nomina y contratación</option>
-                <option value="Servicios generales">Servicios generales</option>
-                <option value="Selección y formación">Selección y formación</option>
-                <option value="Bienestar social">Bienestar social</option>
-                <option value="Comunicaciones">Comunicaciones</option>
-                <option value="SST">SST</option>
-                <option value="Sistemas">Sistemas</option>
-                <option value="Gestión Humana">Gestión Humana</option>
-                <option value="Compra de Frutos">Compra de Frutos</option>
-                <option value="Compra General">Compra General</option>
-                <option value="Almacén">Almacén</option>
-                <option value="Planta ing">Planta ing</option>
-                <option value="Asistentes Planta">Asistentes Planta</option>
-            </select>
+            <select name="rol_id" class="form-select" required>
+    <option value="">Seleccione un rol</option> @foreach($roles as $rol)
+        <option value="{{ $rol->id }}">
+            {{ $rol->nombre }}
+        </option>
+    @endforeach
+</select>
 
             <x-input-error :messages="$errors->get('area_trabajo')" class="mt-2" />
 
         </div>
 
         <div class="block mt-4">
-            <label for="tipo_rol" class="inline-flex items-center">
-                <input type="hidden" name="tipo_rol" value="0">
-                <input id="tipo_rol" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="tipo_rol">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400" style="color:withe;font-size:22px">{{ __('¿Administrador?') }}</span>
-            </label>
-        </div>
+        <label for="is_admin" class="inline-flex items-center">
+            <input type="hidden" name="is_admin" value="0">
+            <input id="is_admin" type="checkbox" class="rounded ..." name="is_admin" value="1">
+            <span class="ms-2 text-sm" style="color:white;font-size:22px">{{ __('¿Administrador?') }}</span>
+        </label>
+    </div>
 
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">

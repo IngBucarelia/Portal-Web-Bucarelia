@@ -12,34 +12,40 @@ use Illuminate\Support\Facades\Storage;
 class DocumentoSGCController extends Controller
 {
     public function index()
-    {
-        $user = auth()->user();
-    
-        // 🔹 Si es administrador ve todos los documentos
-        if($user->is_admin == 1){
-    
-            $documentos = DocumentoSGC::with('proceso','roles')->get();
-    
-        }else{
-    
-            $areaUsuario = $user->area_de_trabajo;
-    
-            $rol = Rol::where('nombre',$areaUsuario)->first();
-    
-            $documentos = DocumentoSGC::where('transversal',1)
-                ->orWhereHas('roles', function ($q) use ($rol) {
-    
-                    if($rol){
-                        $q->where('roles.id',$rol->id);
-                    }
-    
-                })
-                ->with('proceso','roles')
-                ->get();
-        }
-    
+{
+    $user = auth()->user();
+
+    if ($user->is_admin == 1) {
+        $documentos = DocumentoSGC::with('proceso', 'roles')->get();
         return view('sgc.index', compact('documentos'));
     }
+    
+
+    // El ID del área/rol del usuario actual
+    $rolId = $user->area_de_trabajo;
+
+    $documentos = DocumentoSGC::with('proceso', 'roles')
+        ->where('activo', true) // 1. Primero: Solo documentos activos
+        ->where(function ($query) use ($rolId) {
+            // Condición A: Ver si el documento es transversal
+          $query->where('transversal', 1);
+
+            // Condición B: Ver si el rol del usuario está asociado al documento
+            if ($rolId) {
+                $query->orWhereHas('roles', function ($q) use ($rolId) {
+                    $q->where('roles.id', $rolId);
+                });
+            }
+            
+            
+        })
+        ->get();
+        
+
+
+
+    return view('sgc.index', compact('documentos'));
+}
 
     public function create()
     {

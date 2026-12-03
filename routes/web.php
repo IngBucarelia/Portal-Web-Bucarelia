@@ -342,6 +342,8 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
                 [DocumentoSGCController::class, 'descargar']
             )->name('documentos.descargar');
 
+          
+
             // SOLICITAR AJUSTE
             Route::post(
                 'ajustes',

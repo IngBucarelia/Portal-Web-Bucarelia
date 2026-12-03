@@ -504,7 +504,144 @@
     height: auto;
     transform: scale(1.8);  /* 👈 AGRANDA */
 }
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS PARA EL FOOTER (AISLADOS DE LA PÁGINA)
+   ========================================================================== */
 
+/* Asegura el contenedor principal en computadoras (4 columnas obligatorias) */
+/* ==========================================================================
+   CSS EXCLUSIVO PARA EL FOOTER (NOMBRES DE CLASES ÚNICOS)
+   ========================================================================== */
+
+/* Contenedor principal - Fuerza las 4 columnas alineadas en PC */
+.ft-main-box {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; 
+    align-items: start !important;
+    padding: 50px 5% !important;
+    
+    /* 🌟 AQUÍ ESTÁ EL CAMBIO: Capa verde transparente encima de la imagen de fondo */
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(20, 82, 20, 0.9)), url('/paginabucarelia/public/storage/img/footer.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    backdrop-filter: blur(3px) !important; /* Da un efecto premium de vidrio esmerilado */
+    
+    color: #ffffff !important;
+    gap: 30px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+/* Forzar comportamiento a las columnas de manera individual */
+.ft-col {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    display: block !important;
+}
+
+/* Títulos del Footer */
+.ft-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin: 0 0 20px 0 !important;
+    color: #ffffff !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid #2ca52c !important; /* Línea verde distintiva */
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+}
+
+/* Párrafos de texto */
+.ft-p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #e0e0e0 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+/* Enlaces Rápidos */
+.ft-links {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.ft-links li {
+    margin-bottom: 12px !important;
+}
+
+.ft-links a {
+    text-decoration: none !important;
+    color: #e0e0e0 !important;
+    font-size: 14px !important;
+    display: inline-block !important;
+    transition: color 0.3s ease, padding-left 0.3s ease !important;
+}
+
+.ft-links a:hover {
+    color: #2ca52c !important;
+    padding-left: 6px !important;
+}
+
+.ft-links .ft-arrow {
+    color: #2ca52c !important;
+    margin-right: 6px !important;
+    font-weight: bold !important;
+}
+
+/* ==========================================================================
+   REDES SOCIALES CON SUS COLORES ORIGINALES (CUADRÍCULA PERFECTA 3x2)
+   ========================================================================== */
+.ft-social-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 3 iconos por fila */
+    gap: 15px !important;
+    margin-top: 15px !important;
+    width: 100% !important;
+    max-width: 150px !important; /* Mantiene la caja compacta para que no se estiren */
+}
+
+.ft-social-btn {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.ft-social-btn img {
+    width: 38px !important;  /* Tamaño uniforme */
+    height: 38px !important;
+    object-fit: contain !important;
+    transition: transform 0.3s ease !important;
+    filter: none !important; /* 👈 ELIMINADO EL FILTRO BLANCO: Ahora se ven a color siempre */
+}
+
+.ft-social-btn:hover img {
+    transform: translateY(-4px) !important; /* Efecto levitación al pasar el mouse */
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD PARA CELULARES Y TABLETS
+   ========================================================================== */
+@media (max-width: 992px) {
+    .ft-main-box {
+        grid-template-columns: repeat(2, 1fr) !important; /* 2 columnas por fila en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .ft-main-box {
+        grid-template-columns: 1fr !important; /* 1 sola columna vertical en celulares */
+        padding: 40px 5% !important;
+    }
+    .ft-social-grid {
+        grid-template-columns: repeat(6, 1fr) !important; /* Los 6 de corrido en celulares */
+        max-width: 260px !important;
+    }
+}
 </style>
       @endif
     <div class="waves-container" >
@@ -521,64 +658,65 @@
             </g>
         </svg>
     </div>
-      <footer>
-          <div class="cards-container" style="margin-top: 10px !important; background-image: url("/paginabucarelia/public/storage/img/footer.jpg");   
-">
+<footer class="site-footer">
+    <div class="ft-main-box" style="margin-top: 10px !important; background-image: url('/paginabucarelia/public/storage/img/footer.jpg');">
 
-            <div class="face"  >
-                <h1 class="footer-title" >Acerca de Nosotros</h1>
-                <p  class="p-footer">
-                    Impulsamos prácticas sostenibles en todas nuestras operaciones,
-                     comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
-
-                </p>
-
-              </div>
-
-              <div class="face">
-                  <h1 class="footer-title">  Contáctanos</h1>
-                  <p class="p-footer">
-                   <strong> Sede Administrativa</strong>
-                    Calle 20 # 29 - 71 Barrio San Alonso
-                    Bucaramanga; Santander
-                    <strong>Plantación y Planta Extractora</strong>
-                    Corregimiento El Pedral
-                    Puerto Wilches, Santander
-
-                  </p>
-
-                </div>
-
-                <div class="face">
-                    <h1 class="footer-title">Enlaces Rápidos</h1>
-
-                        <a href="{{route('ini')}}" class="p-footer">*   INICIO</a><br>
-                        <a href="{{route('noticias')}}" class="p-footer">*   Noticias</a><br>
-                        <a href="{{route('formpqrs')}}" class="p-footer">*   Gestión PQRS</a><br>
-                        <a href="{{route('formContacto')}}" class="p-footer">*   Contáctenos</a>
-
-                </div>
-
-                <div class="face">
-                    <h1 class="footer-title">Síguenos en redes sociales</h1><br> <br>
-
-                  <div class="conten_icon_redes">
-
-                        <a class="boton-redes" href="https://www.facebook.com/BucareliaOficial?mibextid=LQQJ4d" target="_blank">
-                            <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
-                        </a>
-                        <a class="boton-redes" href="https://www.instagram.com/bucareliaoficial?igsh=MXZqMzZmaDJzYXJidw%3D%3D&utm_source=qr" target="_blank">
-                            <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
-                        </a>
-
-                        <a class="boton-redes" href="https://www.linkedin.com/" target="_blank">
-                            <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDIN">
-                        </a>
-                  </div>
-                </div>
-
+        <div class="ft-col">
+            <h2 class="ft-title">Acerca de Nosotros</h2>
+            <p class="ft-p">
+                Impulsamos prácticas sostenibles en todas nuestras operaciones,
+                comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
+            </p>
         </div>
-    </footer>
+
+        <div class="ft-col">
+            <h2 class="ft-title">Contáctanos</h2>
+            <p class="ft-p">
+                <strong>Sede Administrativa:</strong><br>
+                Calle 20 # 29 - 71 Barrio San Alonso<br>
+                Bucaramanga, Santander<br><br>
+                <strong>Plantación y Planta Extractora:</strong><br>
+                Corregimiento El Pedral<br>
+                Puerto Wilches, Santander
+            </p>
+        </div>
+
+        <div class="ft-col">
+            <h2 class="ft-title">Enlaces Rápidos</h2>
+            <ul class="ft-links">
+                <li><a href="{{route('ini')}}"><span class="ft-arrow">›</span> INICIO</a></li>
+                <li><a href="{{route('noticias')}}"><span class="ft-arrow">›</span> Noticias</a></li>
+                <li><a href="{{route('formpqrs')}}"><span class="ft-arrow">›</span> Gestión PQRS</a></li>
+                <li><a href="{{route('formContacto')}}"><span class="ft-arrow">›</span> Contáctenos</a></li>
+            </ul>
+        </div>
+
+        <div class="ft-col">
+            <h2 class="ft-title">Síguenos</h2>
+            <div class="ft-social-grid">
+                <a class="ft-social-btn" href="https://www.facebook.com/BucareliaOficial?mibextid=LQQJ4d" target="_blank" title="Facebook">
+                    <img src="{{asset('storage/img/facebook.png')}}" alt="FACEBOOK">
+                </a>
+                <a class="ft-social-btn" href="https://www.instagram.com/bucareliaoficial?igsh=MXZqMzZmaDJzYXJidw%3D%3D&utm_source=qr" target="_blank" title="Instagram">
+                    <img src="{{asset('storage/img/instagram.png')}}" alt="INSTAGRAM">
+                </a>
+                <a class="ft-social-btn" href="https://www.linkedin.com/" target="_blank" title="LinkedIn">
+                    <img src="{{asset('storage/img/linkedin.png')}}" alt="LINKEDIN">
+                </a>
+                <a class="ft-social-btn" href="https://www.youtube.com/@BucareliaOficial" target="_blank" title="YouTube">
+                    <img src="{{asset('storage/img/youtube.png')}}" alt="YOUTUBE">
+                </a>
+                <a class="ft-social-btn" href="https://whatsapp.com/channel/0029VaoQB80GU3BG1C068026" target="_blank" title="Canal de WhatsApp">
+                    <img src="{{asset('storage/img/whatsapp.png')}}" alt="WHATSAPP">
+                </a>
+                <a class="ft-social-btn" href="https://www.tiktok.com/@palmasbucarelia?_r=1&_t=ZS-97hHYhU99JH" target="_blank" title="TikTok">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="TIKTOK" style="filter: brightness(0) invert(1); width: 38px; height: 38px;">
+                </a>
+            </div>
+        </div>
+
+    </div>
+</footer>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous" defer></script>

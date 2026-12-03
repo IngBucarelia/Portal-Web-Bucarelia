@@ -47,122 +47,184 @@ body {
     <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<form method="POST" action="{{ route('postular.store') }}" enctype="multipart/form-data">
-@csrf
+<style>
+    .form-label {
+        font-weight: bold;
+        color: #16370a; /* Verde oscuro Bucarelia */
+        margin-bottom: 5px;
+        display: block;
+    }
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+        padding: 10px;
+    }
+    .form-control:focus {
+        border-color: #193b0c;
+        box-shadow: 0 0 0 0.2rem rgba(25, 59, 12, 0.25);
+    }
+    .section-title {
+        border-left: 5px solid #193b0c;
+        padding-left: 10px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        color: #193b0c;
+        font-family: 'Arial Black', sans-serif;
+    }
+    .btn-bucarelia {
+        background-color: #193b0c;
+        color: white;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 12px;
+        transition: 0.3s;
+    }
+    .btn-bucarelia:hover {
+        background-color: #2d5a1a;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+</style>
 
-<input type="hidden" name="vacante_id" value="{{ $vacante->id }}">
+<form method="POST" action="{{ route('postular.store') }}" enctype="multipart/form-data" class="p-4 shadow-sm rounded-4 bg-white">
+    @csrf
+    <input type="hidden" name="vacante_id" value="{{ $vacante->id }}">
 
-{{-- CONFIRMACIONES --}}
-<div class="mb-3">
-    <label>¿Cumple requisitos?</label>
-    <select name="acepta_requisitos" class="form-control" required>
-        <option value="">Seleccione</option>
-        <option value="si">Sí</option>
-        <option value="no">No</option>
-    </select>
-</div>
+    <h5 class="section-title"><i class="bi bi-shield-check"></i> Términos y Requisitos</h5>
 
-<div class="mb-3">
-    <label>
-        <input type="checkbox" name="acepta_datos" value="1" required>
-        Acepto tratamiento de datos
-    </label>
-</div>
-
-{{-- DATOS --}}
-<div class="row">
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="documento" class="form-control" placeholder="Documento" required>
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="residencia" class="form-control" placeholder="Lugar residencia">
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="date" name="fecha_nacimiento" class="form-control">
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="nacionalidad" class="form-control" placeholder="Nacionalidad">
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="number" name="edad" class="form-control" placeholder="Edad">
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="email" name="email" class="form-control" placeholder="Correo" required>
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="whatsapp" class="form-control" placeholder="WhatsApp">
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="celular_principal" class="form-control" placeholder="Celular principal" required>
-</div>
-
-<div class="col-md-6 mb-3">
-    <input type="text" name="celular_secundario" class="form-control" placeholder="Celular adicional">
-</div>
-
-</div>
-
-{{-- ESTUDIOS --}}
-<div class="mb-3">
-<select name="nivel_estudio" class="form-control">
-    <option value="">Nivel de estudios</option>
-    <option>No se leer ni escribir</option>
-    <option>Primaria</option>
-    <option>Bachillerato Incompleto</option>
-    <option>Bachiller</option>
-    <option>Técnico</option>
-    <option>Tecnólogo</option>
-    <option>Profesional</option>
-    <option>Especialista</option>
-    <option>Magíster</option>
-    <option>Doctorado</option>
-</select>
-</div>
-
-{{-- REFERENCIA SEPARADA --}}
-<div class="row">
-    <div class="col-md-4 mb-3">
-        <input type="text" name="referencia_nombre" class="form-control" placeholder="Nombre referencia">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">¿Cumple con los requisitos de la vacante?</label>
+            <select name="acepta_requisitos" class="form-select" required>
+                <option value="" selected disabled>Seleccione una opción</option>
+                <option value="si">Sí, cumplo con todo</option>
+                <option value="no">No cumplo con todo</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3 d-flex align-items-center">
+            <div class="form-check mt-4">
+                <input type="checkbox" class="form-check-input" id="acepta_datos" name="acepta_datos" value="1" required>
+                <label class="form-check-label text-muted" for="acepta_datos" style="font-size: 0.9rem;">
+                    Acepto el tratamiento de mis datos personales
+                </label>
+            </div>
+        </div>
     </div>
 
-    <div class="col-md-4 mb-3">
-        <input type="text" name="referencia_telefono" class="form-control" placeholder="Teléfono referencia">
+    <h5 class="section-title"><i class="bi bi-person-badge"></i> Datos Personales</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Documento de Identidad</label>
+            <input type="text" name="documento" class="form-control" placeholder="Ej: 1098..." required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre Completo</label>
+            <input type="text" name="nombre" class="form-control" placeholder="Nombre y Apellidos" required>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Lugar de Residencia</label>
+            <input type="text" name="residencia" class="form-control" placeholder="Ciudad / Barrio">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Fecha de Nacimiento</label>
+            <input type="date" name="fecha_nacimiento" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Nacionalidad</label>
+            <input type="text" name="nacionalidad" class="form-control" placeholder="Ej: Colombiana">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Edad</label>
+            <input type="number" name="edad" class="form-control" placeholder="Años">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Correo Electrónico</label>
+            <input type="email" name="email" class="form-control" placeholder="ejemplo@correo.com" required>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">WhatsApp</label>
+            <input type="text" name="whatsapp" class="form-control" placeholder="Número con código de área">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Celular Principal</label>
+            <input type="text" name="celular_principal" class="form-control" placeholder="Celular de contacto" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Celular Secundario</label>
+            <input type="text" name="celular_secundario" class="form-control" placeholder="Opcional">
+        </div>
     </div>
 
-    <div class="col-md-4 mb-3">
-        <input type="text" name="referencia_parentesco" class="form-control" placeholder="Parentesco">
+    <h5 class="section-title"><i class="bi bi-mortarboard"></i> Formación Académica</h5>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nivel de Estudios Alcanzado</label>
+            <select name="nivel_estudio" class="form-select">
+                <option value="" selected disabled>Seleccione su nivel</option>
+                <option>No se leer ni escribir</option>
+                <option>Primaria</option>
+                <option>Bachillerato Incompleto</option>
+                <option>Bachiller</option>
+                <option>Técnico</option>
+                <option>Tecnólogo</option>
+                <option>Profesional</option>
+                <option>Especialista</option>
+                <option>Magíster</option>
+                <option>Doctorado</option>
+            </select>
+        </div>
+
+        <h5 class="section-title"><i class="bi bi-briefcase"></i> Experiencia Laboral</h5>
+    <div class="mb-3">
+        <label class="form-label">Detalle su experiencia laboral (Cargos, Empresas y Tiempo)</label>
+        <textarea 
+            name="experiencia_laboral" 
+            class="form-control" 
+            rows="5" 
+            placeholder="Ej: Auxiliar de Campo en Finca La Esperanza (2 años). Labores: Recolección, control de plagas y fertilización..."
+            style="resize: none;"
+        ></textarea>
+        <small class="text-muted">Describa brevemente sus últimos empleos y las funciones que realizaba.</small>
     </div>
-</div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">¿Tiene familiares en Bucarelia?</label>
+            <select name="familiares_empresa" class="form-select">
+                <option value="">Seleccione</option>
+                <option value="si">Sí</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+    </div>
 
-{{-- FAMILIARES --}}
-<div class="mb-3">
-<select name="familiares_empresa" class="form-control">
-    <option value="">¿Tiene familiares en Bucarelia?</option>
-    <option value="si">Sí</option>
-    <option value="no">No</option>
-</select>
-</div>
+    <h5 class="section-title"><i class="bi bi-telephone-outbound"></i> Referencia de Contacto</h5>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Nombre de Referencia</label>
+            <input type="text" name="referencia_nombre" class="form-control" placeholder="Nombre completo">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="referencia_telefono" class="form-control" placeholder="Número de teléfono">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Parentesco</label>
+            <input type="text" name="referencia_parentesco" class="form-control" placeholder="Ej: Hermano, Amigo">
+        </div>
+    </div>
 
-{{-- CV --}}
-<div class="mb-3">
-    <label>Adjuntar hoja de vida (PDF)</label>
-    <input type="file" name="cv" class="form-control" accept="application/pdf">
-</div>
+    <h5 class="section-title"><i class="bi bi-file-earmark-pdf"></i> Documentación</h5>
+    <div class="mb-4">
+        <label class="form-label">Adjuntar Hoja de Vida (Solo PDF)</label>
+        <div class="input-group">
+            <span class="input-group-text bg-success text-white"><i class="bi bi-file-earmark-arrow-up"></i></span>
+            <input type="file" name="cv" class="form-control" accept="application/pdf">
+        </div>
+        <small class="text-muted">Asegúrese de que el archivo no supere los 2MB.</small>
+    </div>
 
-<button class="btn btn-success w-100">📩 Enviar Postulación</button>
-
+    <button type="submit" class="btn btn-bucarelia w-100 shadow">
+        <i class="bi bi-send-check"></i> ENVIAR MI POSTULACIÓN
+    </button>
 </form>
 Autorizo de manera previa, expresa e informada a Palmas Oleaginosas Bucarelia S.A.S. para tratar mis datos personales conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 y la Ley 2365 de 2024, con la finalidad de gestionar mi participación en procesos de selección, verificar la información suministrada y contactarme para oportunidades laborales. Declaro que conozco mis derechos como titular de la información y que puedo consultarlos en la Política de Tratamiento de Datos Personales de la compañía.
 
