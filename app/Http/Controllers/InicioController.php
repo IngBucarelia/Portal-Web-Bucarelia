@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Carrusel;
 use App\Models\Modal;
 use App\Models\Producto;
+use App\Services\WeatherService;
 
 
 
@@ -24,7 +25,7 @@ class InicioController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function inicio()
+    public function inicio(WeatherService $weatherService)
     {
         // Obtener la última tarjeta de bienvenida de la base de datos
         $tarjetaunica = Tarjetas_bienvenida::latest()->first();
@@ -59,8 +60,9 @@ class InicioController extends Controller
         $modal = Modal::latest()->first() ?? null; // Asegurar que si no hay modal, sea null
 
         $productos = Producto::select('id', 'titulo', 'descripcion', 'imagen1', 'imagen2', 'imagen3')->get();
+        $clima = $weatherService->getPlantationWeather();
     
-        return view("Home.inicio", compact('tarjetaunica', 'url', 'slides', 'modal','productos'));
+        return view("Home.inicio", compact('tarjetaunica', 'url', 'slides', 'modal', 'productos', 'clima'));
     }
     
 

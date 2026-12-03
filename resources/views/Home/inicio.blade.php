@@ -82,12 +82,6 @@
         margin-bottom: 1rem;
     }
 
-    .conten_parrafo iframe {
-        width: 100%;
-        height: 250px;
-        border: none;
-    }
-
     /* Sección de productos */
     .header {
         width: 100%;
@@ -445,29 +439,153 @@
         </div>
     </div>
 
-    <!-- Columna 2 (Imagen + Iframe) -->
+    <!-- Columna 2 (Imagen + Estación Climática Bucarelia) -->
     <div class="columna columna-derecha">
-        <img src="{{ asset('storage/img/descripcion_act.jpg') }}" class="imagen-descripcion" alt="descripcion_act" loading="lazy">
-        <iframe src='https://www.weatherlink.com/embeddablePage/show/416ad006ac384ba9b7b924894ce11336/wide' class="widget-clima"></iframe>
+        <img src="{{ asset('storage/img/descripcion_act.jpg') }}" class="imagen-descripcion" alt="Equipo de colaboradores Bucarelia" loading="lazy">
+
+        @php
+            $clima = $clima ?? app(\App\Services\WeatherService::class)->getPlantationWeather();
+        @endphp
+
+        <article class="clima-card" aria-label="Condiciones climáticas en {{ $clima['stationName'] }}">
+            <div class="clima-card__head">
+                <div class="clima-card__location">
+                    <span class="clima-pin" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </span>
+                    <div class="clima-card__loc-text">
+                        <h2 class="clima-card__title">{{ $clima['stationName'] }}</h2>
+                        <p class="clima-card__subtitle">{{ $clima['location'] }}</p>
+                    </div>
+                </div>
+
+                <div class="clima-status">
+                    <span class="clima-dot" aria-hidden="true"></span>
+                    <span class="clima-status__text">{{ $clima['updatedAt'] ? $clima['updatedAt'] : 'En línea' }}</span>
+                </div>
+            </div>
+
+            <div class="clima-card__body">
+                <div class="clima-card__primary">
+                    <div class="clima-hero-row">
+                        <div class="clima-main-icon" aria-hidden="true">
+                            @include('Home.partials.clima-icon', ['kind' => $clima['icon'], 'size' => 26])
+                        </div>
+                        <div class="clima-temp-stack">
+                            <div class="clima-temp">
+                                {{ $clima['temperature'] }}@if($clima['temperature'] !== '--')<span class="clima-unit">°C</span>@endif
+                            </div>
+                            <p class="clima-condition">{{ $clima['condition'] }}</p>
+                        </div>
+                    </div>
+
+                    @if($clima['feelsLike'] !== null || ($clima['hiTemp'] !== null && $clima['loTemp'] !== null))
+                        <div class="clima-side-stats">
+                            @if($clima['feelsLike'] !== null)
+                                <div class="clima-side-pill">
+                                    <span class="clima-side-pill__label">Sensación</span>
+                                    <strong class="clima-side-pill__val">{{ $clima['feelsLike'] }}°C</strong>
+                                </div>
+                            @endif
+                            @if($clima['hiTemp'] !== null && $clima['loTemp'] !== null)
+                                <div class="clima-side-pill">
+                                    <span class="clima-side-pill__label">{{ $clima['rangeEstimated'] ? 'Hoy' : 'Máx / Mín' }}</span>
+                                    <strong class="clima-side-pill__val">{{ $clima['hiTemp'] }}° / {{ $clima['loTemp'] }}°</strong>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+                </div>
+
+                @if($clima['available'])
+                    <dl class="clima-metrics">
+                        <div class="clima-metric">
+                            <dt>Humedad</dt>
+                            <dd>{{ $clima['humidity'] !== null ? $clima['humidity'] . '%' : '--' }}</dd>
+                        </div>
+                        <div class="clima-metric">
+                            <dt>Viento</dt>
+                            <dd>
+                                {{ $clima['windSpeed'] !== null ? $clima['windSpeed'] . ' m/s' : '--' }}
+                                @if(!empty($clima['windDir']))
+                                    <span class="clima-metric__sub">{{ $clima['windDir'] }}</span>
+                                @endif
+                            </dd>
+                        </div>
+                        <div class="clima-metric">
+                            <dt>Presión</dt>
+                            <dd>
+                                {{ $clima['barometer'] !== null ? $clima['barometer'] . ' mmHg' : '--' }}
+                                @if(!empty($clima['barometerTrend']))
+                                    <span class="clima-metric__sub">{{ $clima['barometerTrend'] }}</span>
+                                @endif
+                            </dd>
+                        </div>
+                        <div class="clima-metric">
+                            <dt>{{ $clima['rainLabel'] }}</dt>
+                            <dd>{{ $clima['rainValue'] !== null ? $clima['rainValue'] . ' mm' : '--' }}</dd>
+                        </div>
+                    </dl>
+                @endif
+            </div>
+
+            @if(!empty($clima['forecast']))
+                <div class="clima-card__forecast" role="region" aria-label="Pronóstico de hoy">
+                    <div class="clima-forecast__grid">
+                        @foreach($clima['forecast'] as $slot)
+                            <div class="clima-slot @if($slot['active']) is-active @endif" title="{{ $slot['desc'] }}">
+                                <span class="clima-slot__label">{{ $slot['label'] }}</span>
+                                <span class="clima-slot__mid">
+                                    <span class="clima-slot__icon" aria-hidden="true">
+                                        @include('Home.partials.clima-icon', ['kind' => $slot['icon'], 'size' => 14])
+                                    </span>
+                                    <strong class="clima-slot__temp">{{ $slot['temp'] }}</strong>
+                                </span>
+                                <span class="clima-slot__rain" aria-label="Lluvia {{ $slot['rainChance'] }}">
+                                    <svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                    </svg>
+                                    {{ $slot['rainChance'] }}
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </article>
     </div>
 </div>
 
 <style>
+    :root {
+        --buc-clima-oklab: ;
+    }
+
+    @supports (background: linear-gradient(in oklab, white, black)) {
+        :root {
+            --buc-clima-oklab: in oklab;
+        }
+    }
+
     /* ===== ESTILOS BASE (Desktop) ===== */
     .contenedor-dos-columnas {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        gap: 40px;
-        width: 100%;
-        max-width: 1200px;
-        margin: 30px auto;
-        padding: 0 20px;
+        gap: 2.25rem;
+        inline-size: 100%;
+        max-inline-size: 1200px;
+        margin: 1.75rem auto 2.5rem;
+        padding-inline: 1.25rem;
         box-sizing: border-box;
     }
 
-    .columna {
-        flex: 1;
-        min-width: 0;
+    .contenedor-dos-columnas > .columna {
+        flex: 1 1 0;
+        min-inline-size: 0;
     }
 
     /* Columna Izquierda */
@@ -478,76 +596,420 @@
     }
 
     .logo-empresa {
-        width: 60%;
-        max-width: 300px;
-        margin: 0 auto 30px;
+        width: 58%;
+        max-width: 280px;
+        margin: 0 auto 1.5rem;
     }
 
     .texto-columna {
-        font-size: 20px;
-        line-height: 1.6;
-        padding: 20px;
-        background: #f9f9f9;
-        border-radius: 8px;
-        width: 100%;
+        font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+        line-height: 1.65;
+        padding: 1.4rem 1.65rem;
+        background: linear-gradient(155deg var(--buc-clima-oklab), #fafcfa, #f1f7f2);
+        border: 1px solid rgba(16, 86, 30, 0.12);
+        border-radius: 1.15rem;
+        box-shadow: 0 12px 28px -20px rgba(8, 36, 14, 0.24);
+        color: #1c3120;
+        inline-size: 100%;
         box-sizing: border-box;
     }
 
     /* Columna Derecha */
-    .imagen-descripcion {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin-bottom: 20px;
+    .columna-derecha {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
     }
 
-    .widget-clima {
-        width: 100%;
-        height: 300px;
-        border: none;
-        border-radius: 8px;
+    .imagen-descripcion {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: 1rem;
+    }
+
+    /* ===== TARJETA CLIMA COMPACTA Y MODERNA (SIN IFRAME NI SCROLL) ===== */
+    .clima-card {
+        container: clima / inline-size;
+        position: relative;
+        inline-size: 100%;
+        box-sizing: border-box;
+        border-radius: 1.1rem;
+        color: #132817;
+        background: linear-gradient(160deg var(--buc-clima-oklab), rgba(255, 255, 255, 0.98), rgba(242, 249, 244, 0.95));
+        border: 1px solid rgba(16, 86, 30, 0.16);
+        box-shadow:
+            0 16px 32px -20px rgba(8, 38, 15, 0.26),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Aislar frente a reglas globales de public/css/estilos.css */
+    .clima-card,
+    .clima-card * {
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+        box-sizing: border-box;
+    }
+
+    .clima-card span,
+    .clima-card p,
+    .clima-card h2,
+    .clima-card dl,
+    .clima-card dt,
+    .clima-card dd {
+        margin: 0;
+        width: auto;
+    }
+
+    .clima-card svg {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .clima-card__head {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.58rem 0.9rem;
+        color: #ffffff;
+        background: linear-gradient(125deg var(--buc-clima-oklab), #103b19, #1b6129);
+    }
+
+    .clima-card__location {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-inline-size: 0;
+    }
+
+    .clima-pin {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 26px;
+        block-size: 26px;
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.16);
+        color: #d6fbe0 !important;
+        font-size: 0.85rem !important;
+        flex-shrink: 0;
+    }
+
+    .clima-card__loc-text {
+        min-inline-size: 0;
+    }
+
+    .clima-card__title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .clima-card__subtitle {
+        font-size: 0.69rem;
+        font-weight: 400;
+        color: #d4f4dc;
+        margin-block-start: 0.08rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .clima-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.34rem;
+        padding: 0.18rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        flex-shrink: 0;
+    }
+
+    .clima-dot {
+        inline-size: 6px;
+        block-size: 6px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
+    }
+
+    .clima-card .clima-status__text {
+        font-size: 0.66rem;
+        font-weight: 600;
+        color: #eefcf1;
+        white-space: nowrap;
+    }
+
+    .clima-card__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        padding: 0.72rem 0.9rem;
+    }
+
+    .clima-card__primary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+    }
+
+    .clima-hero-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .clima-main-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 42px;
+        block-size: 42px;
+        border-radius: 0.75rem;
+        background: rgba(17, 122, 44, 0.10);
+        border: 1px solid rgba(17, 122, 44, 0.16);
+        color: #0e6624;
+        flex-shrink: 0;
+    }
+
+    .clima-temp-stack {
+        min-inline-size: 0;
+    }
+
+    .clima-temp {
+        font-size: clamp(1.65rem, 1.3rem + 0.9vw, 2.05rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #0d2b13;
+    }
+
+    @supports (font-size: 1cqi) {
+        .clima-temp {
+            font-size: clamp(1.65rem, 5cqi, 2.05rem);
+        }
+    }
+
+    .clima-card .clima-unit {
+        font-size: 0.52em;
+        font-weight: 600;
+        color: #2f5b38;
+        vertical-align: super;
+        margin-inline-start: 0.08rem;
+    }
+
+    .clima-condition {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #26552d;
+        margin-block-start: 0.14rem;
+    }
+
+    .clima-side-stats {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+    }
+
+    .clima-side-pill {
+        display: flex;
+        flex-direction: column;
+        padding: 0.34rem 0.58rem;
+        border-radius: 0.65rem;
+        background: #f3f9f4;
+        border: 1px solid rgba(16, 86, 30, 0.12);
+        text-align: left;
+    }
+
+    .clima-card .clima-side-pill__label {
+        font-size: 0.62rem;
+        font-weight: 600;
+        color: #4f6b54;
+        line-height: 1.15;
+    }
+
+    .clima-side-pill__val {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0e2c14;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .clima-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .clima-metric {
+        padding: 0.4rem 0.5rem;
+        border-radius: 0.65rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 86, 30, 0.10);
+        box-shadow: 0 2px 5px -4px rgba(10, 42, 16, 0.10);
+        min-inline-size: 0;
+    }
+
+    .clima-metric dt {
+        font-size: 0.61rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #546e59;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .clima-metric dd {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #102a15;
+        line-height: 1.2;
+        margin-block-start: 0.08rem;
+        white-space: nowrap;
+    }
+
+    .clima-card .clima-metric__sub {
+        display: block;
+        font-size: 0.62rem;
+        font-weight: 500;
+        color: #55705b;
+        margin-block-start: 0.04rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .clima-card__forecast {
+        padding: 0.5rem 0.9rem 0.62rem;
+        background: rgba(16, 86, 30, 0.04);
+        border-block-start: 1px solid rgba(16, 86, 30, 0.10);
+    }
+
+    .clima-forecast__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.38rem;
+    }
+
+    .clima-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1rem;
+        padding: 0.3rem 0.2rem;
+        border-radius: 0.6rem;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(16, 86, 30, 0.10);
+        text-align: center;
+        transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .clima-slot.is-active {
+        background: #eaf7ed;
+        border-color: rgba(14, 122, 42, 0.38);
+    }
+
+    .clima-card .clima-slot__label {
+        font-size: 0.63rem;
+        font-weight: 600;
+        color: #46614b;
+    }
+
+    .clima-card .clima-slot__mid {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        color: #132817;
+    }
+
+    .clima-card .clima-slot__icon {
+        color: #13742b;
+        font-size: inherit;
+    }
+
+    .clima-slot__temp {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0e2a13;
+    }
+
+    .clima-card .clima-slot__rain {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.14rem;
+        font-size: 0.6rem;
+        font-weight: 600;
+        color: #196b2d;
+    }
+
+    @container clima (max-width: 390px) {
+        .clima-card__head {
+            flex-wrap: wrap;
+        }
+
+        .clima-metrics,
+        .clima-forecast__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     /* ===== RESPONSIVE DESIGN ===== */
     @media (max-width: 1024px) {
-        .texto-columna {
-            font-size: 18px;
-            padding: 15px;
-        }
-        
-        .widget-clima {
-            height: 250px;
+        .contenedor-dos-columnas {
+            gap: 1.5rem;
         }
     }
 
     @media (max-width: 768px) {
         .contenedor-dos-columnas {
             flex-direction: column;
-            gap: 30px;
+            gap: 1.5rem;
         }
-        
-        .columna {
-            width: 100%;
+
+        .contenedor-dos-columnas > .columna {
+            inline-size: 100%;
         }
-        
+
         .logo-empresa {
             width: 50%;
-            margin-bottom: 20px;
-        }
-        
-        .texto-columna {
-            font-size: 16px;
-            margin-left: 0;
+            margin-bottom: 1.1rem;
         }
     }
 
     @media (max-width: 480px) {
         .logo-empresa {
-            width: 70%;
+            width: 68%;
         }
-        
-        .widget-clima {
-            height: 200px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .clima-slot {
+            transition: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .clima-card,
+        .clima-metric,
+        .clima-slot,
+        .clima-side-pill {
+            background: Canvas !important;
+            color: CanvasText !important;
+            border: 1px solid CanvasText !important;
         }
     }
 </style>
