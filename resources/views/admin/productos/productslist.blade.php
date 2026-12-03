@@ -1,158 +1,258 @@
 @extends('layouts.plantilla')
 
+@section('meta_description', 'Catálogo de productos de palma de aceite de Palmas Oleaginosas Bucarelia S.A.S.')
+
+@section('titulo', 'Productos | Bucarelia')
+
 @section('ContainerGlobal')
-<div class="container">
-    <h1 class="text-center" style="text-align: left; 
-font-family: Arial Black; 
-font-weight: bold; 
-font-size: 50px; 
-color: #146606;">Lista de Productos Bucarelia</h1>
-    @foreach($productos as $producto)
-    <br><div class="producto-container">
-        <!-- Título del producto -->
-        <h2 class="titulo-producto">{{ $producto->titulo }}</h2>
-        <br>
-        <div class="producto-content">
-            <!-- Carrusel de imágenes -->
-            <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                @foreach([$producto->imagen1, $producto->imagen2, $producto->imagen3] as $key => $imagen)
-                    @php
-                        // Asegurar que la ruta de la imagen sea correcta
-                        $rutaImagen = str_replace('/home2/bucareli/public_html/paginabucarelia/public/', '', $imagen);
-                    @endphp
-            
-                    @if($imagen && file_exists(public_path($rutaImagen))) <!-- Verifica si la imagen existe -->
-                        <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                            <img src="{{ asset($rutaImagen) }}" class="d-block w-100 imagen-producto" alt="Imagen del producto">
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                </button>
-            </div>
-
-            <!-- Descripción del producto -->
-            <div class="descripcion-container">
-                <p class="descripcion-producto">{{ $producto->descripcion }}</p>
-                <a href="{{ route('producto.detalle', $producto->id) }}" class="btn btn-primary w-100">Ver Producto</a>
-            </div>
-        </div>
-    </div>
-    @endforeach
-</div>
-
 <style>
-    body {
-        background-color: #e8f5e9;
-        font-family: 'Arial', sans-serif;
+    .plist-page {
+        background: #f4f8f5;
+        padding-block: clamp(5.8rem, 8vw, 7rem) clamp(3rem, 5vw, 4.5rem);
+        padding-inline: clamp(1rem, 3vw, 2rem);
     }
 
-    .container {
-        max-width: 1300px;
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        margin-top: 30px;
-        text-align: center;
-        margin-bottom: -50px;
-        margin-top: 155px;
+    .plist-wrap {
+        max-inline-size: 1220px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
     }
 
-    .producto-container {
-        margin-bottom: 30px;
-        padding: 15px;
-        border-radius: 20px;
-        background: #f1f8e9;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    .plist-hero {
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+        border-radius: 1.35rem;
+        background:
+            radial-gradient(520px 220px at 90% 10%, rgba(234, 179, 8, 0.16), transparent 70%),
+            linear-gradient(135deg, #0a3113 0%, #145320 65%, #0d3b17 100%);
+        color: #ffffff;
+        box-shadow: 0 20px 40px -24px rgba(7, 30, 12, 0.55);
     }
 
-    .titulo-producto {
-        font-size: 34px;
-        color: #2e7d32;
-        font-weight: bold;
-        margin-bottom: 10px;
+    .plist-hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.24rem 0.72rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #dcfce7;
+        margin-bottom: 0.65rem;
     }
 
-    .producto-content {
+    .plist-hero__title {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.45rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+    }
+
+    .plist-hero__sub {
+        margin: 0.4rem 0 0;
+        color: rgba(226, 246, 230, 0.88);
+        font-size: 0.96rem;
+        max-inline-size: 62ch;
+    }
+
+    .plist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+        gap: 1.35rem;
+    }
+
+    .plist-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        padding: 1rem;
+        border-radius: 1.2rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 62, 24, 0.10);
+        box-shadow: 0 14px 32px -22px rgba(8, 36, 14, 0.24);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+        text-align: left;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+        .plist-card {
+            display: grid;
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+            row-gap: 0.82rem;
+        }
+    }
+
+    .plist-card:has(a.card-link:hover) {
+        transform: translateY(-3px);
+        box-shadow: 0 22px 40px -20px rgba(8, 36, 14, 0.34);
+    }
+
+    .plist-card__media {
+        inline-size: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 0.92rem;
+        overflow: hidden;
+        background: #eaf3ec;
+        position: relative;
+    }
+
+    .plist-card__media .carousel,
+    .plist-card__media .carousel-inner,
+    .plist-card__media .carousel-item {
+        inline-size: 100%;
+        width: 100%;
+        block-size: 100%;
+        height: 100%;
+    }
+
+    .plist-card__img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .plist-card .carousel-control-prev,
+    .plist-card .carousel-control-next {
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        inline-size: 34px;
+        block-size: 34px;
+        margin: auto 0.45rem;
+        border-radius: 999px;
+        background: rgba(10, 38, 15, 0.62);
+    }
+
+    .plist-card .carousel-control-prev-icon,
+    .plist-card .carousel-control-next-icon {
+        inline-size: 15px;
+        block-size: 15px;
+        padding: 0;
+        background-color: transparent;
+        border-radius: 0;
+    }
+
+    .plist-card__title {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: #0e3817;
+        line-height: 1.3;
+    }
+
+    .plist-card__desc {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.62;
+        color: #415946;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .plist-card__foot {
+        margin-top: auto;
+        padding-top: 0.72rem;
+        border-top: 1px solid rgba(16, 62, 24, 0.08);
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
 
-    .carousel {
-        width: 40%; /* Tamaño reducido del carrusel */
-    }
-
-    .imagen-producto {
-        height: 300px; /* Tamaño fijo para imágenes */
-        object-fit: cover;
-        border-radius: 20px
-    }
-
-    .descripcion-container {
-        width: 55%;
-        max-height: 250px;
-        overflow-y: auto;
-        padding: 10px;
-        text-align: justify;
-        border: 1px solid #ddd;
-        border-radius: 10px;
-    }
-
-    .btn-primary {
-        background: #66bb6a;
-        border: none;
-        font-weight: bold;
-        margin-top: 10px;
-    }
-
-    .btn-primary:hover {
-        background: #388e3c;
-    }
-    
-    @media (max-width: 768px) {
-    .producto-content {
-        flex-direction: column;
+    .plist-card__cta {
+        display: inline-flex;
         align-items: center;
-        text-align: center;
+        gap: 0.45rem;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #136e28;
+        text-decoration: none;
     }
 
-    .carousel {
-        width: 100% !important;
-        margin-bottom: 15px;
+    .plist-card__cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 1.2rem;
     }
-
-    .descripcion-container {
-        width: 100% !important;
-        max-height: none;
-        overflow: visible;
-        text-align: justify;
-    }
-
-    .titulo-producto {
-        font-size: 24px;
-    }
-
-    .imagen-producto {
-        height: auto;
-        max-height: 300px;
-        width:70% !important;
-        margin-left:10px;
-    }
-
-    .btn-primary {
-        width: 100%;
-    }
-}
-
-
 </style>
+
+<section class="plist-page" aria-labelledby="plist-title">
+    <div class="plist-wrap">
+        <header class="plist-hero">
+            <div class="plist-hero__eyebrow">Portafolio Palma de Aceite</div>
+            <h1 id="plist-title" class="plist-hero__title">Nuestros Productos</h1>
+            <p class="plist-hero__sub">Conoce cada derivado agroindustrial de Palmas Oleaginosas Bucarelia S.A.S., su proceso y sus aplicaciones.</p>
+        </header>
+
+        <div class="plist-grid">
+            @forelse($productos as $producto)
+                @php
+                    $imagenes = [];
+                    foreach ([$producto->imagen1, $producto->imagen2, $producto->imagen3] as $imagen) {
+                        if (!$imagen) {
+                            continue;
+                        }
+                        $rutaRel = 'storage/productos/' . basename($imagen);
+                        if (is_file(public_path($rutaRel))) {
+                            $imagenes[] = asset($rutaRel);
+                        }
+                    }
+                @endphp
+                <article class="plist-card">
+                    <div class="plist-card__media media">
+                        <div id="carouselListProd{{ $producto->id }}" class="carousel slide" data-bs-ride="false">
+                            <div class="carousel-inner">
+                                @foreach($imagenes as $key => $imgUrl)
+                                    <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
+                                        <img src="{{ $imgUrl }}" class="plist-card__img" alt="{{ $producto->titulo }} - fotografía {{ $key + 1 }}" loading="lazy">
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            @if(count($imagenes) > 1)
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselListProd{{ $producto->id }}" data-bs-slide="prev" aria-label="Imagen anterior">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carouselListProd{{ $producto->id }}" data-bs-slide="next" aria-label="Imagen siguiente">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+
+                    <h2 class="plist-card__title">{{ $producto->titulo }}</h2>
+
+                    <p class="plist-card__desc">{{ $producto->descripcion }}</p>
+
+                    <footer class="plist-card__foot">
+                        <a href="{{ route('producto.detalle', $producto->id) }}" class="plist-card__cta card-link">
+                            <span>Ver ficha completa</span>
+                            <span class="visually-hidden"> de {{ $producto->titulo }}</span>
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </footer>
+                </article>
+            @empty
+                <div class="bg-white rounded-4 p-5 text-center text-muted">No hay productos registrados por el momento.</div>
+            @endforelse
+        </div>
+    </div>
+</section>
 @endsection

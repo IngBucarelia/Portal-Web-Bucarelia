@@ -1,156 +1,343 @@
 @extends('layouts.plantilla')
 
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($producto->descripcion), 155))
+
+@section('titulo', $producto->titulo . ' | Productos Bucarelia')
+
 @section('ContainerGlobal')
-<div class="container">
-    <h1 class="text-center" style="margin-top: 120px;text-align: center; 
-    font-family: Tahoma  Black; 
-    font-weight: bold; 
-    font-size: 50px; 
-    color: #206a00; 
-    ">{{ $producto->titulo }}</h1>
-
-    <!-- Carrusel con 3 imágenes -->
-    <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-            @foreach([$producto->imagen1, $producto->imagen2, $producto->imagen3] as $key => $imagen)
-                @php
-                    // Asegurar que la ruta de la imagen sea correcta
-                    $rutaImagen = str_replace('/home2/bucareli/public_html/paginabucarelia/public/', '', $imagen);
-                @endphp
-        
-                @if($imagen && file_exists(public_path($rutaImagen))) <!-- Verifica si la imagen existe -->
-                    <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                        <img src="{{ asset($rutaImagen) }}" class="d-block w-100 imagen-producto" alt="Imagen del producto">
-                    </div>
-                @endif
-            @endforeach
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        </button>
-    </div>
-<br>
-    <div class="descripcion-container">
-        <p class="descripcion-producto">{{ $producto->descripcion }}</p>
-    </div>
-<br><br>
-<a href="{{ url()->previous() }}" class="btn btn-primary w-100">Volver</a>
-
-</div>
+@php
+    $imagenes = [];
+    foreach ([$producto->imagen1, $producto->imagen2, $producto->imagen3] as $imagen) {
+        if (!$imagen) {
+            continue;
+        }
+        $rutaRel = 'storage/productos/' . basename($imagen);
+        if (is_file(public_path($rutaRel))) {
+            $imagenes[] = asset($rutaRel);
+        }
+    }
+@endphp
 
 <style>
-    body {
-        background-color: #e8f5e9;
-        font-family: 'Arial', sans-serif;
+    .pdet-page {
+        background: #f4f8f5;
+        padding-block: clamp(5.8rem, 8vw, 7rem) clamp(3rem, 5vw, 4.5rem);
+        padding-inline: clamp(1rem, 3vw, 2rem);
     }
 
-    .container {
-        max-width: 1000px;
-        background: white;
-        padding: 20px;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        margin: 20px auto;
-        text-align: center;
+    .pdet-wrap {
+        max-inline-size: 1140px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
     }
 
-    h1 {
-        color: #2e7d32;
-        font-weight: bold;
-        font-family: Tahoma Black;
-        font-size: 50px;
-        margin-top: 100px;
+    .pdet-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.84rem;
+        color: #546d59;
     }
 
-    .carousel {
+    .pdet-breadcrumb a {
+        color: #136e28;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .pdet-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .pdet-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1.35rem, 3vw, 2.25rem);
+        padding: clamp(1.15rem, 2.8vw, 2rem);
+        border-radius: 1.4rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 62, 24, 0.11);
+        box-shadow: 0 22px 44px -26px rgba(8, 36, 14, 0.28);
+    }
+
+    @media (min-width: 860px) {
+        .pdet-card {
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            align-items: start;
+        }
+    }
+
+    .pdet-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .pdet-stage {
+        position: relative;
+        inline-size: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #eaf3ec;
+        border: 1px solid rgba(16, 62, 24, 0.08);
+    }
+
+    .pdet-stage .carousel,
+    .pdet-stage .carousel-inner,
+    .pdet-stage .carousel-item {
+        inline-size: 100%;
         width: 100%;
+        block-size: 100%;
+        height: 100%;
     }
 
-    .imagen-producto {
-        width: 100%;
-        max-height: 500px;
+    .pdet-stage img {
+        inline-size: 100%;
+        block-size: 100%;
         object-fit: cover;
-        border-radius: 20px;
-    }
-
-    .descripcion-container {
-        max-height: 200px;
-        overflow-y: auto;
-        border: 1px solid #ddd;
-        padding: 10px;
-        text-align: justify;
-        margin-top: 20px;
-        border-radius: 20px;
-    }
-
-    .descripcion-producto {
-        text-align: justify;
-        overflow: visible;
         display: block;
     }
 
-    .btn-primary {
-        background: #66bb6a;
-        border: none;
-        font-weight: bold;
-        width: 100%;
+    .pdet-stage .carousel-control-prev,
+    .pdet-stage .carousel-control-next {
+        top: 0;
+        bottom: 0;
+        inline-size: 40px;
+        block-size: 40px;
+        margin: auto 0.6rem;
+        border-radius: 999px;
+        background: rgba(10, 38, 15, 0.68);
     }
 
-    .btn-primary:hover {
-        background: #388e3c;
+    .pdet-stage .carousel-control-prev-icon,
+    .pdet-stage .carousel-control-next-icon {
+        inline-size: 18px;
+        block-size: 18px;
+        padding: 0;
+        background-color: transparent;
+        border-radius: 0;
     }
 
-    /* Responsividad */
-   @media (max-width: 768px) {
-    .producto-content {
+    .pdet-thumbs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .pdet-thumb {
+        appearance: none;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: 0.75rem;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #eaf3ec;
+        cursor: pointer;
+        opacity: 0.72;
+        transition: opacity 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .pdet-thumb.is-active,
+    .pdet-thumb:hover {
+        opacity: 1;
+        border-color: #15803d;
+        transform: translateY(-1px);
+    }
+
+    .pdet-thumb img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .pdet-info {
+        display: flex;
         flex-direction: column;
+        gap: 1rem;
+        text-align: left;
+    }
+
+    .pdet-tag {
+        align-self: flex-start;
+        display: inline-flex;
         align-items: center;
-        text-align: center;
+        gap: 0.42rem;
+        padding: 0.25rem 0.72rem;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #146326;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
-    .carousel {
-        width: 100% !important;
-        margin-bottom: 15px;
+    .pdet-title {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.25rem);
+        font-weight: 800;
+        color: #0e3817;
+        line-height: 1.18;
+        text-wrap: balance;
     }
 
-    .descripcion-container {
-        width: 100% !important;
-        max-height: none;
-        overflow: visible;
-        text-align: justify;
+    .pdet-desc-box {
+        padding: 1.15rem 1.25rem;
+        border-radius: 1rem;
+        background: #f8fbf9;
+        border: 1px solid rgba(16, 62, 24, 0.09);
     }
 
-    .titulo-producto {
-        font-size: 24px;
+    .pdet-desc-text {
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.72;
+        color: #263f2b;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
     }
 
-    .imagen-producto {
-        height: auto;
-        max-height: 300px;
-        width:70% !important;
-        margin-left:30px;
+    .pdet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.25rem;
     }
 
-    .btn-primary {
-        width: 100%;
+    .pdet-btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 44px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 999px;
+        background: #147a2d;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 140ms ease, transform 140ms ease;
     }
-}
 
+    .pdet-btn-back:hover {
+        background: #0e5c21;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
 
-    @media (max-width: 480px) {
-        h1 {
-            font-size: 26px;
-            margin-top: 40px;
-        }
+    .pdet-btn-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 44px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 999px;
+        background: #eef6f0;
+        border: 1px solid rgba(20, 122, 45, 0.22);
+        color: #135e25;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
 
-        .imagen-producto {
-            max-height: 250px;
-        }
+    .pdet-btn-home:hover {
+        background: #dff0e4;
+        color: #0e4a1c;
     }
 </style>
 
+<section class="pdet-page" aria-labelledby="pdet-heading">
+    <div class="pdet-wrap">
+        <nav class="pdet-breadcrumb" aria-label="Ruta de navegación">
+            <a href="{{ route('ini') }}">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('productos.productoslist') }}">Productos</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ $producto->titulo }}</span>
+        </nav>
+
+        <article class="pdet-card">
+            <div class="pdet-gallery">
+                <div class="pdet-stage">
+                    <div id="carouselDetalleProducto" class="carousel slide" data-bs-ride="false">
+                        <div class="carousel-inner">
+                            @forelse($imagenes as $key => $imgUrl)
+                                <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
+                                    <img src="{{ $imgUrl }}" alt="{{ $producto->titulo }} - fotografía {{ $key + 1 }}">
+                                </div>
+                            @empty
+                                <div class="d-flex align-items-center justify-content-center h-100 text-muted">Sin imágenes disponibles</div>
+                            @endforelse
+                        </div>
+
+                        @if(count($imagenes) > 1)
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselDetalleProducto" data-bs-slide="prev" aria-label="Imagen anterior">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselDetalleProducto" data-bs-slide="next" aria-label="Imagen siguiente">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            </button>
+                        @endif
+                    </div>
+                </div>
+
+                @if(count($imagenes) > 1)
+                    <div class="pdet-thumbs" role="group" aria-label="Miniaturas de {{ $producto->titulo }}">
+                        @foreach($imagenes as $key => $imgUrl)
+                            <button
+                                type="button"
+                                class="pdet-thumb {{ $key === 0 ? 'is-active' : '' }}"
+                                data-bs-target="#carouselDetalleProducto"
+                                data-bs-slide-to="{{ $key }}"
+                                aria-label="Mostrar fotografía {{ $key + 1 }}"
+                            >
+                                <img src="{{ $imgUrl }}" alt="Miniatura {{ $key + 1 }}">
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <div class="pdet-info">
+                <span class="pdet-tag">Palma de Aceite · Bucarelia</span>
+                <h1 id="pdet-heading" class="pdet-title">{{ $producto->titulo }}</h1>
+
+                <div class="pdet-desc-box">
+                    <p class="pdet-desc-text">{{ $producto->descripcion }}</p>
+                </div>
+
+                <div class="pdet-actions">
+                    <a href="{{ route('productos.productoslist') }}" class="pdet-btn-back">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
+                        <span>Ver catálogo completo</span>
+                    </a>
+                    <a href="{{ route('ini') }}#productos-inicio" class="pdet-btn-home">Volver al inicio</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousel = document.getElementById('carouselDetalleProducto');
+        const thumbs = Array.from(document.querySelectorAll('.pdet-thumb'));
+        if (!carousel || !thumbs.length) return;
+
+        carousel.addEventListener('slid.bs.carousel', (e) => {
+            thumbs.forEach((btn, idx) => {
+                btn.classList.toggle('is-active', idx === e.to);
+            });
+        });
+    });
+</script>
 @endsection

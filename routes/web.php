@@ -85,7 +85,7 @@ Route::controller(InicioController::class)->group(function () {
     //logica para productos administrables
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
     Route::get('/productoslist', [ProductoController::class, 'productolist'])->name('productos.productoslist');
-    Route::resource('productos', ProductoController::class);
+    Route::resource('productos', ProductoController::class)->middleware('auth');
     Route::get('/producto/{id}', [ProductoController::class, 'detalle'])->name('producto.detalle');
 
     //logica para el modal 

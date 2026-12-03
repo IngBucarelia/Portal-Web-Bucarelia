@@ -1034,59 +1034,377 @@
 </style>
 
 <!-- Sección de productos -->
-<div class="header">
-    <div class="inner-header">
-        <h1>PRODUCTOS</h1>
-        <h2>Palma de Aceite</h2>
-        <div class="cards-container">
-            @foreach($productos as $producto)
-                <div class="card1">
-                    <div class="face front">
-                        <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                @php
-                                    $imagenes = array_filter([
-                                        $producto->imagen1,
-                                        $producto->imagen2,
-                                        $producto->imagen3,
-                                    ]);
-                                @endphp
+<style>
+    .buc-products-sec {
+        position: relative;
+        width: 100%;
+        padding: clamp(2.8rem, 4.5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+        background:
+            radial-gradient(640px 280px at 14% 8%, rgba(234, 179, 8, 0.14), transparent 70%),
+            radial-gradient(680px 320px at 88% 92%, rgba(74, 222, 128, 0.12), transparent 72%),
+            linear-gradient(145deg, #0a3113 0%, #114d1d 54%, #0c3915 100%);
+        color: #ffffff;
+        overflow: clip;
+    }
 
+    .buc-products-sec,
+    .buc-products-sec * {
+        box-sizing: border-box;
+    }
+
+    .buc-products-wrap {
+        max-inline-size: 1240px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .buc-products-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 1.5rem;
+    }
+
+    .buc-products-head__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.28rem 0.78rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #dcfce7;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.6rem;
+    }
+
+    .buc-products-head__dot {
+        inline-size: 7px;
+        block-size: 7px;
+        border-radius: 50%;
+        background: #eab308;
+        box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
+    }
+
+    .buc-products-head__title {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        color: #ffffff;
+    }
+
+    .buc-products-head__sub {
+        margin: 0.35rem 0 0;
+        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.08rem);
+        color: rgba(220, 252, 231, 0.88);
+        max-inline-size: 52ch;
+    }
+
+    .buc-products-all-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 44px;
+        padding: 0.55rem 1.15rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .buc-products-all-link:hover {
+        background: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .buc-products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+        gap: 1.35rem;
+    }
+
+    .buc-prod-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.72rem;
+        padding: 0.92rem;
+        border-radius: 1.2rem;
+        background: #ffffff;
+        color: #132817;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 22px 44px -22px rgba(4, 18, 7, 0.65);
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+        text-align: left;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+        .buc-prod-card {
+            display: grid;
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+            row-gap: 0.72rem;
+        }
+    }
+
+    .buc-prod-card:has(a.card-link:hover) {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 50px -20px rgba(3, 15, 5, 0.78);
+    }
+
+    .buc-prod-card:has(a.card-link:focus-visible) {
+        outline: 3px solid #eab308;
+        outline-offset: 2px;
+    }
+
+    .buc-prod-card__media {
+        position: relative;
+        inline-size: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 0.9rem;
+        overflow: hidden;
+        background: #e9f4ec;
+    }
+
+    .buc-prod-card__media .carousel,
+    .buc-prod-card__media .carousel-inner,
+    .buc-prod-card__media .carousel-item {
+        inline-size: 100%;
+        width: 100%;
+        block-size: 100%;
+        height: 100%;
+    }
+
+    .buc-prod-card__img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .buc-prod-card__media::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 38%;
+        background: linear-gradient(to top, rgba(8, 28, 12, 0.42), transparent);
+        pointer-events: none;
+    }
+
+    .buc-prod-card__count {
+        position: absolute;
+        inset-block-end: 0.55rem;
+        inset-inline-end: 0.55rem;
+        z-index: 2;
+        padding: 0.16rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(10, 42, 16, 0.76);
+        backdrop-filter: blur(6px);
+        color: #f0fdf4;
+        font-size: 0.7rem;
+        font-weight: 600;
+        pointer-events: none;
+    }
+
+    .buc-prod-card .carousel-control-prev,
+    .buc-prod-card .carousel-control-next {
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        inline-size: 34px;
+        block-size: 34px;
+        margin: auto 0.4rem;
+        border-radius: 999px;
+        background: rgba(10, 38, 15, 0.62);
+        opacity: 0.85;
+    }
+
+    .buc-prod-card .carousel-control-prev:hover,
+    .buc-prod-card .carousel-control-next:hover {
+        background: rgba(10, 38, 15, 0.9);
+        opacity: 1;
+    }
+
+    .buc-prod-card .carousel-control-prev-icon,
+    .buc-prod-card .carousel-control-next-icon {
+        inline-size: 15px;
+        block-size: 15px;
+        padding: 0;
+        background-color: transparent;
+        border-radius: 0;
+    }
+
+    .buc-prod-card__title {
+        margin: 0;
+        padding-inline: 0.2rem;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        font-size: 1.06rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #0e3817;
+        text-wrap: balance;
+    }
+
+    .buc-prod-card__desc {
+        margin: 0;
+        padding-inline: 0.2rem;
+        font-size: 0.88rem;
+        line-height: 1.56;
+        color: #445d4a;
+        text-align: left;
+        letter-spacing: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .buc-prod-card__foot {
+        margin-top: auto;
+        padding: 0.68rem 0.2rem 0.1rem;
+        border-top: 1px solid rgba(16, 62, 24, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .buc-prod-card__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #136e28;
+        text-decoration: none;
+    }
+
+    .buc-prod-card__cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 1.2rem;
+    }
+
+    .buc-prod-card__cta:focus-visible {
+        outline: none;
+    }
+
+    .buc-prod-card__cta svg {
+        transition: transform 150ms ease;
+    }
+
+    .buc-prod-card:has(a.card-link:hover) .buc-prod-card__cta {
+        color: #0b4a19;
+    }
+
+    .buc-prod-card:has(a.card-link:hover) .buc-prod-card__cta svg {
+        transform: translateX(3px);
+    }
+
+    .buc-prod-card__badge {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #55705a;
+        background: #eef7f0;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+    }
+</style>
+
+<section class="buc-products-sec" id="productos-inicio" aria-labelledby="buc-products-heading">
+    <div class="buc-products-wrap">
+        <div class="buc-products-head">
+            <div>
+                <div class="buc-products-head__eyebrow">
+                    <span class="buc-products-head__dot" aria-hidden="true"></span>
+                    <span>Palma de Aceite</span>
+                </div>
+                <h2 id="buc-products-heading" class="buc-products-head__title">Nuestros Productos</h2>
+                <p class="buc-products-head__sub">Soluciones agroindustriales sostenibles producidas con altos estándares de calidad.</p>
+            </div>
+
+            <a href="{{ route('productos.productoslist') }}" class="buc-products-all-link">
+                <span>Ver catálogo completo</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="buc-products-grid">
+            @foreach($productos as $producto)
+                @php
+                    $imagenes = array_values(array_filter([
+                        $producto->imagen1,
+                        $producto->imagen2,
+                        $producto->imagen3,
+                    ]));
+                @endphp
+                <article class="buc-prod-card">
+                    <div class="buc-prod-card__media media">
+                        <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="false">
+                            <div class="carousel-inner">
                                 @foreach($imagenes as $key => $img)
                                     @php
-                                        $nombreImagen = basename($img);
-                                        $ruta = 'storage/productos/' . $nombreImagen;
+                                        $ruta = 'storage/productos/' . basename($img);
                                     @endphp
                                     <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
-                                        <img src="{{ asset($ruta) }}" class="d-block w-100 h-100 producto-img" alt="{{ $producto->titulo }}" loading="lazy">
+                                        <img src="{{ asset($ruta) }}" class="buc-prod-card__img" alt="{{ $producto->titulo }} - fotografía {{ $key + 1 }}" loading="lazy">
                                     </div>
                                 @endforeach
                             </div>
 
                             @if(count($imagenes) > 1)
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev">
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev" aria-label="Imagen anterior de {{ $producto->titulo }}">
                                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Anterior</span>
                                 </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next">
+                                <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next" aria-label="Siguiente imagen de {{ $producto->titulo }}">
                                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Siguiente</span>
                                 </button>
+                                <span class="buc-prod-card__count" aria-hidden="true">{{ count($imagenes) }} fotos</span>
                             @endif
                         </div>
-                        <h3>{{ $producto->titulo }}</h3>
                     </div>
 
-                    <div class="face back">
-                        <h3>{{ $producto->titulo }}</h3>
-                        <p class="descripcion-corta">{{ $producto->descripcion }}</p>
-                        <a href="{{ route('producto.detalle', $producto->id) }}" class="ver-mas">Ver más</a>
-                    </div>
-                </div>
+                    <h3 class="buc-prod-card__title">{{ $producto->titulo }}</h3>
+
+                    <p class="buc-prod-card__desc">{{ $producto->descripcion }}</p>
+
+                    <footer class="buc-prod-card__foot">
+                        <a href="{{ route('producto.detalle', $producto->id) }}" class="buc-prod-card__cta card-link">
+                            <span>Ver más</span>
+                            <span class="visually-hidden"> sobre {{ $producto->titulo }}</span>
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                        <span class="buc-prod-card__badge">Bucarelia</span>
+                    </footer>
+                </article>
             @endforeach
         </div>
     </div>
-</div>
+</section>
 
 <div class="conten_noticia">
     <h1>Noticias Bucarelia</h1>
