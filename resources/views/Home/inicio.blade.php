@@ -1603,16 +1603,264 @@
 </script>
 
 @if(isset($modal) && $modal) 
-    <div class="modal fade" id="popupModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg"> 
-            <div class="modal-content p-3">
-                <div class="modal-header text-white" style="background-color: #014b06">
-                    <h3 class="modal-title text-center w-100">{{ $modal->titulo }}</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <img src="{{ asset('storage/' . $modal->imagen) }}" class="img-fluid rounded" alt="Imagen del Modal">
-                    <p class="mt-3 fs-5">{{ $modal->texto }}</p>
+    <style>
+        #popupModal {
+            --buc-popup-deep: #082d13;
+        }
+
+        body:has(#popupModal.show) .modal-backdrop.show {
+            opacity: 0.72;
+            backdrop-filter: blur(5px);
+        }
+
+        #popupModal .buc-popup-dialog {
+            max-width: min(940px, calc(100vw - 2rem));
+        }
+
+        #popupModal .buc-popup-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.74);
+            border-radius: 1.4rem;
+            background: #ffffff;
+            box-shadow: 0 32px 90px -24px rgba(2, 20, 7, 0.62);
+        }
+
+        #popupModal .buc-popup-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+            max-height: min(82dvh, 640px);
+            min-height: 320px;
+        }
+
+        #popupModal .buc-popup-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(400px 260px at 50% 50%, rgba(80, 145, 85, 0.32), transparent 72%),
+                linear-gradient(145deg, var(--buc-popup-deep), #174d24);
+        }
+
+        #popupModal .buc-popup-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: min(82dvh, 640px);
+            object-fit: contain;
+        }
+
+        #popupModal .buc-popup-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            min-width: 0;
+            overflow-y: auto;
+            padding: clamp(1.6rem, 3.8vw, 3rem);
+            background:
+                radial-gradient(360px 240px at 100% 0%, rgba(226, 245, 230, 0.78), transparent 70%),
+                #ffffff;
+        }
+
+        #popupModal .buc-popup-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 0.34rem 0.7rem;
+            border: 1px solid rgba(17, 122, 44, 0.16);
+            border-radius: 999px;
+            background: #eef8f0;
+            color: #17652a;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        #popupModal .buc-popup-eyebrow::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #eab308;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
+            content: "";
+        }
+
+        #popupModal .buc-popup-title {
+            margin: 0;
+            color: #12371b;
+            font-family: 'Poppins', system-ui, sans-serif;
+            font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+        }
+
+        #popupModal .buc-popup-rule {
+            width: 52px;
+            height: 4px;
+            margin: 1.2rem 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1a8b37, #9cd36e);
+        }
+
+        #popupModal .buc-popup-description {
+            margin: 0;
+            color: #4a5e4d;
+            font-size: clamp(0.98rem, 1vw, 1.08rem);
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        #popupModal .buc-popup-dismiss {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            min-height: 46px;
+            margin-top: 1.65rem;
+            padding: 0.68rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #16752d, #0d4b1d);
+            box-shadow: 0 10px 24px -12px rgba(12, 67, 27, 0.7);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        #popupModal .buc-popup-dismiss:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -12px rgba(12, 67, 27, 0.82);
+        }
+
+        #popupModal .buc-popup-dismiss > span {
+            color: #ffffff !important;
+        }
+
+        #popupModal .buc-popup-close {
+            position: absolute;
+            z-index: 3;
+            inset-block-start: 1rem;
+            inset-inline-end: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(16, 62, 24, 0.12);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 4px 16px rgba(4, 24, 9, 0.14);
+            color: #174b24;
+            cursor: pointer;
+            transition: transform 150ms ease, background-color 150ms ease;
+        }
+
+        #popupModal .buc-popup-close:hover {
+            transform: rotate(5deg);
+            background: #ffffff;
+        }
+
+        #popupModal :is(.buc-popup-close, .buc-popup-dismiss):focus-visible {
+            outline: 3px solid #eab308;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            #popupModal .buc-popup-dialog {
+                max-width: min(520px, calc(100vw - 1rem));
+                margin: 0.5rem auto;
+            }
+
+            #popupModal .buc-popup-layout {
+                display: flex;
+                flex-direction: column;
+                max-height: 92dvh;
+                min-height: 0;
+            }
+
+            #popupModal .buc-popup-visual {
+                flex: 0 0 auto;
+                aspect-ratio: 16 / 9;
+                max-height: 42dvh;
+            }
+
+            #popupModal .buc-popup-image {
+                max-height: 42dvh;
+            }
+
+            #popupModal .buc-popup-content {
+                justify-content: flex-start;
+                padding: 1.35rem 1.4rem 1.5rem;
+            }
+
+            #popupModal .buc-popup-eyebrow {
+                margin-bottom: 0.75rem;
+            }
+
+            #popupModal .buc-popup-title {
+                font-size: clamp(1.45rem, 7vw, 1.9rem);
+            }
+
+            #popupModal .buc-popup-rule {
+                margin: 0.9rem 0;
+            }
+
+            #popupModal .buc-popup-dismiss {
+                margin-top: 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #popupModal .buc-popup-close,
+            #popupModal .buc-popup-dismiss {
+                transition: none;
+            }
+        }
+    </style>
+
+    <div class="modal fade buc-welcome-modal" id="popupModal" tabindex="-1" aria-labelledby="popupModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered buc-popup-dialog">
+            <div class="modal-content buc-popup-card">
+                <button type="button" class="buc-popup-close" data-bs-dismiss="modal" aria-label="Cerrar anuncio">
+                    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="buc-popup-layout">
+                    <div class="buc-popup-visual">
+                        <img
+                            src="{{ asset('storage/' . $modal->imagen) }}"
+                            class="buc-popup-image"
+                            alt="{{ $modal->titulo }}"
+                            fetchpriority="high"
+                        >
+                    </div>
+
+                    <div class="buc-popup-content">
+                        <span class="buc-popup-eyebrow">Información destacada</span>
+                        <h2 id="popupModalTitle" class="buc-popup-title">{{ $modal->titulo }}</h2>
+                        <span class="buc-popup-rule" aria-hidden="true"></span>
+                        @if($modal->texto)
+                            <p id="popupModalDescription" class="buc-popup-description">{{ $modal->texto }}</p>
+                        @endif
+                        <button type="button" class="buc-popup-dismiss" data-bs-dismiss="modal">
+                            <span>Entendido</span>
+                            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
