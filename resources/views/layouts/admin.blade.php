@@ -1385,7 +1385,7 @@
         </header>
 
         <main id="adm-main" class="adm-main">
-            @if (session('alerta'))
+            @if (session('alerta') && !request()->routeIs('banners.*'))
                 <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
                     {{ session('alerta') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
