@@ -59,9 +59,6 @@ Route::controller(InicioController::class)->group(function () {
     Route::get('trabaja-con-nosotros', [PostulacionController::class,'vacantesPublic'])
         ->name('vacantes.public');
 
-    Route::post('vacantes/{vacante}/desactivar', [VacanteController::class,'desactivar'])
-    ->name('vacantes.desactivar');
-
     Route::get('postularse/{id}', [PostulacionController::class,'create'])
         ->name('postular.create');
 
@@ -447,8 +444,15 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
 // rutas zona de vacantes
 
     // VACANTES (ADMIN)
-    Route::resource('vacantes', VacanteController::class);
+    Route::middleware('auth')->group(function () {
+        Route::resource('vacantes', VacanteController::class)->except(['show', 'destroy']);
+        Route::post('vacantes/{vacante}/desactivar', [VacanteController::class, 'desactivar'])
+            ->name('vacantes.desactivar');
+        Route::post('vacantes/{vacante}/activar', [VacanteController::class, 'activar'])
+            ->name('vacantes.activar');
+    });
     Route::get('vacantes/{vacante}/postulaciones', [PostulacionAdminController::class,'porVacante'])
+    ->middleware('auth')
     ->name('vacantes.postulaciones');
 
     // POSTULACIONES

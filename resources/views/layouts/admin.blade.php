@@ -1227,8 +1227,7 @@
                             </svg>
                         </summary>
                         <ul class="adm-group-list">
-                            <li><a href="{{ route('vacantes.index') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.index')) aria-current="page" @endif>Listado vacantes</a></li>
-                            <li><a href="{{ route('vacantes.create') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.create')) aria-current="page" @endif>Nueva vacante</a></li>
+                            <li><a href="{{ route('vacantes.index') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.index', 'vacantes.create', 'vacantes.edit')) aria-current="page" @endif>Listado vacantes</a></li>
                             <li><a href="{{ route('post.dashboard') }}" class="adm-sub-link" @if(request()->routeIs('post.dashboard')) aria-current="page" @endif>Panel postulaciones</a></li>
                             <li><a href="{{ route('post.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('post.pendientes')) aria-current="page" @endif>Pendientes</a></li>
                             <li><a href="{{ route('post.revision') }}" class="adm-sub-link" @if(request()->routeIs('post.revision')) aria-current="page" @endif>En revisión</a></li>
