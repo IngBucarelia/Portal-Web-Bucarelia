@@ -987,7 +987,7 @@
     $cumpleOpen = request()->routeIs('cumpleanos.*');
     $multiOpen = request()->routeIs('multimedias.*');
     $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
-    $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'registrar_noticia', 'responderPqrs', 'admin.pqrs.*');
+    $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'admin.noticias.*', 'registrar_noticia', 'actualizar_noticia', 'responderPqrs', 'admin.pqrs.*');
     $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register');
 @endphp
 
@@ -1259,8 +1259,7 @@
                                 <li><a href="{{ route('modal.index') }}" class="adm-sub-link" @if(request()->routeIs('modal.*')) aria-current="page" @endif>Modales</a></li>
                                 <li><a href="{{ route('carrusel.index') }}" class="adm-sub-link" @if(request()->routeIs('carrusel.*')) aria-current="page" @endif>Carrusel de inicio</a></li>
                                 <li><a href="{{ route('documentos_publicos.index') }}" class="adm-sub-link" @if(request()->routeIs('documentos_publicos.*')) aria-current="page" @endif>Documentos públicos</a></li>
-                                <li><a href="{{ route('registrar_noticia') }}" class="adm-sub-link" @if(request()->routeIs('registrar_noticia')) aria-current="page" @endif>Crear noticia</a></li>
-                                <li><a href="{{ route('noticias') }}" target="_blank" rel="noopener noreferrer" class="adm-sub-link"><span>Ver noticias (Web)</span><span aria-hidden="true">↗</span></a></li>
+                                <li><a href="{{ route('admin.noticias.index') }}" class="adm-sub-link" @if(request()->routeIs('admin.noticias.*', 'registrar_noticia', 'actualizar_noticia')) aria-current="page" @endif>Noticias</a></li>
                             @endif
                             @if($canManageBanners)
                                 <li><a href="{{ route('banners.index') }}" class="adm-sub-link" @if(request()->routeIs('banners.*')) aria-current="page" @endif>Banners por sección</a></li>

@@ -885,7 +885,7 @@
             @endif
 
             @if(auth()->user()->tieneAlgunPermiso(['sitio_publico.manage', 'banners.manage', 'pqrs.manage']))
-                <article class="glass-panel module-card" data-search="admin sitio web público productos modales carrusel de inicio banners pqrs">
+                <article class="glass-panel module-card" data-search="admin sitio web público productos modales carrusel de inicio noticias banners pqrs">
                     <header class="module-header">
                         <span class="icon-badge" aria-hidden="true">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -913,6 +913,12 @@
                             <li>
                                 <a href="{{ route('carrusel.index') }}" class="module-link">
                                     <span class="module-link-text">Carrusel de inicio</span>
+                                    <span class="module-chevron" aria-hidden="true">›</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.noticias.index') }}" class="module-link">
+                                    <span class="module-link-text">Noticias</span>
                                     <span class="module-chevron" aria-hidden="true">›</span>
                                 </a>
                             </li>

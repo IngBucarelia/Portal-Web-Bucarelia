@@ -544,188 +544,43 @@ public function detalle_noticia($id){
  
 
 public function registrar_noticia(){
-    return view('Noticias.crear_noticias');
+    abort_unless((bool) auth()->user()?->tienePermiso('sitio_publico.manage'), 403);
+    return redirect()->route('admin.noticias.index');
 }
-
 
 public function crear_noticia(Request $request)
 {
-    $request->validate([
-        'titulo_noticia' => 'required|max:50',
-        'descripcion' => 'required|max:150',
-        'foto_noticia' => 'required',
-        'foto_noticia.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048', // Añadido tipos y tamaño máximo
-        'text_noticia' => 'required|max:2800',
-    ], [
-        'titulo_noticia.required' => 'Debe ingresar un título',
-        'titulo_noticia.max' => 'El título es muy grande, max:50 caracteres',
-        'descripcion.required' => 'Debe ingresar una breve descripción',
-        'descripcion.max' => 'La descripción es muy grande, max:150 caracteres',
-        'foto_noticia.required' => 'Debe agregar al menos una imagen',
-        'foto_noticia.*.image' => 'El archivo debe ser una imagen (jpeg, png, jpg, gif)',
-        'foto_noticia.*.max' => 'La imagen no debe pesar más de 2MB',
-        'text_noticia.required' => 'Debe agregar el texto de la noticia',
-        'text_noticia.max' => 'El texto es muy grande, max:2800 caracteres',
-    ]);
-
-    try {
-        $rutasImagenes = []; 
-
-        // Asegurarnos de que siempre trabajamos con un array
-        $imagenes = is_array($request->file('foto_noticia')) ? $request->file('foto_noticia') : [$request->file('foto_noticia')];
-
-        // Crear el directorio si no existe
-        $directorio = public_path('storage/img_noticias');
-        if (!file_exists($directorio)) {
-            mkdir($directorio, 0755, true);
-        }
-
-        foreach ($imagenes as $imagen) {
-            // Nombre más único con timestamp
-            $nombreImagen = 'noticia_'.time().'_'.uniqid().'.'.$imagen->extension();
-            $rutaRelativa = 'img_noticias/'.$nombreImagen;
-            
-            // Mover la imagen
-            $imagen->move(public_path('storage/img_noticias'), $nombreImagen);
-            
-            $rutasImagenes[] = $rutaRelativa;
-        }
-
-        $noticia = new Noticias();
-        $noticia->titulo = $request->titulo_noticia;
-        $noticia->descripcion = $request->descripcion;
-        $noticia->foto_noticia = json_encode($rutasImagenes);
-        $noticia->texto_noticia = $request->text_noticia;
-        $noticia->creado_por = Auth::user()->email;
-        $noticia->save();
-
-        return redirect()->route('noticias')->with('alerta', 'Se agregó la noticia con éxito');
-    } catch (\Exception $e) {
-        // Log del error para debugging
-        Log::error('Error al crear noticia: '.$e->getMessage());
-        
-        // Eliminar imágenes que pudieron haberse subido antes del error
-        if (!empty($rutasImagenes)) {
-            foreach ($rutasImagenes as $ruta) {
-                if (file_exists(public_path('storage/'.$ruta))) {
-                    unlink(public_path('storage/'.$ruta));
-                }
-            }
-        }
-
-        return redirect()->back()->withInput()->with('alerta', 'Error al agregar la noticia: '.$e->getMessage());
-    }
+    return app(NoticiaController::class)->store($request);
 }
 
 public function index()
 {
     $añoActual = now()->year;
-
-    // 1. Vamos a forzar el filtro y ver qué nos trae la base de datos
-    $query = Noticias::whereYear('created_at', $añoActual)
-                     ->orderBy('created_at', 'desc');
-    
-    // DEBUG: Descomenta la siguiente línea para ver la consulta SQL exacta que se está ejecutando
-    // dd($query->toSql(), $query->getBindings());
-
-    $noticiasBase = $query->get();
-
-    // 2. Si aquí te siguen saliendo noticias de otros años, es que 'created_at' 
-    // en tu DB no es de tipo timestamp/date o tiene un formato raro.
-    
-    $noticias = $noticiasBase->groupBy(function($item) {
-        return \Carbon\Carbon::parse($item->created_at)->format('Y-m');
-    });
-
+    $noticias = Noticias::whereYear('created_at', $añoActual)
+        ->orderBy('created_at', 'desc')
+        ->get()
+        ->groupBy(function ($item) {
+            return \Carbon\Carbon::parse($item->created_at)->format('Y-m');
+        });
     $mesActual = now()->format('Y-m');
 
     return view('noticias.index', compact('noticias', 'mesActual'));
 }
- public function actualizar_noticia($id){
-    $noticia = Noticias::find($id);
 
-    return view('Noticias.form_actualizar_noticia',compact('noticia'));
+public function actualizar_noticia($id){
+    abort_unless((bool) auth()->user()?->tienePermiso('sitio_publico.manage'), 403);
+    return redirect()->route('admin.noticias.index');
+}
 
- }
+public function eliminar_noticia($id){
+    $noticia = Noticias::findOrFail($id);
+    return app(NoticiaController::class)->destroy($noticia);
+}
 
-
-
- public function eliminar_noticia($id){
-
-    try{
-
-        $noticia = Noticias::find($id);
-        $rutaCompleta = public_path('storage/'.$noticia->foto_noticia);
-        $noticia->delete();
-        unlink($rutaCompleta);
-        session()->flash('alerta','Se eliminó la noticia con éxito');
-        return redirect()->route('noticias');
-
-    }catch(\Exception $e){
-        session()->flash('alerta','Ha ocurrido un error '.$e->getMessage());
-        return redirect()->route('noticias');
-
-    }
-
- }
-
-
- public function actualizado_noticia(Request $post, $id)
+public function actualizado_noticia(Request $post, $id)
 {
-    $post->validate([
-        'titulo_noticia' => 'required|max:50',
-        'descripcion' => 'required|max:150',
-        'foto_noticia.*' => 'image', // Validar que cada archivo sea imagen
-    ], [
-        'titulo_noticia.required' => 'Debe ingresar un título',
-        'titulo_noticia.max' => 'El título es muy grande, máximo 50 caracteres',
-        'descripcion.required' => 'Debe ingresar una breve descripción',
-        'descripcion.max' => 'La descripción es muy grande, máximo 150 caracteres',
-        'foto_noticia.image' => 'Cada archivo debe ser una imagen',
-    ]);
-
-    try {
-        $noti = Noticias::find($id);
-
-        // Actualizar título y descripción
-        $noti->titulo = $post->titulo_noticia;
-        $noti->descripcion = $post->descripcion;
-
-        // Limpiar imágenes antiguas (si es necesario)
-        $imagenesExistentes = json_decode($noti->foto_noticia, true) ?: [];
-        foreach ($imagenesExistentes as $imagen) {
-            $rutaCompleta = public_path('storage/' . $imagen);
-            if (file_exists($rutaCompleta)) {
-                unlink($rutaCompleta); // Eliminar imagen del almacenamiento
-            }
-        }
-
-        // Agregar nuevas imágenes
-        $nuevasImagenes = []; // Arreglo para guardar las nuevas imágenes
-        if ($post->hasFile('foto_noticia')) {
-            foreach ($post->file('foto_noticia') as $imagen) {
-                $nombreImagen = uniqid() . '.' . $imagen->extension();
-                $rutaImagen = 'img_noticias/' . $nombreImagen;
-                Storage::put($rutaImagen, file_get_contents($imagen)); // Guardar la imagen
-                $nuevasImagenes[] = $rutaImagen; // Agregar la nueva imagen a la lista
-            }
-            // Guardar solo las nuevas imágenes en la base de datos
-            $noti->foto_noticia = json_encode($nuevasImagenes);
-        } else {
-            // Si no hay nuevas imágenes, se mantiene la anterior
-            $noti->foto_noticia = json_encode($imagenesExistentes);
-        }
-
-        $noti->texto_noticia = $post->text_noticia;
-        $noti->creado_por = Auth::user()->email;
-        $noti->save();
-
-        session()->flash('alerta', 'La noticia se actualizó con éxito');
-        return redirect()->route('noticias'); // Asegúrate de redirigir a la vista de noticias
-    } catch (Exception $e) {
-        session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
-        return redirect()->back();
-    }
+    $noticia = Noticias::findOrFail($id);
+    return app(NoticiaController::class)->update($post, $noticia);
 }
 
 

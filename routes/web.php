@@ -17,6 +17,7 @@ use App\Http\Controllers\CarruselController;
 use App\Http\Controllers\CumpleanoTrabajadorController;
 use App\Http\Controllers\DocumentoDescargaController;
 use App\Http\Controllers\ModalController;
+use App\Http\Controllers\NoticiaController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\DocumentoPublicoController;
 use App\Http\Controllers\DocumentoSGCController;
@@ -68,17 +69,15 @@ Route::controller(InicioController::class)->group(function () {
         ->name('postular.store');
 
     Route::get('/', [InicioController::class, 'inicio'])->name('ini');
-    // logica para documentos publicos administrables 
-    
-    Route::get('/documentos', [DocumentoPublicoController::class, 'documentos'])->name('documentos_publicos.documentoslist');
-    Route::resource('documentos', DocumentoPublicoController::class);
-    Route::get('/documentos/{id}', [DocumentoPublicoController::class, 'detalle'])->name('documentos_publicos.detalle');
-    Route::get('/documentos', [DocumentoPublicoController::class, 'index'])->name('documentos_publicos.index');
-    Route::get('/documentos/create', [DocumentoPublicoController::class, 'create'])->name('documentos_publicos.create');
-    Route::post('/documentos/carrusel/store', [DocumentoPublicoController::class, 'store'])->name('documentos_publicos.store');
-    Route::get('/documentos/{id}/edit', [DocumentoPublicoController::class, 'edit'])->name('documentos_publicos.edit');
-    Route::delete('/documentos/{id}', [DocumentoPublicoController::class, 'destroy'])->name('documentos_publicos.destroy');
-    Route::put('/documentos_publicos/{id}', [DocumentoPublicoController::class, 'update'])->name('documentos_publicos.update');
+    // logica para documentos publicos administrables
+    Route::middleware('auth')->group(function () {
+        Route::get('/documentos', [DocumentoPublicoController::class, 'index'])->name('documentos_publicos.index');
+        Route::get('/documentos/create', [DocumentoPublicoController::class, 'create'])->name('documentos_publicos.create');
+        Route::post('/documentos/carrusel/store', [DocumentoPublicoController::class, 'store'])->name('documentos_publicos.store');
+        Route::get('/documentos/{id}/edit', [DocumentoPublicoController::class, 'edit'])->name('documentos_publicos.edit');
+        Route::put('/documentos_publicos/{id}', [DocumentoPublicoController::class, 'update'])->name('documentos_publicos.update');
+        Route::delete('/documentos/{id}', [DocumentoPublicoController::class, 'destroy'])->name('documentos_publicos.destroy');
+    });
     Route::get('/ver-documentos', [DocumentoPublicoController::class, 'mostrarDocumentos'])->name('documentos');
 
 
@@ -195,7 +194,12 @@ Route::controller(subprocesosController::class)->group(function () {
     Route::get('multimedia', [subprocesosController::class, 'multimedia'])->name('multimedia');
 
     // Rutas para gestionar noticias
-    Route::get('registrar-noticia', [subprocesosController::class, 'registrar_noticia'])->middleware(['auth', 'verified', 'VerificarRol:1'])->name('registrar_noticia');
+    Route::get('/admin/noticias', [NoticiaController::class, 'index'])->middleware(['auth'])->name('admin.noticias.index');
+    Route::post('/admin/noticias', [NoticiaController::class, 'store'])->middleware(['auth'])->name('admin.noticias.store');
+    Route::put('/admin/noticias/{noticia}', [NoticiaController::class, 'update'])->middleware(['auth'])->name('admin.noticias.update');
+    Route::delete('/admin/noticias/{noticia}', [NoticiaController::class, 'destroy'])->middleware(['auth'])->name('admin.noticias.destroy');
+
+    Route::get('registrar-noticia', [subprocesosController::class, 'registrar_noticia'])->middleware(['auth', 'verified'])->name('registrar_noticia');
     Route::post('crear-noticia', [subprocesosController::class, 'crear_noticia'])->middleware(['auth', 'verified'])->name('crear_noticia');
     Route::get('detalle-noticia/{id}', [subprocesosController::class, 'detalle_noticia'])->name('detalle_noticia');
     Route::get('eliminar-noticia/{id}', [subprocesosController::class, 'eliminar_noticia'])->middleware(['auth', 'verified'])->name('eliminar_noticia');

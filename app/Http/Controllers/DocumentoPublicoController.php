@@ -1,108 +1,167 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\DocumentoPublico;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 
-class DocumentoPublicoController extends Controller {
-    
-    public function index() {
-        $documentos = DocumentoPublico::query()->get()->fresh();
+class DocumentoPublicoController extends Controller
+{
+    private function ensureCanManagePublicSite(): void
+    {
+        abort_unless((bool) auth()->user()?->tienePermiso('sitio_publico.manage'), 403);
+    }
+
+    private function storePdf(UploadedFile $file): string
+    {
+        $dir = public_path('storage/documentos_publicos');
+        File::ensureDirectoryExists($dir);
+
+        $safeName = preg_replace('/[^A-Za-z0-9._-]/', '_', $file->getClientOriginalName());
+        $fileName = time() . '_' . $safeName;
+        $file->move($dir, $fileName);
+
+        return 'storage/documentos_publicos/' . $fileName;
+    }
+
+    private function deletePdf(?string $storedPath): void
+    {
+        if (!$storedPath) {
+            return;
+        }
+
+        $relativePath = 'storage/documentos_publicos/' . basename($storedPath);
+        $fullPath = public_path($relativePath);
+
+        if (is_file($fullPath)) {
+            @unlink($fullPath);
+        }
+    }
+
+    public function index()
+    {
+        $this->ensureCanManagePublicSite();
+
+        $documentos = DocumentoPublico::orderByDesc('id')->get();
+
         return view('admin.documentos_publicos.index', compact('documentos'));
     }
 
-    public function create() {
-        return view('admin.documentos_publicos.create');
+    public function create()
+    {
+        $this->ensureCanManagePublicSite();
+
+        return redirect()->route('documentos_publicos.index');
     }
 
-    public function store(Request $request) {
-        $request->validate([
+    public function store(Request $request)
+    {
+        $this->ensureCanManagePublicSite();
+
+        $validator = Validator::make($request->all(), [
             'titulo' => 'required|string|max:255',
-            'descripcion' => 'required|string',
-            'archivo' => 'required|mimes:pdf|max:2048'
+            'descripcion' => 'required|string|max:5000',
+            'archivo' => 'required|file|mimes:pdf|max:10240',
+        ], [
+            'titulo.required' => 'El título del documento es obligatorio.',
+            'titulo.max' => 'El título no puede superar los 255 caracteres.',
+            'descripcion.required' => 'La descripción del documento es obligatoria.',
+            'archivo.required' => 'Debes seleccionar un archivo PDF.',
+            'archivo.mimes' => 'El archivo debe estar en formato PDF.',
+            'archivo.max' => 'El archivo PDF no debe superar los 10 MB.',
         ]);
-    
-        // Guardar en public/storage/documentos
-        $archivoNombre = time() . '_' . $request->file('archivo')->getClientOriginalName();
-        $archivoPath = $request->file('archivo')->move(public_path('storage/documentos_publicos'), $archivoNombre);
-    
-        DocumentoPublico::create([
-            'titulo' => $request->titulo,
-            'descripcion' => $request->descripcion,
-            'archivo' => 'storage/documentos_publicos/' . $archivoNombre, // Ruta pública
-        ]);
-    
-        return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento agregado correctamente');
-    }
-    
 
-    public function show(DocumentoPublico $documentoPublico) {
-        return view('documentos_publicos.show', compact('documentoPublico'));
-    }
-
-    public function edit($id) {
-        $documentoPublico = DocumentoPublico::findOrFail($id);
-        return view('admin.documentos_publicos.edit', compact('documentoPublico'));
-    }
-    
-
-    public function update(Request $request, $id) {
-        $request->validate([
-            'titulo' => 'required|string|max:255',
-            'descripcion' => 'nullable|string',
-            'archivo' => 'nullable|mimes:pdf|max:2048',
-        ]);
-    
-        $documento = DocumentoPublico::findOrFail($id);
-    
-        if ($request->hasFile('archivo')) {
-            // Eliminar el archivo anterior si existe
-            if ($documento->archivo) {
-                Storage::delete(str_replace('storage/', 'public/', $documento->archivo));
-            }
-    
-            // Guardar el nuevo archivo
-            $archivoNombre = time() . '_' . $request->file('archivo')->getClientOriginalName();
-            $archivoPath = $request->file('archivo')->move(public_path('storage/documentos_publicos'), $archivoNombre);
-    
-            // Guardar solo la ruta pública en la base de datos
-            $documento->archivo = 'storage/documentos_publicos/' . $archivoNombre;
+        if ($validator->fails()) {
+            return redirect()->route('documentos_publicos.index')
+                ->withErrors($validator)
+                ->withInput(array_merge($request->except('archivo'), ['_modal' => 'create']));
         }
-    
-        // Actualizar datos del documento
-        $documento->titulo = $request->titulo;
-        $documento->descripcion = $request->descripcion;
-        $documento->save();
-    
-        return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento actualizado correctamente.');
+
+        $ruta = $this->storePdf($request->file('archivo'));
+
+        DocumentoPublico::create([
+            'titulo' => trim((string) $request->titulo),
+            'descripcion' => trim((string) $request->descripcion),
+            'archivo' => $ruta,
+        ]);
+
+        return redirect()->route('documentos_publicos.index')->with('success', 'Documento agregado correctamente.');
     }
-    
-    
+
+    public function edit($id)
+    {
+        $this->ensureCanManagePublicSite();
+
+        return redirect()->route('documentos_publicos.index');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->ensureCanManagePublicSite();
+
+        $documento = DocumentoPublico::findOrFail($id);
+
+        $validator = Validator::make($request->all(), [
+            'titulo' => 'required|string|max:255',
+            'descripcion' => 'required|string|max:5000',
+            'archivo' => 'nullable|file|mimes:pdf|max:10240',
+        ], [
+            'titulo.required' => 'El título del documento es obligatorio.',
+            'titulo.max' => 'El título no puede superar los 255 caracteres.',
+            'descripcion.required' => 'La descripción del documento es obligatoria.',
+            'archivo.mimes' => 'El archivo debe estar en formato PDF.',
+            'archivo.max' => 'El archivo PDF no debe superar los 10 MB.',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('documentos_publicos.index')
+                ->withErrors($validator)
+                ->withInput(array_merge(
+                    $request->except('archivo'),
+                    ['_modal' => 'edit', '_doc_id' => $documento->id]
+                ));
+        }
+
+        $oldPath = $documento->archivo;
+        $newPath = null;
+
+        if ($request->hasFile('archivo')) {
+            $newPath = $this->storePdf($request->file('archivo'));
+            $documento->archivo = $newPath;
+        }
+
+        $documento->titulo = trim((string) $request->titulo);
+        $documento->descripcion = trim((string) $request->descripcion);
+        $documento->save();
+
+        if ($newPath !== null && $oldPath) {
+            $this->deletePdf($oldPath);
+        }
+
+        return redirect()->route('documentos_publicos.index')->with('success', "Documento \"{$documento->titulo}\" actualizado correctamente.");
+    }
 
     public function destroy($id)
-{
-    $documento = DocumentoPublico::findOrFail($id);
+    {
+        $this->ensureCanManagePublicSite();
 
-    // Eliminar el archivo del almacenamiento
-    Storage::disk('public')->delete(str_replace('storage/', '', $documento->archivo));
+        $documento = DocumentoPublico::findOrFail($id);
+        $titulo = $documento->titulo;
+        $archivo = $documento->archivo;
 
-    // Eliminar el registro de la base de datos
-    $documento->delete();
+        $documento->delete();
+        $this->deletePdf($archivo);
 
-    return redirect()->route('documentos_publicos.index')->with('alerta', 'Documento eliminado correctamente.');
-}
+        return redirect()->route('documentos_publicos.index')->with('success', "Documento \"{$titulo}\" eliminado correctamente.");
+    }
 
-public function mostrarDocumentos()
-{
-    $documentos = DocumentoPublico::all(); // Obtener todos los documentos
+    public function mostrarDocumentos()
+    {
+        $documentos = DocumentoPublico::orderByDesc('id')->get();
 
-    return view('contacto.docPublicos', compact('documentos')); 
-}
-
-
-
-
-    
-    
+        return view('contacto.docPublicos', compact('documentos'));
+    }
 }
