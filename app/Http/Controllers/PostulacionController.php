@@ -67,20 +67,85 @@ class PostulacionController extends Controller
         return view('public.consultar');
     }
     
-        public function consultar(Request $request)
+    public function consultar(Request $request)
     {
-        $request->validate([
-            'documento' => 'required'
+        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
+            'documento' => 'required|string|max:50',
+        ], [
+            'documento.required' => 'Por favor ingresa tu número de documento.',
         ]);
-    
-        $postulaciones = Postulacion::with('vacante')
-            ->where('documento', $request->documento)
-            ->get();
-    
-        if($postulaciones->isEmpty()){
-            return back()->with('error','No se encontraron postulaciones');
+
+        if ($validator->fails()) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => $validator->errors()->first('documento'),
+                ], 422);
+            }
+
+            return back()->withErrors($validator)->withInput();
         }
-    
+
+        $documento = trim((string) $request->input('documento'));
+
+        $postulaciones = Postulacion::with('vacante')
+            ->where('documento', $documento)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+
+        if ($postulaciones->isEmpty()) {
+            $mensaje = 'No se encontraron postulaciones registradas para este número de documento.';
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => $mensaje,
+                ], 404);
+            }
+
+            return back()->with('error', $mensaje)->withInput();
+        }
+
+        if ($request->expectsJson()) {
+            $labels = [
+                'pendiente' => 'Recibida',
+                'en_revision' => 'En revisión',
+                'en_proceso' => 'En proceso',
+                'finalista' => 'Finalista',
+                'aceptado' => 'Aceptado',
+                'rechazado' => 'No seleccionado',
+            ];
+
+            $steps = [
+                'pendiente' => 0,
+                'en_revision' => 1,
+                'en_proceso' => 2,
+                'finalista' => 3,
+                'aceptado' => 4,
+                'rechazado' => 4,
+            ];
+
+            $items = $postulaciones->map(function (Postulacion $p) use ($labels, $steps) {
+                $estado = (string) ($p->estado ?: 'pendiente');
+
+                return [
+                    'vacante' => $p->vacante->titulo ?? 'Vacante registrada',
+                    'estado' => $estado,
+                    'estado_label' => $labels[$estado] ?? ucfirst(str_replace('_', ' ', $estado)),
+                    'step' => $steps[$estado] ?? 0,
+                    'rechazado' => $estado === 'rechazado',
+                    'fecha' => $p->created_at ? $p->created_at->format('d/m/Y') : '—',
+                ];
+            })->values();
+
+            return response()->json([
+                'ok' => true,
+                'nombre' => (string) ($postulaciones->first()->nombre ?? ''),
+                'documento' => $documento,
+                'postulaciones' => $items,
+            ]);
+        }
+
         return view('public.resultado', compact('postulaciones'));
     }
 }

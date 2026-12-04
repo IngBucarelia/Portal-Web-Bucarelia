@@ -248,11 +248,13 @@
         align-items: center;
         padding: 0.4rem 0.85rem;
         border-radius: 999px;
+        border: 0;
         background: #147a2d;
         color: #ffffff !important;
         font-size: 0.82rem;
         font-weight: 600;
         text-decoration: none;
+        cursor: pointer;
     }
 
     .postweb-alert__link--ghost {
@@ -608,7 +610,13 @@
                             <strong>{{ session('success') }}</strong>
                             <div>Tu información fue recibida por nuestro equipo de Talento Humano.</div>
                             <div class="postweb-alert__actions">
-                                <a href="{{ route('postulacion.consulta.form') }}" class="postweb-alert__link">Consultar estado</a>
+                                <button
+                                    type="button"
+                                    class="postweb-alert__link"
+                                    command="show-modal"
+                                    commandfor="vacweb-consulta-dialog"
+                                    data-open-consulta
+                                >Consultar estado</button>
                                 <a href="{{ route('vacantes.public') }}" class="postweb-alert__link postweb-alert__link--ghost">Ver más vacantes</a>
                             </div>
                         </div>
@@ -1021,6 +1029,8 @@
         </div>
     </div>
 </main>
+
+@include('public.partials.consulta-modal')
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {

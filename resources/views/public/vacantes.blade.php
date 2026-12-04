@@ -112,6 +112,7 @@
         font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
+        cursor: pointer;
         transition: background-color 150ms ease, transform 150ms ease;
     }
 
@@ -554,13 +555,19 @@
             </div>
 
             <div class="vacweb-hero__actions">
-                <a href="{{ route('postulacion.consulta.form') }}" class="vacweb-hero__track">
+                <button
+                    type="button"
+                    class="vacweb-hero__track"
+                    command="show-modal"
+                    commandfor="vacweb-consulta-dialog"
+                    data-open-consulta
+                >
                     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="8" />
                         <line x1="21" y1="21" x2="16.65" y2="16.65" />
                     </svg>
                     <span>Consultar mi postulación</span>
-                </a>
+                </button>
             </div>
         </div>
     </section>
@@ -676,7 +683,13 @@
             <div class="vacweb-empty">
                 <h2 class="vacweb-empty__title">No hay vacantes abiertas por el momento</h2>
                 <p class="vacweb-empty__text">Si ya aplicaste anteriormente, puedes revisar el estado de tu proceso aquí.</p>
-                <a href="{{ route('postulacion.consulta.form') }}" class="vacweb-btn vacweb-btn--primary">Consultar estado de mi postulación</a>
+                <button
+                    type="button"
+                    class="vacweb-btn vacweb-btn--primary"
+                    command="show-modal"
+                    commandfor="vacweb-consulta-dialog"
+                    data-open-consulta
+                >Consultar estado de mi postulación</button>
             </div>
         @endif
     </div>
@@ -729,6 +742,8 @@
         <a id="vacweb-req-apply" href="#" class="vacweb-btn vacweb-btn--primary">Postularme a esta vacante</a>
     </div>
 </dialog>
+
+@include('public.partials.consulta-modal')
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
