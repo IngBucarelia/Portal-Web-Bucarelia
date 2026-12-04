@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Vacante;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class VacanteController extends Controller
@@ -23,6 +26,7 @@ class VacanteController extends Controller
             'destrezas' => 'required|string|max:3000',
             'experiencia' => 'required|string|max:3000',
             'requisitos_adicionales' => 'nullable|string|max:3000',
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ];
     }
 
@@ -36,7 +40,33 @@ class VacanteController extends Controller
             'conocimientos.required' => 'El campo de conocimientos es obligatorio.',
             'destrezas.required' => 'El campo de destrezas y habilidades es obligatorio.',
             'experiencia.required' => 'El campo de experiencia es obligatorio.',
+            'imagen.image' => 'El archivo debe ser una imagen válida.',
+            'imagen.mimes' => 'La imagen debe estar en formato JPG, PNG o WEBP.',
+            'imagen.max' => 'La imagen no puede superar los 5 MB.',
         ];
+    }
+
+    private function storeImage(UploadedFile $image): string
+    {
+        $directory = public_path('storage/vacantes');
+        File::ensureDirectoryExists($directory);
+
+        $fileName = $image->hashName();
+        $image->move($directory, $fileName);
+
+        return 'vacantes/' . $fileName;
+    }
+
+    private function deleteImage(?string $path): void
+    {
+        if (!$path || $path !== 'vacantes/' . basename($path)) {
+            return;
+        }
+
+        $absolutePath = public_path('storage/' . $path);
+        if (is_file($absolutePath) && !File::delete($absolutePath)) {
+            Log::warning('No se pudo eliminar una imagen anterior de vacante.', ['path' => $path]);
+        }
     }
 
     public function index()
@@ -70,20 +100,29 @@ class VacanteController extends Controller
         }
 
         $isActive = $request->boolean('activa');
+        $imagePath = $request->hasFile('imagen')
+            ? $this->storeImage($request->file('imagen'))
+            : null;
 
-        $vacante = Vacante::create([
-            'titulo' => trim((string) $request->titulo),
-            'descripcion' => trim((string) $request->descripcion),
-            'estudios' => trim((string) $request->estudios),
-            'conocimientos' => trim((string) $request->conocimientos),
-            'destrezas' => trim((string) $request->destrezas),
-            'experiencia' => trim((string) $request->experiencia),
-            'requisitos_adicionales' => filled($request->requisitos_adicionales)
-                ? trim((string) $request->requisitos_adicionales)
-                : null,
-            'activa' => $isActive ? 1 : 0,
-            'estado' => $isActive ? 'activa' : 'no_disponible',
-        ]);
+        try {
+            $vacante = Vacante::create([
+                'titulo' => trim((string) $request->titulo),
+                'descripcion' => trim((string) $request->descripcion),
+                'imagen' => $imagePath,
+                'estudios' => trim((string) $request->estudios),
+                'conocimientos' => trim((string) $request->conocimientos),
+                'destrezas' => trim((string) $request->destrezas),
+                'experiencia' => trim((string) $request->experiencia),
+                'requisitos_adicionales' => filled($request->requisitos_adicionales)
+                    ? trim((string) $request->requisitos_adicionales)
+                    : null,
+                'activa' => $isActive ? 1 : 0,
+                'estado' => $isActive ? 'activa' : 'no_disponible',
+            ]);
+        } catch (\Throwable $exception) {
+            $this->deleteImage($imagePath);
+            throw $exception;
+        }
 
         return redirect()->route('vacantes.index')
             ->with('success', "Vacante \"{$vacante->titulo}\" creada correctamente.");
@@ -112,20 +151,34 @@ class VacanteController extends Controller
         }
 
         $isActive = $request->boolean('activa');
+        $previousImage = $vacante->imagen;
+        $newImage = $request->hasFile('imagen')
+            ? $this->storeImage($request->file('imagen'))
+            : null;
 
-        $vacante->update([
-            'titulo' => trim((string) $request->titulo),
-            'descripcion' => trim((string) $request->descripcion),
-            'estudios' => trim((string) $request->estudios),
-            'conocimientos' => trim((string) $request->conocimientos),
-            'destrezas' => trim((string) $request->destrezas),
-            'experiencia' => trim((string) $request->experiencia),
-            'requisitos_adicionales' => filled($request->requisitos_adicionales)
-                ? trim((string) $request->requisitos_adicionales)
-                : null,
-            'activa' => $isActive ? 1 : 0,
-            'estado' => $isActive ? 'activa' : 'no_disponible',
-        ]);
+        try {
+            $vacante->update([
+                'titulo' => trim((string) $request->titulo),
+                'descripcion' => trim((string) $request->descripcion),
+                'imagen' => $newImage ?? $previousImage,
+                'estudios' => trim((string) $request->estudios),
+                'conocimientos' => trim((string) $request->conocimientos),
+                'destrezas' => trim((string) $request->destrezas),
+                'experiencia' => trim((string) $request->experiencia),
+                'requisitos_adicionales' => filled($request->requisitos_adicionales)
+                    ? trim((string) $request->requisitos_adicionales)
+                    : null,
+                'activa' => $isActive ? 1 : 0,
+                'estado' => $isActive ? 'activa' : 'no_disponible',
+            ]);
+        } catch (\Throwable $exception) {
+            $this->deleteImage($newImage);
+            throw $exception;
+        }
+
+        if ($newImage) {
+            $this->deleteImage($previousImage);
+        }
 
         return redirect()->route('vacantes.index')
             ->with('success', "Vacante \"{$vacante->titulo}\" actualizada correctamente.");

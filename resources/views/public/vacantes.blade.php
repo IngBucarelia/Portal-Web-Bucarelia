@@ -236,6 +236,16 @@
         display: none;
     }
 
+    .vacweb-card__image {
+        display: block;
+        inline-size: calc(100% + 2.5rem);
+        block-size: 180px;
+        margin: -1.25rem -1.25rem 0;
+        border-radius: 1.15rem 1.15rem 0 0;
+        object-fit: cover;
+        background: #eef4ef;
+    }
+
     .vacweb-card__top {
         display: flex;
         align-items: center;
@@ -618,6 +628,7 @@
                         $payload = [
                             'titulo' => $v->titulo,
                             'descripcion' => $v->descripcion,
+                            'imagen_url' => $v->imagen ? asset('storage/' . $v->imagen) : null,
                             'estudios' => $v->estudios,
                             'experiencia' => $v->experiencia,
                             'conocimientos' => $v->conocimientos,
@@ -632,6 +643,15 @@
                         data-vacweb-item
                         data-search-text="{{ $searchText }}"
                     >
+                        @if($v->imagen)
+                            <img
+                                class="vacweb-card__image"
+                                src="{{ asset('storage/' . $v->imagen) }}"
+                                alt="Imagen de {{ $v->titulo }}"
+                                loading="lazy"
+                            >
+                        @endif
+
                         <div class="vacweb-card__top">
                             <span class="vacweb-card__icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

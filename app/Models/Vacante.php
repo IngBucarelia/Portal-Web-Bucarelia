@@ -9,6 +9,7 @@ class Vacante extends Model
 {
     protected $fillable = [
         'titulo','descripcion',
+        'imagen',
         'estudios','conocimientos','destrezas',
         'experiencia','requisitos_adicionales','activa','estado'
     ];

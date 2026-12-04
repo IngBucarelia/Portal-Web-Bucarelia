@@ -232,6 +232,7 @@
         inline-size: 46px;
         block-size: 46px;
         border-radius: 0.78rem;
+        overflow: hidden;
         background: #eaf5ed;
         border: 1px solid rgba(20, 122, 45, 0.2);
         color: #145c23;
@@ -239,6 +240,38 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .vac-badge-icon img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    .vac-image-hint {
+        margin: 0.35rem 0 0;
+        color: #65796a;
+        font-size: 0.78rem;
+    }
+
+    .vac-image-preview {
+        max-inline-size: 360px;
+        margin-top: 0.65rem;
+        overflow: hidden;
+        border: 1px solid rgba(16, 62, 24, 0.12);
+        border-radius: 0.75rem;
+        background: #f3f7f3;
+    }
+
+    .vac-image-preview[hidden] {
+        display: none;
+    }
+
+    .vac-image-preview img {
+        display: block;
+        inline-size: 100%;
+        max-block-size: 190px;
+        object-fit: cover;
     }
 
     .vac-text-meta {
@@ -1132,6 +1165,7 @@
                                 'id' => $vacante->id,
                                 'titulo' => $vacante->titulo,
                                 'descripcion' => $vacante->descripcion,
+                                'imagen_url' => $vacante->imagen ? asset('storage/' . $vacante->imagen) : null,
                                 'estudios' => $vacante->estudios,
                                 'conocimientos' => $vacante->conocimientos,
                                 'destrezas' => $vacante->destrezas,
@@ -1155,10 +1189,14 @@
                             <td data-label="Vacante" class="vac-col-main">
                                 <div class="vac-item-cell">
                                     <span class="vac-badge-icon" aria-hidden="true">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                                        </svg>
+                                        @if($vacante->imagen)
+                                            <img src="{{ asset('storage/' . $vacante->imagen) }}" alt="" loading="lazy">
+                                        @else
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                            </svg>
+                                        @endif
                                     </span>
                                     <div class="vac-text-meta">
                                         <div class="vac-title">{{ $vacante->titulo }}</div>
@@ -1422,7 +1460,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('vacantes.store') }}">
+        <form method="POST" action="{{ route('vacantes.store') }}" enctype="multipart/form-data">
             @csrf
 
             <div class="vac-form-grid">
@@ -1512,6 +1550,19 @@
                 </div>
 
                 <div class="vac-field vac-field--full">
+                    <label for="create-vac-imagen">Imagen de la vacante (Opcional)</label>
+                    <input
+                        id="create-vac-imagen"
+                        type="file"
+                        name="imagen"
+                        class="vac-input"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    >
+                    <p class="vac-image-hint">Formatos JPG, PNG o WEBP. Máximo 5 MB.</p>
+                    <div id="create-vac-image-preview" class="vac-image-preview" hidden></div>
+                </div>
+
+                <div class="vac-field vac-field--full">
                     <div class="vac-check-row">
                         <input
                             id="create-vac-activa"
@@ -1558,6 +1609,7 @@
             id="vac-edit-form"
             method="POST"
             action="{{ old('_modal') === 'edit' && old('_vacante_id') ? route('vacantes.update', old('_vacante_id')) : '' }}"
+            enctype="multipart/form-data"
         >
             @csrf
             @method('PUT')
@@ -1639,6 +1691,19 @@
                         maxlength="3000"
                         class="vac-textarea"
                     >{{ old('_modal') === 'edit' ? old('requisitos_adicionales') : '' }}</textarea>
+                </div>
+
+                <div class="vac-field vac-field--full">
+                    <label for="edit-vac-imagen">Imagen de la vacante (Opcional)</label>
+                    <input
+                        id="edit-vac-imagen"
+                        type="file"
+                        name="imagen"
+                        class="vac-input"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    >
+                    <p class="vac-image-hint">Formatos JPG, PNG o WEBP. Máximo 5 MB. Si no eliges otra imagen, se conservará la actual.</p>
+                    <div id="edit-vac-image-preview" class="vac-image-preview" hidden></div>
                 </div>
 
                 <div class="vac-field vac-field--full">
@@ -1728,6 +1793,42 @@
         const editDestrezas = document.getElementById('edit-vac-destrezas');
         const editAdicional = document.getElementById('edit-vac-adicional');
         const editActiva = document.getElementById('edit-vac-activa');
+        const createImageInput = document.getElementById('create-vac-imagen');
+        const createImagePreview = document.getElementById('create-vac-image-preview');
+        const editImageInput = document.getElementById('edit-vac-imagen');
+        const editImagePreview = document.getElementById('edit-vac-image-preview');
+        const imagePreviewUrls = new WeakMap();
+
+        const renderImagePreview = (input, preview, fallbackUrl = null) => {
+            const previousUrl = imagePreviewUrls.get(input);
+            if (previousUrl) URL.revokeObjectURL(previousUrl);
+
+            const file = input.files && input.files[0];
+            const imageUrl = file ? URL.createObjectURL(file) : fallbackUrl;
+
+            if (!imageUrl) {
+                preview.replaceChildren();
+                preview.hidden = true;
+                return;
+            }
+
+            if (file) imagePreviewUrls.set(input, imageUrl);
+            else imagePreviewUrls.delete(input);
+
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = 'Vista previa de la imagen de la vacante';
+            preview.replaceChildren(image);
+            preview.hidden = false;
+        };
+
+        createImageInput?.addEventListener('change', () => {
+            renderImagePreview(createImageInput, createImagePreview);
+        });
+
+        editImageInput?.addEventListener('change', () => {
+            renderImagePreview(editImageInput, editImagePreview);
+        });
 
         const confirmDialog = document.getElementById('vac-confirm-dialog');
         const confirmIcon = document.getElementById('vac-confirm-icon');
@@ -1993,6 +2094,8 @@
                 viewDialog.showModal();
             } else if (action === 'edit' && editDialog) {
                 editForm.action = vac.update_url;
+                editImageInput.value = '';
+                renderImagePreview(editImageInput, editImagePreview, vac.imagen_url || null);
                 editTitulo.value = vac.titulo || '';
                 editDesc.value = vac.descripcion || '';
                 editEstudios.value = vac.estudios || '';
