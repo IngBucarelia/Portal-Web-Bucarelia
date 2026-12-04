@@ -802,16 +802,15 @@
                     </div>
 
                     <div class="sgc-form-field sgc-form-field--full">
-                        <label class="sgc-form-label" for="sgc-create-file">Archivo PDF</label>
+                        <label class="sgc-form-label" for="sgc-create-file">Archivo adjunto</label>
                         <input
                             class="sgc-form-control"
                             id="sgc-create-file"
                             name="archivo"
                             type="file"
-                            accept="application/pdf,.pdf"
                             required
                         >
-                        <p class="sgc-form-help">Selecciona un archivo PDF.</p>
+                        <p class="sgc-form-help">Se permiten documentos, hojas de cálculo, presentaciones, imágenes, videos y otros formatos. Tamaño máximo: 200 MB.</p>
                         @error('archivo')<span class="sgc-form-error">{{ $message }}</span>@enderror
                     </div>
                 </div>

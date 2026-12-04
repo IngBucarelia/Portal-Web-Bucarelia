@@ -115,15 +115,14 @@
             </div>
 
             <div class="sgc-form-field sgc-form-field--full">
-                <label class="sgc-form-label" for="sgc-file">Reemplazar archivo PDF (opcional)</label>
+                <label class="sgc-form-label" for="sgc-file">Reemplazar archivo (opcional)</label>
                 <input
                     class="sgc-form-control"
                     id="sgc-file"
                     name="archivo"
                     type="file"
-                    accept="application/pdf,.pdf"
                 >
-                <p class="sgc-form-help">Archivo actual: {{ basename($documento->archivo) }}. Deja vacío para conservarlo.</p>
+                <p class="sgc-form-help">Se permiten todos los formatos. Máximo 200 MB. Archivo actual: {{ basename($documento->archivo) }}. Deja vacío para conservarlo.</p>
                 @error('archivo')<span class="sgc-form-error">{{ $message }}</span>@enderror
             </div>
         </div>

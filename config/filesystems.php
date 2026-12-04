@@ -36,6 +36,12 @@ return [
             'throw' => false,
         ],
 
+        'sgc_private' => [
+            'driver' => 'local',
+            'root' => storage_path('app'),
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

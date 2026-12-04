@@ -6,7 +6,9 @@ use App\Models\DocumentoSGC;
 use App\Models\Proceso;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class DocumentoSGCController extends Controller
@@ -14,6 +16,38 @@ class DocumentoSGCController extends Controller
     private function ensureCanManage(): void
     {
         abort_unless((bool) auth()->user()?->tienePermiso('sgc.manage'), 403);
+    }
+
+    private function storeUploadedDocument(UploadedFile $archivo): string
+    {
+        $extension = preg_replace('/[^A-Za-z0-9]/', '', $archivo->getClientOriginalExtension()) ?? '';
+        $nombreArchivo = (string) Str::uuid() . ($extension !== '' ? '.' . $extension : '');
+        $ruta = $archivo->storeAs('sgc-private', $nombreArchivo, 'sgc_private');
+
+        if (!is_string($ruta) || $ruta === '') {
+            throw new \RuntimeException('No fue posible guardar el archivo del documento SGC.');
+        }
+
+        return $ruta;
+    }
+
+    private function storedDocumentPath(string $ruta): string
+    {
+        if (Str::startsWith($ruta, 'sgc-private/')) {
+            return Storage::disk('sgc_private')->path($ruta);
+        }
+
+        return Storage::disk('public')->path($ruta);
+    }
+
+    private function deleteStoredDocument(string $ruta): void
+    {
+        if (Str::startsWith($ruta, 'sgc-private/')) {
+            Storage::disk('sgc_private')->delete($ruta);
+            return;
+        }
+
+        Storage::disk('public')->delete($ruta);
     }
 
     private function puedeVerDocumento(User $user, DocumentoSGC $documento): bool
@@ -77,15 +111,13 @@ class DocumentoSGCController extends Controller
                 Rule::exists('procesos', 'id'),
             ],
             'transversal' => 'required|boolean',
-            'archivo' => 'required|file|mimes:pdf',
+            'archivo' => 'required|file|max:204800',
+        ], [
+            'archivo.max' => 'El archivo no puede superar los 200 MB.',
         ]);
 
         $archivo = $data['archivo'];
-        $nombreArchivo = time() . '_' . $archivo->getClientOriginalName();
-        $rutaDestino = public_path('storage/documentos');
-        $archivo->move($rutaDestino, $nombreArchivo);
-
-        $data['archivo'] = 'documentos/' . $nombreArchivo;
+        $data['archivo'] = $this->storeUploadedDocument($archivo);
         $data['transversal'] = $transversal;
         $data['proceso_id'] = $transversal ? null : $data['proceso_id'];
         $data['activo'] = true;
@@ -125,32 +157,24 @@ class DocumentoSGCController extends Controller
                 Rule::exists('procesos', 'id'),
             ],
             'transversal' => 'required|boolean',
-            'archivo' => 'nullable|file|mimes:pdf',
+            'archivo' => 'nullable|file|max:204800',
+        ], [
+            'archivo.max' => 'El archivo no puede superar los 200 MB.',
         ]);
 
-        if($request->hasFile('archivo')){
-
-            $rutaAnterior = public_path('storage/' . $documento->archivo);
-
-            if (file_exists($rutaAnterior)) {
-                unlink($rutaAnterior);
-            }
-
-            $archivo = $request->file('archivo');
-
-            $nombreArchivo = time() . '_' . $archivo->getClientOriginalName();
-
-            $rutaDestino = public_path('storage/documentos');
-
-            $archivo->move($rutaDestino, $nombreArchivo);
-
-            $data['archivo'] = 'documentos/' . $nombreArchivo;
+        $rutaAnterior = null;
+        if ($request->hasFile('archivo')) {
+            $rutaAnterior = $documento->archivo;
+            $data['archivo'] = $this->storeUploadedDocument($data['archivo']);
         }
 
         $data['transversal'] = $transversal;
         $data['proceso_id'] = $transversal ? null : $data['proceso_id'];
 
         $documento->update($data);
+        if ($rutaAnterior !== null) {
+            $this->deleteStoredDocument($rutaAnterior);
+        }
 
         return redirect()
             ->route('sgc.documentos.index')
@@ -161,7 +185,7 @@ class DocumentoSGCController extends Controller
     {
         $this->ensureCanManage();
 
-        Storage::disk('public')->delete($documento->archivo);
+        $this->deleteStoredDocument($documento->archivo);
         $documento->delete();
 
         return redirect()
@@ -174,13 +198,17 @@ class DocumentoSGCController extends Controller
         $user = auth()->user();
         abort_unless($user && $this->puedeVerDocumento($user, $documento), 403);
 
-        $ruta = public_path('storage/' . $documento->archivo);
-        abort_if(!file_exists($ruta), 404);
+        $ruta = $this->storedDocumentPath($documento->archivo);
+        abort_if(!is_file($ruta), 404);
 
         $documento->descargas()->create([
             'user_id' => auth()->id()
         ]);
 
-        return response()->download($ruta, $documento->codigo . '.pdf');
+        $extension = preg_replace('/[^A-Za-z0-9]/', '', pathinfo($documento->archivo, PATHINFO_EXTENSION)) ?? '';
+        $codigo = preg_replace('/[^A-Za-z0-9._-]+/', '_', $documento->codigo) ?: 'documento';
+        $nombreDescarga = $codigo . ($extension !== '' ? '.' . $extension : '');
+
+        return response()->download($ruta, $nombreDescarga);
     }
 }
