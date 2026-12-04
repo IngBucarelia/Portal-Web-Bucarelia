@@ -7,6 +7,63 @@ use Illuminate\Http\Request;
 
 class PostulacionAdminController extends Controller
 {
+    private const ESTADOS = [
+        'pendiente',
+        'en_revision',
+        'en_proceso',
+        'finalista',
+        'aceptado',
+        'rechazado',
+        'Vacante Cubierta',
+    ];
+
+    public function index(Request $request)
+    {
+        abort_unless((bool) auth()->user()?->tienePermiso('vacantes.manage'), 403);
+
+        $validated = $request->validate([
+            'estado' => ['nullable', 'string', 'in:' . implode(',', self::ESTADOS)],
+            'desde' => ['nullable', 'date_format:Y-m-d'],
+            'hasta' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:desde'],
+            'search' => ['nullable', 'string', 'max:255'],
+        ], [
+            'estado.in' => 'El estado seleccionado no es válido.',
+            'desde.date_format' => 'La fecha inicial no tiene un formato válido.',
+            'hasta.date_format' => 'La fecha final no tiene un formato válido.',
+            'hasta.after_or_equal' => 'La fecha final debe ser igual o posterior a la fecha inicial.',
+        ]);
+
+        $query = Postulacion::with('vacante');
+
+        if (!empty($validated['estado'])) {
+            $query->where('estado', $validated['estado']);
+        }
+
+        if (!empty($validated['search'])) {
+            $search = trim($validated['search']);
+            $query->where(function ($builder) use ($search) {
+                $builder->where('nombre', 'like', '%' . $search . '%')
+                    ->orWhere('documento', 'like', '%' . $search . '%');
+            });
+        }
+
+        if (!empty($validated['desde'])) {
+            $query->whereDate('created_at', '>=', $validated['desde']);
+        }
+
+        if (!empty($validated['hasta'])) {
+            $query->whereDate('created_at', '<=', $validated['hasta']);
+        }
+
+        $postulaciones = $query->latest()->paginate(15)->withQueryString();
+
+        return view('postulaciones.index', [
+            'postulaciones' => $postulaciones,
+            'estados' => self::ESTADOS,
+            'filtros' => $validated,
+        ]);
+    }
+
    public function porVacante($vacanteId)
     {
         $vacante = \App\Models\Vacante::with(['postulaciones'])->findOrFail($vacanteId);
@@ -71,66 +128,42 @@ class PostulacionAdminController extends Controller
     }
 
     // ================= LISTAS =================
-    private function filtrar($estado, Request $request)
+    private function redirigirPorEstado(Request $request, string $estado)
     {
-        $query = Postulacion::with('vacante');
-
-        $query->where('estado', $estado);
-
-        // 🔎 BUSCADOR
-        if($request->search){
-            $query->where(function($q) use ($request){
-                $q->where('nombre','like','%'.$request->search.'%')
-                  ->orWhere('documento','like','%'.$request->search.'%')
-                  ->orWhere('email','like','%'.$request->search.'%');
-            });
-        }
-
-        // 🎯 FILTRO POR VACANTE
-        if($request->vacante){
-            $query->where('vacante_id',$request->vacante);
-        }
-
-        // 📅 FILTRO POR FECHA
-        if($request->desde){
-            $query->whereDate('created_at','>=',$request->desde);
-        }
-
-        if($request->hasta){
-            $query->whereDate('created_at','<=',$request->hasta);
-        }
-
-        return $query->latest()->get();
+        return redirect()->route('postulaciones.index', array_merge(
+            $request->query(),
+            ['estado' => $estado]
+        ));
     }
 
-    public function pendientes(Request $request){
-        $postulaciones = $this->filtrar('pendiente', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','Pendientes');
+    public function pendientes(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'pendiente');
     }
 
-    public function revision(Request $request){
-        $postulaciones = $this->filtrar('en_revision', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','En Revisión');
+    public function revision(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'en_revision');
     }
 
-    public function proceso(Request $request){
-        $postulaciones = $this->filtrar('en_proceso', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','En Proceso');
+    public function proceso(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'en_proceso');
     }
 
-    public function finalistas(Request $request){
-        $postulaciones = $this->filtrar('finalista', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','Finalistas');
+    public function finalistas(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'finalista');
     }
 
-    public function aceptados(Request $request){
-        $postulaciones = $this->filtrar('aceptado', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','Aceptados');
+    public function aceptados(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'aceptado');
     }
 
-    public function rechazados(Request $request){
-        $postulaciones = $this->filtrar('rechazado', $request);
-        return view('postulaciones.index', compact('postulaciones'))->with('estado','Rechazados');
+    public function rechazados(Request $request)
+    {
+        return $this->redirigirPorEstado($request, 'rechazado');
     }
 
     // ================= DETALLE =================

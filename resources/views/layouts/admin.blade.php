@@ -986,7 +986,7 @@
     $eventosOpen = (request()->routeIs('eventos.*') && !request()->routeIs('eventos.home')) || request()->routeIs('boletines.*');
     $cumpleOpen = request()->routeIs('cumpleanos.*');
     $multiOpen = request()->routeIs('multimedias.*');
-    $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
+    $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'postulaciones.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
     $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'admin.noticias.*', 'registrar_noticia', 'actualizar_noticia', 'responderPqrs', 'admin.pqrs.*');
     $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register');
 @endphp
@@ -1228,13 +1228,7 @@
                         </summary>
                         <ul class="adm-group-list">
                             <li><a href="{{ route('vacantes.index') }}" class="adm-sub-link" @if(request()->routeIs('vacantes.index', 'vacantes.create', 'vacantes.edit')) aria-current="page" @endif>Listado vacantes</a></li>
-                            <li><a href="{{ route('post.dashboard') }}" class="adm-sub-link" @if(request()->routeIs('post.dashboard')) aria-current="page" @endif>Panel postulaciones</a></li>
-                            <li><a href="{{ route('post.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('post.pendientes')) aria-current="page" @endif>Pendientes</a></li>
-                            <li><a href="{{ route('post.revision') }}" class="adm-sub-link" @if(request()->routeIs('post.revision')) aria-current="page" @endif>En revisión</a></li>
-                            <li><a href="{{ route('post.proceso') }}" class="adm-sub-link" @if(request()->routeIs('post.proceso')) aria-current="page" @endif>En proceso</a></li>
-                            <li><a href="{{ route('post.finalistas') }}" class="adm-sub-link" @if(request()->routeIs('post.finalistas')) aria-current="page" @endif>Finalistas</a></li>
-                            <li><a href="{{ route('post.aceptados') }}" class="adm-sub-link" @if(request()->routeIs('post.aceptados')) aria-current="page" @endif>Aceptados</a></li>
-                            <li><a href="{{ route('post.rechazados') }}" class="adm-sub-link" @if(request()->routeIs('post.rechazados')) aria-current="page" @endif>Rechazados</a></li>
+                            <li><a href="{{ route('postulaciones.index') }}" class="adm-sub-link" @if(request()->routeIs('postulaciones.*')) aria-current="page" @endif>Postulaciones</a></li>
                         </ul>
                     </details>
                 @endif

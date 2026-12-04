@@ -458,6 +458,9 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     // POSTULACIONES
     Route::get('postularse/{id}', [PostulacionController::class,'create'])->name('postular.create');
     Route::post('postularse', [PostulacionController::class,'store'])->name('postular.store');
+    Route::get('admin/postulaciones', [PostulacionAdminController::class, 'index'])
+        ->middleware('auth')
+        ->name('postulaciones.index');
     Route::prefix('admin/postulaciones')->group(function(){
         // LISTAS
     Route::get('admin/postulaciones/pendientes',[PostulacionAdminController::class,'pendientes'])->name('post.admin.pendientes');
