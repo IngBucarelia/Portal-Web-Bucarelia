@@ -55,4 +55,5 @@ Thumbs.db
 error_log
 public/info.php
 deploy.ps1
-
+AGENTS.md
+.vscode/settings.json

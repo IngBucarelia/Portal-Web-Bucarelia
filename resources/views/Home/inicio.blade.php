@@ -417,6 +417,8 @@
             @php
                 $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
                 $slideTexto = trim((string) ($slide['texto'] ?? ''));
+                $tieneTituloVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTitulo) === 1;
+                $tieneTextoVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTexto) === 1;
             @endphp
             <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
                 @if ($slide['tipo'] == 'imagen')
@@ -426,12 +428,12 @@
                         <source src="{{ $slide['archivo'] }}" type="video/mp4">
                     </video>
                 @endif
-                @if ($slideTitulo !== '' || $slideTexto !== '')
+                @if ($tieneTituloVisible || $tieneTextoVisible)
                     <div class="carousel-caption">
-                        @if ($slideTitulo !== '')
+                        @if ($tieneTituloVisible)
                             <h1 class="titulocarusel">{{ $slideTitulo }}</h1>
                         @endif
-                        @if ($slideTexto !== '')
+                        @if ($tieneTextoVisible)
                             <h2 class="textocarusel">{{ $slideTexto }}</h2>
                         @endif
                     </div>

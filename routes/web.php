@@ -3,6 +3,7 @@
 use App\Http\Controllers\AsignacionRolController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BoletinController;
+use App\Http\Controllers\BannerSeccionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\subprocesosController;
 use App\Models\User;
@@ -104,6 +105,7 @@ Route::controller(InicioController::class)->group(function () {
     Route::get('/admin/carrusel', [CarruselController::class, 'index'])->name('carrusel.index');
     Route::get('/admin/carrusel/create', [CarruselController::class, 'create'])->name('carrusel.create');
     Route::post('/admin/carrusel/store', [CarruselController::class, 'store'])->name('carrusel.store');
+    Route::put('/admin/carrusel/{id}', [CarruselController::class, 'update'])->name('carrusel.update');
     Route::delete('/admin/carrusel/{id}', [CarruselController::class, 'destroy'])->name('carrusel.destroy');
 
     // L��gica para popup de bienvenida
@@ -212,6 +214,9 @@ Route::get('/dashboard', function () {
 
 
 Route::middleware('auth')->group(function () {
+    Route::get('/admin/banners', [BannerSeccionController::class, 'index'])->name('banners.index');
+    Route::put('/admin/banners/{key}', [BannerSeccionController::class, 'update'])->name('banners.update');
+
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile-inhabilitar', [ProfileController::class, 'inhabilitar_user'])->name('inhabilitar');

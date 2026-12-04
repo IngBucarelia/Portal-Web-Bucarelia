@@ -38,13 +38,48 @@ class CarruselController extends Controller
         Carrusel::create([
             'tipo' => $request->tipo,
             'archivo' => 'storage/carrusel/' . $archivoNombre,
-            'titulo' => $request->titulo,
+            'titulo' => $request->input('titulo') ?? '',
             'texto' => $request->texto,
         ]);
     
         return redirect()->route('carrusel.index')->with('alerta', 'Slide agregado correctamente.');
     }
-    
+
+    public function update(Request $request, $id)
+    {
+        $slide = Carrusel::findOrFail($id);
+        $tipo = $request->input('tipo');
+        $fileRequirement = $tipo !== $slide->tipo ? 'required' : 'nullable';
+        $fileTypes = $tipo === 'video' ? 'mimes:mp4' : 'mimes:jpg,jpeg,png';
+
+        $request->validate([
+            'tipo' => 'required|in:imagen,video',
+            'archivo' => $fileRequirement . '|file|' . $fileTypes,
+            'titulo' => 'nullable|string',
+            'texto' => 'nullable|string',
+        ]);
+
+        $previousFile = null;
+        if ($request->hasFile('archivo')) {
+            $archivoNombre = time() . '_' . $request->file('archivo')->getClientOriginalName();
+            $request->file('archivo')->move(public_path('storage/carrusel'), $archivoNombre);
+
+            $previousFile = str_replace('storage/', '', $slide->archivo);
+            $slide->archivo = 'storage/carrusel/' . $archivoNombre;
+        }
+
+        $slide->tipo = $request->tipo;
+        $slide->titulo = $request->input('titulo') ?? '';
+        $slide->texto = $request->texto;
+        $slide->save();
+
+        if ($previousFile) {
+            Storage::disk('public')->delete($previousFile);
+        }
+
+        return redirect()->route('carrusel.index')->with('alerta', 'Slide actualizado correctamente.');
+    }
+
 
     public function destroy($id)
     {

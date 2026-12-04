@@ -23,7 +23,7 @@
     <div class="img_portada ">
       
 
-        <img src="{{ asset('storage/img/portada_somos.jpg') }}" class="d-block" alt="Nosotros">
+        <x-section-banner-image name="portada_somos.jpg" alt="Nosotros" class="d-block" />
         
     </div>
 </div>

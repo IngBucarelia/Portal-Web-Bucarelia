@@ -967,6 +967,7 @@
     $canManageMulti = $authUser?->tienePermiso('multimedia.manage') ?? false;
     $canManageVacantes = $authUser?->tienePermiso('vacantes.manage') ?? false;
     $canManagePublicSite = $authUser?->tienePermiso('sitio_publico.manage') ?? false;
+    $canManageBanners = $authUser?->tienePermiso('banners.manage') ?? false;
     $canManagePqrs = $authUser?->tienePermiso('pqrs.manage') ?? false;
     $canManageUsers = $authUser?->tienePermiso('usuarios.manage') ?? false;
     $canManageRoles = $authUser?->tienePermiso('roles.manage') ?? false;
@@ -976,7 +977,7 @@
         || $canViewEventos || $canManageEventos || $canViewCumple || $canManageCumple
         || $canViewMulti || $canManageMulti;
 
-    $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManagePqrs
+    $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManageBanners || $canManagePqrs
         || $canManageUsers || $canManageRoles;
 
     $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi');
@@ -986,7 +987,7 @@
     $cumpleOpen = request()->routeIs('cumpleanos.*');
     $multiOpen = request()->routeIs('multimedias.*');
     $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
-    $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'documentos_publicos.*', 'registrar_noticia', 'responderPqrs', 'admin.pqrs.*');
+    $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'registrar_noticia', 'responderPqrs', 'admin.pqrs.*');
     $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register');
 @endphp
 
@@ -1239,7 +1240,7 @@
                     </details>
                 @endif
 
-                @if($canManagePublicSite || $canManagePqrs)
+                @if($canManagePublicSite || $canManageBanners || $canManagePqrs)
                     <details class="adm-nav-group" @if($publicSiteOpen) open data-has-active="1" @endif>
                         <summary class="adm-group-summary" title="Sitio Web Público">
                             <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1256,10 +1257,13 @@
                             @if($canManagePublicSite)
                                 <li><a href="{{ route('productos.index') }}" class="adm-sub-link" @if(request()->routeIs('productos.*')) aria-current="page" @endif>Productos</a></li>
                                 <li><a href="{{ route('modal.index') }}" class="adm-sub-link" @if(request()->routeIs('modal.*')) aria-current="page" @endif>Modales</a></li>
-                                <li><a href="{{ route('carrusel.index') }}" class="adm-sub-link" @if(request()->routeIs('carrusel.*')) aria-current="page" @endif>Sliders</a></li>
+                                <li><a href="{{ route('carrusel.index') }}" class="adm-sub-link" @if(request()->routeIs('carrusel.*')) aria-current="page" @endif>Carrusel de inicio</a></li>
                                 <li><a href="{{ route('documentos_publicos.index') }}" class="adm-sub-link" @if(request()->routeIs('documentos_publicos.*')) aria-current="page" @endif>Documentos públicos</a></li>
                                 <li><a href="{{ route('registrar_noticia') }}" class="adm-sub-link" @if(request()->routeIs('registrar_noticia')) aria-current="page" @endif>Crear noticia</a></li>
                                 <li><a href="{{ route('noticias') }}" target="_blank" rel="noopener noreferrer" class="adm-sub-link"><span>Ver noticias (Web)</span><span aria-hidden="true">↗</span></a></li>
+                            @endif
+                            @if($canManageBanners)
+                                <li><a href="{{ route('banners.index') }}" class="adm-sub-link" @if(request()->routeIs('banners.*')) aria-current="page" @endif>Banners por sección</a></li>
                             @endif
                             @if($canManagePqrs)
                                 <li><a href="{{ route('responderPqrs') }}" class="adm-sub-link" @if(request()->routeIs('responderPqrs')) aria-current="page" @endif>Responder PQRS</a></li>

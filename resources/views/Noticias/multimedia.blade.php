@@ -8,7 +8,7 @@
 <div class="conten_img_portadas">
     <div class="img_portada ">
         <video autoplay muted>
-            <source src="{{ asset('storage/img/banermultimedia.mp4') }}" type="video/mp4">
+            <source src="{{ asset('storage/img/banermultimedia.mp4') }}?v={{ filemtime(public_path('storage/img/banermultimedia.mp4')) }}" type="video/mp4">
         </video>
     </div>
 </div>

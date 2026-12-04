@@ -20,7 +20,7 @@
 <div class="conten_img_portadas">
     <div class="img_portada">
        
-            <img src="{{ asset('storage/img/portada_politicas.jpg') }}" class="d-block" alt="politicas corporativas">
+            <x-section-banner-image name="portada_politicas.jpg" alt="politicas corporativas" class="d-block" />
         
     </div>
 </div>

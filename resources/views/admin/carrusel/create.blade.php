@@ -12,7 +12,7 @@
     font-size: 60px; 
     color: #194509; 
     margin-top:100px;
-    margin-bottom:12px;">Agregar Slide al Carrusel</h2>
+    margin-bottom:12px;">Agregar contenido al carrusel de inicio</h2>
     
     <form action="{{ route('carrusel.store') }}" method="POST" enctype="multipart/form-data">
         @csrf

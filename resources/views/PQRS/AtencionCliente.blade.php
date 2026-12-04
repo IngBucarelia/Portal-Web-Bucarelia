@@ -28,7 +28,7 @@
 </style>
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_atencion_cliente.jpg') }}" class="d-block" alt="portada atención al cliente">
+        <x-section-banner-image name="portada_atencion_cliente.jpg" alt="portada atención al cliente" class="d-block" />
     </div>
 </div>
 @include('components.barra-de-contacto')

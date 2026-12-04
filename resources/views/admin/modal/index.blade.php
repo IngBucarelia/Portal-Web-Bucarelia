@@ -59,8 +59,9 @@
         color: #ffffff;
         font-size: 0.875rem;
         font-weight: 600;
-        text-decoration: none;
+        font-family: inherit;
         transition: background-color 150ms ease, transform 150ms ease;
+        cursor: pointer;
     }
 
     .modal-btn-create {
@@ -597,13 +598,19 @@
         </div>
 
         <div class="modal-head__actions">
-            <a href="{{ route('modal.create') }}" class="modal-btn-create">
+            <button
+                type="button"
+                id="modal-open-create-btn"
+                class="modal-btn-create"
+                command="show-modal"
+                commandfor="modal-create-dialog"
+            >
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19" />
                     <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
                 <span>Nuevo modal</span>
-            </a>
+            </button>
         </div>
     </section>
 
@@ -732,6 +739,79 @@
     @method('DELETE')
 </form>
 
+<dialog id="modal-create-dialog" class="mod-dialog" closedby="any" aria-labelledby="modal-create-title">
+    <div class="mod-dialog__head">
+        <h2 id="modal-create-title" class="mod-dialog__title">Crear nuevo modal</h2>
+        <button type="button" class="mod-dialog__close" data-dialog-close="modal-create-dialog" aria-label="Cerrar ventana">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="mod-dialog__body">
+        @if($errors->any() && old('_modal') === 'create')
+            <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">
+                @foreach($errors->all() as $error)
+                    <div>{{ $error }}</div>
+                @endforeach
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('modal.save') }}" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" name="_modal" value="create">
+
+            <div class="mod-field">
+                <label for="modal-create-titulo">Título</label>
+                <input
+                    id="modal-create-titulo"
+                    type="text"
+                    name="titulo"
+                    class="mod-input"
+                    value="{{ old('_modal') === 'create' ? old('titulo') : '' }}"
+                    maxlength="255"
+                    placeholder="Escribe el título del aviso"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="mod-field">
+                <label for="modal-create-texto">Texto</label>
+                <textarea
+                    id="modal-create-texto"
+                    name="texto"
+                    class="mod-textarea"
+                    placeholder="Agrega una descripción o información para mostrar en el aviso"
+                >{{ old('_modal') === 'create' ? old('texto') : '' }}</textarea>
+            </div>
+
+            <div class="mod-field">
+                <label for="modal-create-imagen">Imagen</label>
+                <div id="modal-create-preview" class="mod-image-preview">
+                    <span>Vista previa de la imagen</span>
+                </div>
+                <input
+                    id="modal-create-imagen"
+                    type="file"
+                    name="imagen"
+                    class="mod-file-input"
+                    accept="image/jpeg,image/png,image/gif"
+                    required
+                >
+                <small class="text-muted">Formatos JPG, PNG o GIF. Tamaño máximo: 2 MB.</small>
+            </div>
+
+            <div class="mod-dialog__foot">
+                <button type="button" class="mod-btn mod-btn--cancel" data-dialog-close="modal-create-dialog">Cancelar</button>
+                <button type="submit" class="mod-btn mod-btn--save">Guardar modal</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
 <dialog id="modal-edit-dialog" class="mod-dialog" closedby="any" aria-labelledby="modal-edit-title">
     <div class="mod-dialog__head">
         <h2 id="modal-edit-title" class="mod-dialog__title">Editar modal</h2>
@@ -831,6 +911,11 @@
 
         if (!searchInput || !tableBody || !countLabel) return;
 
+        const createDialog = document.getElementById('modal-create-dialog');
+        const openCreateButton = document.getElementById('modal-open-create-btn');
+        const createTitle = document.getElementById('modal-create-titulo');
+        const createImage = document.getElementById('modal-create-imagen');
+        const createImagePreview = document.getElementById('modal-create-preview');
         const editDialog = document.getElementById('modal-edit-dialog');
         const editForm = document.getElementById('modal-edit-form');
         const editTitle = document.getElementById('modal-edit-titulo');
@@ -846,7 +931,12 @@
         const total = rows.length;
         let currentImageUrl = '';
         let previewObjectUrl = null;
+        let createPreviewObjectUrl = null;
         let pendingDeleteUrl = '';
+
+        if (openCreateButton && createDialog && !('commandForElement' in HTMLButtonElement.prototype)) {
+            openCreateButton.addEventListener('click', () => createDialog.showModal());
+        }
 
         if (!('closedBy' in HTMLDialogElement.prototype)) {
             const isOutside = (event, dialog) => {
@@ -899,6 +989,28 @@
             imagePreview.appendChild(image);
             if (src.startsWith('blob:')) previewObjectUrl = src;
         };
+
+        createImage?.addEventListener('change', () => {
+            if (createPreviewObjectUrl) {
+                URL.revokeObjectURL(createPreviewObjectUrl);
+                createPreviewObjectUrl = null;
+            }
+
+            createImagePreview.replaceChildren();
+            const file = createImage.files && createImage.files[0];
+            if (!file) {
+                const placeholder = document.createElement('span');
+                placeholder.textContent = 'Vista previa de la imagen';
+                createImagePreview.appendChild(placeholder);
+                return;
+            }
+
+            createPreviewObjectUrl = URL.createObjectURL(file);
+            const image = document.createElement('img');
+            image.src = createPreviewObjectUrl;
+            image.alt = 'Vista previa de la imagen del nuevo modal';
+            createImagePreview.appendChild(image);
+        });
 
         editImage?.addEventListener('change', () => {
             const file = editImage.files && editImage.files[0];
@@ -967,6 +1079,11 @@
 
         const failedModal = @json(old('_modal'));
         const failedModalId = @json(old('_modal_id'));
+        if (failedModal === 'create' && createDialog) {
+            createDialog.showModal();
+            createTitle?.focus();
+        }
+
         if (failedModal === 'edit' && editDialog && editForm) {
             const failedButton = Array.from(tableBody.querySelectorAll('button[data-action="edit"]'))
                 .find(button => button.dataset.modalId === String(failedModalId));

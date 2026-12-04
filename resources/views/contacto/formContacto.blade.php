@@ -57,7 +57,7 @@
 <div class="conten_img_portadas">
     <div class="img_portada ">
         <div class="img_portada">
-            <img src="{{ asset('storage/img/portada_contacto.jpg') }}" alt="Historia bucarelia">
+            <x-section-banner-image name="portada_contacto.jpg" alt="Historia bucarelia" />
         </div>
     
     </div>

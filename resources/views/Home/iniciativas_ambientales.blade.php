@@ -8,7 +8,7 @@
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <div class="conten_img_portadas">
     <div class="img_portada">
-        <img src="{{ asset('storage/img/portada_iniciativas_amb.jpg') }}" alt="Historia bucarelia">
+        <x-section-banner-image name="portada_iniciativas_amb.jpg" alt="Historia bucarelia" />
     </div>
 </div>
 

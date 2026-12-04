@@ -29,7 +29,7 @@
 
 <div class="conten_img_portadas">
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/img_portada_gestion.jpg') }}" class="d-block" alt="portada gestion pqrs">
+        <x-section-banner-image name="img_portada_gestion.jpg" alt="portada gestion pqrs" class="d-block" />
     </div>
 </div>
 

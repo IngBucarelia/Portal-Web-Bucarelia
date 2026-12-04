@@ -29,7 +29,7 @@
 }
 </style>
     <div class="img_portada ">
-        <img src="{{ asset('storage/img/portada_pqrs.jpg') }}" class="d-block" alt="portada de pqrs">
+        <x-section-banner-image name="portada_pqrs.jpg" alt="portada de pqrs" class="d-block" />
     </div>
     <div class="row" style="margin-top: 10px">
         <div class="formulario_pqrs">
