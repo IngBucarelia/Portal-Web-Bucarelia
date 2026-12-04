@@ -4,6 +4,7 @@
 
 @section('ContainerGlobal')
 @php($puedeGestionar = auth()->user()->tienePermiso('sgc.manage'))
+@php($esAdmin = (bool) auth()->user()->isAdmin())
 @include('sgc.documentos._form-styles')
 
 <style>
@@ -624,7 +625,7 @@
                                             </svg>
                                             Descargar
                                         </a>
-                                        @if($puedeGestionar)
+                                        @if($esAdmin)
                                             <a
                                                 class="sgc-documents__action sgc-documents__action--edit"
                                                 href="{{ route('sgc.documentos.edit', $documento) }}"

@@ -10,9 +10,14 @@ class Pqrs extends Model
     use HasFactory;
     protected $fillable = [
         'radicado',
+        'datos',
         'respuesta',
         'respondidoPor',
         'archivo', // Nombre del archivo (varchar)
+    ];
+
+    protected $casts = [
+        'datos' => 'array',
     ];
 
     // Método para generar el número de radicado

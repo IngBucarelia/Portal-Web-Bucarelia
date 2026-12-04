@@ -18,6 +18,11 @@ class DocumentoSGCController extends Controller
         abort_unless((bool) auth()->user()?->tienePermiso('sgc.manage'), 403);
     }
 
+    private function ensureIsAdmin(): void
+    {
+        abort_unless((bool) auth()->user()?->isAdmin(), 403);
+    }
+
     private function storeUploadedDocument(UploadedFile $archivo): string
     {
         $extension = preg_replace('/[^A-Za-z0-9]/', '', $archivo->getClientOriginalExtension()) ?? '';
@@ -131,7 +136,7 @@ class DocumentoSGCController extends Controller
 
     public function edit(DocumentoSGC $documento)
     {
-        $this->ensureCanManage();
+        $this->ensureIsAdmin();
 
         $procesos = Proceso::orderBy('nombre')->get();
 
@@ -143,7 +148,7 @@ class DocumentoSGCController extends Controller
 
     public function update(Request $request, DocumentoSGC $documento)
     {
-        $this->ensureCanManage();
+        $this->ensureIsAdmin();
 
         $transversal = $request->boolean('transversal');
         $data = $request->validate([
@@ -183,7 +188,7 @@ class DocumentoSGCController extends Controller
 
     public function destroy(DocumentoSGC $documento)
     {
-        $this->ensureCanManage();
+        $this->ensureIsAdmin();
 
         $this->deleteStoredDocument($documento->archivo);
         $documento->delete();

@@ -28,6 +28,56 @@ use Illuminate\Support\Facades\DB; // Añade esto al inicio del controlador
 
 class subprocesosController extends Controller
 {
+    private function ensureCanManagePqrs(): void
+    {
+        abort_unless((bool) Auth::user()?->tienePermiso('pqrs.manage'), 403);
+    }
+
+    private function detallesFormularioPqrs(validacionesFormularios $request): array
+    {
+        $campos = [
+            'peticion',
+            'quejareclamo',
+            'reconocimiento',
+            'sugerencia',
+            'anonimo',
+            'empleados',
+            'contratista',
+            'visitante',
+            'comunidad',
+            'proveedor',
+            'conductor',
+            'cual',
+            'recepcion',
+            'celular_ch',
+            'correorespuesta_ch',
+            'nombre',
+            'celular',
+            'correorespuesta',
+            'direccion',
+            'descripcion',
+            'politica_ch',
+        ];
+        $detalles = [];
+
+        foreach ($campos as $campo) {
+            $valor = $request->input($campo);
+            if (is_scalar($valor)) {
+                $detalles[$campo] = $valor;
+            }
+        }
+
+        if (($detalles['anonimo'] ?? null) === 'Anónimo') {
+            unset(
+                $detalles['nombre'],
+                $detalles['celular'],
+                $detalles['correorespuesta'],
+                $detalles['direccion']
+            );
+        }
+
+        return $detalles;
+    }
 
     //inicio logica productos
     public function aceiteGrudo(){
@@ -226,6 +276,15 @@ class subprocesosController extends Controller
             $flag_archivo = $data->file('archivo_pqrs');
         }
 
+        if ($data->politica_ch == 0) {
+            session()->flash('alerta_politica', 'No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
+
+            return redirect()
+                ->back()
+                ->with('error', 'acepta las politicas')
+                ->withInput($data->except('archivo_pqrs'));
+        }
+
         try {
             // Lógica para generar el radicado
             $numero_radicado = Pqrs::generateConsecutiveRadicado();
@@ -233,6 +292,7 @@ class subprocesosController extends Controller
             // Crear la PQRS en la tabla `pqrs`
             $pqrs = Pqrs::create([
                 'radicado' => $numero_radicado,
+                'datos' => $this->detallesFormularioPqrs($data),
                 'respuesta' => null, // Inicialmente no hay respuesta
                 'respondidoPor' => null, // Inicialmente no hay quien responda
                 'archivo' => $flag_archivo ? $flag_archivo->getClientOriginalName() : null, // Guardar el nombre del archivo si existe
@@ -250,12 +310,6 @@ class subprocesosController extends Controller
                     'creado_por' => 'Sistema',
                     'carpeta' => 'PQRS/' . $numero_radicado,
                 ]);
-            }
-
-            // Validar si se aceptaron las políticas
-            if ($data->politica_ch == 0) {
-                session()->flash('alerta_politica', 'No se envió la PQRS. Debes aceptar las políticas de tratamiento de datos.');
-                return redirect()->back()->with('error', 'acepta las politicas')->withInput($data->all());
             }
 
             // Enviar correo electrónico
@@ -327,44 +381,46 @@ class subprocesosController extends Controller
 
     public function responderPqrs()
     {
-        $radicados = Pqrs::select('radicado')->orderBy('radicado', 'desc')->get();
-        return view('colaboradores.vista_admin.respuestaPqrs', compact('radicados'));
+        $this->ensureCanManagePqrs();
+
+        $pqrs = Pqrs::orderByDesc('created_at')->get();
+
+        return view('colaboradores.vista_admin.respuestaPqrs', compact('pqrs'));
     }
+
     public function datosResponder(Request $request)
-        {
-            $request->validate([
-                'radicado' => 'required',
-                'respuesta' => 'required|string|min:5', // Reducir el mínimo
-            ], [
-                'radicado.required' => 'Debe seleccionar un radicado.',
-                'respuesta.required' => 'La respuesta es obligatoria.',
-                'respuesta.string' => 'La respuesta debe ser un texto válido.',
-                'respuesta.min' => 'La respuesta debe tener al menos 5 caracteres.', // Mensaje más claro
-            ]);
+    {
+        $this->ensureCanManagePqrs();
 
-            try {
-                $pqrs = Pqrs::where('radicado', $request->radicado)->first();
-                if (!$pqrs) {
-                    return redirect()->back()->withErrors(['radicado' => 'El radicado seleccionado no es válido.']);
-                }
+        $data = $request->validate([
+            'radicado' => 'required|string|exists:pqrs,radicado',
+            'respuesta' => 'required|string|min:5|max:300',
+            '_modal' => 'nullable|in:responder',
+        ], [
+            'radicado.required' => 'Debe seleccionar una PQRS.',
+            'radicado.exists' => 'El radicado seleccionado no es válido.',
+            'respuesta.required' => 'La respuesta es obligatoria.',
+            'respuesta.min' => 'La respuesta debe tener al menos 5 caracteres.',
+            'respuesta.max' => 'La respuesta no puede superar los 300 caracteres.',
+        ]);
 
-                if ($pqrs->respuesta) {
-                    session()->flash('alerta_respuesta_pqrs', 'El radicado ya tiene una respuesta.');
-                    return redirect()->back();
-                }
-
-                $pqrs->update([
-                    'respuesta' => trim($request->respuesta), // Elimina espacios en blanco
-                    'respondidoPor' => Auth::user()->email,
-                ]);
-
-                session()->flash('alerta_respuesta_pqrs', 'Se respondió con éxito la PQRS.');
-                return redirect()->back();
-            } catch (Exception $e) {
-                session()->flash('alerta_respuesta_pqrs', 'No se respondió la PQRS. Ha ocurrido un error: ' . $e->getMessage());
-                return redirect()->back();
-            }
+        $pqrs = Pqrs::where('radicado', $data['radicado'])->firstOrFail();
+        if ($pqrs->respuesta) {
+            return redirect()
+                ->back()
+                ->withErrors(['respuesta' => 'Esta PQRS ya tiene una respuesta.'])
+                ->withInput();
         }
+
+        $pqrs->update([
+            'respuesta' => trim($data['respuesta']),
+            'respondidoPor' => Auth::user()->email,
+        ]);
+
+        return redirect()
+            ->route('responderPqrs')
+            ->with('success', 'Se respondió con éxito la PQRS.');
+    }
      public function atencionClientes(){
        return  view('PQRS.AtencionCliente');
      }
