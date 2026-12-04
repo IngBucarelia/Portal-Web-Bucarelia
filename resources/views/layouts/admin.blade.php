@@ -978,17 +978,17 @@
         || $canViewMulti || $canManageMulti;
 
     $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManageBanners || $canManagePqrs
-        || $canManageUsers || $canManageRoles;
+        || $canManageUsers || $canManageRoles || $canManageSgc;
 
     $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi');
-    $sgcOpen = request()->routeIs('sgc.*', 'procesos.*');
+    $sgcOpen = request()->routeIs('sgc.*');
     $reservasOpen = request()->routeIs('reservas.*', 'salas.*', 'recursos.*');
     $eventosOpen = (request()->routeIs('eventos.*') && !request()->routeIs('eventos.home')) || request()->routeIs('boletines.*');
     $cumpleOpen = request()->routeIs('cumpleanos.*');
     $multiOpen = request()->routeIs('multimedias.*');
     $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'postulaciones.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
     $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'admin.noticias.*', 'registrar_noticia', 'actualizar_noticia', 'responderPqrs', 'admin.pqrs.*');
-    $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register');
+    $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register', 'procesos.*');
 @endphp
 
 <div id="adm-shell" class="adm-shell">
@@ -1084,10 +1084,7 @@
                             <li><a href="{{ route('sgc.documentos.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.index')) aria-current="page" @endif>Documentos SGC</a></li>
                         @endif
                         @if($canManageSgc)
-                            <li><a href="{{ route('sgc.documentos.create') }}" class="adm-sub-link" @if(request()->routeIs('sgc.documentos.create')) aria-current="page" @endif>Cargar documento</a></li>
                             <li><a href="{{ route('sgc.descargas.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.descargas.index')) aria-current="page" @endif>Historial descargas</a></li>
-                            <li><a href="{{ route('procesos.index') }}" class="adm-sub-link" @if(request()->routeIs('procesos.*')) aria-current="page" @endif>Procesos</a></li>
-                            <li><a href="{{ route('sgc.ajustes.index') }}" class="adm-sub-link" @if(request()->routeIs('sgc.ajustes.*')) aria-current="page" @endif>Solicitudes de ajuste</a></li>
                         @endif
                     </ul>
                 </details>
@@ -1108,17 +1105,8 @@
                         </svg>
                     </summary>
                     <ul class="adm-group-list">
-                        @if($canViewReservas)
+                        @if($canViewReservas || $canApproveReservas || $canAttendReservas)
                             <li><a href="{{ route('reservas.index') }}" class="adm-sub-link" @if(request()->routeIs('reservas.index')) aria-current="page" @endif>Ver reservas</a></li>
-                            <li><a href="{{ route('reservas.create') }}" class="adm-sub-link" @if(request()->routeIs('reservas.create')) aria-current="page" @endif>Nueva reserva</a></li>
-                            <li><a href="{{ route('reservas.calendario') }}" class="adm-sub-link" @if(request()->routeIs('reservas.calendario')) aria-current="page" @endif>Calendario salas</a></li>
-                        @endif
-                        @if($canApproveReservas)
-                            <li><a href="{{ route('reservas.pendientes') }}" class="adm-sub-link" @if(request()->routeIs('reservas.pendientes')) aria-current="page" @endif>Pendientes aprobar</a></li>
-                        @endif
-                        @if($canAttendReservas)
-                            <li><a href="{{ route('reservas.aprobadas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.aprobadas')) aria-current="page" @endif>Aprobadas atender</a></li>
-                            <li><a href="{{ route('reservas.atendidas') }}" class="adm-sub-link" @if(request()->routeIs('reservas.atendidas')) aria-current="page" @endif>Atendidas</a></li>
                         @endif
                         @if($canAdminReservas)
                             <li><a href="{{ route('salas.index') }}" class="adm-sub-link" @if(request()->routeIs('salas.*')) aria-current="page" @endif>Salas</a></li>
@@ -1142,18 +1130,10 @@
                     </summary>
                     <ul class="adm-group-list">
                         @if($canViewEventos || $canManageEventos)
-                            <li><a href="{{ route('eventos.index') }}" class="adm-sub-link" @if(request()->routeIs('eventos.index')) aria-current="page" @endif>Listado eventos</a></li>
                             <li><a href="{{ route('eventos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('eventos.calendario')) aria-current="page" @endif>Calendario eventos</a></li>
-                            <li><a href="{{ route('eventos.feed') }}" class="adm-sub-link" @if(request()->routeIs('eventos.feed')) aria-current="page" @endif>Muro de eventos</a></li>
-                        @endif
-                        @if($canManageEventos)
-                            <li><a href="{{ route('eventos.create') }}" class="adm-sub-link" @if(request()->routeIs('eventos.create')) aria-current="page" @endif>Registrar evento</a></li>
                         @endif
                         @if($canViewEventos || $canManageEventos)
                             <li><a href="{{ route('boletines.index') }}" class="adm-sub-link" @if(request()->routeIs('boletines.index')) aria-current="page" @endif>Boletines</a></li>
-                        @endif
-                        @if($canManageEventos)
-                            <li><a href="{{ route('boletines.create') }}" class="adm-sub-link" @if(request()->routeIs('boletines.create')) aria-current="page" @endif>Registrar boletín</a></li>
                         @endif
                     </ul>
                 </details>
@@ -1237,7 +1217,7 @@
                     </details>
                 @endif
 
-                @if($canManageUsers || $canManageRoles)
+                @if($canManageUsers || $canManageRoles || $canManageSgc)
                     <details class="adm-nav-group" @if($usersOpen) open data-has-active="1" @endif>
                         <summary class="adm-group-summary" title="Usuarios y Roles">
                             <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1257,6 +1237,9 @@
                             @endif
                             @if($canManageRoles)
                                 <li><a href="{{ route('roles.index') }}" class="adm-sub-link" @if(request()->routeIs('roles.*')) aria-current="page" @endif>Administrar roles</a></li>
+                            @endif
+                            @if($canManageSgc)
+                                <li><a href="{{ route('procesos.index') }}" class="adm-sub-link" @if(request()->routeIs('procesos.*')) aria-current="page" @endif>Procesos</a></li>
                             @endif
                         </ul>
                     </details>

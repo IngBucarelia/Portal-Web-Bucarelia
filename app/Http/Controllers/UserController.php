@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Permiso;
+use App\Models\Proceso;
 use App\Models\Rol;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class UserController extends Controller
     {
         $this->ensureAdmin();
 
-        $query = User::with(['rol.permisos:id', 'permisosDirectos:id']);
+        $query = User::with(['procesos:id,nombre', 'rol.permisos:id', 'permisosDirectos:id']);
 
         $search = trim((string) $request->input('search', ''));
         if ($search !== '') {
@@ -51,6 +52,7 @@ class UserController extends Controller
 
         $usuarios = $query->orderBy('name')->paginate(12)->withQueryString();
         $roles = Rol::with('permisos:id')->orderBy('nombre')->get();
+        $procesos = Proceso::orderBy('nombre')->get(['id', 'nombre', 'activo']);
         $permisosAgrupados = Permiso::orderBy('orden')->get()->groupBy('modulo');
 
         $stats = [
@@ -60,7 +62,7 @@ class UserController extends Controller
             'admins' => User::where('is_admin', 1)->count(),
         ];
 
-        return view('admin.usuarios.index', compact('usuarios', 'roles', 'permisosAgrupados', 'stats'));
+        return view('admin.usuarios.index', compact('usuarios', 'roles', 'procesos', 'permisosAgrupados', 'stats'));
     }
 
     public function create()
@@ -223,6 +225,21 @@ class UserController extends Controller
         $usuario->clearPermisosCache();
 
         return redirect()->route('usuarios.index')->with('alerta', "Permisos personalizados de {$usuario->name} actualizados correctamente.");
+    }
+
+    public function updateProcesos(Request $request, $id)
+    {
+        $this->ensureAdmin();
+
+        $usuario = User::findOrFail($id);
+        $validated = $request->validate([
+            'procesos' => 'nullable|array',
+            'procesos.*' => 'required|integer|distinct|exists:procesos,id',
+        ]);
+
+        $usuario->procesos()->sync($validated['procesos'] ?? []);
+
+        return redirect()->route('usuarios.index')->with('alerta', "Procesos de {$usuario->name} actualizados correctamente.");
     }
 
     public function irinhabilitar()

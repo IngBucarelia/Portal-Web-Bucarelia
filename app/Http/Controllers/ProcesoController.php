@@ -10,43 +10,50 @@ class ProcesoController extends Controller
 {
     public function index()
     {
-        $procesos = Proceso::all();
+        $procesos = Proceso::orderBy('nombre')->get();
+
         return view('procesos.index', compact('procesos'));
     }
 
     public function create()
     {
-        return view('procesos.create');
+        return redirect()->route('procesos.index');
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nombre'=>'required'
+        $validated = $request->validate([
+            'nombre' => 'required|string|max:255',
         ]);
 
-        Proceso::create($request->all());
-        return redirect()->route('procesos.index');
+        Proceso::create($validated);
+
+        return redirect()->route('procesos.index')
+            ->with('success', 'Proceso creado correctamente.');
     }
 
     public function edit(Proceso $proceso)
     {
-        return view('procesos.create', compact('proceso'));
+        return redirect()->route('procesos.index');
     }
 
     public function update(Request $request, Proceso $proceso)
     {
-        $request->validate([
-            'nombre'=>'required'
+        $validated = $request->validate([
+            'nombre' => 'required|string|max:255',
         ]);
 
-        $proceso->update($request->all());
-        return redirect()->route('procesos.index');
+        $proceso->update($validated);
+
+        return redirect()->route('procesos.index')
+            ->with('success', 'Proceso actualizado correctamente.');
     }
 
     public function destroy(Proceso $proceso)
     {
         $proceso->delete();
-        return back();
+
+        return redirect()->route('procesos.index')
+            ->with('success', 'Proceso eliminado correctamente.');
     }
 }

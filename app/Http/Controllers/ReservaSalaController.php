@@ -11,20 +11,21 @@ class ReservaSalaController extends Controller
 {
     public function index()
     {
-        $reservas = Reserva::with('sala','user')
+        $reservas = Reserva::with(['sala', 'user', 'recursos', 'atendidoPor'])
             ->orderBy('fecha')
             ->orderBy('hora_inicio')
             ->get();
 
-        return view('reservas.index', compact('reservas'));
+        $salas = Sala::orderBy('nombre')->get();
+        $salasDisponibles = Sala::where('activo', 1)->orderBy('nombre')->get();
+        $recursos = Recurso::orderBy('nombre')->get();
+
+        return view('reservas.index', compact('reservas', 'salas', 'salasDisponibles', 'recursos'));
     }
 
     public function create()
     {
-        $salas = Sala::where('activo',1)->get();
-        $recursos = Recurso::all();
-
-        return view('reservas.create', compact('salas','recursos'));
+        return redirect()->route('reservas.index');
     }
 
     public function store(Request $request)
@@ -189,8 +190,6 @@ class ReservaSalaController extends Controller
     
     public function show(Reserva $reserva)
     {
-        $reserva->load(['sala', 'user', 'recursos', 'atendidoPor']);
-
-        return view('reservas.show', compact('reserva'));
+        return redirect()->route('reservas.index');
     }
 }

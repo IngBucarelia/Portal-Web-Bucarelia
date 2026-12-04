@@ -257,6 +257,7 @@ Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')
     Route::get('/editar/{id}', [UserController::class, 'edit'])->name('usuarios.edit');
     Route::put('/actualizar/{id}', [UserController::class, 'update'])->name('usuarios.update');
     Route::put('/usuarios/{id}/permisos', [UserController::class, 'updatePermisos'])->name('usuarios.permisos.update');
+    Route::put('/usuarios/{id}/procesos', [UserController::class, 'updateProcesos'])->name('usuarios.procesos.update');
     Route::patch('/usuarios/{id}/estado', [UserController::class, 'toggleEstado'])->name('usuarios.toggleEstado');
     Route::delete('/eliminar/{id}', [UserController::class, 'destroy'])->name('usuarios.destroy');
 
@@ -314,7 +315,7 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     Route::get('reservas-calendario', [ReservaSalaController::class,'calendarioData']) ->name('reservas.calendario');
 
     Route::resource('salas', SalaController::class);
-    Route::resource('recursos', RecursoController::class)->only(['index','store','destroy']);
+    Route::resource('recursos', RecursoController::class)->only(['index','store','update','destroy']);
     Route::resource('reservas', ReservaController::class);
 
    
@@ -342,7 +343,7 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
         ->group(function () {
 
             // CRUD DOCUMENTOS SGC
-            Route::resource('documentos', DocumentoSGCController::class);
+            Route::resource('documentos', DocumentoSGCController::class)->except(['create']);
 
             // DESCARGAR DOCUMENTO
             Route::get(
@@ -358,11 +359,6 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
                 [SolicitudAjusteController::class, 'store']
             )->name('ajustes.store');
 
-            // ASIGNAR ROLES
-            Route::post(
-                'documentos/{documento}/roles',
-                [DocumentoSGCController::class, 'asignarRoles']
-            )->name('documentos.roles');
     });
 //rutas proceso dentro de sgc
     Route::resource('procesos', ProcesoController::class);

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Boletin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 class BoletinController extends Controller
@@ -25,7 +26,7 @@ class BoletinController extends Controller
 
     public function create()
     {
-        return view('boletines.create');
+        return redirect()->route('boletines.index');
     }
 
     public function store(Request $request)
@@ -41,7 +42,9 @@ class BoletinController extends Controller
 
         $nombre = time().'_'.$archivo->getClientOriginalName();
 
-        $archivo->move(public_path('storage/boletines'), $nombre);
+        $directorio = public_path('storage/boletines');
+        File::ensureDirectoryExists($directorio);
+        $archivo->move($directorio, $nombre);
 
         $ruta = 'boletines/'.$nombre;
 

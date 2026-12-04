@@ -544,6 +544,18 @@
         color: #ffffff;
     }
 
+    .usr-icon-btn--process {
+        background: #eff6ff;
+        border-color: rgba(37, 99, 235, 0.18);
+        color: #1d4ed8;
+    }
+
+    .usr-icon-btn--process:hover {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+    }
+
     .usr-override-badge {
         display: inline-flex;
         align-items: center;
@@ -590,6 +602,34 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         gap: 0.8rem;
+    }
+
+    .usr-process-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.55rem;
+    }
+
+    .usr-process-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.72rem 0.8rem;
+        border: 1px solid rgba(16, 62, 24, 0.12);
+        border-radius: 0.75rem;
+        background: #fbfdfb;
+        color: #18301d;
+        font-size: 0.82rem;
+        line-height: 1.35;
+        cursor: pointer;
+    }
+
+    .usr-process-option input {
+        inline-size: 18px;
+        block-size: 18px;
+        margin: 0.05rem 0 0;
+        accent-color: #15803d;
+        flex: 0 0 auto;
     }
 
     .usr-perm-group {
@@ -1078,11 +1118,13 @@
                                 'rol_nombre' => $effectiveRol?->nombre ?? 'No asignado',
                                 'rol_permisos' => $effectiveRolPerms,
                                 'direct_permisos' => $directPermsMap,
+                                'procesos' => $usuario->procesos->pluck('id')->map(fn ($id) => (int) $id)->all(),
                                 'is_admin' => (bool) $usuario->is_admin,
                                 'estado' => $isActive,
                                 'is_self' => $isSelf,
                                 'update_url' => route('usuarios.update', $usuario->id),
                                 'permisos_url' => route('usuarios.permisos.update', $usuario->id),
+                                'procesos_url' => route('usuarios.procesos.update', $usuario->id),
                                 'toggle_url' => route('usuarios.toggleEstado', $usuario->id),
                             ];
                         @endphp
@@ -1131,6 +1173,20 @@
                             </td>
                             <td data-label="Acciones" class="text-end">
                                 <div class="usr-actions">
+                                    <button
+                                        type="button"
+                                        class="usr-icon-btn usr-icon-btn--process"
+                                        data-action="procesos"
+                                        data-user='@json($payload)'
+                                        title="Vincular procesos"
+                                        aria-label="Vincular procesos a {{ $usuario->name }}"
+                                    >
+                                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                            <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71" />
+                                        </svg>
+                                    </button>
+
                                     <button
                                         type="button"
                                         class="usr-icon-btn usr-icon-btn--perm"
@@ -1487,6 +1543,62 @@
     </div>
 </dialog>
 
+{{-- Modal: Vincular procesos al usuario --}}
+<dialog id="usr-procesos-dialog" class="usr-dialog usr-dialog--wide" closedby="any" aria-labelledby="usr-procesos-title">
+    <div class="usr-dialog__head">
+        <h1 id="usr-procesos-title" class="usr-dialog__title">Procesos del usuario</h1>
+        <button type="button" class="usr-dialog__close" data-dialog-close="usr-procesos-dialog" aria-label="Cerrar ventana">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="usr-dialog__body">
+        @if($errors->any() && old('_modal') === 'procesos')
+            <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">
+                @foreach($errors->all() as $err)
+                    <div>{{ $err }}</div>
+                @endforeach
+            </div>
+        @endif
+
+        @php($oldProcesoIds = array_map('strval', (array) old('procesos', [])))
+        <form
+            id="usr-procesos-form"
+            method="POST"
+            action="{{ old('_modal') === 'procesos' && old('_user_id') ? route('usuarios.procesos.update', old('_user_id')) : '' }}"
+        >
+            @csrf
+            @method('PUT')
+            <input type="hidden" name="_modal" value="procesos">
+            <input type="hidden" id="usr-procesos-user-id" name="_user_id" value="{{ old('_user_id') }}">
+
+            <p class="usr-hint mb-3">Selecciona uno o varios procesos para este usuario.</p>
+            <div class="usr-process-grid">
+                @foreach($procesos as $proceso)
+                    <label class="usr-process-option">
+                        <input
+                            type="checkbox"
+                            name="procesos[]"
+                            value="{{ $proceso->id }}"
+                            data-user-process
+                            @checked(in_array((string) $proceso->id, $oldProcesoIds, true))
+                        >
+                        <span>{{ $proceso->nombre }}</span>
+                    </label>
+                @endforeach
+            </div>
+
+            <div class="usr-dialog__foot mt-3">
+                <button type="button" class="usr-btn usr-btn--cancel" data-dialog-close="usr-procesos-dialog">Cancelar</button>
+                <button type="submit" class="usr-btn usr-btn--save">Guardar procesos</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
 {{-- Modal de confirmación estilo SweetAlert para desactivar/activar --}}
 <dialog id="usr-confirm-dialog" class="usr-dialog usr-dialog--confirm" closedby="any" aria-labelledby="usr-confirm-title">
     <div class="usr-swal-box">
@@ -1547,6 +1659,12 @@
         const permResetBtn = document.getElementById('usr-perm-reset-btn');
         const permSelects = Array.from(document.querySelectorAll('[data-user-perm]'));
         const permRolTags = Array.from(document.querySelectorAll('[data-rol-status]'));
+
+        const procesosDialog = document.getElementById('usr-procesos-dialog');
+        const procesosTitle = document.getElementById('usr-procesos-title');
+        const procesosForm = document.getElementById('usr-procesos-form');
+        const procesosUserId = document.getElementById('usr-procesos-user-id');
+        const procesoCheckboxes = Array.from(document.querySelectorAll('[data-user-process]'));
 
         let pendingToggleUrl = '';
         let searchTimer = null;
@@ -1626,6 +1744,15 @@
                     }
                     editDialog.showModal();
                     editName.focus();
+                } else if (action === 'procesos' && procesosDialog) {
+                    procesosTitle.textContent = `Procesos · ${user.name}`;
+                    procesosForm.action = user.procesos_url;
+                    procesosUserId.value = user.id;
+                    const selectedProcesses = new Set((user.procesos || []).map((id) => String(id)));
+                    procesoCheckboxes.forEach((checkbox) => {
+                        checkbox.checked = selectedProcesses.has(checkbox.value);
+                    });
+                    procesosDialog.showModal();
                 } else if (action === 'permisos' && permDialog) {
                     permTitle.textContent = `Permisos · ${user.name}`;
                     permForm.action = user.permisos_url;
@@ -1725,6 +1852,8 @@
             createDialog.showModal();
         } else if (failedModal === 'edit' && editDialog) {
             editDialog.showModal();
+        } else if (failedModal === 'procesos' && procesosDialog) {
+            procesosDialog.showModal();
         }
     });
 </script>

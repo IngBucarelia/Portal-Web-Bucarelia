@@ -150,9 +150,7 @@ class ReservaController extends Controller
     }
 
     public function show(Reserva $reserva)
-{
-    $reserva->load(['sala', 'user', 'recursos', 'atendidoPor']);
-
-    return view('reservas.show', compact('reserva'));
-}
+   {
+       return redirect()->route('reservas.index');
+   }
 }

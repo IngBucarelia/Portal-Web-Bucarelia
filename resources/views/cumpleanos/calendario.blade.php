@@ -124,42 +124,6 @@
         border-radius: .85rem;
     }
 
-    .birthday-summary {
-        display: flex;
-        align-items: center;
-        gap: .8rem;
-        padding: .9rem 1.1rem;
-        border: 1px solid rgba(16, 62, 24, .1);
-        border-radius: 1rem;
-        background: rgba(255, 255, 255, .95);
-        color: #4f6754;
-        box-shadow: 0 12px 28px -24px rgba(8, 36, 14, .3);
-    }
-
-    .birthday-summary__icon {
-        display: grid;
-        width: 38px;
-        height: 38px;
-        flex: 0 0 38px;
-        place-items: center;
-        border-radius: .72rem;
-        background: #fff8e6;
-        color: #a56a0a;
-    }
-
-    .birthday-summary__count {
-        color: #173a1f;
-        font-size: .95rem;
-        font-weight: 700;
-    }
-
-    .birthday-summary__label {
-        display: block;
-        margin-top: .08rem;
-        color: #68786d;
-        font-size: .78rem;
-    }
-
     .birthday-calendar-panel {
         padding: .55rem;
         border: 1px solid rgba(16, 62, 24, .11);
@@ -457,21 +421,6 @@
         <div class="alert alert-success birthday-alert" role="status">{{ session('success') }}</div>
     @endif
 
-    <div class="birthday-summary">
-        <span class="birthday-summary__icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="17" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-        </span>
-        <span>
-            <span class="birthday-summary__count" id="birthday-count" aria-live="polite">Cargando cumpleaños...</span>
-            <span class="birthday-summary__label">Celebraciones registradas en el calendario</span>
-        </span>
-    </div>
-
     <section class="birthday-calendar-panel" aria-label="Calendario de cumpleaños">
         <div id="birthday-calendar"></div>
     </section>
@@ -542,7 +491,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const calendarElement = document.getElementById('birthday-calendar');
-    const calendarCount = document.getElementById('birthday-count');
     const calendar = new FullCalendar.Calendar(calendarElement, {
         initialView: 'dayGridMonth',
         locale: 'es',
@@ -557,13 +505,6 @@ document.addEventListener('DOMContentLoaded', function () {
             today: 'Hoy',
             month: 'Mes',
             list: 'Agenda',
-        },
-        eventsSet: function (events) {
-            const count = events.length;
-            calendarCount.textContent = `${count} ${count === 1 ? 'cumpleaños registrado' : 'cumpleaños registrados'}`;
-        },
-        eventSourceFailure: function () {
-            calendarCount.textContent = 'No se pudieron cargar los cumpleaños.';
         },
     });
 

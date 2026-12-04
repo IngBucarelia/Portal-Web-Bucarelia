@@ -2,183 +2,185 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DocumentoDescarga;
 use App\Models\DocumentoSGC;
 use App\Models\Proceso;
-use App\Models\Rol;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class DocumentoSGCController extends Controller
 {
-    public function index()
-{
-    $user = auth()->user();
-
-    if ($user->tienePermiso('sgc.manage')) {
-        $documentos = DocumentoSGC::with('proceso', 'roles')->get();
-        return view('sgc.index', compact('documentos'));
-    }
-    
-
-    // El ID del área/rol del usuario actual
-    $rolId = $user->effectiveRol()?->id ?? $user->area_de_trabajo;
-
-    $documentos = DocumentoSGC::with('proceso', 'roles')
-        ->where('activo', true) // 1. Primero: Solo documentos activos
-        ->where(function ($query) use ($rolId) {
-            // Condición A: Ver si el documento es transversal
-          $query->where('transversal', 1);
-
-            // Condición B: Ver si el rol del usuario está asociado al documento
-            if ($rolId) {
-                $query->orWhereHas('roles', function ($q) use ($rolId) {
-                    $q->where('roles.id', $rolId);
-                });
-            }
-            
-            
-        })
-        ->get();
-        
-
-
-
-    return view('sgc.index', compact('documentos'));
-}
-
-    public function create()
+    private function ensureCanManage(): void
     {
-        $procesos = Proceso::all();
-        $roles = Rol::all();
+        abort_unless((bool) auth()->user()?->tienePermiso('sgc.manage'), 403);
+    }
 
-        return view('sgc.documentos.create', compact('procesos','roles'));
+    private function puedeVerDocumento(User $user, DocumentoSGC $documento): bool
+    {
+        if ($user->tienePermiso('sgc.manage')) {
+            return true;
+        }
+
+        if (!$user->tienePermiso('sgc.view')) {
+            return false;
+        }
+
+        return (bool) $documento->activo && (
+            (bool) $documento->transversal
+            || $documento->proceso?->usuarios()->whereKey($user->getKey())->exists()
+        );
+    }
+
+    public function index()
+    {
+        $user = auth()->user();
+        abort_unless($user, 403);
+        abort_unless(
+            $user->tienePermiso('sgc.manage') || $user->tienePermiso('sgc.view'),
+            403
+        );
+
+        $query = DocumentoSGC::with('proceso')->orderBy('titulo');
+
+        if (!$user->tienePermiso('sgc.manage')) {
+            $query->where('activo', true)
+                ->where(function ($visibilityQuery) use ($user) {
+                    $visibilityQuery->where('transversal', true)
+                        ->orWhereHas('proceso.usuarios', function ($userQuery) use ($user) {
+                            $userQuery->whereKey($user->getKey());
+                        });
+                });
+        }
+
+        $documentos = $query->get();
+        $procesos = $user->tienePermiso('sgc.manage')
+            ? Proceso::orderBy('nombre')->get()
+            : collect();
+
+        return view('sgc.index', compact('documentos', 'procesos'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'titulo'  => 'required|string|max:255',
-            'archivo' => 'required|mimes:pdf'
+        $this->ensureCanManage();
+
+        $transversal = $request->boolean('transversal');
+        $data = $request->validate([
+            'codigo' => 'required|string|max:255',
+            'titulo' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
+            'proceso_id' => [
+                Rule::requiredIf(!$transversal),
+                'nullable',
+                'integer',
+                Rule::exists('procesos', 'id'),
+            ],
+            'transversal' => 'required|boolean',
+            'archivo' => 'required|file|mimes:pdf',
         ]);
-    
-        $archivo = $request->file('archivo');
-    
-        $nombreArchivo = time().'_'.$archivo->getClientOriginalName();
-    
+
+        $archivo = $data['archivo'];
+        $nombreArchivo = time() . '_' . $archivo->getClientOriginalName();
         $rutaDestino = public_path('storage/documentos');
-    
         $archivo->move($rutaDestino, $nombreArchivo);
-    
-        $path = 'documentos/'.$nombreArchivo;
-    
-        $doc = DocumentoSGC::create([
-            'codigo'      => $request->codigo,
-            'titulo'      => $request->titulo,
-            'descripcion' => $request->descripcion,
-            'proceso_id'  => $request->proceso_id,
-            'archivo'     => $path,
-            'transversal' => $request->has('transversal'),
-            'activo'      => true
-        ]);
-    
-        if($request->has('transversal')){
-    
-            $roles = Rol::pluck('id')->toArray();
-    
-            $doc->roles()->sync($roles);
-    
-        }else{
-    
-            $doc->roles()->sync($request->roles ?? []);
-    
-        }
-    
+
+        $data['archivo'] = 'documentos/' . $nombreArchivo;
+        $data['transversal'] = $transversal;
+        $data['proceso_id'] = $transversal ? null : $data['proceso_id'];
+        $data['activo'] = true;
+
+        DocumentoSGC::create($data);
+
         return redirect()
             ->route('sgc.documentos.index')
-            ->with('success','Documento cargado correctamente');
+            ->with('success', 'Documento cargado correctamente.');
     }
 
     public function edit(DocumentoSGC $documento)
     {
-        $procesos = Proceso::all();
-        $roles = Rol::all();
-    
+        $this->ensureCanManage();
+
+        $procesos = Proceso::orderBy('nombre')->get();
+
         return view('sgc.documentos.edit', compact(
             'documento',
-            'procesos',
-            'roles'
+            'procesos'
         ));
     }
 
     public function update(Request $request, DocumentoSGC $documento)
     {
+        $this->ensureCanManage();
+
+        $transversal = $request->boolean('transversal');
         $data = $request->validate([
+            'codigo' => 'required|string|max:255',
             'titulo' => 'required|string|max:255',
-            'archivo' => 'nullable|mimes:pdf'
+            'descripcion' => 'nullable|string',
+            'proceso_id' => [
+                Rule::requiredIf(!$transversal),
+                'nullable',
+                'integer',
+                Rule::exists('procesos', 'id'),
+            ],
+            'transversal' => 'required|boolean',
+            'archivo' => 'nullable|file|mimes:pdf',
         ]);
-    
+
         if($request->hasFile('archivo')){
-    
-            $rutaAnterior = public_path('storage/'.$documento->archivo);
-    
-            if(file_exists($rutaAnterior)){
+
+            $rutaAnterior = public_path('storage/' . $documento->archivo);
+
+            if (file_exists($rutaAnterior)) {
                 unlink($rutaAnterior);
             }
-    
+
             $archivo = $request->file('archivo');
-    
-            $nombreArchivo = time().'_'.$archivo->getClientOriginalName();
-    
+
+            $nombreArchivo = time() . '_' . $archivo->getClientOriginalName();
+
             $rutaDestino = public_path('storage/documentos');
-    
+
             $archivo->move($rutaDestino, $nombreArchivo);
-    
-            $data['archivo'] = 'documentos/'.$nombreArchivo;
+
+            $data['archivo'] = 'documentos/' . $nombreArchivo;
         }
-    
-        $data['codigo'] = $request->codigo;
-        $data['descripcion'] = $request->descripcion;
-        $data['transversal'] = $request->has('transversal');
-    
+
+        $data['transversal'] = $transversal;
+        $data['proceso_id'] = $transversal ? null : $data['proceso_id'];
+
         $documento->update($data);
-    
-        if($request->has('transversal')){
-    
-            $roles = Rol::pluck('id')->toArray();
-    
-            $documento->roles()->sync($roles);
-    
-        }else{
-    
-            $documento->roles()->sync($request->roles ?? []);
-    
-        }
-    
+
         return redirect()
             ->route('sgc.documentos.index')
-            ->with('success','Documento actualizado correctamente');
+            ->with('success', 'Documento actualizado correctamente.');
     }
 
     public function destroy(DocumentoSGC $documento)
     {
+        $this->ensureCanManage();
+
         Storage::disk('public')->delete($documento->archivo);
         $documento->delete();
 
-        return back();
+        return redirect()
+            ->route('sgc.documentos.index')
+            ->with('success', 'Documento eliminado correctamente.');
     }
-
 
     public function descargar(DocumentoSGC $documento)
     {
-        $ruta = public_path('storage/'.$documento->archivo);
-    
+        $user = auth()->user();
+        abort_unless($user && $this->puedeVerDocumento($user, $documento), 403);
+
+        $ruta = public_path('storage/' . $documento->archivo);
         abort_if(!file_exists($ruta), 404);
-    
+
         $documento->descargas()->create([
             'user_id' => auth()->id()
         ]);
-    
-        return response()->download($ruta, $documento->codigo.'.pdf');
+
+        return response()->download($ruta, $documento->codigo . '.pdf');
     }
 }

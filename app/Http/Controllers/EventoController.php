@@ -7,34 +7,47 @@ use App\Models\DocumentoDescarga;
 use App\Models\Evento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str; 
 
 
 class EventoController extends Controller
 {
+    private function ensureCanManageEventos(): void
+    {
+        abort_unless((bool) auth()->user()?->tienePermiso('eventos.manage'), 403);
+    }
+
     public function index()
     {
-        
-        $eventos = Evento::orderBy('fecha_inicio')->get();
-        return view('eventos.index', compact('eventos'));
+        return redirect()->route('eventos.calendario');
     }
+
     public function feed()
     {
-        $eventos = Evento::orderBy('created_at', 'desc')->paginate(4);
-    
-        return view('eventos.feed', compact('eventos'));
+        return redirect()->route('eventos.calendario');
     }
 
     public function calendario()
     {
-        $eventos = Evento::all();
-        return view('eventos.calendario', compact('eventos'));
+        $eventos = Evento::orderBy('fecha_inicio')->get();
+        $eventosCalendario = $eventos->map(function (Evento $evento) {
+            return [
+                'title' => $evento->titulo,
+                'start' => $evento->fecha_inicio,
+                'end' => $evento->fecha_fin
+                    ? Carbon::parse($evento->fecha_fin)->addDay()->toDateString()
+                    : null,
+                'allDay' => true,
+            ];
+        });
+
+        return view('eventos.calendario', compact('eventos', 'eventosCalendario'));
     }
 
     public function create()
     {
-        return view('eventos.create');
+        return redirect()->route('eventos.calendario');
     }
 
     public function home()
@@ -52,6 +65,8 @@ class EventoController extends Controller
 
    public function store(Request $request)
     {
+       $this->ensureCanManageEventos();
+
         $data = $request->validate([
             'titulo' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
@@ -65,13 +80,11 @@ class EventoController extends Controller
         foreach (['imagen_1','imagen_2','imagen_3'] as $img) {
             if ($request->hasFile($img)) {
                 $file = $request->file($img);
+                $directory = public_path('storage/eventos');
+                File::ensureDirectoryExists($directory);
 
                 $filename = time().'_'.Str::random(10).'.'.$file->getClientOriginalExtension();
-
-                // 🔥 MISMO MÉTODO QUE MODALES
-                $file->move(public_path('storage/eventos'), $filename);
-
-                // 🔥 SOLO RUTA RELATIVA
+                $file->move($directory, $filename);
                 $data[$img] = 'eventos/'.$filename;
             }
         }
@@ -79,7 +92,7 @@ class EventoController extends Controller
         Evento::create($data);
 
         return redirect()
-            ->route('eventos.index')
+            ->route('eventos.calendario')
             ->with('success', 'Evento creado correctamente');
     }
 

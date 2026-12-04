@@ -58,6 +58,12 @@ class User extends Authenticatable
         return $this->belongsTo(Rol::class);
     }
 
+    public function procesos()
+    {
+        return $this->belongsToMany(Proceso::class, 'proceso_usuario', 'user_id', 'proceso_id')
+            ->withTimestamps();
+    }
+
     public function permisosDirectos()
     {
         return $this->belongsToMany(Permiso::class, 'usuario_permiso', 'user_id', 'permiso_id')
