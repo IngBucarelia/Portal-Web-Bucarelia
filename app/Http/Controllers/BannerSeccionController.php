@@ -58,12 +58,6 @@ class BannerSeccionController extends Controller
             'file' => 'portada_contacto.jpg',
             'type' => 'image',
         ],
-        'politicas_corporativas' => [
-            'title' => 'Políticas corporativas',
-            'description' => 'Banner de la página de políticas corporativas.',
-            'file' => 'portada_politicas.jpg',
-            'type' => 'image',
-        ],
     ];
 
     private function ensureCanManageBanners(): void

@@ -75,6 +75,7 @@
 
     .docpub-hero__title {
         margin: 0;
+        text-align: start;
         font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.7rem);
         font-weight: 800;
         letter-spacing: -0.025em;

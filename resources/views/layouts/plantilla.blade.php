@@ -704,7 +704,6 @@
                     <ul id="buc-sub-nosotros" class="buc-submenu">
                         <li><a href="{{ route('historia') }}" class="buc-submenu-link" @if(request()->routeIs('historia')) aria-current="page" @endif>Historia</a></li>
                         <li><a href="{{ route('quienes_somos') }}" class="buc-submenu-link" @if(request()->routeIs('quienes_somos')) aria-current="page" @endif>Quiénes Somos</a></li>
-                        <li><a href="{{ route('p_corporativas') }}" class="buc-submenu-link" @if(request()->routeIs('p_corporativas')) aria-current="page" @endif>Políticas Corporativas</a></li>
                     </ul>
                 </li>
 
