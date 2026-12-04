@@ -307,9 +307,11 @@
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 700;
+        font-family: inherit;
         text-decoration: none;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+        cursor: pointer;
         transition: background-color 140ms ease, transform 140ms ease;
     }
 
@@ -506,6 +508,10 @@
         inline-size: min(440px, calc(100vw - 1.5rem));
     }
 
+    dialog.vac-dialog--posts {
+        inline-size: min(920px, calc(100vw - 1.5rem));
+    }
+
     dialog.vac-dialog:modal {
         overscroll-behavior: contain;
     }
@@ -668,6 +674,211 @@
         white-space: pre-line;
     }
 
+    .vac-posts-modal__intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .65rem;
+        margin-bottom: .85rem;
+    }
+
+    .vac-posts-modal__vacancy {
+        margin: 0;
+        color: #173a1f;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .vac-posts-modal__total {
+        padding: .35rem .65rem;
+        border: 1px solid rgba(37, 99, 235, .18);
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: .78rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .vac-posts-modal__search {
+        display: flex;
+        gap: .55rem;
+        margin-bottom: .85rem;
+    }
+
+    .vac-posts-modal__search input {
+        flex: 1;
+        min-width: 0;
+        min-height: 42px;
+        padding: .5rem .75rem;
+        border: 1px solid rgba(16, 62, 24, .18);
+        border-radius: .72rem;
+        color: #132817;
+        font: inherit;
+        font-size: .9rem;
+    }
+
+    .vac-posts-modal__search input:focus-visible {
+        outline: 2px solid #15803d;
+        outline-offset: 1px;
+        border-color: #15803d;
+    }
+
+    .vac-posts-modal__search button {
+        min-height: 42px;
+        padding: .5rem .85rem;
+        border: 1px solid #1d6530;
+        border-radius: .72rem;
+        background: #1d6530;
+        color: #fff;
+        font-size: .84rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .vac-posts-modal__search button:hover {
+        background: #164c25;
+    }
+
+    .vac-posts-modal__table-wrap {
+        overflow-x: auto;
+        border: 1px solid rgba(16, 62, 24, .1);
+        border-radius: .82rem;
+    }
+
+    .vac-posts-modal__table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .84rem;
+    }
+
+    .vac-posts-modal__table th {
+        padding: .7rem .8rem;
+        background: #f2f7f3;
+        color: #38533e;
+        font-size: .7rem;
+        font-weight: 750;
+        letter-spacing: .04em;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .vac-posts-modal__table td {
+        padding: .72rem .8rem;
+        border-top: 1px solid rgba(16, 62, 24, .07);
+        color: #23392a;
+        vertical-align: middle;
+    }
+
+    .vac-posts-modal__table tbody tr:hover {
+        background: #f8fbf8;
+    }
+
+    .vac-posts-modal__person {
+        display: grid;
+        gap: .16rem;
+        min-width: 150px;
+    }
+
+    .vac-posts-modal__name {
+        color: #173a1f;
+        font-weight: 700;
+    }
+
+    .vac-posts-modal__muted {
+        color: #68786d;
+        font-size: .77rem;
+        overflow-wrap: anywhere;
+    }
+
+    .vac-posts-modal__status {
+        display: inline-flex;
+        align-items: center;
+        padding: .3rem .55rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: .73rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .vac-posts-modal__status--pending { border-color: #f2dfad; background: #fff8e6; color: #865e08; }
+    .vac-posts-modal__status--review { border-color: #c9d9f6; background: #eff5ff; color: #315a9a; }
+    .vac-posts-modal__status--process { border-color: #c8dff0; background: #eef8ff; color: #28668c; }
+    .vac-posts-modal__status--finalist { border-color: #ddcff0; background: #f7f1ff; color: #69469a; }
+    .vac-posts-modal__status--accepted { border-color: #b8dfc0; background: #effaf1; color: #236331; }
+    .vac-posts-modal__status--rejected { border-color: #f0c7c4; background: #fff2f1; color: #9c3933; }
+    .vac-posts-modal__status--covered { border-color: #d3d9d4; background: #f1f3f1; color: #58665b; }
+    .vac-posts-modal__status--other { border-color: #d9e3da; background: #f5f8f5; color: #48594b; }
+
+    .vac-posts-modal__view {
+        display: inline-flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        padding: .35rem .65rem;
+        border: 1px solid #c7dfcc;
+        border-radius: .62rem;
+        background: #f2f9f3;
+        color: #20582d;
+        font-size: .8rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .vac-posts-modal__view:hover {
+        background: #e7f4e9;
+        color: #164923;
+    }
+
+    .vac-posts-modal__message {
+        padding: 2rem 1rem;
+        color: #627268;
+        font-size: .9rem;
+        text-align: center;
+    }
+
+    .vac-posts-modal__message--error {
+        color: #9c3933;
+    }
+
+    .vac-posts-modal__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .7rem;
+        margin-top: .8rem;
+        color: #627268;
+        font-size: .8rem;
+    }
+
+    .vac-posts-modal__page-btn {
+        min-height: 36px;
+        padding: .35rem .7rem;
+        border: 1px solid #cfddd1;
+        border-radius: .62rem;
+        background: #fff;
+        color: #285d34;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .vac-posts-modal__page-btn:disabled {
+        opacity: .48;
+        cursor: not-allowed;
+    }
+
+    .vac-posts-modal__page-btn:focus-visible,
+    .vac-posts-modal__view:focus-visible,
+    .vac-posts-modal__search button:focus-visible {
+        outline: 2px solid #15803d;
+        outline-offset: 2px;
+    }
+
     .vac-view-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -804,6 +1015,15 @@
         .vac-view-grid {
             grid-template-columns: 1fr;
         }
+
+        .vac-posts-modal__table th:nth-child(3),
+        .vac-posts-modal__table td:nth-child(3) {
+            display: none;
+        }
+
+        .vac-posts-modal__search button {
+            flex: 0 0 auto;
+        }
     }
 
     @media (pointer: coarse) {
@@ -919,7 +1139,7 @@
                                 'requisitos_adicionales' => $vacante->requisitos_adicionales,
                                 'activa' => $esActiva,
                                 'postulaciones_count' => (int) $vacante->postulaciones_count,
-                                'postulaciones_url' => route('vacantes.postulaciones', $vacante->id),
+                                'postulaciones_url' => route('vacantes.postulaciones.modal', $vacante->id),
                                 'update_url' => route('vacantes.update', $vacante->id),
                                 'deactivate_url' => route('vacantes.desactivar', $vacante->id),
                                 'activate_url' => route('vacantes.activar', $vacante->id),
@@ -958,14 +1178,16 @@
 
                             <td data-label="Postulados">
                                 @if($vacante->postulaciones_count > 0)
-                                    <a
-                                        href="{{ route('vacantes.postulaciones', $vacante->id) }}"
+                                    <button
+                                        type="button"
                                         class="vac-posts-pill vac-posts-pill--has"
+                                        data-open-posts
+                                        data-posts-url="{{ route('vacantes.postulaciones.modal', $vacante->id) }}"
                                         title="Gestionar postulaciones de {{ $vacante->titulo }}"
                                     >
                                         <span>{{ $vacante->postulaciones_count }}</span>
                                         <span>{{ $vacante->postulaciones_count === 1 ? 'postulado' : 'postulados' }}</span>
-                                    </a>
+                                    </button>
                                 @else
                                     <span class="vac-posts-pill vac-posts-pill--empty">0 postulados</span>
                                 @endif
@@ -988,9 +1210,11 @@
                                     </button>
 
                                     @if($vacante->postulaciones_count > 0)
-                                        <a
-                                            href="{{ route('vacantes.postulaciones', $vacante->id) }}"
+                                        <button
+                                            type="button"
                                             class="vac-icon-btn vac-icon-btn--posts"
+                                            data-open-posts
+                                            data-posts-url="{{ route('vacantes.postulaciones.modal', $vacante->id) }}"
                                             title="Gestionar postulaciones"
                                             aria-label="Gestionar postulaciones de {{ $vacante->titulo }}"
                                         >
@@ -1000,7 +1224,7 @@
                                                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                                                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                                             </svg>
-                                        </a>
+                                        </button>
                                     @endif
 
                                     <button
@@ -1120,8 +1344,59 @@
         </div>
 
         <div class="vac-dialog__foot">
-            <a id="view-vac-posts-link" href="#" class="vac-btn vac-btn--save" hidden>Gestionar postulaciones</a>
+            <button id="view-vac-posts-link" type="button" class="vac-btn vac-btn--save" hidden>Gestionar postulaciones</button>
             <button type="button" class="vac-btn vac-btn--cancel" data-dialog-close="vac-view-dialog">Cerrar</button>
+        </div>
+    </div>
+</dialog>
+
+{{-- Modal: Postulaciones recibidas por vacante --}}
+<dialog id="vac-posts-dialog" class="vac-dialog vac-dialog--posts" closedby="any" aria-labelledby="vac-posts-title">
+    <div class="vac-dialog__head">
+        <h1 id="vac-posts-title" class="vac-dialog__title">Postulaciones recibidas</h1>
+        <button type="button" class="vac-dialog__close" data-dialog-close="vac-posts-dialog" aria-label="Cerrar ventana" autofocus>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="vac-dialog__body">
+        <div class="vac-posts-modal__intro">
+            <p id="vac-posts-vacancy" class="vac-posts-modal__vacancy"></p>
+            <span id="vac-posts-total" class="vac-posts-modal__total"></span>
+        </div>
+
+        <form id="vac-posts-search-form" class="vac-posts-modal__search" role="search">
+            <label for="vac-posts-search" class="visually-hidden">Buscar postulante por nombre, documento o correo</label>
+            <input id="vac-posts-search" type="search" placeholder="Buscar por nombre, cédula o correo" autocomplete="off">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <div id="vac-posts-loading" class="vac-posts-modal__message" role="status" hidden>Cargando postulaciones...</div>
+        <div id="vac-posts-error" class="vac-posts-modal__message vac-posts-modal__message--error" role="alert" hidden></div>
+        <div id="vac-posts-empty" class="vac-posts-modal__message" hidden>No hay postulaciones para esta vacante.</div>
+
+        <div id="vac-posts-content" class="vac-posts-modal__table-wrap" hidden>
+            <table class="vac-posts-modal__table">
+                <caption class="visually-hidden">Postulaciones de la vacante seleccionada</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Postulante</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Recibida</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="vac-posts-table-body"></tbody>
+            </table>
+        </div>
+
+        <div id="vac-posts-pagination" class="vac-posts-modal__pagination" hidden>
+            <button type="button" id="vac-posts-previous" class="vac-posts-modal__page-btn">Anterior</button>
+            <span id="vac-posts-page-info" aria-live="polite"></span>
+            <button type="button" id="vac-posts-next" class="vac-posts-modal__page-btn">Siguiente</button>
         </div>
     </div>
 </dialog>
@@ -1427,6 +1702,22 @@
         const viewAdicional = document.getElementById('view-vac-adicional');
         const viewPostsLink = document.getElementById('view-vac-posts-link');
 
+        const postsDialog = document.getElementById('vac-posts-dialog');
+        const postsVacancy = document.getElementById('vac-posts-vacancy');
+        const postsTotal = document.getElementById('vac-posts-total');
+        const postsSearchForm = document.getElementById('vac-posts-search-form');
+        const postsSearchInput = document.getElementById('vac-posts-search');
+        const postsLoading = document.getElementById('vac-posts-loading');
+        const postsError = document.getElementById('vac-posts-error');
+        const postsEmpty = document.getElementById('vac-posts-empty');
+        const postsContent = document.getElementById('vac-posts-content');
+        const postsTableBody = document.getElementById('vac-posts-table-body');
+        const postsPagination = document.getElementById('vac-posts-pagination');
+        const postsPageInfo = document.getElementById('vac-posts-page-info');
+        const postsPrevious = document.getElementById('vac-posts-previous');
+        const postsNext = document.getElementById('vac-posts-next');
+        let postsRequestId = 0;
+
         const editDialog = document.getElementById('vac-edit-dialog');
         const editForm = document.getElementById('vac-edit-form');
         const editTitulo = document.getElementById('edit-vac-titulo');
@@ -1526,7 +1817,139 @@
             confirmDialog.showModal();
         };
 
-        tableBody?.addEventListener('click', (event) => {
+        const loadPostulaciones = async (endpoint, page = 1, search = '') => {
+            if (!postsDialog || !endpoint) return;
+
+            const requestId = ++postsRequestId;
+            postsDialog.dataset.endpoint = endpoint;
+            postsSearchInput.value = search;
+            postsVacancy.textContent = 'Postulaciones';
+            postsTotal.textContent = '';
+            postsLoading.hidden = false;
+            postsError.hidden = true;
+            postsEmpty.hidden = true;
+            postsContent.hidden = true;
+            postsPagination.hidden = true;
+            postsTableBody.replaceChildren();
+
+            if (!postsDialog.open) postsDialog.showModal();
+
+            try {
+                const url = new URL(endpoint, window.location.origin);
+                url.searchParams.set('page', String(page));
+                if (search.trim()) url.searchParams.set('search', search.trim());
+
+                const response = await fetch(url.toString(), {
+                    headers: { Accept: 'application/json' },
+                });
+                if (!response.ok) {
+                    throw new Error(`No se pudieron cargar las postulaciones (HTTP ${response.status}).`);
+                }
+
+                const data = await response.json();
+                if (requestId !== postsRequestId) return;
+
+                postsVacancy.textContent = data.vacante || 'Postulaciones';
+                postsTotal.textContent = `${data.pagination.total} ${data.pagination.total === 1 ? 'postulación' : 'postulaciones'}`;
+
+                if (data.postulaciones.length === 0) {
+                    postsEmpty.hidden = false;
+                } else {
+                    data.postulaciones.forEach((postulacion) => {
+                        const row = document.createElement('tr');
+
+                        const personCell = document.createElement('td');
+                        const person = document.createElement('div');
+                        person.className = 'vac-posts-modal__person';
+                        const name = document.createElement('span');
+                        name.className = 'vac-posts-modal__name';
+                        name.textContent = postulacion.nombre || 'Nombre no disponible';
+                        const documentNumber = document.createElement('span');
+                        documentNumber.className = 'vac-posts-modal__muted';
+                        documentNumber.textContent = `Cédula: ${postulacion.documento || 'No registra'}`;
+                        const email = document.createElement('span');
+                        email.className = 'vac-posts-modal__muted';
+                        email.textContent = postulacion.email || 'Correo no registrado';
+                        person.append(name, documentNumber, email);
+                        personCell.append(person);
+
+                        const statusCell = document.createElement('td');
+                        const status = document.createElement('span');
+                        status.className = `vac-posts-modal__status vac-posts-modal__status--${postulacion.estado_clase || 'other'}`;
+                        status.textContent = postulacion.estado || 'Sin estado';
+                        statusCell.append(status);
+
+                        const dateCell = document.createElement('td');
+                        dateCell.textContent = postulacion.recibida || '—';
+
+                        const actionCell = document.createElement('td');
+                        const viewLink = document.createElement('a');
+                        viewLink.className = 'vac-posts-modal__view';
+                        viewLink.href = postulacion.url;
+                        viewLink.textContent = 'Ver';
+                        actionCell.append(viewLink);
+
+                        row.append(personCell, statusCell, dateCell, actionCell);
+                        postsTableBody.append(row);
+                    });
+
+                    postsContent.hidden = false;
+                }
+
+                if (data.pagination.last_page > 1) {
+                    postsPagination.hidden = false;
+                    postsPageInfo.textContent = `${data.pagination.from}–${data.pagination.to} de ${data.pagination.total}`;
+                    postsPrevious.disabled = data.pagination.current_page <= 1;
+                    postsNext.disabled = data.pagination.current_page >= data.pagination.last_page;
+                    postsDialog.dataset.page = String(data.pagination.current_page);
+                    postsDialog.dataset.lastPage = String(data.pagination.last_page);
+                }
+            } catch (error) {
+                if (requestId !== postsRequestId) return;
+                console.error('Error al cargar postulaciones de vacante:', error);
+                postsError.textContent = error instanceof Error
+                    ? error.message
+                    : 'Ocurrió un error inesperado al cargar las postulaciones.';
+                postsError.hidden = false;
+            } finally {
+                if (requestId === postsRequestId) postsLoading.hidden = true;
+            }
+        };
+
+        postsSearchForm?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            loadPostulaciones(
+                postsDialog?.dataset.endpoint || '',
+                1,
+                postsSearchInput?.value || ''
+            );
+        });
+
+        viewPostsLink?.addEventListener('click', () => {
+            const endpoint = viewPostsLink.dataset.postsUrl || '';
+            if (viewDialog?.open) viewDialog.close();
+            loadPostulaciones(endpoint);
+        });
+
+        postsPrevious?.addEventListener('click', () => {
+            const page = Number(postsDialog?.dataset.page || 1);
+            loadPostulaciones(postsDialog?.dataset.endpoint || '', page - 1, postsSearchInput?.value || '');
+        });
+
+        postsNext?.addEventListener('click', () => {
+            const page = Number(postsDialog?.dataset.page || 1);
+            loadPostulaciones(postsDialog?.dataset.endpoint || '', page + 1, postsSearchInput?.value || '');
+        });
+
+        tableBody?.addEventListener('click', async (event) => {
+            const postsButton = event.target instanceof Element
+                ? event.target.closest('button[data-open-posts]')
+                : null;
+            if (postsButton) {
+                await loadPostulaciones(postsButton.getAttribute('data-posts-url') || '');
+                return;
+            }
+
             const btn = event.target instanceof Element ? event.target.closest('button[data-action]') : null;
             if (!btn) return;
 
@@ -1560,9 +1983,10 @@
                 }
 
                 if (count > 0 && vac.postulaciones_url) {
-                    viewPostsLink.href = vac.postulaciones_url;
+                    viewPostsLink.dataset.postsUrl = vac.postulaciones_url;
                     viewPostsLink.hidden = false;
                 } else {
+                    delete viewPostsLink.dataset.postsUrl;
                     viewPostsLink.hidden = true;
                 }
 

@@ -64,7 +64,7 @@ class CumpleanoTrabajadorController extends Controller
             'activo' => 1
         ]);
 
-        return redirect()->route('cumpleanos.index')
+        return redirect()->route('cumpleanos.calendario')
             ->with('success', 'Cumpleaños registrado correctamente');
     }
     public function show($id)

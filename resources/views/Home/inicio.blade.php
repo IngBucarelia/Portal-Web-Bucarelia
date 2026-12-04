@@ -1471,15 +1471,15 @@
         <div class="columna columna-contadores">
             <div class="contador-item">
                 <h3 style="font-size:25px;">Años de Historia</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="65">0</h2>
+                <h2 style="font-size:33px;" class="contador" data-final="66">0</h2>
             </div>
             <div class="contador-item">
                 <h3 style="font-size:25px;">Empleados</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="441">0</h2>
+                <h2 style="font-size:33px;" class="contador" data-final="450">0</h2>
             </div>
             <div class="contador-item">
                 <h3 style="font-size:25px;">Hectáreas en Propiedad</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="6302">0</h2>
+                <h2 style="font-size:33px;" class="contador" data-final="6475">0</h2>
             </div>
         </div>
     </div>

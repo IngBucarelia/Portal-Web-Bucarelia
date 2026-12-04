@@ -1160,55 +1160,28 @@
             @endif
 
             @if($canViewCumple || $canManageCumple)
-                <details class="adm-nav-group" @if($cumpleOpen) open data-has-active="1" @endif>
-                    <summary class="adm-group-summary" title="Cumpleaños">
-                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
-                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-                            <path d="M2 21h20" />
-                            <path d="M7 8v3" />
-                            <path d="M12 8v3" />
-                            <path d="M17 8v3" />
-                        </svg>
-                        <span class="adm-nav-text">Cumpleaños</span>
-                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </summary>
-                    <ul class="adm-group-list">
-                        @if($canViewCumple || $canManageCumple)
-                            <li><a href="{{ route('cumpleanos.index') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.index')) aria-current="page" @endif>Listado</a></li>
-                            <li><a href="{{ route('cumpleanos.calendario') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.calendario')) aria-current="page" @endif>Calendario</a></li>
-                        @endif
-                        @if($canManageCumple)
-                            <li><a href="{{ route('cumpleanos.create') }}" class="adm-sub-link" @if(request()->routeIs('cumpleanos.create')) aria-current="page" @endif>Registrar cumpleaños</a></li>
-                        @endif
-                    </ul>
-                </details>
+                <a href="{{ route('cumpleanos.calendario') }}" class="adm-nav-link" title="Cumpleaños" @if($cumpleOpen) aria-current="page" @endif>
+                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+                        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+                        <path d="M2 21h20" />
+                        <path d="M7 8v3" />
+                        <path d="M12 8v3" />
+                        <path d="M17 8v3" />
+                    </svg>
+                    <span class="adm-nav-text">Cumpleaños</span>
+                </a>
             @endif
 
             @if($canViewMulti || $canManageMulti)
-                <details class="adm-nav-group" @if($multiOpen) open data-has-active="1" @endif>
-                    <summary class="adm-group-summary" title="Multimedia">
-                        <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                            <circle cx="8.5" cy="8.5" r="1.5" />
-                            <polyline points="21 15 16 10 5 21" />
-                        </svg>
-                        <span class="adm-nav-text">Multimedia</span>
-                        <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </summary>
-                    <ul class="adm-group-list">
-                        @if($canViewMulti || $canManageMulti)
-                            <li><a href="{{ route('multimedias.index') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.index')) aria-current="page" @endif>Biblioteca multimedia</a></li>
-                        @endif
-                        @if($canManageMulti)
-                            <li><a href="{{ route('multimedias.create') }}" class="adm-sub-link" @if(request()->routeIs('multimedias.create')) aria-current="page" @endif>Cargar archivo</a></li>
-                        @endif
-                    </ul>
-                </details>
+                <a href="{{ route('multimedias.index') }}" class="adm-nav-link" title="Multimedia" @if($multiOpen) aria-current="page" @endif>
+                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <span class="adm-nav-text">Multimedia</span>
+                </a>
             @endif
 
             @if($hasAdminMenu)

@@ -16,11 +16,6 @@ class MultimediaController extends Controller
         return view('multimedia.index', compact('multimedia'));
     }
 
-    public function create()
-    {
-        return view('multimedia.create');
-    }
-
     public function store(Request $request)
 {
     try {

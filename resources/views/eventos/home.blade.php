@@ -766,7 +766,7 @@
             @endif
 
             @if(auth()->user()->tieneAlgunPermiso(['cumpleanos.view', 'cumpleanos.manage']))
-                <a href="{{ route('cumpleanos.index') }}" class="glass-panel quick-tile">
+                <a href="{{ route('cumpleanos.calendario') }}" class="glass-panel quick-tile">
                     <span class="icon-badge" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
@@ -1022,22 +1022,8 @@
                     </header>
                     <ul class="module-list">
                         <li>
-                            <a href="{{ route('cumpleanos.index') }}" class="module-link">
-                                <span class="module-link-text">Listado</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </a>
-                        </li>
-                        @if(auth()->user()->tienePermiso('cumpleanos.manage'))
-                            <li>
-                                <a href="{{ route('cumpleanos.create') }}" class="module-link">
-                                    <span class="module-link-text">Registrar</span>
-                                    <span class="module-chevron" aria-hidden="true">›</span>
-                                </a>
-                            </li>
-                        @endif
-                        <li>
                             <a href="{{ route('cumpleanos.calendario') }}" class="module-link">
-                                <span class="module-link-text">Calendario</span>
+                                <span class="module-link-text">Calendario de cumpleaños</span>
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
@@ -1202,14 +1188,6 @@
                                 <span class="module-chevron" aria-hidden="true">›</span>
                             </a>
                         </li>
-                        @if(auth()->user()->tienePermiso('multimedia.manage'))
-                            <li>
-                                <a href="{{ route('multimedias.create') }}" class="module-link">
-                                    <span class="module-link-text">Cargar Video o Imagen</span>
-                                    <span class="module-chevron" aria-hidden="true">›</span>
-                                </a>
-                            </li>
-                        @endif
                     </ul>
                 </article>
             @endif

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Postulacion;
+use App\Models\Vacante;
 use Illuminate\Http\Request;
 
 class PostulacionAdminController extends Controller
@@ -70,6 +71,71 @@ class PostulacionAdminController extends Controller
 
         return view('postulaciones.lista', compact('vacante'));
     }
+
+   public function postulacionesModal(Request $request, Vacante $vacante)
+   {
+       abort_unless((bool) auth()->user()?->tienePermiso('vacantes.manage'), 403);
+
+       $validated = $request->validate([
+           'page' => ['nullable', 'integer', 'min:1'],
+           'search' => ['nullable', 'string', 'max:255'],
+       ]);
+
+       $query = $vacante->postulaciones();
+       $search = trim((string) ($validated['search'] ?? ''));
+
+       if ($search !== '') {
+           $query->where(function ($builder) use ($search) {
+               $builder->where('nombre', 'like', '%' . $search . '%')
+                   ->orWhere('documento', 'like', '%' . $search . '%')
+                   ->orWhere('email', 'like', '%' . $search . '%');
+           });
+       }
+
+       $postulaciones = $query->latest()->paginate(8);
+       $estadoLabels = [
+           'pendiente' => 'Pendiente',
+           'en_revision' => 'En revisión',
+           'en_proceso' => 'En proceso',
+           'finalista' => 'Finalista',
+           'aceptado' => 'Aceptado',
+           'rechazado' => 'Rechazado',
+           'Vacante Cubierta' => 'Vacante cubierta',
+       ];
+
+       return response()->json([
+           'vacante' => $vacante->titulo,
+           'postulaciones' => $postulaciones->getCollection()->map(function (Postulacion $postulacion) use ($estadoLabels) {
+               $estado = (string) $postulacion->estado;
+
+               return [
+                   'nombre' => $postulacion->nombre,
+                   'documento' => $postulacion->documento,
+                   'email' => $postulacion->email,
+                   'estado' => $estadoLabels[$estado] ?? ucfirst(str_replace('_', ' ', $estado)),
+                   'estado_clase' => match ($estado) {
+                       'pendiente' => 'pending',
+                       'en_revision' => 'review',
+                       'en_proceso' => 'process',
+                       'finalista' => 'finalist',
+                       'aceptado' => 'accepted',
+                       'rechazado' => 'rejected',
+                       'Vacante Cubierta' => 'covered',
+                       default => 'other',
+                   },
+                   'recibida' => $postulacion->created_at?->format('d/m/Y'),
+                   'url' => route('post.show', $postulacion),
+               ];
+           })->values(),
+           'pagination' => [
+               'current_page' => $postulaciones->currentPage(),
+               'last_page' => $postulaciones->lastPage(),
+               'total' => $postulaciones->total(),
+               'from' => $postulaciones->firstItem(),
+               'to' => $postulaciones->lastItem(),
+           ],
+       ]);
+   }
 
     public function enRevision()
     {

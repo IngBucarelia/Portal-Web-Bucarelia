@@ -424,9 +424,6 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     Route::get('/multimedias',[MultimediaController::class,'index'])
     ->name('multimedias.index');
 
-    Route::get('/multimedias/create',[MultimediaController::class,'create'])
-    ->name('multimedias.create');
-
     Route::post('/multimedias/store',[MultimediaController::class,'store'])
     ->name('multimedias.store');
 
@@ -454,6 +451,9 @@ Route::get('/eventos/home', [EventoController::class, 'home'])
     Route::get('vacantes/{vacante}/postulaciones', [PostulacionAdminController::class,'porVacante'])
     ->middleware('auth')
     ->name('vacantes.postulaciones');
+    Route::get('vacantes/{vacante}/postulaciones/modal', [PostulacionAdminController::class, 'postulacionesModal'])
+        ->middleware('auth')
+        ->name('vacantes.postulaciones.modal');
 
     // POSTULACIONES
     Route::get('postularse/{id}', [PostulacionController::class,'create'])->name('postular.create');

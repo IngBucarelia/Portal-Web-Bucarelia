@@ -879,7 +879,10 @@
                 <tbody id="noti-table-body">
                     @forelse($noticias as $noti)
                         @php
-                            $rutasImgs = $noti->imagenesLista();
+                            $rutasImgs = array_values(array_filter(
+                                $noti->imagenesLista(),
+                                fn (string $ruta): bool => is_file(public_path('storage/' . ltrim($ruta, '/')))
+                            ));
                             $urlsImgs = array_map(function ($ruta) {
                                 return asset('storage/' . ltrim($ruta, '/'));
                             }, $rutasImgs);
