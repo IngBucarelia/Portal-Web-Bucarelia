@@ -6,12 +6,15 @@
 @section('ContainerGlobal')
 <style>
     .pqrs-entry-page {
-        --pqrs-green: #17612c;
-        --pqrs-green-dark: #104c21;
-        --pqrs-border: #dce8df;
-        --pqrs-text: #26382a;
+        --pqrs-green: #146c2a;
+        --pqrs-green-dark: #0e4f1e;
+        --pqrs-border: rgba(16, 62, 24, 0.12);
+        --pqrs-text: #16301b;
         width: 100%;
-        margin: 0 auto 3rem;
+        min-block-size: calc(100dvh - 180px);
+        margin: 0;
+        padding-block-end: 3rem;
+        background: #f4f8f5;
         color: var(--pqrs-text);
     }
 
@@ -21,54 +24,34 @@
         box-sizing: border-box;
     }
 
-    .pqrs-entry-page .conten_img_portadas,
-    .pqrs-entry-page .img_portada {
-        width: 100%;
-        height: auto;
-        max-height: none;
-        margin: 0;
-    }
-
-    .pqrs-entry-page .img_portada img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        object-fit: cover;
+    /* Neutralizar reglas globales heredadas de public/css/estilos.css */
+    :where(.pqrs-entry-page) :is(span, a) {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
     }
 
     .pqrs-entry__content {
         width: calc(100% - 2rem);
         max-width: 980px;
-        margin: 0 auto;
-        padding: clamp(2.5rem, 6vw, 4.5rem) 0 1rem;
-    }
-
-    .pqrs-entry__heading {
-        margin: 0 0 .6rem;
-        color: var(--pqrs-text);
-        font-size: clamp(1.6rem, 3vw, 2.2rem);
-        font-weight: 700;
-        line-height: 1.2;
-        text-align: center;
-    }
-
-    .pqrs-entry__intro {
-        margin: 0 auto 2rem;
-        color: #68776b;
-        font-size: 1rem;
-        line-height: 1.6;
-        text-align: center;
+        margin: -1.75rem auto 0;
+        padding: 0;
+        position: relative;
+        z-index: 2;
     }
 
     .pqrs-entry__options {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        align-items: stretch;
         gap: 1.25rem;
     }
 
     .pqrs-entry__option {
         display: flex;
+        block-size: 100%;
         min-height: 220px;
         flex-direction: column;
         align-items: flex-start;
@@ -148,6 +131,7 @@
     @media (max-width: 640px) {
         .pqrs-entry__options {
             grid-template-columns: 1fr;
+            grid-auto-rows: auto;
             gap: .85rem;
         }
 
@@ -158,16 +142,16 @@
 </style>
 
 <main class="pqrs-entry-page">
-    <div class="conten_img_portadas">
-        <div class="img_portada">
-            <x-section-banner-image name="portada_pqrs.jpg" alt="Atención de PQRS Bucarelia" class="d-block" />
-        </div>
-    </div>
+    @include('PQRS.partials.hero', [
+        'headingId' => 'pqrs-entry-heading',
+        'eyebrow' => 'Atención al Ciudadano',
+        'title' => 'PQRS Bucarelia',
+        'subtitle' => '¿Qué deseas hacer? Elige una opción para radicar una nueva solicitud o consultar el estado de tu radicado.',
+        'statLabel' => '2 gestiones en línea',
+        'maxWidth' => '980px',
+    ])
 
-    <section class="pqrs-entry__content" aria-labelledby="pqrs-entry-heading">
-        <h1 class="pqrs-entry__heading" id="pqrs-entry-heading">¿Qué deseas hacer?</h1>
-        <p class="pqrs-entry__intro">Elige una opción para continuar con tu solicitud.</p>
-
+    <section class="pqrs-entry__content" aria-label="Opciones disponibles de PQRS">
         <div class="pqrs-entry__options">
             <a class="pqrs-entry__option" href="{{ route('formpqrs') }}">
                 <span class="pqrs-entry__icon" aria-hidden="true">

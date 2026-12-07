@@ -21,7 +21,7 @@
 
     <style>
         html {
-            scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+            scroll-padding-top: calc(6.25rem + env(safe-area-inset-top, 0px));
         }
 
         /* ======================================================================
@@ -32,7 +32,7 @@
             inset-block-start: max(0.75rem, env(safe-area-inset-top, 0px));
             inset-inline: 0;
             margin-inline: auto;
-            inline-size: min(1320px, calc(100% - 1.5rem));
+            inline-size: min(1380px, calc(100% - 1.5rem));
             z-index: 1000;
             border-radius: 999px;
             background: rgba(18, 52, 25, 0.88);
@@ -74,10 +74,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
-            padding-block: 0.34rem;
-            padding-inline: max(0.9rem, env(safe-area-inset-left, 0px)) max(0.85rem, env(safe-area-inset-right, 0px));
-            min-block-size: 3.75rem;
+            gap: clamp(0.75rem, 1.1vw, 1.15rem);
+            padding-block: 0.35rem;
+            padding-inline: max(1.05rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+            min-block-size: 4.55rem;
             box-sizing: border-box;
         }
 
@@ -90,8 +90,10 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.12rem 0.4rem;
+            padding: 0.05rem 0.25rem;
+            block-size: clamp(3.5rem, 3.15rem + 0.9vw, 4.35rem);
             border-radius: 999px;
+            overflow: clip;
             text-decoration: none;
             color: #ffffff !important;
             flex-shrink: 0;
@@ -99,7 +101,7 @@
 
         .buc-brand img {
             display: block;
-            block-size: clamp(2.8rem, 2.5rem + 0.7vw, 3.3rem);
+            block-size: clamp(4.65rem, 4.15rem + 1.35vw, 5.75rem);
             inline-size: auto;
             max-inline-size: none;
             object-fit: contain;
@@ -121,13 +123,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            min-block-size: 40px;
-            padding: 0.45rem 0.9rem;
+            min-block-size: 42px;
+            padding: 0.48rem 0.98rem;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.28);
             background: rgba(255, 255, 255, 0.14);
             color: #ffffff !important;
-            font-size: 0.875rem;
+            font-size: 0.92rem;
             font-weight: 600;
             line-height: 1;
             cursor: pointer;
@@ -151,7 +153,7 @@
         .buc-menu {
             position: fixed;
             inset: auto;
-            inset-block-start: calc(4.75rem + env(safe-area-inset-top, 0px));
+            inset-block-start: calc(5.35rem + env(safe-area-inset-top, 0px));
             inset-inline-end: 0.75rem;
             inline-size: min(86dvw, 22rem);
             max-inline-size: calc(100dvw - 1.5rem);
@@ -214,7 +216,7 @@
             border: 0;
             background: transparent;
             color: #f4faf5 !important;
-            font-size: 0.875rem;
+            font-size: 0.94rem;
             font-weight: 600;
             line-height: 1.25;
             text-decoration: none;
@@ -247,6 +249,8 @@
         }
 
         .buc-chevron {
+            inline-size: 15px;
+            block-size: 15px;
             flex-shrink: 0;
             transition: transform 160ms ease;
         }
@@ -276,7 +280,7 @@
             border: 0;
             background: transparent;
             color: rgba(244, 250, 245, 0.94) !important;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 500;
             line-height: 1.3;
             text-decoration: none;
@@ -305,7 +309,7 @@
             position: static;
             display: flex;
             align-items: center;
-            gap: 0.2rem;
+            gap: 0.25rem;
             inline-size: 100%;
             max-inline-size: none;
             block-size: auto;
@@ -334,10 +338,10 @@
         .buc-header.is-wide .buc-nav-trigger,
         .buc-header.is-wide .buc-nav-btn {
             inline-size: auto;
-            min-block-size: 38px;
-            padding: 0.4rem 0.68rem;
+            min-block-size: 42px;
+            padding: 0.46rem clamp(0.64rem, 0.45rem + 0.32vw, 0.85rem);
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: clamp(0.9rem, 0.84rem + 0.16vw, 0.98rem);
             white-space: nowrap;
         }
 

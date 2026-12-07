@@ -6,13 +6,16 @@
 @section('ContainerGlobal')
 <style>
     .pqrs-lookup-page {
-        --pqrs-green: #17612c;
-        --pqrs-green-dark: #104c21;
+        --pqrs-green: #146c2a;
+        --pqrs-green-dark: #0e4f1e;
         --pqrs-green-soft: #edf6ef;
-        --pqrs-border: #dce8df;
-        --pqrs-text: #26382a;
+        --pqrs-border: rgba(16, 62, 24, 0.12);
+        --pqrs-text: #16301b;
         width: 100%;
-        margin: 0 auto 3rem;
+        min-block-size: calc(100dvh - 180px);
+        margin: 0;
+        padding-block-end: 3rem;
+        background: #f4f8f5;
         color: var(--pqrs-text);
     }
 
@@ -22,74 +25,44 @@
         box-sizing: border-box;
     }
 
-    .pqrs-lookup-page .img_portada {
-        width: 100%;
-        height: auto;
-        max-height: none;
-        margin: 0;
-    }
-
-    .pqrs-lookup-page .img_portada img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        object-fit: cover;
+    /* Neutralizar reglas globales heredadas de public/css/estilos.css */
+    :where(.pqrs-lookup-page) :is(span, a) {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
     }
 
     .pqrs-lookup__content {
         width: calc(100% - 2rem);
         max-width: 760px;
-        margin: 0 auto;
-        padding: clamp(2rem, 5vw, 3.5rem) 0 1rem;
-    }
-
-    .pqrs-lookup__back {
-        display: inline-flex;
-        align-items: center;
-        gap: .45rem;
-        margin-bottom: 1rem;
-        color: var(--pqrs-green);
-        font-size: .9rem;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .pqrs-lookup__back:hover {
-        color: var(--pqrs-green-dark);
-        text-decoration: underline;
+        margin: -1.75rem auto 0;
+        padding: 0;
+        position: relative;
+        z-index: 2;
     }
 
     .pqrs-lookup__card {
-        padding: clamp(1.25rem, 4vw, 2.25rem);
+        padding: clamp(1.25rem, 4vw, 2.15rem);
         border: 1px solid var(--pqrs-border);
-        border-radius: 1.1rem;
+        border-radius: 1.15rem;
         background: #fff;
-        box-shadow: 0 18px 42px -30px rgba(16, 48, 23, .42);
+        box-shadow: 0 18px 42px -28px rgba(16, 48, 23, .36);
     }
 
-    .pqrs-lookup__eyebrow {
-        margin: 0 0 .45rem;
-        color: var(--pqrs-green);
-        font-size: .78rem;
-        font-weight: 700;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-    }
-
-    .pqrs-lookup__title {
-        margin: 0 0 .55rem;
+    .pqrs-lookup__card-title {
+        margin: 0 0 .35rem;
         color: var(--pqrs-text);
-        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-size: clamp(1.12rem, 1rem + 0.35vw, 1.3rem);
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.25;
     }
 
     .pqrs-lookup__description {
-        margin: 0 0 1.5rem;
-        color: #68776b;
-        font-size: .95rem;
-        line-height: 1.6;
+        margin: 0 0 1.25rem;
+        color: #546e59;
+        font-size: .92rem;
+        line-height: 1.55;
     }
 
     .pqrs-lookup__label {
@@ -150,8 +123,10 @@
         transition: background-color 150ms ease, border-color 150ms ease;
     }
 
-    .pqrs-lookup__submit span {
-        color: #fff;
+    .pqrs-lookup__submit span,
+    .pqrs-lookup__submit svg {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
         font-size: inherit;
         font-family: inherit;
     }
@@ -272,22 +247,20 @@
 </style>
 
 <main class="pqrs-lookup-page">
-    <div class="img_portada">
-        <x-section-banner-image name="portada_pqrs.jpg" alt="Consulta de PQRS Bucarelia" class="d-block" />
-    </div>
+    @include('PQRS.partials.hero', [
+        'headingId' => 'pqrs-lookup-title',
+        'eyebrow' => 'Seguimiento de solicitudes',
+        'title' => 'Consulta tu PQRS',
+        'subtitle' => 'Ingresa el número de radicado que recibiste al presentar tu solicitud para consultar su estado y respuesta.',
+        'backHref' => route('pqrs'),
+        'backLabel' => 'Volver a opciones PQRS',
+        'maxWidth' => '760px',
+    ])
 
-    <section class="pqrs-lookup__content" aria-labelledby="pqrs-lookup-title">
-        <a class="pqrs-lookup__back" href="{{ route('pqrs') }}">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m15 18-6-6 6-6" />
-            </svg>
-            Volver a opciones PQRS
-        </a>
-
+    <section class="pqrs-lookup__content" aria-labelledby="pqrs-lookup-card-heading">
         <div class="pqrs-lookup__card">
-            <p class="pqrs-lookup__eyebrow">Seguimiento de solicitudes</p>
-            <h1 class="pqrs-lookup__title" id="pqrs-lookup-title">Consulta tu PQRS</h1>
-            <p class="pqrs-lookup__description">Ingresa el número de radicado que recibiste al presentar tu solicitud para consultar su estado y respuesta.</p>
+            <h2 class="pqrs-lookup__card-title" id="pqrs-lookup-card-heading">Buscar por número de radicado</h2>
+            <p class="pqrs-lookup__description">Consulta en línea el avance o la respuesta oficial registrada para tu solicitud.</p>
 
             <form id="pqrs-lookup-form" action="{{ route('datosRadicado') }}" method="get" novalidate>
                 <label class="pqrs-lookup__label" for="radicado">Número de radicado</label>

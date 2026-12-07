@@ -6,15 +6,17 @@
 @section('ContainerGlobal')
 <style>
     .pqrs-form-page {
-        --pqrs-green: #17612c;
+        --pqrs-green: #146c2a;
         --pqrs-green-soft: #edf6ef;
-        --pqrs-border: #dce8df;
-        --pqrs-text: #26382a;
-        --pqrs-muted: #68776b;
+        --pqrs-border: rgba(16, 62, 24, 0.12);
+        --pqrs-text: #16301b;
+        --pqrs-muted: #546e59;
         width: 100%;
+        min-block-size: calc(100dvh - 180px);
         max-width: none;
-        margin: 0 auto 3rem;
-        padding: 0;
+        margin: 0;
+        padding: 0 0 3rem;
+        background: #f4f8f5;
         color: var(--pqrs-text);
         font-family: inherit;
     }
@@ -25,48 +27,13 @@
         box-sizing: border-box;
     }
 
-    .pqrs-form-page .conten_img_portadas {
-        width: 100%;
-        margin: 0;
-    }
-
-    .pqrs-form-page .img_portada {
-        width: 100%;
-        height: auto;
-        max-height: none;
-        margin: 0;
-    }
-
-    .pqrs-form-page .img_portada img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        object-fit: fill;
-        border-radius: 0;
-    }
-
     .pqrs-form-page .formulario_pqrs {
         display: block;
         width: 100%;
-        margin: 0;
-        padding: 2.5rem 1rem 0;
-    }
-
-    .pqrs-form__back {
-        display: inline-flex;
-        align-items: center;
-        gap: .45rem;
-        margin: 0 0 1rem;
-        color: var(--pqrs-green);
-        font-size: .88rem;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .pqrs-form__back:hover {
-        color: #104c21;
-        text-decoration: underline;
+        margin: -1.75rem 0 0;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 2;
     }
 
     .pqrs-form-page #forms.pqrs-form {
@@ -406,7 +373,7 @@
 
     @media (max-width: 640px) {
         .pqrs-form-page .formulario_pqrs {
-            padding: 2rem .75rem 0;
+            padding: 0 .75rem;
         }
 
         .pqrs-form-page #forms.pqrs-form {
@@ -430,21 +397,19 @@
 </style>
 
 <main class="pqrs-form-page">
-    <div class="conten_img_portadas">
-        <div class="img_portada">
-            <x-section-banner-image name="portada_pqrs.jpg" alt="Formulario de PQRS Bucarelia" class="d-block" />
-        </div>
-    </div>
+    @include('PQRS.partials.hero', [
+        'headingId' => 'pqrs-form-title',
+        'eyebrow' => 'Radicación de solicitudes',
+        'title' => 'Formulario PQRS',
+        'subtitle' => 'Presenta tu petición, queja, reclamo, reconocimiento o sugerencia de forma directa o anónima.',
+        'backHref' => route('pqrs'),
+        'backLabel' => 'Volver a opciones PQRS',
+        'maxWidth' => '900px',
+    ])
 
     <div class="formulario_pqrs">
         <form id="forms" class="pqrs-form" action="{{ route('datapqrs') }}" method="post" enctype="multipart/form-data">
             @csrf
-            <a class="pqrs-form__back" href="{{ route('pqrs') }}">
-                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m15 18-6-6 6-6" />
-                </svg>
-                Volver a opciones PQRS
-            </a>
             @if(session('alerta'))
                 <div class="pqrs-form__alert" role="status">{{ session('alerta') }}</div>
             @endif
