@@ -36,6 +36,7 @@ use Faker\Guesser\Name;
 use App\Http\Controllers\MultimediaController;
 use App\Http\Controllers\PostulacionAdminController;
 use App\Http\Controllers\PostulacionController;
+use App\Http\Controllers\MailSettingController;
 use App\Http\Controllers\VacanteController;
 
 /*
@@ -218,6 +219,9 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/admin/banners', [BannerSeccionController::class, 'index'])->name('banners.index');
     Route::put('/admin/banners/{key}', [BannerSeccionController::class, 'update'])->name('banners.update');
+    Route::get('/admin/correo-smtp', [MailSettingController::class, 'index'])->name('mail_settings.index');
+    Route::put('/admin/correo-smtp', [MailSettingController::class, 'update'])->name('mail_settings.update');
+    Route::post('/admin/correo-smtp/probar', [MailSettingController::class, 'sendTest'])->name('mail_settings.test');
 
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

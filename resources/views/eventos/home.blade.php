@@ -973,6 +973,28 @@
                 </article>
             @endif
 
+            @if(auth()->user()->tieneAlgunPermiso(['mail.view', 'mail.manage']))
+                <article class="glass-panel module-card" data-search="correo smtp mail password gmail configuracion sistema pruebas">
+                    <header class="module-header">
+                        <span class="icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                        </span>
+                        <h3 class="module-title">Configuración del Sistema</h3>
+                    </header>
+                    <ul class="module-list">
+                        <li>
+                            <a href="{{ route('mail_settings.index') }}" class="module-link">
+                                <span class="module-link-text">Correo y SMTP</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+            @endif
+
             @if(auth()->user()->tienePermiso('vacantes.manage'))
                 <article class="glass-panel module-card" data-search="vacantes admin postulaciones empleo registrar listado">
                     <header class="module-header">

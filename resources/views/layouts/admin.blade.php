@@ -971,6 +971,7 @@
     $canManagePqrs = $authUser?->tienePermiso('pqrs.manage') ?? false;
     $canManageUsers = $authUser?->tienePermiso('usuarios.manage') ?? false;
     $canManageRoles = $authUser?->tienePermiso('roles.manage') ?? false;
+    $canViewMailSettings = $authUser?->tieneAlgunPermiso(['mail.view', 'mail.manage']) ?? false;
 
     $hasOperacionMenu = $canViewDocs || $canManageDocs || $canViewSgc || $canManageSgc
         || $canViewReservas || $canApproveReservas || $canAttendReservas || $canAdminReservas
@@ -978,7 +979,7 @@
         || $canViewMulti || $canManageMulti;
 
     $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManageBanners || $canManagePqrs
-        || $canManageUsers || $canManageRoles || $canManageSgc;
+        || $canManageUsers || $canManageRoles || $canManageSgc || $canViewMailSettings;
 
     $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi');
     $sgcOpen = request()->routeIs('sgc.*');
@@ -989,6 +990,7 @@
     $vacantesOpen = request()->routeIs('vacantes.*', 'post.*', 'postulaciones.*', 'trabajeConNosotros', 'actualizarvacante', 'crearVacante');
     $publicSiteOpen = request()->routeIs('productos.*', 'modal.*', 'carrusel.*', 'banners.*', 'documentos_publicos.*', 'admin.noticias.*', 'registrar_noticia', 'actualizar_noticia', 'responderPqrs', 'admin.pqrs.*');
     $usersOpen = request()->routeIs('usuarios.*', 'seguridad.*', 'roles.*', 'register', 'procesos.*');
+    $configOpen = request()->routeIs('mail_settings.*');
 @endphp
 
 <div id="adm-shell" class="adm-shell">
@@ -1244,6 +1246,24 @@
                         </ul>
                     </details>
                 @endif
+
+                @if($canViewMailSettings)
+                    <details class="adm-nav-group" @if($configOpen) open data-has-active="1" @endif>
+                        <summary class="adm-group-summary" title="Configuración">
+                            <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span class="adm-nav-text">Configuración</span>
+                            <svg class="adm-group-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </summary>
+                        <ul class="adm-group-list">
+                            <li><a href="{{ route('mail_settings.index') }}" class="adm-sub-link" @if(request()->routeIs('mail_settings.*')) aria-current="page" @endif>Correo y SMTP</a></li>
+                        </ul>
+                    </details>
+                @endif
             @endif
         </nav>
 
@@ -1339,7 +1359,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                 </div>
             @endif
-            @if (session('success'))
+            @if (session('success') && !request()->routeIs('responderPqrs', 'admin.pqrs.*'))
                 <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
                     {{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
