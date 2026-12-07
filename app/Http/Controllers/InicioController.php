@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use App\Models\Carrusel;
 use App\Models\Modal;
 use App\Models\Producto;
@@ -22,6 +23,50 @@ use App\Services\WeatherService;
 
 class InicioController extends Controller
 {
+    private function canManageDocumentAction(string $permission): bool
+    {
+        $user = Auth::user();
+
+        return $user !== null && (
+            $user->tienePermiso('documentos.manage')
+            || $user->tienePermiso($permission)
+        );
+    }
+
+    private function assignedDocumentAreas(): array
+    {
+        return Auth::user()
+            ->procesos()
+            ->where('procesos.activo', true)
+            ->orderBy('procesos.nombre')
+            ->pluck('procesos.nombre')
+            ->all();
+    }
+
+    private function allowedDocumentAreas(): array
+    {
+        $areas = $this->assignedDocumentAreas();
+        if ($this->canManageDocumentAction('documentos.all_areas')) {
+            $areas[] = 'todas';
+        }
+
+        return array_values(array_unique($areas));
+    }
+
+    private function isAllDocumentAreas(?string $area): bool
+    {
+        return in_array(mb_strtolower(trim((string) $area)), ['todas', 'todas las áreas', 'todas las areas'], true);
+    }
+
+    private function ensureDocumentIsInAssignedArea(Documentos $documento): void
+    {
+        abort_unless(
+            $this->isAllDocumentAreas($documento->area_del_documento)
+            || in_array($documento->area_del_documento, $this->assignedDocumentAreas(), true),
+            403
+        );
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -153,75 +198,107 @@ public function eliminar_tarjeta(){
 
   public function VerPdf($nombre)
   {
+      abort_unless(Auth::check(), 403);
+      $documento = Documentos::where('nombre_doc', $nombre)->first();
+      if ($documento) {
+          $this->ensureDocumentIsInAssignedArea($documento);
+      } else {
+          abort_unless(\App\Models\Circular::where('nombre_doc', $nombre)->exists(), 404);
+      }
+
       $ruta_pdf = public_path('storage/documentos/'.$nombre);
+      abort_unless(is_file($ruta_pdf), 404);
       return response()->file($ruta_pdf);
   }
 
   public function registrarDocumento($tipo){
 
-    return view('colaboradores.vista_admin.agregar_doc',compact('tipo'));
+    $modal = in_array($tipo, ['politica', 'politicas'], true) ? 'politica' : 'documento';
+    $permission = $modal === 'politica'
+        ? 'documentos.politica.create'
+        : 'documentos.documento.create';
+    abort_unless($this->canManageDocumentAction($permission), 403);
+
+    return redirect()->route('consultaDoc', ['modal' => $modal]);
 
   }
 
   public function agregarDocumento(Request $request)
     {
-        // 1. Validación general
+        $tipo = $request->validate([
+            'tipo' => 'required|in:documento,politica',
+        ])['tipo'];
+        $permission = $tipo === 'politica'
+            ? 'documentos.politica.create'
+            : 'documentos.documento.create';
+        abort_unless($this->canManageDocumentAction($permission), 403);
+
+        $areas = $this->allowedDocumentAreas();
         $request->validate([
             'documentos' => 'required|array|min:1',
             'documentos.*.titulo' => 'required|string|max:200',
-            'documentos.*.archivo' => 'required|file|max:204800',
-            'documentos.*.area' => 'required|string',
+            'documentos.*.archivo' => 'required|file|mimes:pdf|max:20480',
+            'documentos.*.area' => ['required', 'string', Rule::in($areas)],
             'documentos.*.carpeta' => 'nullable|string|max:200',
+            'documentos.*.pantallazo' => $tipo === 'politica'
+                ? 'required|image|mimes:jpg,jpeg,png,webp|max:5120'
+                : 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ], [
             'documentos.required' => 'Debes agregar al menos un documento.',
+            'documentos.*.archivo.required' => 'Debes seleccionar un archivo PDF.',
+            'documentos.*.archivo.mimes' => 'El documento debe estar en formato PDF.',
+            'documentos.*.archivo.max' => 'El archivo PDF no debe superar los 20 MB.',
+            'documentos.*.pantallazo.required' => 'Debes adjuntar la imagen de la política.',
+            'documentos.*.pantallazo.image' => 'El pantallazo debe ser una imagen.',
+            'documentos.*.pantallazo.mimes' => 'La imagen debe ser JPG, PNG o WEBP.',
+            'documentos.*.pantallazo.max' => 'La imagen no debe superar los 5 MB.',
         ]);
 
-        try {
+        foreach ($request->input('documentos') as $index => $docData) {
+            $archivo = $request->file("documentos.{$index}.archivo");
+            $nombreDoc = bin2hex(random_bytes(16)) . '.pdf';
+            $rutaDoc = Storage::disk('local')->putFileAs('documentos', $archivo, $nombreDoc);
 
-            foreach ($request->documentos as $docData) {
-
-                /* ===============================
-                * GUARDAR DOCUMENTO
-                * =============================== */
-                $archivo = $docData['archivo'];
-                $nombreDoc = uniqid() . '.' . $archivo->getClientOriginalExtension();
-                $rutaDoc = 'documentos/' . $nombreDoc;
-
-                Storage::put($rutaDoc, file_get_contents($archivo));
-
-                $doc = new Documentos();
-                $doc->titulo = $docData['titulo'];
-                $doc->nombre_doc = $nombreDoc;
-                $doc->area_del_documento = $docData['area'];
-                $doc->carpeta = $docData['carpeta'] ?? null;
-                $doc->creado_por = Auth::user()->email;
-
-                /* ===============================
-                * PANTALLAZO SOLO PARA POLÍTICAS
-                * =============================== */
-                if ($request->hasFile('pantallazo')) {
-                    $imagen = $request->file('pantallazo');
-                    $nombreImagen = uniqid() . '.' . $imagen->extension();
-                    $rutaImagen = 'img/img_politicas/' . $nombreImagen;
-                    Storage::put($rutaImagen, file_get_contents($imagen));
-                    $doc->pantallazo = $rutaImagen;
-                }
-
-                $doc->save();
+            if ($rutaDoc === false) {
+                throw new \RuntimeException('No fue posible guardar el archivo del documento.');
             }
 
-            return back()->with('alerta_doc', 'Se ha guardado con éxito.');
+            $doc = new Documentos();
+            $doc->titulo = trim($docData['titulo']);
+            $doc->nombre_doc = $nombreDoc;
+            $doc->area_del_documento = $docData['area'];
+            $doc->carpeta = $tipo === 'politica'
+                ? 'Políticas'
+                : (trim((string) ($docData['carpeta'] ?? '')) ?: 'Documentos');
+            $doc->creado_por = Auth::user()->email;
 
-        } catch (\Exception $e) {
-            return back()->with('alerta_doc', 'Error al guardar documentos: '.$e->getMessage());
+            $pantallazo = $request->file("documentos.{$index}.pantallazo");
+            if ($pantallazo) {
+                $nombreImagen = bin2hex(random_bytes(16)) . '.' . $pantallazo->extension();
+                $rutaImagen = Storage::disk('local')->putFileAs('img/img_politicas', $pantallazo, $nombreImagen);
+                if ($rutaImagen === false) {
+                    Storage::disk('local')->delete('documentos/' . $nombreDoc);
+                    throw new \RuntimeException('No fue posible guardar la imagen de la política.');
+                }
+                $doc->pantallazo = $rutaImagen;
+            }
+
+            $doc->save();
         }
+
+        return redirect()->route('consultaDoc')->with(
+            'success',
+            $tipo === 'politica' ? 'Política agregada correctamente.' : 'Documento agregado correctamente.'
+        );
     }
 
         public function showDocumentos($id)
         {
+                abort_unless($this->canManageDocumentAction('documentos.update'), 403);
             try {
 
-                $doc = Documentos::find($id);
+                    $doc = Documentos::findOrFail($id);
+                    $this->ensureDocumentIsInAssignedArea($doc);
                 return response()->json($doc);
             } catch (Exception $e) {
                 return response()->json(['success' => false]);
@@ -230,45 +307,60 @@ public function eliminar_tarjeta(){
 
     public function updateDocumentos(Request $request)
     {
-        try {
-            $doc = Documentos::find($request->id);
+        $id = $request->validate([
+            'id' => 'required|integer|exists:documentos,id',
+        ])['id'];
+        $doc = Documentos::findOrFail($id);
+        abort_unless($this->canManageDocumentAction('documentos.update'), 403);
+        $this->ensureDocumentIsInAssignedArea($doc);
 
-            if (!$doc) {
-                return response()->json(['success' => false, 'error' => 'Documento no encontrado'], 404);
-            }
-
-            $doc->titulo = $request->titulo;
-
-            if ($request->hasFile('nuevo_documento')) {
-                $rutaCompleta = public_path('storage/documentos/' . $doc->nombre_doc);
-
-                if (file_exists($rutaCompleta)) {
-                    unlink($rutaCompleta);
-                }
-
-                $documento = $request->file('nuevo_documento');
-                $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
-                $rutadoc = 'documentos/' . $nombredoc;
-                Storage::put($rutadoc, file_get_contents($documento));
-                $doc->nombre_doc = $nombredoc;
-            }
-
-            $doc->area_del_documento = $request->area;
-            $doc->creado_por = Auth::user()->email;
-            $doc->carpeta = $request->carpeta;
-            $doc->save();
-
-            return response()->json(['success' => true, 'doc' => $doc]);
-        } catch (Exception $e) {
-            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        $areas = $this->allowedDocumentAreas();
+        if ($this->isAllDocumentAreas($doc->area_del_documento)) {
+            $areas[] = $doc->area_del_documento;
         }
+
+        $data = $request->validate([
+            'titulo' => 'required|string|max:200',
+            'area' => ['required', 'string', Rule::in(array_values(array_unique($areas)))],
+            'carpeta' => 'nullable|string|max:200',
+            'nuevo_documento' => 'nullable|file|mimes:pdf|max:20480',
+        ]);
+
+        if ($request->hasFile('nuevo_documento')) {
+            $documento = $request->file('nuevo_documento');
+            $nombre = bin2hex(random_bytes(16)) . '.pdf';
+            $ruta = Storage::disk('local')->putFileAs('documentos', $documento, $nombre);
+            if ($ruta === false) {
+                throw new \RuntimeException('No fue posible guardar el archivo del documento.');
+            }
+            $nombreAnterior = is_string($doc->nombre_doc) ? trim($doc->nombre_doc) : '';
+            if (
+                $nombreAnterior !== ''
+                && basename($nombreAnterior) === $nombreAnterior
+                && preg_match('/\A[A-Za-z0-9][A-Za-z0-9._-]{0,254}\z/D', $nombreAnterior) === 1
+            ) {
+                Storage::disk('local')->delete('documentos/' . $nombreAnterior);
+            }
+            $doc->nombre_doc = $nombre;
+        }
+
+        $doc->titulo = trim($data['titulo']);
+        $doc->area_del_documento = $data['area'];
+        $doc->creado_por = Auth::user()->email;
+        $doc->carpeta = trim((string) ($data['carpeta'] ?? '')) ?: 'Documentos';
+        $doc->save();
+        session()->flash('success', 'Documento actualizado correctamente.');
+
+        return response()->json(['success' => true, 'doc' => $doc]);
     }
 
  public function descargar_formato($id){
+    abort_unless(Auth::check(), 403);
     $fecha_hora = Carbon::now();
    try{
 
-        $doc = Documentos::find($id);
+        $doc = Documentos::findOrFail($id);
+        $this->ensureDocumentIsInAssignedArea($doc);
         $usuario = new Detalle_descarga();
         $ruta_doc = public_path('storage/documentos/'.$doc->nombre_doc);
         $usuario->usuario = Auth::user()->email;
@@ -285,19 +377,32 @@ public function eliminar_tarjeta(){
   }
 
   public function eliminar_formato($id){
+    abort_unless($this->canManageDocumentAction('documentos.delete'), 403);
 
-    try{
+    $doc = Documentos::findOrFail($id);
+    $this->ensureDocumentIsInAssignedArea($doc);
+    $nombreArchivo = is_string($doc->nombre_doc) ? trim($doc->nombre_doc) : '';
+    $doc->delete();
 
-        $doc = Documentos::find($id);
-        $rutaCompleta = public_path('storage/documentos/'.$doc->nombre_doc);
-        $doc->delete();
-        unlink($rutaCompleta);
-        return response()->json(['success'=>true]);
-
-    }catch(\Exception $e){
-       return response()->json(['success'=>false]);
+    if (
+        $nombreArchivo !== ''
+        && basename($nombreArchivo) === $nombreArchivo
+        && preg_match('/\A[A-Za-z0-9][A-Za-z0-9._-]{0,254}\z/D', $nombreArchivo) === 1
+    ) {
+        Storage::disk('local')->delete('documentos/' . $nombreArchivo);
     }
 
+    $pantallazo = is_string($doc->pantallazo) ? $doc->pantallazo : '';
+    $nombrePantallazo = basename($pantallazo);
+    if (
+        strpos($pantallazo, 'img/img_politicas/') === 0
+        && preg_match('/\A[A-Za-z0-9][A-Za-z0-9._-]{0,254}\z/D', $nombrePantallazo) === 1
+    ) {
+        Storage::disk('local')->delete('img/img_politicas/' . $nombrePantallazo);
+    }
+
+    session()->flash('success', 'Documento eliminado correctamente.');
+    return response()->json(['success' => true]);
  }
 
   /*sostenibilidad */

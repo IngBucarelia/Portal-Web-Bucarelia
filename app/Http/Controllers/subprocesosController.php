@@ -28,6 +28,36 @@ use Illuminate\Support\Facades\DB; // Añade esto al inicio del controlador
 
 class subprocesosController extends Controller
 {
+    private function canManageDocumentAction(string $permission): bool
+    {
+        $user = Auth::user();
+
+        return $user !== null && (
+            $user->tienePermiso('documentos.manage')
+            || $user->tienePermiso($permission)
+        );
+    }
+
+    private function assignedDocumentAreas(): array
+    {
+        return Auth::user()
+            ->procesos()
+            ->where('procesos.activo', true)
+            ->orderBy('procesos.nombre')
+            ->pluck('procesos.nombre')
+            ->all();
+    }
+
+    private function allowedDocumentAreas(): array
+    {
+        $areas = $this->assignedDocumentAreas();
+        if ($this->canManageDocumentAction('documentos.all_areas')) {
+            $areas[] = 'todas';
+        }
+
+        return array_values(array_unique($areas));
+    }
+
     private function ensureCanManagePqrs(): void
     {
         abort_unless((bool) Auth::user()?->tienePermiso('pqrs.manage'), 403);
@@ -85,78 +115,111 @@ class subprocesosController extends Controller
     }
 
     public function consultaDoc(Request $request)
-        {
-            try {
+    {
+        $user = Auth::user();
+        abort_unless($user, 403);
+        abort_unless($user->tieneAlgunPermiso([
+            'documentos.view',
+            'documentos.manage',
+            'documentos.documento.create',
+            'documentos.politica.create',
+            'documentos.circular.create',
+            'documentos.update',
+            'documentos.delete',
+        ]), 403);
 
-                $query = Documentos::query();
+        $query = Documentos::query();
+        $areasAsignadas = $this->assignedDocumentAreas();
 
-                /* =====================================================
-                FILTRO POR ROL / ÁREA
-                ===================================================== */
+        $query->where(function ($q) use ($areasAsignadas) {
+            $q->whereIn('area_del_documento', $areasAsignadas)
+                ->orWhereIn('area_del_documento', ['todas', 'Todas las áreas', 'Todas las areas']);
+            });
 
-                if (!Auth::user()->tienePermiso('documentos.manage')) {
-
-                    $area = Auth::user()->area_de_trabajo;
-
-                    $query->where(function ($q) use ($area) {
-
-                        if ($area === 'Agronómico ing') {
-                            $q->whereIn('area_del_documento', [
-                                'Agronómico ing',
-                                'todas',
-                                'Agronómico general'
-                            ]);
-
-                        } elseif ($area === 'Planta ing') {
-                            $q->whereIn('area_del_documento', [
-                                'Planta ing',
-                                'todas',
-                                'Asistentes Planta'
-                            ]);
-
-                        } else {
-                            $q->whereIn('area_del_documento', [
-                                $area,
-                                'todas'
-                            ]);
-                        }
-                    });
-                }
-
-                /* =====================================================
-                FILTRO DE BÚSQUEDA GLOBAL
-                ===================================================== */
-
-                if ($request->filled('buscar')) {
-
-                    $buscar = $request->buscar;
-
-                    $query->where(function ($q) use ($buscar) {
-                        $q->where('titulo', 'like', "%{$buscar}%")
-                        ->orWhere('carpeta', 'like', "%{$buscar}%")
-                        ->orWhere('area_del_documento', 'like', "%{$buscar}%");
-                    });
-                }
-
-                /* =====================================================
-                ORDEN + PAGINACIÓN
-                ===================================================== */
-
-                $doc = $query
-                    ->orderBy('carpeta', 'asc')
-                    ->paginate(7)
-                    ->withQueryString(); // mantiene filtros al paginar
-
-                $circulares = Circular::all();
-
-                return view('colaboradores.consultardoc', compact('doc', 'circulares'));
-
-            } catch (\Exception $e) {
-
-                session()->flash('alerta', 'Ha ocurrido un error: ' . $e->getMessage());
-                return view('auth.login');
-            }
+        if ($request->filled('buscar')) {
+            $buscar = $request->input('buscar');
+            $query->where(function ($q) use ($buscar) {
+                $q->where('titulo', 'like', "%{$buscar}%")
+                    ->orWhere('carpeta', 'like', "%{$buscar}%")
+                    ->orWhere('area_del_documento', 'like', "%{$buscar}%");
+            });
         }
+
+        $documentos = $query
+            ->select([
+                'id',
+                'titulo',
+                'carpeta as categoria',
+                'area_del_documento as area',
+                'created_at as fecha',
+            ])
+            ->selectRaw('CASE WHEN LENGTH(nombre_doc) <= 255 THEN nombre_doc ELSE NULL END as archivo_nombre')
+            ->selectRaw(
+                "CASE WHEN LOWER(COALESCE(carpeta, '')) IN (?, ?) THEN ? ELSE ? END as tipo",
+                ['políticas', 'politicas', 'Política', 'Documento']
+            );
+
+        $circulares = Circular::query()
+            ->select([
+                'id',
+                'tema as titulo',
+            ])
+            ->selectRaw('? as categoria', ['Circular'])
+            ->selectRaw('? as area', ['Todas las áreas'])
+            ->selectRaw('created_at as fecha')
+            ->selectRaw('nombre_doc as archivo_nombre')
+            ->selectRaw('? as tipo', ['Circular']);
+
+        if ($request->filled('buscar')) {
+            $circulares->where('tema', 'like', '%' . $request->input('buscar') . '%');
+        }
+
+        $union = $documentos->toBase()->unionAll($circulares->toBase());
+        $items = DB::query()
+            ->fromSub($union, 'document_items')
+            ->orderByDesc('fecha')
+            ->paginate(10)
+            ->withQueryString();
+
+        $items->getCollection()->transform(function ($item) {
+            $nombreArchivo = is_string($item->archivo_nombre) ? trim($item->archivo_nombre) : '';
+            $nombreValido = $nombreArchivo !== ''
+                && basename($nombreArchivo) === $nombreArchivo
+                && preg_match('/\A[A-Za-z0-9][A-Za-z0-9._-]{0,254}\z/D', $nombreArchivo) === 1;
+            $rutaArchivo = $nombreValido
+                ? public_path('storage/documentos/' . $nombreArchivo)
+                : null;
+
+            $item->archivo_url = $rutaArchivo && is_file($rutaArchivo)
+                ? route('verpdf', $nombreArchivo)
+                : null;
+            $item->archivo_nombre = $item->archivo_url ? $nombreArchivo : null;
+            $item->area_display = in_array(
+                mb_strtolower(trim((string) $item->area)),
+                ['todas', 'todas las áreas', 'todas las areas'],
+                true
+            ) ? 'Todas las áreas' : $item->area;
+            $item->fecha = $item->fecha ? Carbon::parse($item->fecha) : null;
+            return $item;
+        });
+
+        $areasDocumento = $this->allowedDocumentAreas();
+        $canCreateDocument = $this->canManageDocumentAction('documentos.documento.create');
+        $canCreatePolicy = $this->canManageDocumentAction('documentos.politica.create');
+        $canCreateCircular = $this->canManageDocumentAction('documentos.circular.create');
+        $canUpdateDocs = $this->canManageDocumentAction('documentos.update');
+        $canDeleteDocs = $this->canManageDocumentAction('documentos.delete');
+
+        return view('colaboradores.consultardoc', compact(
+            'items',
+            'areasDocumento',
+            'canCreateDocument',
+            'canCreatePolicy',
+            'canCreateCircular',
+            'canUpdateDocs',
+            'canDeleteDocs'
+        ));
+    }
 
 
 
@@ -176,74 +239,89 @@ class subprocesosController extends Controller
 
     // inicio circulaes
     public function crear(){
-        return view('colaboradores.form-circular');
+        abort_unless($this->canManageDocumentAction('documentos.circular.create'), 403);
+        return redirect()->route('consultaDoc', ['modal' => 'circular']);
     }
 
     public function agregar(Request $request){
-          $documento = $request->file('documento');
-          $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
-          $rutadoc = 'documentos/'. $nombredoc;
-          Storage::put($rutadoc, file_get_contents($documento));
+        abort_unless($this->canManageDocumentAction('documentos.circular.create'), 403);
 
-          try{
-            $fecha = Carbon::now();
-            $circular = new Circular();
-            $circular->fecha = $fecha->toDateString();
-            $circular->tema = $request->tema;
-            $circular->nombre_doc = $nombredoc;
-            $circular->save();
-            session()->flash('alerta_circular','Se agrego la circular con éxito');
-            return redirect()->back();
+        $data = $request->validate([
+            'tema' => 'required|string|max:255',
+            'documento' => 'required|file|mimes:pdf|max:20480',
+        ], [
+            'tema.required' => 'El tema de la circular es obligatorio.',
+            'documento.required' => 'Selecciona el archivo PDF de la circular.',
+            'documento.mimes' => 'La circular debe estar en formato PDF.',
+            'documento.max' => 'El archivo no debe superar los 20 MB.',
+        ]);
 
-          }catch(Exception $e){
-            session()->flash('alerta_circular','Ha ocurrido un error: '.$e->getMessage());
-             return redirect()->back();
-          }
+        $documento = $request->file('documento');
+        $nombre = bin2hex(random_bytes(16)) . '.pdf';
+        $ruta = Storage::disk('local')->putFileAs('documentos', $documento, $nombre);
 
+        if ($ruta === false) {
+            throw new \RuntimeException('No fue posible guardar el archivo de la circular.');
+        }
+
+        $circular = new Circular();
+        $circular->fecha = Carbon::now()->toDateString();
+        $circular->tema = trim($data['tema']);
+        $circular->nombre_doc = $nombre;
+        $circular->save();
+
+        return redirect()->route('consultaDoc')->with('success', 'Circular agregada correctamente.');
     }
 
     public function show($id)
     {
+        abort_unless($this->canManageDocumentAction('documentos.update'), 403);
         $circular = Circular::findOrFail($id);
         return response()->json($circular);
     }
 
     public function update(Request $request, $id)
     {
-
+        abort_unless($this->canManageDocumentAction('documentos.update'), 403);
+        $data = $request->validate([
+            'tema' => 'required|string|max:255',
+            'documento' => 'nullable|file|mimes:pdf|max:20480',
+        ]);
         $fecha = Carbon::now();
         $circular = Circular::findOrFail($id);
         $circular->fecha = $fecha->toDateString();
-        $circular->tema = $request->input('tema');
+        $circular->tema = trim($data['tema']);
 
-                if($request->documento){
-
-                    $rutaCompleta = public_path('storage/documentos/'.$circular->nombre_doc);
-                    unlink($rutaCompleta);
-
-                    $documento = $request->file('documento');
-                    $nombredoc = uniqid() . '.' . $documento->getClientOriginalExtension();
-                    $rutadoc = 'documentos/'. $nombredoc;
-                    Storage::put($rutadoc, file_get_contents($documento));
-                    $circular->nombre_doc = $nombredoc;
-                }
-                $circular->save();
-                session()->flash('alerta','Se actualizó la circular con éxito');
-                return redirect()->back();
-
-    }
-        public function destroy($id)
-   {
-
-        $circular = Circular::find($id);
-
-        if ($circular) {
-            $circular->delete();
-            return response()->json(['alerta' => true]);
-        } else {
-            return response()->json(['alerta' => false, 'message' => 'Documento no encontrado'], 404);
+        if ($request->hasFile('documento')) {
+            $documento = $request->file('documento');
+            $nombre = bin2hex(random_bytes(16)) . '.pdf';
+            $ruta = Storage::disk('local')->putFileAs('documentos', $documento, $nombre);
+            if ($ruta === false) {
+                throw new \RuntimeException('No fue posible guardar el archivo de la circular.');
+            }
+            Storage::disk('local')->delete('documentos/' . basename($circular->nombre_doc));
+            $circular->nombre_doc = $nombre;
         }
-   }
+
+        $circular->save();
+        session()->flash('success', 'Circular actualizada correctamente.');
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        return redirect()->route('consultaDoc');
+    }
+
+    public function destroy($id)
+    {
+        abort_unless($this->canManageDocumentAction('documentos.delete'), 403);
+        $circular = Circular::findOrFail($id);
+        $circular->delete();
+        Storage::disk('local')->delete('documentos/' . basename($circular->nombre_doc));
+        session()->flash('success', 'Circular eliminada correctamente.');
+
+        return response()->json(['alerta' => true]);
+    }
     // fin circulares
 
     public function aceitePalmiste(){

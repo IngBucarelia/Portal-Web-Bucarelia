@@ -953,6 +953,15 @@
     $canSeePowerBi = $authUser?->tienePermiso('powerbi.view') ?? false;
     $canViewDocs = $authUser?->tienePermiso('documentos.view') ?? false;
     $canManageDocs = $authUser?->tienePermiso('documentos.manage') ?? false;
+    $canAccessDocuments = $authUser?->tieneAlgunPermiso([
+        'documentos.view',
+        'documentos.manage',
+        'documentos.documento.create',
+        'documentos.politica.create',
+        'documentos.circular.create',
+        'documentos.update',
+        'documentos.delete',
+    ]) ?? false;
     $canViewSgc = $authUser?->tienePermiso('sgc.view') ?? false;
     $canManageSgc = $authUser?->tienePermiso('sgc.manage') ?? false;
     $canViewReservas = $authUser?->tienePermiso('reservas.view') ?? false;
@@ -973,7 +982,7 @@
     $canManageRoles = $authUser?->tienePermiso('roles.manage') ?? false;
     $canViewMailSettings = $authUser?->tieneAlgunPermiso(['mail.view', 'mail.manage']) ?? false;
 
-    $hasOperacionMenu = $canViewDocs || $canManageDocs || $canViewSgc || $canManageSgc
+    $hasOperacionMenu = $canAccessDocuments || $canSeePowerBi || $canViewSgc || $canManageSgc
         || $canViewReservas || $canApproveReservas || $canAttendReservas || $canAdminReservas
         || $canViewEventos || $canManageEventos || $canViewCumple || $canManageCumple
         || $canViewMulti || $canManageMulti;
@@ -981,7 +990,7 @@
     $hasAdminMenu = $canManageVacantes || $canManagePublicSite || $canManageBanners || $canManagePqrs
         || $canManageUsers || $canManageRoles || $canManageSgc || $canViewMailSettings;
 
-    $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi');
+    $docsOpen = request()->routeIs('consultaDoc', 'registrarDocumento', 'circular.crear', 'admin.powerbi', 'verPowerBI');
     $sgcOpen = request()->routeIs('sgc.*');
     $reservasOpen = request()->routeIs('reservas.*', 'salas.*', 'recursos.*');
     $eventosOpen = (request()->routeIs('eventos.*') && !request()->routeIs('eventos.home')) || request()->routeIs('boletines.*');
@@ -1021,27 +1030,11 @@
                 <span class="adm-nav-text">Panel General</span>
             </a>
 
-            @if($canSeePowerBi)
-                <a href="{{ route('verPowerBI') }}" target="_blank" rel="noopener noreferrer" class="adm-nav-link" title="Power BI">
-                    <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="20" x2="18" y2="10" />
-                        <line x1="12" y1="20" x2="12" y2="4" />
-                        <line x1="6" y1="20" x2="6" y2="14" />
-                    </svg>
-                    <span class="adm-nav-text">Power BI</span>
-                    <svg class="adm-nav-ext" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                </a>
-            @endif
-
             @if($hasOperacionMenu)
                 <div class="adm-nav-section">Operación e Intranet</div>
             @endif
 
-            @if($canViewDocs || $canManageDocs)
+            @if($canAccessDocuments || $canSeePowerBi || $canManageDocs)
                 <details class="adm-nav-group" @if($docsOpen) open data-has-active="1" @endif>
                     <summary class="adm-group-summary" title="Documentos">
                         <svg class="adm-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1056,14 +1049,18 @@
                         </svg>
                     </summary>
                     <ul class="adm-group-list">
-                        @if($canViewDocs || $canManageDocs)
+                        @if($canAccessDocuments)
                             <li><a href="{{ route('consultaDoc') }}" class="adm-sub-link" @if(request()->routeIs('consultaDoc')) aria-current="page" @endif>Ver documentos</a></li>
                         @endif
-                        @if($canManageDocs)
-                            <li><a href="{{ route('registrarDocumento', 'doc') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'doc'))) aria-current="page" @endif>Agregar documentos</a></li>
-                            <li><a href="{{ route('registrarDocumento', 'politicas') }}" class="adm-sub-link" @if(request()->fullUrlIs(route('registrarDocumento', 'politicas'))) aria-current="page" @endif>Agregar políticas</a></li>
-                            <li><a href="{{ route('circular.crear') }}" class="adm-sub-link" @if(request()->routeIs('circular.crear')) aria-current="page" @endif>Circulares</a></li>
-                            <li><a href="{{ route('admin.powerbi') }}" class="adm-sub-link" @if(request()->routeIs('admin.powerbi')) aria-current="page" @endif>URL Power BI</a></li>
+                        @if($canManageDocs || $canSeePowerBi)
+                            @php($powerBiUrlRoute = $canManageDocs ? 'admin.powerbi' : 'verPowerBI')
+                            <li>
+                                <a href="{{ route($powerBiUrlRoute) }}" class="adm-sub-link"
+                                   @if(!$canManageDocs) target="_blank" rel="noopener noreferrer" @endif
+                                   @if(request()->routeIs('admin.powerbi', 'verPowerBI')) aria-current="page" @endif>
+                                    URL Power BI
+                                </a>
+                            </li>
                         @endif
                     </ul>
                 </details>

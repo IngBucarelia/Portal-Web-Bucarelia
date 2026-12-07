@@ -11,17 +11,20 @@ color: #146606;margin-top:120px !important">Actualizar URL de Power BI</h1>
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
+    @error('url')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
 
     <form action="{{ route('admin.powerbi.update') }}" method="POST">
         @csrf
         @method('POST')
         
         <div class="mb-3">
-            <label for="url" class="form-label">Ingrese la Nueva URL de Power BI, Para Actualizar el link a POwer BI</label>
-            <input type="url" name="url" class="form-control" value="{{ $powerbi->url ?? '' }}" required>
+            <label for="url" class="form-label">URL del informe de Power BI</label>
+            <input id="url" type="url" name="url" class="form-control" value="{{ old('url', $powerbi->url ?? '') }}" required>
         </div>
 
-        <button type="submit" class="btn btn-primary">Actualizar URL</button>
+        <button type="submit" class="btn btn-primary powerbi-submit"><span>Actualizar URL</span></button>
     </form>
 </div>
 
@@ -101,6 +104,19 @@ color: #146606;margin-top:120px !important">Actualizar URL de Power BI</h1>
     .text-muted {
         font-size: 16px;
         font-weight: bold;
+    }
+
+    .powerbi-submit,
+    .powerbi-submit:hover,
+    .powerbi-submit:focus {
+        background: #146c2a;
+        border-color: #146c2a;
+        color: #ffffff;
+    }
+
+    .powerbi-submit > span {
+        color: #ffffff !important;
+        font-size: inherit;
     }
 </style>
 <!-- esto es una prueba que se subio con exito el 3-04-25 -->
