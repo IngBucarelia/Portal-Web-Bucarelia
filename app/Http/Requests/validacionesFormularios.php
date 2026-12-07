@@ -30,7 +30,7 @@ class validacionesFormularios extends FormRequest
 
             'nombre' => [
                 Rule::requiredIf(function () {
-                    return $this->input('anonimo') === '0';
+                    return $this->input('anonimo') !== 'Anónimo';
                 }),
                 'nullable',
                 'max:60',
@@ -72,8 +72,11 @@ class validacionesFormularios extends FormRequest
                 ],
 
             'recepcion' => [
-                'required_without_all:celular_ch,correorespuesta_ch',
                 function ($attribute, $value, $fail) {
+                    if ($this->input('anonimo') === 'Anónimo') {
+                        return;
+                    }
+
                     // Verificar si al menos uno de los campos está marcado
                     $atLeastOneChecked = $this->input('recepcion') ||
                         $this->input('celular_ch') ||
@@ -90,7 +93,8 @@ class validacionesFormularios extends FormRequest
             'descripcion'=> 'required|max:300',
             'celular' => [
                 Rule::requiredIf(function () {
-                    return $this->input('celular_ch') === 'Celular';
+                    return $this->input('anonimo') !== 'Anónimo'
+                        && $this->input('celular_ch') === 'Celular';
                 }),
                 'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
                 'regex:/^[0-9]{10}$/',
@@ -99,7 +103,8 @@ class validacionesFormularios extends FormRequest
 
             'correorespuesta' => [
                 Rule::requiredIf(function () {
-                    return $this->input('correorespuesta_ch') === 'Correo';
+                    return $this->input('anonimo') !== 'Anónimo'
+                        && $this->input('correorespuesta_ch') === 'Correo';
                 }),
                 'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
                 'email',
@@ -109,7 +114,8 @@ class validacionesFormularios extends FormRequest
 
             'direccion' => [
                 Rule::requiredIf(function () {
-                    return $this->input('recepcion') === 'Recepción';
+                    return $this->input('anonimo') !== 'Anónimo'
+                        && $this->input('recepcion') === 'Recepción';
                 }),
                 'nullable', // Asegura que el campo pueda ser nulo si no se cumple la condición
                 'max:60',

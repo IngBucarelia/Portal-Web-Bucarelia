@@ -44,7 +44,7 @@ El control de acceso combina los campos `is_admin`, `rol_id` y `area_de_trabajo`
 | **Productos** | `/productoslist`, `/producto/{id}`, `/aceite-grudo`, `/aceite-palmiste`, `/torta-palmiste`, `/cascarilla`, `/racimo` | Catálogo administrable y páginas informativas de productos. |
 | **Sostenibilidad** | `/iniciativas-ambientales` | Iniciativas ambientales y gestión sostenible. |
 | **Noticias y Multimedia** | `/noticias`, `/detalle-noticia/{id}`, `/multimedia` | Noticias agrupadas por año/mes y galería multimedia pública. |
-| **Gestión PQRS** | `/formulario-pqrs`, `/consultar-pqrs`, `/atencion-a-clientes`, `/gestion-pgrs` | Radicación de PQRS con envío por correo, consulta por radicado y políticas de atención. |
+| **PQRS** | `/pqrs`, `/formulario-pqrs`, `/consultar-pqrs`, `/atencion-a-clientes`, `/gestion-pgrs` | Selector para crear o consultar una PQRS, con acceso a los formularios existentes y a las políticas de atención. |
 | **Contáctenos y Documentos** | `/formulario-contacto`, `/ver-documentos` | Formulario de contacto y documentos de acceso público. |
 | **Trabaje con Nosotros** | `/trabaja-con-nosotros`, `/postularse/{id}`, `/consultar-postulacion` | Consulta de vacantes activas, postulación con carga de hoja de vida (PDF) y seguimiento del estado de postulación. |
 

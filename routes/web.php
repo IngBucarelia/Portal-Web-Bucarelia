@@ -153,6 +153,7 @@ Route::controller(subprocesosController::class)->group(function () {
     // Fin rutas productos
 
     // Rutas de PQRS
+    Route::get('/pqrs', [subprocesosController::class, 'pqrs'])->name('pqrs');
     Route::get('formulario-pqrs', [subprocesosController::class, 'formPqrs'])->name('formpqrs');
     Route::get('/consultar-pqrs', [subprocesosController::class, 'consultaPqrs'])->name('consultaPqrs');
     Route::get('/respuesta-pqrs', [subprocesosController::class, 'responderPqrs'])->name('responderPqrs');

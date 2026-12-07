@@ -263,6 +263,10 @@ class subprocesosController extends Controller
 
 
      //inicio logica pqrs
+     public function pqrs(){
+      return view('PQRS.pqrs');
+     }
+
      public function formPqrs(){
       return view('PQRS.FormularioPqrs');
      }
@@ -289,31 +293,40 @@ class subprocesosController extends Controller
             // Lógica para generar el radicado
             $numero_radicado = Pqrs::generateConsecutiveRadicado();
 
-            // Crear la PQRS en la tabla `pqrs`
-            $pqrs = Pqrs::create([
-                'radicado' => $numero_radicado,
-                'datos' => $this->detallesFormularioPqrs($data),
-                'respuesta' => null, // Inicialmente no hay respuesta
-                'respondidoPor' => null, // Inicialmente no hay quien responda
-                'archivo' => $flag_archivo ? $flag_archivo->getClientOriginalName() : null, // Guardar el nombre del archivo si existe
-            ]);
-
-            // Guardar el archivo en la tabla `documentos` si existe
-            if ($flag_archivo) {
-                $nombreArchivo = time() . '_' . $flag_archivo->getClientOriginalName();
-                $rutaArchivo = $flag_archivo->storeAs('documentos', $nombreArchivo);
-
-                Documentos::create([
-                    'titulo' => 'Documento PQRS ' . $numero_radicado,
-                    'nombre_doc' => file_get_contents($flag_archivo->getRealPath()), // Guardar el archivo como BLOB
-                    'area_del_documento' => 'PQRS',
-                    'creado_por' => 'Sistema',
-                    'carpeta' => 'PQRS/' . $numero_radicado,
+            DB::transaction(function () use ($data, $flag_archivo, $numero_radicado): void {
+                Pqrs::create([
+                    'radicado' => $numero_radicado,
+                    'datos' => $this->detallesFormularioPqrs($data),
+                    'respuesta' => null,
+                    'respondidoPor' => null,
+                    'archivo' => $flag_archivo ? $flag_archivo->getClientOriginalName() : null,
                 ]);
-            }
 
-            // Enviar correo electrónico
-            Mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(), $flag_archivo, $numero_radicado));
+                if ($flag_archivo) {
+                    $nombreArchivo = time() . '_' . $flag_archivo->getClientOriginalName();
+                    $flag_archivo->storeAs('documentos', $nombreArchivo);
+
+                    Documentos::create([
+                        'titulo' => 'Documento PQRS ' . $numero_radicado,
+                        'nombre_doc' => file_get_contents($flag_archivo->getRealPath()),
+                        'area_del_documento' => 'PQRS',
+                        'creado_por' => 'Sistema',
+                        'carpeta' => 'PQRS/' . $numero_radicado,
+                    ]);
+                }
+            });
+
+            try {
+                Mail::to('pqrs@bucarelia.com.co')->send(new pqrsmail($data->all(), $flag_archivo, $numero_radicado));
+            } catch (Exception $e) {
+                Log::error('La PQRS ' . $numero_radicado . ' se guardó, pero no se pudo enviar su notificación: ' . $e->getMessage());
+                session()->flash(
+                    'alerta',
+                    'Tu PQRS quedó registrada con el radicado ' . $numero_radicado . '. No se pudo enviar el aviso por correo, pero el equipo podrá verla en la gestión de PQRS.'
+                );
+
+                return redirect()->route('formpqrs');
+            }
 
             // Mensaje de éxito
             session()->flash('alerta', 'La PQRS se envió con éxito. Su respuesta se dará a más tardar, 15 días hábiles. El número de radicado es: ' . $numero_radicado . ' Con este radicado podrás consultar la respuesta en nuestra página.');
@@ -370,13 +383,31 @@ class subprocesosController extends Controller
 
     public function datosRadicado(Request $request)
     {
-        $respuestaPqrs = Pqrs::where('radicado', $request->radicado)->first();
+        $validated = $request->validate([
+            'radicado' => ['required', 'string', 'max:50'],
+        ]);
 
-        if ($respuestaPqrs) {
-            return response()->json(['respuesta' => $respuestaPqrs->respuesta]);
-        } else {
-            return response()->json(['respuesta' => 'No se encontró el radicado.'], 404);
+        $radicado = strtoupper(trim($validated['radicado']));
+        $pqrs = Pqrs::where('radicado', $radicado)->first();
+
+        if (!$pqrs) {
+            return response()->json([
+                'estado' => 'no_encontrada',
+                'mensaje' => 'No encontramos una PQRS con ese número de radicado. Verifica el dato e inténtalo de nuevo.',
+            ], 404);
         }
+
+        if (blank($pqrs->respuesta)) {
+            return response()->json([
+                'estado' => 'pendiente',
+                'mensaje' => 'Encontramos tu solicitud, pero todavía no tiene una respuesta registrada. Puedes volver a consultar más adelante.',
+            ]);
+        }
+
+        return response()->json([
+            'estado' => 'respondida',
+            'respuesta' => $pqrs->respuesta,
+        ]);
     }
 
     public function responderPqrs()

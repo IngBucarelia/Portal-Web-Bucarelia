@@ -734,14 +734,13 @@
 
                 <li class="buc-dropdown-item">
                     <button type="button" class="buc-nav-trigger" aria-expanded="false" aria-controls="buc-sub-pqrs" popovertarget="buc-sub-pqrs">
-                        <span>Gestión PQRS</span>
+                        <span>PQRS</span>
                         <svg class="buc-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="6 9 12 15 18 9" />
                         </svg>
                     </button>
                     <ul id="buc-sub-pqrs" class="buc-submenu">
-                        <li><a href="{{ route('formpqrs') }}" class="buc-submenu-link" @if(request()->routeIs('formpqrs')) aria-current="page" @endif>Formulario de PQRS</a></li>
-                        <li><a href="{{ route('consultaPqrs') }}" class="buc-submenu-link" @if(request()->routeIs('consultaPqrs')) aria-current="page" @endif>Consultar PQRS</a></li>
+                        <li><a href="{{ route('pqrs') }}" class="buc-submenu-link" @if(request()->routeIs('pqrs', 'formpqrs', 'consultaPqrs')) aria-current="page" @endif>PQRS</a></li>
                         <li><a href="{{ route('atencionCliente') }}" class="buc-submenu-link" @if(request()->routeIs('atencionCliente')) aria-current="page" @endif>Política de Atención al Cliente</a></li>
                         <li><a href="{{ route('gestionPqrs') }}" class="buc-submenu-link" @if(request()->routeIs('gestionPqrs')) aria-current="page" @endif>Proceso de Gestión PQRS</a></li>
                     </ul>
@@ -846,7 +845,7 @@
                 <ul class="buc-footer-links">
                     <li><a href="{{ route('ini') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Inicio</a></li>
                     <li><a href="{{ route('noticias') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Noticias</a></li>
-                    <li><a href="{{ route('formpqrs') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Gestión PQRS</a></li>
+                    <li><a href="{{ route('pqrs') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> PQRS</a></li>
                     <li><a href="{{ route('formContacto') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Contáctenos</a></li>
                     <li><a href="{{ route('vacantes.public') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Trabaje con Nosotros</a></li>
                 </ul>
