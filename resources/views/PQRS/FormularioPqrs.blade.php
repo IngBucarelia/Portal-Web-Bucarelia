@@ -404,66 +404,6 @@
         transform: none;
     }
 
-    .pqrs-form-page .menu-lateral {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: stretch;
-        gap: .75rem;
-        width: min(900px, 100%);
-        height: auto;
-        margin: 1.5rem auto 2rem;
-        padding: .85rem;
-        transform: none;
-        border: 1px solid var(--pqrs-border);
-        border-radius: 1rem;
-        background: #fff;
-        color: var(--pqrs-text);
-        box-shadow: 0 14px 28px -24px rgba(16, 48, 23, .35);
-    }
-
-    .pqrs-form-page .menu-lateral .opcion {
-        display: flex;
-        min-width: 0;
-        align-items: center;
-        gap: .75rem;
-        padding: .75rem;
-        border: 1px solid #e8efe9;
-        border-radius: .75rem;
-        background: #fbfdfb;
-        text-align: left;
-    }
-
-    .pqrs-form-page .menu-lateral .opcion > div {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        flex: 0 0 44px;
-        place-items: center;
-        border: 1px solid #dce9df;
-        border-radius: .7rem;
-        background: var(--pqrs-green-soft);
-    }
-
-    .pqrs-form-page .menu-lateral .opcion > div img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-    }
-
-    .pqrs-form-page .menu-lateral .opcion h2 {
-        min-width: 0;
-        margin: 0;
-        color: #35523b;
-        font-size: .78rem;
-        font-weight: 700;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    .pqrs-form-page .menu {
-        display: none !important;
-    }
-
     @media (max-width: 640px) {
         .pqrs-form-page .formulario_pqrs {
             padding: 2rem .75rem 0;
@@ -485,12 +425,6 @@
 
         .pqrs-form__submit .button {
             width: 100% !important;
-        }
-
-        .pqrs-form-page .menu-lateral {
-            grid-template-columns: 1fr;
-            gap: .5rem;
-            padding: .7rem;
         }
     }
 </style>
@@ -728,7 +662,7 @@
                 </button>
             </div>
         </form>
-        @include('components.barra-de-contacto')
+        @include('PQRS.partials.contact-strip', ['maxWidth' => '900px'])
     </div>
 </main>
 

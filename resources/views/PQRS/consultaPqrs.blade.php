@@ -171,66 +171,6 @@
         height: 18px;
     }
 
-    .pqrs-lookup-page .menu-lateral {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: stretch;
-        gap: .75rem;
-        width: min(760px, calc(100% - 2rem));
-        height: auto;
-        margin: 0 auto 2rem;
-        padding: .85rem;
-        transform: none;
-        border: 1px solid var(--pqrs-border);
-        border-radius: 1rem;
-        background: #fff;
-        color: var(--pqrs-text);
-        box-shadow: 0 14px 28px -24px rgba(16, 48, 23, .35);
-    }
-
-    .pqrs-lookup-page .menu-lateral .opcion {
-        display: flex;
-        min-width: 0;
-        align-items: center;
-        gap: .75rem;
-        padding: .75rem;
-        border: 1px solid #e8efe9;
-        border-radius: .75rem;
-        background: #fbfdfb;
-        text-align: left;
-    }
-
-    .pqrs-lookup-page .menu-lateral .opcion > div {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        flex: 0 0 44px;
-        place-items: center;
-        border: 1px solid #dce9df;
-        border-radius: .7rem;
-        background: var(--pqrs-green-soft);
-    }
-
-    .pqrs-lookup-page .menu-lateral .opcion > div img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-    }
-
-    .pqrs-lookup-page .menu-lateral .opcion h2 {
-        min-width: 0;
-        margin: 0;
-        color: #35523b;
-        font-size: .78rem;
-        font-weight: 700;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    .pqrs-lookup-page .menu {
-        display: none !important;
-    }
-
     .pqrs-lookup__hint {
         margin: .55rem 0 0;
         color: #68776b;
@@ -328,12 +268,6 @@
         .pqrs-lookup__submit {
             width: 100%;
         }
-
-        .pqrs-lookup-page .menu-lateral {
-            grid-template-columns: 1fr;
-            gap: .5rem;
-            padding: .7rem;
-        }
     }
 </style>
 
@@ -389,7 +323,7 @@
             <button class="pqrs-result__close" id="pqrs-result-close" type="button" autofocus>Cerrar</button>
         </div>
     </dialog>
-    @include('components.barra-de-contacto')
+    @include('PQRS.partials.contact-strip', ['maxWidth' => '760px', 'gutter' => '2rem'])
 </main>
 
 <script>

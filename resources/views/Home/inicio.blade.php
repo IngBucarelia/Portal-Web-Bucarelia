@@ -6,52 +6,244 @@
 
 @section('ContainerGlobal')
 <style>
-    /* Estilos base (Mobile First) */
-    .carousel {
-        width: 100%;
-        height: 400px;
+    /* Carrusel hero principal */
+    #carouselExample.buc-hero-carousel {
+        --buc-hero-height: clamp(320px, 56.25vw, min(740px, 84dvh));
+        position: relative;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        block-size: var(--buc-hero-height);
+        min-block-size: 300px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 45%, #163d21 0%, #0b2212 60%, #061209 100%);
+        isolation: isolate;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-inner,
+    #carouselExample.buc-hero-carousel .carousel-item {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        block-size: var(--buc-hero-height);
+        max-block-size: none;
         overflow: hidden;
     }
 
-    .slider-img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
+    #carouselExample.buc-hero-carousel .carousel-item {
+        position: relative;
+        background: transparent;
     }
 
-    .carousel-caption {
+    #carouselExample.buc-hero-carousel .buc-hero-slide {
+        position: relative;
+        inline-size: 100%;
+        block-size: 100%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at 50% 45%, #163d21 0%, #0b2212 60%, #061209 100%);
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-ambient {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        right: auto;
-        bottom: auto;
-        transform: translate(-50%, -50%);
+        inset: 0;
+        z-index: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        filter: blur(26px) saturate(1.15) brightness(0.46);
+        transform: scale(1.12);
+        pointer-events: none;
+    }
+
+    #carouselExample.buc-hero-carousel :is(img, video).buc-hero-media {
+        position: relative;
+        z-index: 1;
+        display: block;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        block-size: 100%;
+        max-block-size: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    #carouselExample.buc-hero-carousel :is(img, video).buc-hero-media.is-edge-cover {
+        object-fit: cover;
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+            180deg,
+            rgba(6, 18, 9, 0.38) 0%,
+            rgba(6, 18, 9, 0.04) 24%,
+            rgba(6, 18, 9, 0.04) 74%,
+            rgba(6, 18, 9, 0.44) 100%
+        );
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        padding-block: clamp(4.6rem, 9dvh, 6rem) clamp(3.2rem, 6dvh, 4.25rem);
+        padding-inline: clamp(3.6rem, 7vw, 5.5rem);
+        pointer-events: none;
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-caption {
+        display: grid;
+        gap: 0.6rem;
+        inline-size: min(680px, 100%);
+        margin: 0;
+        padding: clamp(1rem, 2.5vw, 1.85rem) clamp(1.25rem, 3.5vw, 2.5rem);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(11, 34, 17, 0.52);
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+        box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.45);
         text-align: center;
-        background: rgba(89, 94, 75, 0.585);
-        padding: 15px 22px;
-        border-radius: 24px;
-        width: min(560px, 82%);
+        pointer-events: auto;
     }
 
-    .carousel-caption:not(:has(.titulocarusel, .textocarusel)),
-    .carousel-caption:empty {
-        display: none;
+    #carouselExample.buc-hero-carousel .titulocarusel {
+        margin: 0;
+        font-family: Tahoma, Geneva, Verdana, sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.3rem, 0.9rem + 2.1vw, 2.85rem);
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+        text-wrap: balance;
     }
 
-    .titulocarusel {
-        font-family: Tahoma, sans-serif;
-        font-weight: bold;
-        font-size: 1.8rem;
-        color: #fff;
-        text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;
-        margin-bottom: 10px;
+    #carouselExample.buc-hero-carousel .textocarusel {
+        margin: 0;
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(0.95rem, 0.82rem + 0.9vw, 1.55rem);
+        line-height: 1.38;
+        color: #f3f7cb;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+        text-wrap: pretty;
     }
 
-    .textocarusel {
-        font-family: "Times New Roman", serif;
-        font-weight: bold;
-        font-size: 1.2rem;
-        color: #f0f5b7;
+    #carouselExample.buc-hero-carousel .buc-hero-arrow {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-block-end: auto;
+        transform: translateY(-50%);
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 46px;
+        block-size: 46px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 999px;
+        background: rgba(11, 34, 17, 0.56);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #ffffff;
+        opacity: 0.92;
+        touch-action: manipulation;
+        transition: background-color 160ms ease, transform 160ms ease, opacity 160ms ease;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-control-prev.buc-hero-arrow {
+        inset-inline-start: clamp(0.65rem, 2vw, 1.4rem);
+        inset-inline-end: auto;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-control-next.buc-hero-arrow {
+        inset-inline-end: clamp(0.65rem, 2vw, 1.4rem);
+        inset-inline-start: auto;
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-arrow:hover {
+        opacity: 1;
+        background: rgba(23, 97, 44, 0.85);
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-arrow:focus-visible,
+    #carouselExample.buc-hero-carousel .carousel-indicators button:focus-visible {
+        outline: 3px solid #eab308;
+        outline-offset: 2px;
+        opacity: 1;
+    }
+
+    #carouselExample.buc-hero-carousel .buc-hero-arrow svg {
+        inline-size: 20px;
+        block-size: 20px;
+        display: block;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-indicators {
+        z-index: 4;
+        margin: 0;
+        inset-block-end: clamp(0.65rem, 2vh, 1.15rem);
+        inset-inline: 50% auto;
+        transform: translateX(-50%);
+        inline-size: fit-content;
+        gap: 0.25rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(11, 34, 17, 0.48);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        align-items: center;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-indicators button {
+        box-sizing: border-box;
+        inline-size: 22px;
+        block-size: 24px;
+        padding: 8px 5px;
+        margin: 0;
+        border: 0;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.48);
+        background-clip: content-box;
+        opacity: 1;
+        touch-action: manipulation;
+        transition: inline-size 180ms ease, background-color 180ms ease;
+    }
+
+    #carouselExample.buc-hero-carousel .carousel-indicators button.active {
+        inline-size: 38px;
+        background-color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+        #carouselExample.buc-hero-carousel {
+            --buc-hero-height: clamp(290px, 66vw, 430px);
+        }
+
+        #carouselExample.buc-hero-carousel .buc-hero-overlay {
+            padding-block: 4.5rem 3rem;
+            padding-inline: 3.1rem;
+        }
+
+        #carouselExample.buc-hero-carousel .buc-hero-arrow {
+            inline-size: 38px;
+            block-size: 38px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #carouselExample.buc-hero-carousel .buc-hero-arrow,
+        #carouselExample.buc-hero-carousel .carousel-indicators button {
+            transition: none;
+        }
     }
 
     /* Contenedor principal */
@@ -137,127 +329,8 @@
         object-fit: cover;
         border-radius: 10px;
     }
-
-    /* Sección de noticias */
-    .conten_noticia {
-        width: 100%;
-        padding: 20px 10px;
-        text-align: center;
-    }
-
-    .conten_noticia h1 {
-        font-family: Tahoma, sans-serif;
-        font-weight: bold;
-        font-size: 2rem;
-        color: #09812b;
-        margin: 20px 0;
-    }
-
-    .sec_noticias_bucareia {
-        margin-top: 20px;
-    }
-
-    .noticia {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .contenido_noticia {
-        width: 100%;
-        margin-bottom: 20px;
-    }
-
-    .contenido_noticia h2 {
-        font-family: Arial, sans-serif;
-        font-weight: bold;
-        font-size: 1.5rem;
-        color: #09812b;
-        margin-bottom: 10px;
-    }
-
-    .contenido_noticia p {
-        font-size: 1rem;
-        line-height: 1.6;
-        color: #333;
-        padding: 0 10px;
-    }
-
-    .contenido_noticia a {
-        display: inline-block;
-        padding: 10px 20px;
-        background-color: #09812b;
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-        margin: 10px 0;
-    }
-
-    .noticia img {
-        width: 100%;
-        max-width: 500px;
-        height: auto;
-        margin-top: 20px;
-    }
-
-    /* Contadores */
-    .conten_sec {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-top: 30px;
-    }
-
-    .colum {
-        width: 100%;
-        margin-bottom: 20px;
-    }
-
-    .colum h3 {
-        font-family: Arial, sans-serif;
-        font-weight: bold;
-        font-size: 1.2rem;
-        color: #194509;
-        margin-bottom: 5px;
-    }
-
-    .colum h2 {
-        font-family: Arial, sans-serif;
-        font-weight: bold;
-        font-size: 1.8rem;
-        color: #19eb4e;
-        text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;
-    }
     /* Tablet (768px en adelante) */
     @media (max-width: 768px) {
-        .carousel {
-            height: 250px;
-        }
-        .carousel-caption {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        right: auto;
-        bottom: auto;
-        transform: translate(-50%, -50%);
-        text-align: center;
-        background: rgba(89, 94, 75, 0.585);
-        padding: 12px 16px;
-        border-radius: 20px;
-        width: 78%;
-    }
-
-        .titulocarusel {
-            font-size: 1rem;
-        }
-
-        .textocarusel {
-            font-size: 1rem;
-            margin-bottom:-10px;
-
-            
-        }
-
         .contenedor {
             flex-direction: row;
             flex-wrap: wrap;
@@ -278,23 +351,6 @@
 
         .inner-header h2 {
             font-size: 2rem;
-        }
-
-        .conten_noticia h1 {
-            font-size: 2.5rem;
-        }
-
-        .contenido_noticia h2 {
-            font-size: 2rem;
-        }
-
-        .conten_sec {
-            flex-direction: row;
-            justify-content: space-around;
-        }
-
-        .colum {
-            width: 30%;
         }
         
          .header {
@@ -340,18 +396,6 @@
    
     /* Pantallas medianas (992px en adelante) */
     @media (min-width: 992px) {
-        .carousel {
-            height: 600px;
-        }
-
-        .titulocarusel {
-            font-size: 3rem;
-        }
-
-        .textocarusel {
-            font-size: 1.8rem;
-        }
-
         .conten_parrafo {
             font-size: 1.3rem;
         }
@@ -359,18 +403,10 @@
         .card1 {
             width: 30%;
         }
-
-        .conten_noticia h1 {
-            font-size: 3rem;
-        }
     }
 
     /* Pantallas grandes (1200px en adelante) */
     @media (min-width: 1200px) {
-        .carousel {
-            height: 700px;
-        }
-
         .contenedor {
             max-width: 1200px;
             margin: 0 auto;
@@ -378,18 +414,6 @@
 
         .inner-header h1 {
             font-size: 3rem;
-        }
-
-        .conten_noticia h1 {
-            font-size: 3.5rem;
-        }
-
-        .colum h3 {
-            font-size: 1.5rem;
-        }
-
-        .colum h2 {
-            font-size: 2.5rem;
         }
     }
 </style>
@@ -411,44 +435,217 @@
 </script>
 
 <!-- Carrusel principal -->
-<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-inner">
-        @foreach ($slides as $key => $slide)
-            @php
-                $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
-                $slideTexto = trim((string) ($slide['texto'] ?? ''));
-                $tieneTituloVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTitulo) === 1;
-                $tieneTextoVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTexto) === 1;
-            @endphp
-            <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                @if ($slide['tipo'] == 'imagen')
-                    <img src="{{ $slide['archivo'] }}" class="d-block w-100 slider-img" alt="{{ $slideTitulo !== '' ? $slideTitulo : 'Slide Bucarelia' }}">
-                @elseif ($slide['tipo'] == 'video')
-                    <video class="d-block w-100 slider-img" autoplay loop muted playsinline>
-                        <source src="{{ $slide['archivo'] }}" type="video/mp4">
-                    </video>
-                @endif
-                @if ($tieneTituloVisible || $tieneTextoVisible)
-                    <div class="carousel-caption">
-                        @if ($tieneTituloVisible)
-                            <h1 class="titulocarusel">{{ $slideTitulo }}</h1>
+@if ($slides->isNotEmpty())
+    @php
+        $slidesCount = $slides->count();
+        $heroHeadingRendered = false;
+    @endphp
+    <section
+        id="carouselExample"
+        class="carousel slide buc-hero-carousel"
+        data-bs-ride="carousel"
+        data-bs-interval="7500"
+        data-bs-pause="hover"
+        aria-roledescription="carousel"
+        aria-label="Galería principal de Palmas Bucarelia"
+    >
+        @if ($slidesCount > 1)
+            <div class="carousel-indicators">
+                @foreach ($slides as $key => $slide)
+                    <button
+                        type="button"
+                        data-bs-target="#carouselExample"
+                        data-bs-slide-to="{{ $key }}"
+                        class="{{ $key === 0 ? 'active' : '' }}"
+                        aria-current="{{ $key === 0 ? 'true' : 'false' }}"
+                        aria-label="Ir a diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
+                    ></button>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="carousel-inner">
+            @foreach ($slides as $key => $slide)
+                @php
+                    $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
+                    $slideTexto = trim((string) ($slide['texto'] ?? ''));
+                    $tieneTituloVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTitulo) === 1;
+                    $tieneTextoVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTexto) === 1;
+                @endphp
+                <div
+                    class="carousel-item {{ $key === 0 ? 'active' : '' }}"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="Diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
+                >
+                    <div class="buc-hero-slide">
+                        @if ($slide['tipo'] == 'imagen')
+                            <img
+                                src="{{ $slide['archivo'] }}"
+                                class="buc-hero-ambient"
+                                alt=""
+                                aria-hidden="true"
+                                loading="{{ $key === 0 ? 'eager' : 'lazy' }}"
+                                decoding="async"
+                            >
+                            <img
+                                src="{{ $slide['archivo'] }}"
+                                class="buc-hero-media"
+                                alt="{{ $tieneTituloVisible ? $slideTitulo : 'Imagen destacada Bucarelia' }}"
+                                loading="{{ $key === 0 ? 'eager' : 'lazy' }}"
+                                fetchpriority="{{ $key === 0 ? 'high' : 'low' }}"
+                                decoding="async"
+                            >
+                        @elseif ($slide['tipo'] == 'video')
+                            <video
+                                class="buc-hero-media"
+                                @if ($key === 0) autoplay @endif
+                                loop
+                                muted
+                                playsinline
+                                preload="{{ $key === 0 ? 'auto' : 'metadata' }}"
+                            >
+                                <source src="{{ $slide['archivo'] }}" type="video/mp4">
+                            </video>
                         @endif
-                        @if ($tieneTextoVisible)
-                            <h2 class="textocarusel">{{ $slideTexto }}</h2>
+
+                        @if ($tieneTituloVisible || $tieneTextoVisible)
+                            <div class="buc-hero-overlay">
+                                <div class="buc-hero-caption">
+                                    @if ($tieneTituloVisible)
+                                        @if (!$heroHeadingRendered)
+                                            @php $heroHeadingRendered = true; @endphp
+                                            <h1 class="titulocarusel">{{ $slideTitulo }}</h1>
+                                        @else
+                                            <h2 class="titulocarusel">{{ $slideTitulo }}</h2>
+                                        @endif
+                                    @endif
+                                    @if ($tieneTextoVisible)
+                                        <p class="textocarusel">{{ $slideTexto }}</p>
+                                    @endif
+                                </div>
+                            </div>
                         @endif
                     </div>
-                @endif
-            </div>
-        @endforeach
-    </div>
-    
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    </button>
-</div>
+                </div>
+            @endforeach
+        </div>
+
+        @if ($slidesCount > 1)
+            <button
+                class="carousel-control-prev buc-hero-arrow"
+                type="button"
+                data-bs-target="#carouselExample"
+                data-bs-slide="prev"
+                aria-label="Diapositiva anterior"
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            </button>
+            <button
+                class="carousel-control-next buc-hero-arrow"
+                type="button"
+                data-bs-target="#carouselExample"
+                data-bs-slide="next"
+                aria-label="Siguiente diapositiva"
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        @endif
+
+        <p id="buc-hero-status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </section>
+
+    <script>
+        (function () {
+            const heroCarousel = document.getElementById('carouselExample');
+            if (!heroCarousel) return;
+
+            const statusRegion = document.getElementById('buc-hero-status');
+            const items = heroCarousel.querySelectorAll('.carousel-item');
+            const indicatorButtons = heroCarousel.querySelectorAll('.carousel-indicators button');
+
+            function updateMediaFit(mediaEl) {
+                const width = heroCarousel.clientWidth;
+                const height = heroCarousel.clientHeight;
+                if (!width || !height) return;
+
+                const stageRatio = width / height;
+                const mediaWidth = mediaEl.tagName === 'VIDEO' ? mediaEl.videoWidth : mediaEl.naturalWidth;
+                const mediaHeight = mediaEl.tagName === 'VIDEO' ? mediaEl.videoHeight : mediaEl.naturalHeight;
+
+                if (!mediaWidth || !mediaHeight) return;
+
+                const mediaRatio = mediaWidth / mediaHeight;
+                const ratioMatch = mediaRatio / stageRatio;
+
+                // Solo usa cover cuando el formato coincide casi por completo; en cualquier otro caso preserva el encuadre íntegro.
+                if (ratioMatch >= 0.88 && ratioMatch <= 1.16) {
+                    mediaEl.classList.add('is-edge-cover');
+                } else {
+                    mediaEl.classList.remove('is-edge-cover');
+                }
+            }
+
+            function syncAllMediaFit() {
+                heroCarousel.querySelectorAll('.buc-hero-media').forEach(updateMediaFit);
+            }
+
+            heroCarousel.querySelectorAll('.buc-hero-media').forEach((mediaEl) => {
+                if (mediaEl.tagName === 'VIDEO') {
+                    if (mediaEl.readyState >= 1) updateMediaFit(mediaEl);
+                    mediaEl.addEventListener('loadedmetadata', () => updateMediaFit(mediaEl));
+                } else {
+                    if (mediaEl.complete) updateMediaFit(mediaEl);
+                    mediaEl.addEventListener('load', () => updateMediaFit(mediaEl));
+                }
+            });
+
+            if ('ResizeObserver' in window) {
+                const ro = new ResizeObserver(syncAllMediaFit);
+                ro.observe(heroCarousel);
+            } else {
+                window.addEventListener('resize', syncAllMediaFit);
+            }
+
+            function syncSlideVideos(activeIndex) {
+                items.forEach((item, index) => {
+                    const video = item.querySelector('video.buc-hero-media');
+                    if (!video) return;
+                    if (index === activeIndex) {
+                        const playPromise = video.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    } else {
+                        video.pause();
+                    }
+                });
+            }
+
+            heroCarousel.addEventListener('slid.bs.carousel', (event) => {
+                const activeIndex = typeof event.to === 'number' ? event.to : 0;
+
+                indicatorButtons.forEach((btn, index) => {
+                    btn.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
+                });
+
+                syncSlideVideos(activeIndex);
+
+                if (statusRegion) {
+                    statusRegion.textContent = `Diapositiva ${activeIndex + 1} de ${items.length}`;
+                }
+            });
+
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                heroCarousel.setAttribute('data-bs-ride', 'false');
+            }
+        })();
+    </script>
+@endif
 
 <!-- Sección de información de la empresa -->
 <div class="contenedor-dos-columnas">
@@ -1139,6 +1336,12 @@
         transition: background-color 150ms ease, transform 150ms ease;
     }
 
+    .buc-products-all-link,
+    .buc-products-all-link > span {
+        color: #ffffff !important;
+        font-size: inherit;
+    }
+
     .buc-products-all-link:hover {
         background: rgba(255, 255, 255, 0.24);
         color: #ffffff;
@@ -1147,33 +1350,19 @@
 
     .buc-products-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 0.85rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+        gap: clamp(0.9rem, 1.8vw, 1.25rem);
         align-items: stretch;
     }
 
-    @media (max-width: 1199px) {
-        .buc-products-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
+    .buc-products-grid:has(> :only-child) {
+        inline-size: min(400px, 100%);
+        margin-inline: auto;
     }
 
-    @media (max-width: 991px) {
-        .buc-products-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 767px) {
-        .buc-products-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 480px) {
-        .buc-products-grid {
-            grid-template-columns: 1fr;
-        }
+    .buc-products-grid:has(> :nth-child(2):last-child) {
+        inline-size: min(760px, 100%);
+        margin-inline: auto;
     }
 
     .buc-prod-card {
@@ -1445,163 +1634,428 @@
     </div>
 </section>
 
-<div class="conten_noticia">
-    <h1>Noticias Bucarelia</h1>
-    
-    <div class="contenedor-tres-columnas">
-        <!-- Columna 1: Texto descriptivo -->
-        <div class="columna columna-texto">
-            <div class="contenido_noticia">
-                <h2>Últimas noticias</h2>
-                <p>
-                    Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
-                    Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
-                    que impulsan nuestra misión.
-                </p>
-                <a href="{{route('noticias')}}" class="boton-noticias">Ver Noticias</a>
-            </div>
-        </div>
-        
-        <!-- Columna 2: Imagen -->
-        <div class="columna columna-imagen">
-            <img src="{{ asset('storage/img/noticiainicio.jpg') }}" alt="Noticias Bucarelia" loading="lazy" class="imagen-noticia">
-        </div>
-        
-        <!-- Columna 3: Contadores -->
-        <div class="columna columna-contadores">
-            <div class="contador-item">
-                <h3 style="font-size:25px;">Años de Historia</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="66">0</h2>
-            </div>
-            <div class="contador-item">
-                <h3 style="font-size:25px;">Empleados</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="450">0</h2>
-            </div>
-            <div class="contador-item">
-                <h3 style="font-size:25px;">Hectáreas en Propiedad</h3>
-                <h2 style="font-size:33px;" class="contador" data-final="6475">0</h2>
-            </div>
-        </div>
-    </div>
-</div>
-
 <style>
-    /* ===== ESTILOS PARA DESKTOP (Pantallas normales) ===== */
-    .conten_noticia {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 30px;
+    .buc-news-sec {
+        padding-block: clamp(3rem, 6vw, 4.75rem);
+        padding-inline: clamp(1rem, 4vw, 2rem);
+        background: linear-gradient(180deg, #ffffff 0%, #f5fbf6 100%);
     }
-    
-    .contenedor-tres-columnas {
-        display: flex;
-        gap: 40px;
+
+    .buc-news-sec *,
+    .buc-news-sec *::before,
+    .buc-news-sec *::after {
+        box-sizing: border-box;
     }
-    
-    .columna {
-        flex: 1;
+
+    .buc-news-sec :is(span, a) {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
     }
-    
-    /* Columna de texto */
-    .columna-texto {
-        min-width: 300px;
+
+    .buc-news-wrap {
+        inline-size: min(1220px, 100%);
+        margin-inline: auto;
+        display: grid;
+        gap: clamp(1.4rem, 3vw, 2.25rem);
     }
-    
-    /* Columna de imagen */
-    .imagen-noticia {
-        width: 700px;
-        height: auto;
-        border-radius: 8px;
-        object-fit: cover;
-        margin-left:-130px;
-    }
-    
-    /* Columna de contadores */
-    .columna-contadores {
-        display: flex;
-        flex-direction: column;
-        gap: 25px;
-        min-width: 250px;
-    }
-    
-    .contador-item {
-        background: #f7f7c9;
-        padding: 8px;
-        border-radius: 18px;
+
+    .buc-news-head {
+        display: grid;
+        justify-items: center;
         text-align: center;
-        height:120px;
-        margin-left:40px;
+        gap: 0.55rem;
     }
-    
-    /* ===== ESTILOS RESPONSIVE (Solo para pantallas pequeñas) ===== */
-    @media (max-width: 992px) {
-        .contenedor-tres-columnas {
-            flex-wrap: wrap;
-        }
-         .imagen-noticia {
-        width: 300px;
-        height: auto;
-        border-radius: 8px;
-        object-fit: cover;
-        margin-left:30px;
+
+    .buc-news-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 108, 42, 0.16);
+        background: #edf7ef;
+        color: #146c2a;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
     }
-    
-        
-        .columna-texto, 
-        .columna-imagen {
-            flex: 1 1 45%;
-        }
-        
-        .columna-contadores {
-            flex-direction: row;
-            flex: 1 1 100%;
-            margin-top: 30px;
+
+    .buc-news-eyebrow::before {
+        content: "";
+        inline-size: 7px;
+        block-size: 7px;
+        border-radius: 50%;
+        background: #eab308;
+        box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
+    }
+
+    .buc-news-title {
+        margin: 0;
+        font-family: Tahoma, 'Poppins', system-ui, sans-serif;
+        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.14;
+        color: #0f5f22;
+        text-wrap: balance;
+    }
+
+    .buc-news-showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: center;
+        padding: clamp(1.25rem, 3.5vw, 2.5rem);
+        border: 1px solid rgba(16, 62, 24, 0.12);
+        border-radius: 1.5rem;
+        background: #ffffff;
+        box-shadow: 0 24px 56px -34px rgba(10, 42, 16, 0.26);
+    }
+
+    .buc-news-copy {
+        display: grid;
+        gap: 1rem;
+        justify-items: start;
+        text-align: start;
+        min-inline-size: 0;
+    }
+
+    .buc-news-copy__heading {
+        margin: 0;
+        font-family: 'Poppins', Arial, system-ui, sans-serif;
+        font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.24;
+        color: #146c2a;
+        text-wrap: balance;
+    }
+
+    .buc-news-copy__text {
+        margin: 0;
+        max-inline-size: 52ch;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+        line-height: 1.7;
+        color: #354b3a;
+        text-wrap: pretty;
+    }
+
+    .buc-news-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-block-size: 46px;
+        margin-top: 0.35rem;
+        padding: 0.68rem 1.4rem;
+        border-radius: 0.85rem;
+        background: #146c2a;
+        color: #ffffff !important;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 0.94rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 14px 26px -16px rgba(14, 74, 31, 0.72);
+        transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .buc-news-cta > span {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
+        font-size: 0.94rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .buc-news-cta:hover {
+        background: #0e4f1e;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .buc-news-cta:focus-visible {
+        outline: 3px solid #eab308;
+        outline-offset: 2px;
+        color: #ffffff !important;
+    }
+
+    .buc-news-cta:hover > span,
+    .buc-news-cta:focus-visible > span {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
+    }
+
+    .buc-news-cta svg {
+        inline-size: 17px;
+        block-size: 17px;
+        color: #ffffff;
+        transition: transform 160ms ease;
+    }
+
+    .buc-news-cta:hover svg {
+        transform: translateX(3px);
+    }
+
+    .buc-news-visual {
+        min-inline-size: 0;
+        padding: clamp(0.7rem, 1.8vw, 1.1rem);
+        border: 1px solid rgba(20, 108, 42, 0.1);
+        border-radius: 1.15rem;
+        background: linear-gradient(145deg, #f8fcf9 0%, #eef6ef 100%);
+    }
+
+    .buc-news-visual img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        max-block-size: 410px;
+        margin: 0 auto;
+        border-radius: 0.85rem;
+        object-fit: contain;
+    }
+
+    .buc-news-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.9rem, 2.2vw, 1.4rem);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .buc-news-stats > li {
+        display: flex;
+        min-inline-size: 0;
+    }
+
+    .buc-stat-card {
+        display: flex;
+        inline-size: 100%;
+        align-items: center;
+        gap: 1rem;
+        min-inline-size: 0;
+        padding: clamp(1rem, 2.5vw, 1.35rem);
+        border: 1px solid rgba(20, 108, 42, 0.14);
+        border-radius: 1.15rem;
+        background: linear-gradient(155deg, #ffffff 0%, #f8fbf6 55%, #f7f8e6 100%);
+        box-shadow: 0 16px 34px -26px rgba(10, 42, 16, 0.25);
+    }
+
+    .buc-stat-card__icon {
+        display: grid;
+        inline-size: 50px;
+        block-size: 50px;
+        flex: 0 0 50px;
+        place-items: center;
+        border-radius: 0.9rem;
+        border: 1px solid rgba(20, 108, 42, 0.16);
+        background: #edf7ef;
+        color: #146c2a;
+    }
+
+    .buc-stat-card__icon svg {
+        inline-size: 24px;
+        block-size: 24px;
+    }
+
+    .buc-stat-card__body {
+        display: grid;
+        gap: 0.15rem;
+        min-inline-size: 0;
+    }
+
+    .buc-stat-card__value {
+        margin: 0;
+        font-family: 'Poppins', Tahoma, system-ui, sans-serif;
+        font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+        font-weight: 800;
+        line-height: 1.1;
+        color: #0e4a1f;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .buc-stat-card__label {
+        margin: 0;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #465d4b;
+    }
+
+    @media (max-width: 900px) {
+        .buc-news-showcase {
+            grid-template-columns: 1fr;
         }
     }
-    
-    @media (max-width: 768px) {
-        .columna-texto, 
-        .columna-imagen,
-        .columna-contadores {
-            flex: 1 1 100%;
+
+    @media (max-width: 720px) {
+        .buc-news-stats {
+            grid-template-columns: 1fr;
         }
-        
-        .columna-contadores {
-            flex-direction: column;
-            gap: 15px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .buc-news-cta,
+        .buc-news-cta svg {
+            transition: none;
+        }
+
+        .buc-news-cta:hover,
+        .buc-news-cta:hover svg {
+            transform: none;
         }
     }
 </style>
 
+<section class="buc-news-sec" aria-labelledby="buc-news-title">
+    <div class="buc-news-wrap">
+        <header class="buc-news-head">
+            <span class="buc-news-eyebrow">Actualidad Bucarelia</span>
+            <h2 id="buc-news-title" class="buc-news-title">Noticias Bucarelia</h2>
+        </header>
+
+        <div class="buc-news-showcase">
+            <div class="buc-news-copy">
+                <h3 class="buc-news-copy__heading">Últimas noticias</h3>
+                <p class="buc-news-copy__text">
+                    Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
+                    Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
+                    que impulsan nuestra misión.
+                </p>
+                <a href="{{ route('noticias') }}" class="buc-news-cta">
+                    <span>Ver Noticias</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="buc-news-visual">
+                <img
+                    src="{{ asset('storage/img/noticiainicio.jpg') }}"
+                    alt="Colaborador de Palmas Bucarelia compartiendo noticias y comunicación institucional"
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+        </div>
+
+        <ul id="buc-news-stats" class="buc-news-stats" role="list">
+            <li>
+                <article class="buc-stat-card">
+                    <span class="buc-stat-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </span>
+                    <div class="buc-stat-card__body">
+                        <p class="buc-stat-card__value contador" data-final="66">66</p>
+                        <h3 class="buc-stat-card__label">Años de Historia</h3>
+                    </div>
+                </article>
+            </li>
+
+            <li>
+                <article class="buc-stat-card">
+                    <span class="buc-stat-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </span>
+                    <div class="buc-stat-card__body">
+                        <p class="buc-stat-card__value contador" data-final="450">450</p>
+                        <h3 class="buc-stat-card__label">Empleados</h3>
+                    </div>
+                </article>
+            </li>
+
+            <li>
+                <article class="buc-stat-card">
+                    <span class="buc-stat-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        </svg>
+                    </span>
+                    <div class="buc-stat-card__body">
+                        <p class="buc-stat-card__value contador" data-final="6475">6475</p>
+                        <h3 class="buc-stat-card__label">Hectáreas en Propiedad</h3>
+                    </div>
+                </article>
+            </li>
+        </ul>
+    </div>
+</section>
+
 <script>
-    // Contadores animados (funciona en todos los tamaños)
-    document.addEventListener('DOMContentLoaded', function() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const contadores = document.querySelectorAll('.contador');
-                    contadores.forEach(contador => {
-                        const final = +contador.getAttribute('data-final');
-                        let current = 0;
-                        const incremento = final / 50;
-                        
-                        const timer = setInterval(() => {
-                            current += incremento;
-                            if (current > final) {
-                                contador.textContent = final;
-                                clearInterval(timer);
-                            } else {
-                                contador.textContent = Math.floor(current);
-                            }
-                        }, 20);
-                    });
-                    observer.disconnect();
-                }
+    (function () {
+        const statsRoot = document.getElementById('buc-news-stats');
+        if (!statsRoot) return;
+
+        const counters = statsRoot.querySelectorAll('.contador[data-final]');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function setFinalValues() {
+            counters.forEach((el) => {
+                el.textContent = el.getAttribute('data-final') || '0';
             });
-        }, { threshold: 0.5 });
-        
-        observer.observe(document.querySelector('.columna-contadores'));
-    });
+        }
+
+        if (prefersReduced || !('IntersectionObserver' in window) || !('requestAnimationFrame' in window)) {
+            setFinalValues();
+            return;
+        }
+
+        let animated = false;
+
+        function animateCounters() {
+            if (animated) return;
+            animated = true;
+
+            const duration = 1000;
+            const start = performance.now();
+
+            function frame(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                counters.forEach((el) => {
+                    const target = Number(el.getAttribute('data-final')) || 0;
+                    el.textContent = String(Math.round(target * eased));
+                });
+
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    setFinalValues();
+                }
+            }
+
+            requestAnimationFrame(frame);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                animateCounters();
+                observer.disconnect();
+            }
+        }, { threshold: 0.35 });
+
+        observer.observe(statsRoot);
+    })();
 </script>
 
 @if(isset($modal) && $modal) 
@@ -1877,43 +2331,4 @@
         });
     </script>
 @endif
-
-<script defer>
-    function iniciarContador() {
-        var contadores = document.querySelectorAll('.contador');
-        contadores.forEach(function(elemento) {
-            var numeroFinal = parseInt(elemento.getAttribute('data-final'));
-            var duracion = 5000;
-            var intervalo = 50;
-            var incremento = numeroFinal / (duracion / intervalo);
-            var numeroActual = 0;
-            var intervaloContador;
-
-            function actualizarContador() {
-                numeroActual += incremento;
-                elemento.innerText = Math.round(numeroActual);
-                if (numeroActual >= numeroFinal) {
-                    elemento.innerText = numeroFinal;
-                    clearInterval(intervaloContador);
-                }
-            }
-
-            var seccionNoticias = document.querySelector('.sec_noticias_bucareia');
-            var activado = false;
-
-            function activarContador() {
-                var rect = seccionNoticias.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom >= 0 && !activado) {
-                    activado = true;
-                    intervaloContador = setInterval(actualizarContador, intervalo);
-                    window.removeEventListener('scroll', activarContador);
-                }
-            }
-
-            window.addEventListener('scroll', activarContador);
-        });
-    }
-
-    iniciarContador();
-</script>
 @endsection
