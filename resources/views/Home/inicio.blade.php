@@ -5,779 +5,1243 @@
 @section('titulo', 'Bucarelia-inicio')
 
 @section('ContainerGlobal')
+@php
+    $slidesCount = $slides->count();
+    $heroFallbackImg = asset('storage/img/descripcion_act.jpg');
+    $clima = $clima ?? app(\App\Services\WeatherService::class)->getPlantationWeather();
+@endphp
+
 <style>
-    /* Carrusel hero principal */
-    #carouselExample.buc-hero-carousel {
-        --buc-hero-height: clamp(320px, 56.25vw, min(740px, 84dvh));
+    /* =========================================================
+       HOME BUCARELIA · REDISEÑO
+       Paleta y lenguaje visual alineados con la página de Noticias
+       (verdes institucionales, dorado y tarjetas limpias).
+       La tipografía base del sitio se conserva tal cual.
+       ========================================================= */
+    .buc-home {
+        --buc-green-950: #082a10;
+        --buc-green-900: #0a3113;
+        --buc-green-800: #0e4a1f;
+        --buc-green-700: #114d1d;
+        --buc-green-600: #146c2a;
+        --buc-green-550: #17612c;
+        --buc-green-500: #1b8a3a;
+        --buc-gold: #eab308;
+        --buc-ink: #122917;
+        --buc-ink-strong: #0e2a14;
+        --buc-ink-soft: #48614d;
+        --buc-surface: #ffffff;
+        --buc-surface-soft: #f4f8f5;
+        --buc-mint: #eef7f0;
+        --buc-border: rgba(16, 62, 24, 0.11);
+        --buc-shadow-soft: 0 12px 28px -22px rgba(8, 36, 14, 0.35);
+        --buc-shadow-card: 0 24px 56px -34px rgba(10, 42, 16, 0.26);
         position: relative;
-        inline-size: 100%;
-        max-inline-size: 100%;
-        block-size: var(--buc-hero-height);
-        min-block-size: 300px;
-        overflow: hidden;
-        background: radial-gradient(ellipse at 50% 45%, #163d21 0%, #0b2212 60%, #061209 100%);
+        background: var(--buc-surface-soft);
+        color: var(--buc-ink);
+        overflow-x: clip;
+    }
+
+    .buc-home *,
+    .buc-home *::before,
+    .buc-home *::after {
+        box-sizing: border-box;
+    }
+
+    /* Neutralizar reglas globales heredadas de public/css/estilos.css */
+    :where(.buc-home) span,
+    :where(.buc-home) a {
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+    }
+
+    :where(.buc-home) a {
+        text-decoration: none;
+    }
+
+    :where(.buc-home) h1 {
+        margin: 0;
+        text-align: inherit;
+    }
+
+    :where(.buc-home) ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .buc-home :is(a, button):focus-visible {
+        outline: 3px solid var(--buc-gold);
+        outline-offset: 3px;
+    }
+
+    /* ===== BOTONES Y ETIQUETAS ===== */
+    .buc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-block-size: 48px;
+        padding: 0.72rem 1.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.9rem;
+        background: var(--buc-green-600);
+        color: #ffffff !important;
+        font-size: 0.94rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 14px 28px -16px rgba(8, 52, 20, 0.8);
+        transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        cursor: pointer;
+    }
+
+    .buc-btn > span,
+    .buc-btn svg,
+    .buc-btn > span * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
+        font-size: inherit;
+    }
+
+    .buc-btn svg {
+        inline-size: 17px;
+        block-size: 17px;
+        flex-shrink: 0;
+        stroke: #ffffff;
+        transition: transform 180ms ease;
+    }
+
+    .buc-btn:hover {
+        background: var(--buc-green-550);
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 20px 34px -16px rgba(8, 52, 20, 0.9);
+    }
+
+    .buc-btn:hover svg {
+        transform: translateX(3px);
+    }
+
+    .buc-btn:focus-visible {
+        color: #ffffff !important;
+        outline: 3px solid var(--buc-gold);
+        outline-offset: 3px;
+    }
+
+    .buc-btn--alt {
+        background: var(--buc-green-550);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .buc-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(20, 108, 42, 0.16);
+        background: #edf7ef;
+        color: var(--buc-green-600);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        line-height: 1.3;
+        text-transform: uppercase;
+    }
+
+    .buc-eyebrow::before {
+        content: "";
+        inline-size: 7px;
+        block-size: 7px;
+        border-radius: 50%;
+        background: var(--buc-gold);
+        box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
+        flex-shrink: 0;
+    }
+
+    .buc-eyebrow--dark {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #dcfce7;
+    }
+
+    .buc-section-title {
+        margin: 0;
+        color: #0f5f22;
+        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        text-wrap: balance;
+    }
+
+    /* ===== HERO CON ESCENARIO 3D ===== */
+    .buc-hero {
+        position: relative;
         isolation: isolate;
+        overflow: clip;
+        padding: clamp(7.5rem, 10vw, 9.25rem) clamp(1rem, 3vw, 2rem) clamp(3.75rem, 6vw, 5.5rem);
+        background:
+            radial-gradient(640px 280px at 14% 8%, rgba(234, 179, 8, 0.14), transparent 70%),
+            radial-gradient(680px 340px at 88% 88%, rgba(74, 222, 128, 0.13), transparent 72%),
+            linear-gradient(145deg, #0a3113 0%, #114d1d 54%, #0c3915 100%);
+        color: #ffffff;
     }
 
-    #carouselExample.buc-hero-carousel .carousel-inner,
-    #carouselExample.buc-hero-carousel .carousel-item {
-        inline-size: 100%;
-        max-inline-size: 100%;
-        block-size: var(--buc-hero-height);
-        max-block-size: none;
-        overflow: hidden;
-    }
-
-    #carouselExample.buc-hero-carousel .carousel-item {
-        position: relative;
-        background: transparent;
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-slide {
-        position: relative;
-        inline-size: 100%;
-        block-size: 100%;
-        display: grid;
-        place-items: center;
-        background: radial-gradient(ellipse at 50% 45%, #163d21 0%, #0b2212 60%, #061209 100%);
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-ambient {
+    .buc-hero__backdrop {
         position: absolute;
         inset: 0;
         z-index: 0;
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-        filter: blur(26px) saturate(1.15) brightness(0.46);
-        transform: scale(1.12);
+        overflow: hidden;
         pointer-events: none;
     }
 
-    #carouselExample.buc-hero-carousel :is(img, video).buc-hero-media {
+    .buc-hero__orb {
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .buc-hero__orb--gold {
+        inline-size: 440px;
+        block-size: 440px;
+        inset-block-start: -190px;
+        inset-inline-start: -140px;
+        background: radial-gradient(circle, rgba(234, 179, 8, 0.22), transparent 66%);
+    }
+
+    .buc-hero__orb--green {
+        inline-size: 560px;
+        block-size: 560px;
+        inset-inline-end: -180px;
+        inset-block-end: -260px;
+        background: radial-gradient(circle, rgba(74, 222, 128, 0.2), transparent 68%);
+    }
+
+    .buc-hero__grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        background-size: 58px 58px;
+        -webkit-mask-image: radial-gradient(ellipse 70% 78% at 62% 42%, #000 10%, transparent 72%);
+        mask-image: radial-gradient(ellipse 70% 78% at 62% 42%, #000 10%, transparent 72%);
+    }
+
+    .buc-hero__inner {
         position: relative;
         z-index: 1;
+        inline-size: min(1180px, 100%);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        align-items: center;
+        gap: clamp(2.25rem, 5vw, 4.25rem);
+    }
+
+    .buc-hero__copy {
+        display: grid;
+        justify-items: start;
+        gap: 1.15rem;
+        min-inline-size: 0;
+    }
+
+    .buc-hero__title {
+        display: grid;
+        gap: 0.05em;
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(2.05rem, 1.25rem + 2.6vw, 3.2rem);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        text-align: start;
+        text-wrap: balance;
+    }
+
+    .buc-hero__title-light {
+        color: rgba(255, 255, 255, 0.94);
+        font-weight: 300;
+    }
+
+    .buc-hero__title-strong {
+        color: #ffffff;
+        font-weight: 800;
+    }
+
+    .buc-hero__tagline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0;
+        color: var(--buc-gold);
+        font-size: clamp(1.02rem, 0.85rem + 0.5vw, 1.3rem);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .buc-hero__tagline::before {
+        content: "";
+        inline-size: 30px;
+        block-size: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--buc-gold), rgba(234, 179, 8, 0.25));
+        flex-shrink: 0;
+    }
+
+    .buc-hero__lead {
+        margin: 0;
+        max-inline-size: 48ch;
+        color: rgba(226, 248, 231, 0.88);
+        font-size: clamp(0.98rem, 0.92rem + 0.28vw, 1.08rem);
+        line-height: 1.68;
+        text-wrap: pretty;
+    }
+
+    .buc-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block-start: 0.45rem;
+    }
+
+    .buc-hero__stage {
+        position: relative;
+        justify-self: end;
+        inline-size: 100%;
+        max-inline-size: 560px;
+        perspective: 1500px;
+        perspective-origin: 58% 42%;
+    }
+
+    .buc-hero-stage__frame {
+        --base-rx: 4deg;
+        --base-ry: -10deg;
+        position: relative;
+        transform-style: preserve-3d;
+        transform:
+            rotateX(calc(var(--base-rx) + var(--tilt-x, 0deg)))
+            rotateY(calc(var(--base-ry) + var(--tilt-y, 0deg)));
+        transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    .buc-hero__stage.is-tilting .buc-hero-stage__frame {
+        transition: transform 110ms linear;
+    }
+
+    .buc-hero-stage__layer {
+        position: absolute;
+        border-radius: 1.8rem;
+        pointer-events: none;
+    }
+
+    .buc-hero-stage__layer--a {
+        inset: -5% -5% 10% 9%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: linear-gradient(145deg, rgba(234, 179, 8, 0.2), rgba(20, 108, 42, 0.18) 48%, rgba(255, 255, 255, 0.04));
+        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+        transform: translateZ(-110px) rotate(-5deg);
+    }
+
+    .buc-hero-stage__layer--b {
+        inset: 9% 8% -7% -4%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(20, 108, 42, 0.35) 55%, rgba(6, 28, 12, 0.55));
+        box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.65);
+        transform: translateZ(-55px) rotate(3.5deg);
+    }
+
+    .buc-hero-card {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 1.6rem;
+        background: radial-gradient(ellipse at 50% 45%, #163d21 0%, #0b2212 60%, #061209 100%);
+        box-shadow:
+            0 44px 90px -34px rgba(0, 9, 3, 0.85),
+            0 20px 38px -20px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        transform: translateZ(30px);
+    }
+
+    .buc-hero-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        opacity: 0.75;
+        pointer-events: none;
+    }
+
+    .buc-hero-carousel {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    .buc-hero-carousel,
+    .buc-hero-carousel .carousel-inner,
+    .buc-hero-carousel .carousel-item {
+        inline-size: 100% !important;
+        max-inline-size: 100% !important;
+        block-size: 100% !important;
+        max-block-size: none !important;
+        margin: 0;
+    }
+
+    .buc-hero-carousel .carousel-inner,
+    .buc-hero-carousel .carousel-item {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .buc-hero-carousel .carousel-item {
+        width: 100% !important;
+    }
+
+    .buc-hero-slide {
+        position: relative;
+        inline-size: 100%;
+        block-size: 100%;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    .buc-hero-card > .buc-hero-slide {
+        position: absolute;
+        inset: 0;
+    }
+
+    .buc-hero-media {
+        position: absolute;
+        inset: 0;
         display: block;
         inline-size: 100%;
-        max-inline-size: 100%;
         block-size: 100%;
-        max-block-size: 100%;
+        max-inline-size: none;
         object-fit: contain;
         object-position: center;
     }
 
-    #carouselExample.buc-hero-carousel :is(img, video).buc-hero-media.is-edge-cover {
-        object-fit: cover;
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-slide::after {
+    .buc-hero-slide::after {
         content: "";
         position: absolute;
         inset: 0;
+        z-index: 1;
+        background: linear-gradient(180deg, rgba(6, 18, 9, 0.1) 0%, rgba(6, 18, 9, 0) 32%, rgba(6, 18, 9, 0) 64%, rgba(6, 18, 9, 0.34) 100%);
+        pointer-events: none;
+    }
+
+    .buc-hero-slide__caption {
+        position: absolute;
+        inset-block-end: 1rem;
+        inset-inline-start: 1rem;
         z-index: 2;
-        pointer-events: none;
-        background: linear-gradient(
-            180deg,
-            rgba(6, 18, 9, 0.38) 0%,
-            rgba(6, 18, 9, 0.04) 24%,
-            rgba(6, 18, 9, 0.04) 74%,
-            rgba(6, 18, 9, 0.44) 100%
-        );
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
         display: grid;
-        place-items: center;
-        padding-block: clamp(4.6rem, 9dvh, 6rem) clamp(3.2rem, 6dvh, 4.25rem);
-        padding-inline: clamp(3.6rem, 7vw, 5.5rem);
-        pointer-events: none;
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-caption {
-        display: grid;
-        gap: 0.6rem;
-        inline-size: min(680px, 100%);
-        margin: 0;
-        padding: clamp(1rem, 2.5vw, 1.85rem) clamp(1.25rem, 3.5vw, 2.5rem);
-        border-radius: 1.5rem;
+        gap: 0.25rem;
+        inline-size: fit-content;
+        max-inline-size: min(78%, 360px);
+        padding: 0.75rem 0.95rem;
         border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(11, 34, 17, 0.52);
-        backdrop-filter: blur(12px) saturate(135%);
-        -webkit-backdrop-filter: blur(12px) saturate(135%);
-        box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.45);
-        text-align: center;
-        pointer-events: auto;
+        border-radius: 1rem;
+        background: rgba(8, 34, 16, 0.62);
+        box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(12px) saturate(140%);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
     }
 
-    #carouselExample.buc-hero-carousel .titulocarusel {
+    .buc-hero-slide__title {
         margin: 0;
-        font-family: Tahoma, Geneva, Verdana, sans-serif;
-        font-weight: 700;
-        font-size: clamp(1.3rem, 0.9rem + 2.1vw, 2.85rem);
-        line-height: 1.18;
-        letter-spacing: -0.015em;
         color: #ffffff;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-        text-wrap: balance;
-    }
-
-    #carouselExample.buc-hero-carousel .textocarusel {
-        margin: 0;
-        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: clamp(0.92rem, 0.86rem + 0.3vw, 1.06rem);
         font-weight: 700;
-        font-size: clamp(0.95rem, 0.82rem + 0.9vw, 1.55rem);
-        line-height: 1.38;
-        color: #f3f7cb;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
-        text-wrap: pretty;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
     }
 
-    #carouselExample.buc-hero-carousel .buc-hero-arrow {
+    .buc-hero-slide__text {
+        margin: 0;
+        color: #dcfce7;
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .buc-hero-dots {
         position: absolute;
-        inset-block-start: 50%;
-        inset-block-end: auto;
-        transform: translateY(-50%);
-        z-index: 4;
+        inset-block-start: 1rem;
+        inset-inline-start: 1rem;
+        z-index: 6;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        inline-size: 46px;
-        block-size: 46px;
-        padding: 0;
-        border: 1px solid rgba(255, 255, 255, 0.26);
+        gap: 0.38rem;
+        padding: 0.36rem 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 999px;
-        background: rgba(11, 34, 17, 0.56);
+        background: rgba(8, 34, 16, 0.55);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        color: #ffffff;
-        opacity: 0.92;
-        touch-action: manipulation;
-        transition: background-color 160ms ease, transform 160ms ease, opacity 160ms ease;
     }
 
-    #carouselExample.buc-hero-carousel .carousel-control-prev.buc-hero-arrow {
-        inset-inline-start: clamp(0.65rem, 2vw, 1.4rem);
-        inset-inline-end: auto;
-    }
-
-    #carouselExample.buc-hero-carousel .carousel-control-next.buc-hero-arrow {
-        inset-inline-end: clamp(0.65rem, 2vw, 1.4rem);
-        inset-inline-start: auto;
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-arrow:hover {
-        opacity: 1;
-        background: rgba(23, 97, 44, 0.85);
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-arrow:focus-visible,
-    #carouselExample.buc-hero-carousel .carousel-indicators button:focus-visible {
-        outline: 3px solid #eab308;
-        outline-offset: 2px;
-        opacity: 1;
-    }
-
-    #carouselExample.buc-hero-carousel .buc-hero-arrow svg {
-        inline-size: 20px;
-        block-size: 20px;
+    .buc-hero-dot {
         display: block;
-    }
-
-    #carouselExample.buc-hero-carousel .carousel-indicators {
-        z-index: 4;
+        inline-size: 8px;
+        block-size: 8px;
         margin: 0;
-        inset-block-end: clamp(0.65rem, 2vh, 1.15rem);
-        inset-inline: 50% auto;
-        transform: translateX(-50%);
-        inline-size: fit-content;
-        gap: 0.25rem;
-        padding: 0.25rem 0.5rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(11, 34, 17, 0.48);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        align-items: center;
-    }
-
-    #carouselExample.buc-hero-carousel .carousel-indicators button {
-        box-sizing: border-box;
-        inline-size: 22px;
-        block-size: 24px;
-        padding: 8px 5px;
-        margin: 0;
+        padding: 0;
         border: 0;
         border-radius: 999px;
-        background-color: rgba(255, 255, 255, 0.48);
-        background-clip: content-box;
-        opacity: 1;
-        touch-action: manipulation;
+        background: rgba(255, 255, 255, 0.45);
+        cursor: pointer;
+        appearance: none;
         transition: inline-size 180ms ease, background-color 180ms ease;
     }
 
-    #carouselExample.buc-hero-carousel .carousel-indicators button.active {
-        inline-size: 38px;
-        background-color: #ffffff;
+    .buc-hero-dot:hover {
+        background: rgba(255, 255, 255, 0.8);
     }
 
-    @media (max-width: 640px) {
-        #carouselExample.buc-hero-carousel {
-            --buc-hero-height: clamp(290px, 66vw, 430px);
-        }
-
-        #carouselExample.buc-hero-carousel .buc-hero-overlay {
-            padding-block: 4.5rem 3rem;
-            padding-inline: 3.1rem;
-        }
-
-        #carouselExample.buc-hero-carousel .buc-hero-arrow {
-            inline-size: 38px;
-            block-size: 38px;
-        }
+    .buc-hero-dot.active {
+        inline-size: 24px;
+        background: #ffffff;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        #carouselExample.buc-hero-carousel .buc-hero-arrow,
-        #carouselExample.buc-hero-carousel .carousel-indicators button {
-            transition: none;
-        }
+    .buc-hero-nav {
+        position: absolute;
+        inset-block-start: 1rem;
+        inset-inline-end: 1rem;
+        z-index: 6;
+        display: inline-flex;
+        gap: 0.4rem;
     }
 
-    /* Contenedor principal */
-    .contenedor {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        padding: 20px 10px;
-        background-color: #f9f9f9;
+    .buc-hero-nav__btn {
+        display: inline-grid;
+        place-items: center;
+        inline-size: 40px;
+        block-size: 40px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 999px;
+        background: rgba(8, 34, 16, 0.55);
+        color: #ffffff;
+        cursor: pointer;
+        appearance: none;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: background-color 160ms ease, transform 160ms ease;
     }
 
-    .conten_inf_empresa {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
+    .buc-hero-nav__btn:hover {
+        background: var(--buc-green-600);
+        transform: translateY(-1px);
+    }
+
+    .buc-hero-nav__btn svg {
+        display: block;
+        inline-size: 18px;
+        block-size: 18px;
+        color: #ffffff;
+    }
+
+    .buc-hero-chip {
+        position: absolute;
+        z-index: 7;
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
-        padding: 1rem;
-        margin-bottom: 20px;
+        gap: 0.65rem;
+        padding: 0.62rem 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.96);
+        color: var(--buc-ink);
+        box-shadow: 0 24px 44px -24px rgba(0, 12, 4, 0.7);
+        transform: translateZ(120px);
+        animation: buc-chip-bob 5.6s ease-in-out infinite alternate;
+        pointer-events: none;
     }
 
-    .conten_inf_empresa img {
-        width: 80%;
-        max-width: 400px;
-        height: auto;
-        margin-bottom: 1.5rem;
+    .buc-hero-chip--top {
+        inset-block-start: 7%;
+        inset-inline-end: -4%;
     }
 
-    .conten_parrafo {
-        width: 100%;
-        text-align: center;
-        font-size: 1rem;
-        line-height: 1.6;
-        color: #333;
-        margin-bottom: 1rem;
+    .buc-hero-chip__icon {
+        display: grid;
+        place-items: center;
+        inline-size: 36px;
+        block-size: 36px;
+        flex-shrink: 0;
+        border: 1px solid rgba(20, 108, 42, 0.14);
+        border-radius: 0.72rem;
+        background: #edf7ef;
+        color: var(--buc-green-600);
     }
 
-    /* Sección de productos */
-    .header {
-        width: 100%;
-        position: relative;
-        text-align: center;
-        background: linear-gradient(to right, #014b06, #09812b);
-        padding: 10px 0 20px;
-        overflow: hidden;
-        z-index: 1;
+    .buc-hero-chip__icon svg {
+        display: block;
+        inline-size: 19px;
+        block-size: 19px;
     }
 
-    .inner-header {
-        padding-bottom: 40px;
-        position: relative;
+    .buc-hero-chip__label {
+        display: block;
+        color: #55705a;
+        font-size: 0.66rem;
+        font-weight: 600;
+        line-height: 1.2;
     }
 
-    .inner-header h2 {
-        font-family: Arial, sans-serif;
-        font-weight: bold;
-        font-size: 1.5rem;
-        color: #fffff;
-        margin-bottom: 20px;
+    .buc-hero-chip__value {
+        display: block;
+        color: var(--buc-ink-strong);
+        font-size: 0.86rem;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
     }
 
-    .cards-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-        padding: 0 10px;
-        width: 100%;
+    @keyframes buc-chip-bob {
+        from { translate: 0 0; }
+        to { translate: 0 -9px; }
     }
 
-    .card1 {
-        width: calc(100% - 20px); /* Para móviles: ocupa casi todo el ancho */
-        max-width: 350px; /* Máximo ancho de cada tarjeta */
-        height: 400px;
-        perspective: 1000px;
-        margin-bottom: 20px;
-    }
-    
-
-    .producto-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 10px;
-    }
-    /* Tablet (768px en adelante) */
-    @media (max-width: 768px) {
-        .contenedor {
-            flex-direction: row;
-            flex-wrap: wrap;
-        }
-
-        .conten_inf_empresa {
-            flex: 1 1 50%;
-            padding: 2rem;
-        }
-
-        .conten_parrafo {
-            font-size: 1.2rem;
-        }
-
-        .inner-header h1 {
-            font-size: 2.5rem;
-        }
-
-        .inner-header h2 {
-            font-size: 2rem;
-        }
-        
-         .header {
-        width: 100%;
-        position: relative;
-        text-align: center;
-        background: linear-gradient(to right, #014b06, #09812b);
-        padding: 10px 0 20px;
-        overflow: auto;
-        z-index: 1;
-        height:100%;
-        }
-        .card1 {
-        width: 150px;
-        height: 200px;
-        perspective: 1000px;
-        position: relative;
-    }
-    
-    
-    
-    .front {
-        background: #fff;
-        z-index: 2;
-    }
-    
-    .back {
-        background: #f9f9f9;
-        transform: rotateY(180deg);
-        z-index: 1;
-    }
-    
-    .card1:hover .front {
-        transform: rotateY(180deg);
-    }
-    
-    .card1:hover .back {
-        transform: rotateY(0);
-        z-index: 1;
+    @media (max-width: 1024px) {
+        .buc-hero__inner { gap: 2.25rem; }
+        .buc-hero-stage__frame { --base-rx: 3deg; --base-ry: -6deg; }
     }
 
-    }
-   
-    /* Pantallas medianas (992px en adelante) */
-    @media (min-width: 992px) {
-        .conten_parrafo {
-            font-size: 1.3rem;
-        }
-
-        .card1 {
-            width: 30%;
-        }
+    @media (max-width: 920px) {
+        .buc-hero { padding-block-start: clamp(7rem, 16vw, 8.5rem); }
+        .buc-hero__inner { grid-template-columns: 1fr; gap: 2.75rem; }
+        .buc-hero__stage { justify-self: center; max-inline-size: 540px; }
+        .buc-hero-chip--top { inset-inline-end: -0.25rem; }
     }
 
-    /* Pantallas grandes (1200px en adelante) */
-    @media (min-width: 1200px) {
-        .contenedor {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .inner-header h1 {
-            font-size: 3rem;
+    @media (max-width: 620px) {
+        .buc-hero { padding-block-end: 3rem; }
+        .buc-hero__stage { max-inline-size: 100%; }
+        .buc-hero-stage__frame { --base-rx: 0deg; --base-ry: 0deg; }
+        .buc-hero-chip { display: none; }
+        .buc-hero-card { border-radius: 1.25rem; }
+        .buc-hero-stage__layer { border-radius: 1.4rem; }
+        .buc-hero-dots { inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
+        .buc-hero-nav { inset-block-start: 0.75rem; inset-inline-end: 0.75rem; }
+        .buc-hero-nav__btn { inline-size: 36px; block-size: 36px; }
+        .buc-hero-slide__caption {
+            inset-inline-start: 0.75rem;
+            inset-block-end: 0.75rem;
+            max-inline-size: calc(100% - 1.5rem);
+            padding: 0.62rem 0.75rem;
         }
     }
 </style>
-
-<script>
-    // Función para cerrar el popup
-    function cerrarPopup() {
-        var overlay = document.getElementById("overlay");
-        overlay.style.display = "none";
+<style>
+    /* ===== QUIÉNES SOMOS ===== */
+    .buc-about {
+        position: relative;
+        padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 3vw, 2rem);
+        background:
+            radial-gradient(520px 280px at 92% 8%, rgba(74, 222, 128, 0.08), transparent 70%),
+            linear-gradient(180deg, #f4f8f5 0%, #ffffff 100%);
     }
 
-    // Función para mostrar el popup cuando la página se carga
-    window.onload = function() {
-        var overlay = document.getElementById("overlay");
-        @if ($tarjetaunica)
-        overlay.style.display = "flex";
-        @endif
-    };
-</script>
+    .buc-about__inner {
+        inline-size: min(1180px, 100%);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 4rem);
+    }
 
-<!-- Carrusel principal -->
-@if ($slides->isNotEmpty())
-    @php
-        $slidesCount = $slides->count();
-        $heroHeadingRendered = false;
-    @endphp
-    <section
-        id="carouselExample"
-        class="carousel slide buc-hero-carousel"
-        data-bs-ride="carousel"
-        data-bs-interval="7500"
-        data-bs-pause="hover"
-        aria-roledescription="carousel"
-        aria-label="Galería principal de Palmas Bucarelia"
-    >
-        @if ($slidesCount > 1)
-            <div class="carousel-indicators">
-                @foreach ($slides as $key => $slide)
-                    <button
-                        type="button"
-                        data-bs-target="#carouselExample"
-                        data-bs-slide-to="{{ $key }}"
-                        class="{{ $key === 0 ? 'active' : '' }}"
-                        aria-current="{{ $key === 0 ? 'true' : 'false' }}"
-                        aria-label="Ir a diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
-                    ></button>
-                @endforeach
-            </div>
-        @endif
+    .buc-about__copy {
+        display: grid;
+        justify-items: start;
+        gap: 1.05rem;
+        min-inline-size: 0;
+    }
 
-        <div class="carousel-inner">
-            @foreach ($slides as $key => $slide)
-                @php
-                    $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
-                    $slideTexto = trim((string) ($slide['texto'] ?? ''));
-                    $tieneTituloVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTitulo) === 1;
-                    $tieneTextoVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTexto) === 1;
-                @endphp
-                <div
-                    class="carousel-item {{ $key === 0 ? 'active' : '' }}"
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label="Diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
-                >
-                    <div class="buc-hero-slide">
-                        @if ($slide['tipo'] == 'imagen')
-                            <img
-                                src="{{ $slide['archivo'] }}"
-                                class="buc-hero-ambient"
-                                alt=""
-                                aria-hidden="true"
-                                loading="{{ $key === 0 ? 'eager' : 'lazy' }}"
-                                decoding="async"
-                            >
-                            <img
-                                src="{{ $slide['archivo'] }}"
-                                class="buc-hero-media"
-                                alt="{{ $tieneTituloVisible ? $slideTitulo : 'Imagen destacada Bucarelia' }}"
-                                loading="{{ $key === 0 ? 'eager' : 'lazy' }}"
-                                fetchpriority="{{ $key === 0 ? 'high' : 'low' }}"
-                                decoding="async"
-                            >
-                        @elseif ($slide['tipo'] == 'video')
-                            <video
-                                class="buc-hero-media"
-                                @if ($key === 0) autoplay @endif
-                                loop
-                                muted
-                                playsinline
-                                preload="{{ $key === 0 ? 'auto' : 'metadata' }}"
-                            >
-                                <source src="{{ $slide['archivo'] }}" type="video/mp4">
-                            </video>
-                        @endif
+    .buc-about__text {
+        margin: 0;
+        max-inline-size: 54ch;
+        color: var(--buc-ink-soft);
+        font-size: clamp(0.98rem, 0.93rem + 0.22vw, 1.08rem);
+        line-height: 1.72;
+        text-wrap: pretty;
+    }
 
-                        @if ($tieneTituloVisible || $tieneTextoVisible)
-                            <div class="buc-hero-overlay">
-                                <div class="buc-hero-caption">
-                                    @if ($tieneTituloVisible)
-                                        @if (!$heroHeadingRendered)
-                                            @php $heroHeadingRendered = true; @endphp
-                                            <h1 class="titulocarusel">{{ $slideTitulo }}</h1>
-                                        @else
-                                            <h2 class="titulocarusel">{{ $slideTitulo }}</h2>
-                                        @endif
-                                    @endif
-                                    @if ($tieneTextoVisible)
-                                        <p class="textocarusel">{{ $slideTexto }}</p>
-                                    @endif
-                                </div>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div>
+    .buc-about__highlights {
+        display: grid;
+        gap: 0.7rem;
+        inline-size: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
 
-        @if ($slidesCount > 1)
-            <button
-                class="carousel-control-prev buc-hero-arrow"
-                type="button"
-                data-bs-target="#carouselExample"
-                data-bs-slide="prev"
-                aria-label="Diapositiva anterior"
-            >
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m15 18-6-6 6-6" />
-                </svg>
-            </button>
-            <button
-                class="carousel-control-next buc-hero-arrow"
-                type="button"
-                data-bs-target="#carouselExample"
-                data-bs-slide="next"
-                aria-label="Siguiente diapositiva"
-            >
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
-            </button>
-        @endif
+    .buc-about__highlight {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.72rem 0.85rem;
+        border: 1px solid rgba(20, 108, 42, 0.12);
+        border-radius: 0.95rem;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 10px 24px -22px rgba(8, 36, 14, 0.4);
+    }
 
-        <p id="buc-hero-status" class="visually-hidden" role="status" aria-live="polite"></p>
-    </section>
+    .buc-about__highlight-icon {
+        display: grid;
+        place-items: center;
+        inline-size: 38px;
+        block-size: 38px;
+        flex-shrink: 0;
+        border: 1px solid rgba(20, 108, 42, 0.14);
+        border-radius: 0.75rem;
+        background: #edf7ef;
+        color: var(--buc-green-600);
+    }
 
-    <script>
-        (function () {
-            const heroCarousel = document.getElementById('carouselExample');
-            if (!heroCarousel) return;
+    .buc-about__highlight-icon svg {
+        display: block;
+        inline-size: 19px;
+        block-size: 19px;
+    }
 
-            const statusRegion = document.getElementById('buc-hero-status');
-            const items = heroCarousel.querySelectorAll('.carousel-item');
-            const indicatorButtons = heroCarousel.querySelectorAll('.carousel-indicators button');
+    .buc-about__highlight strong {
+        display: block;
+        color: var(--buc-ink-strong);
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
 
-            function updateMediaFit(mediaEl) {
-                const width = heroCarousel.clientWidth;
-                const height = heroCarousel.clientHeight;
-                if (!width || !height) return;
+    .buc-about__highlight div > span {
+        display: block;
+        margin-block-start: 0.12rem;
+        color: #48614d;
+        font-size: 0.84rem;
+        line-height: 1.45;
+    }
 
-                const stageRatio = width / height;
-                const mediaWidth = mediaEl.tagName === 'VIDEO' ? mediaEl.videoWidth : mediaEl.naturalWidth;
-                const mediaHeight = mediaEl.tagName === 'VIDEO' ? mediaEl.videoHeight : mediaEl.naturalHeight;
+    .buc-about__visual {
+        position: relative;
+        display: grid;
+        min-inline-size: 0;
+    }
 
-                if (!mediaWidth || !mediaHeight) return;
+    .buc-about__photo {
+        position: relative;
+        margin: 0;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid rgba(16, 62, 24, 0.12);
+        border-radius: 1.5rem;
+        background: #ffffff;
+        box-shadow: var(--buc-shadow-card);
+    }
 
-                const mediaRatio = mediaWidth / mediaHeight;
-                const ratioMatch = mediaRatio / stageRatio;
+    .buc-about__photo > img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-                // Solo usa cover cuando el formato coincide casi por completo; en cualquier otro caso preserva el encuadre íntegro.
-                if (ratioMatch >= 0.88 && ratioMatch <= 1.16) {
-                    mediaEl.classList.add('is-edge-cover');
-                } else {
-                    mediaEl.classList.remove('is-edge-cover');
-                }
-            }
+    .buc-about__visual:hover .buc-about__photo > img {
+        scale: 1.035;
+    }
 
-            function syncAllMediaFit() {
-                heroCarousel.querySelectorAll('.buc-hero-media').forEach(updateMediaFit);
-            }
+    .buc-about__logo {
+        position: absolute;
+        inset-block-start: 1rem;
+        inset-inline-start: 1rem;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 0.95rem;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 16px 32px -18px rgba(0, 20, 8, 0.55);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
 
-            heroCarousel.querySelectorAll('.buc-hero-media').forEach((mediaEl) => {
-                if (mediaEl.tagName === 'VIDEO') {
-                    if (mediaEl.readyState >= 1) updateMediaFit(mediaEl);
-                    mediaEl.addEventListener('loadedmetadata', () => updateMediaFit(mediaEl));
-                } else {
-                    if (mediaEl.complete) updateMediaFit(mediaEl);
-                    mediaEl.addEventListener('load', () => updateMediaFit(mediaEl));
-                }
-            });
+    .buc-about__logo img {
+        display: block;
+        block-size: 38px;
+        inline-size: auto;
+        max-inline-size: 190px;
+        object-fit: contain;
+    }
 
-            if ('ResizeObserver' in window) {
-                const ro = new ResizeObserver(syncAllMediaFit);
-                ro.observe(heroCarousel);
-            } else {
-                window.addEventListener('resize', syncAllMediaFit);
-            }
+    @media (max-width: 920px) {
+        .buc-about__inner { grid-template-columns: 1fr; gap: 2.25rem; }
+        .buc-about__visual .clima-card { inline-size: min(94%, 520px); }
+    }
 
-            function syncSlideVideos(activeIndex) {
-                items.forEach((item, index) => {
-                    const video = item.querySelector('video.buc-hero-media');
-                    if (!video) return;
-                    if (index === activeIndex) {
-                        const playPromise = video.play();
-                        if (playPromise && typeof playPromise.catch === 'function') {
-                            playPromise.catch(() => {});
-                        }
-                    } else {
-                        video.pause();
-                    }
-                });
-            }
+    @media (max-width: 560px) {
+        .buc-about__photo { aspect-ratio: 16 / 11; }
+        .buc-about__visual .clima-card { inline-size: 100%; margin-block-start: 0.85rem; }
+        .buc-about__logo { inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
+        .buc-about__logo img { block-size: 30px; }
+    }
 
-            heroCarousel.addEventListener('slid.bs.carousel', (event) => {
-                const activeIndex = typeof event.to === 'number' ? event.to : 0;
+    /* ===== PRODUCTOS ===== */
+    .buc-products {
+        position: relative;
+        overflow: clip;
+        padding: clamp(3.5rem, 6vw, 5.25rem) clamp(1rem, 3vw, 2rem);
+        background:
+            radial-gradient(640px 280px at 14% 8%, rgba(234, 179, 8, 0.14), transparent 70%),
+            radial-gradient(680px 320px at 88% 92%, rgba(74, 222, 128, 0.12), transparent 72%),
+            linear-gradient(145deg, #0a3113 0%, #114d1d 54%, #0c3915 100%);
+        color: #ffffff;
+    }
 
-                indicatorButtons.forEach((btn, index) => {
-                    btn.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
-                });
+    .buc-products__inner {
+        inline-size: min(1180px, 100%);
+        margin-inline: auto;
+        display: grid;
+        gap: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
 
-                syncSlideVideos(activeIndex);
+    .buc-products__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 1.75rem;
+    }
 
-                if (statusRegion) {
-                    statusRegion.textContent = `Diapositiva ${activeIndex + 1} de ${items.length}`;
-                }
-            });
+    .buc-products__title {
+        margin: 0.7rem 0 0;
+        color: #ffffff;
+        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+    }
 
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                heroCarousel.setAttribute('data-bs-ride', 'false');
-            }
-        })();
-    </script>
-@endif
+    .buc-products__sub {
+        margin: 0.4rem 0 0;
+        max-inline-size: 54ch;
+        color: rgba(220, 252, 231, 0.88);
+        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+        line-height: 1.6;
+    }
 
-<!-- Sección de información de la empresa -->
-<div class="contenedor-dos-columnas">
-    <!-- Columna 1 (Logo + Texto) -->
-    <div class="columna columna-izquierda">
-        <img src="{{ asset('storage/img/logo-slider.png') }}" class="logo-empresa" alt="logo">
-        <div class="texto-columna">
-            Transformamos vidas y territorios a través de una agroindustria sostenible y cercana, que genera valor compartido con su gente, su entorno y sus raíces.
-        </div>
-    </div>
+    .buc-products__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+        gap: clamp(0.95rem, 1.8vw, 1.3rem);
+        align-items: stretch;
+    }
 
-    <!-- Columna 2 (Imagen + Estación Climática Bucarelia) -->
-    <div class="columna columna-derecha">
-        <img src="{{ asset('storage/img/descripcion_act.jpg') }}" class="imagen-descripcion" alt="Equipo de colaboradores Bucarelia" loading="lazy">
+    .buc-products__grid:has(> :only-child) {
+        inline-size: min(420px, 100%);
+        margin-inline: auto;
+    }
 
-        @php
-            $clima = $clima ?? app(\App\Services\WeatherService::class)->getPlantationWeather();
-        @endphp
+    .buc-products__grid:has(> :nth-child(2):last-child) {
+        inline-size: min(800px, 100%);
+        margin-inline: auto;
+    }
 
-        <article class="clima-card" aria-label="Condiciones climáticas en {{ $clima['stationName'] }}">
-            <div class="clima-card__head">
-                <div class="clima-card__location">
-                    <span class="clima-pin" aria-hidden="true">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                            <circle cx="12" cy="10" r="3" />
-                        </svg>
-                    </span>
-                    <div class="clima-card__loc-text">
-                        <h2 class="clima-card__title">{{ $clima['stationName'] }}</h2>
-                        <p class="clima-card__subtitle">{{ $clima['location'] }}</p>
-                    </div>
-                </div>
+    .buc-product-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        min-inline-size: 0;
+        padding: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 1.15rem;
+        background: #ffffff;
+        color: #132817;
+        box-shadow: 0 22px 44px -22px rgba(4, 18, 7, 0.65);
+        text-align: left;
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    }
 
-                <div class="clima-status">
-                    <span class="clima-dot" aria-hidden="true"></span>
-                    <span class="clima-status__text">{{ $clima['updatedAt'] ? $clima['updatedAt'] : 'En línea' }}</span>
-                </div>
-            </div>
+    .buc-product-card:has(a.card-link:hover) {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 56px -22px rgba(3, 15, 5, 0.8);
+    }
 
-            <div class="clima-card__body">
-                <div class="clima-card__primary">
-                    <div class="clima-hero-row">
-                        <div class="clima-main-icon" aria-hidden="true">
-                            @include('Home.partials.clima-icon', ['kind' => $clima['icon'], 'size' => 26])
-                        </div>
-                        <div class="clima-temp-stack">
-                            <div class="clima-temp">
-                                {{ $clima['temperature'] }}@if($clima['temperature'] !== '--')<span class="clima-unit">°C</span>@endif
-                            </div>
-                            <p class="clima-condition">{{ $clima['condition'] }}</p>
-                        </div>
-                    </div>
+    .buc-product-card:has(a.card-link:focus-visible) {
+        outline: 3px solid var(--buc-gold);
+        outline-offset: 2px;
+    }
 
-                    @if($clima['feelsLike'] !== null || ($clima['hiTemp'] !== null && $clima['loTemp'] !== null))
-                        <div class="clima-side-stats">
-                            @if($clima['feelsLike'] !== null)
-                                <div class="clima-side-pill">
-                                    <span class="clima-side-pill__label">Sensación</span>
-                                    <strong class="clima-side-pill__val">{{ $clima['feelsLike'] }}°C</strong>
-                                </div>
-                            @endif
-                            @if($clima['hiTemp'] !== null && $clima['loTemp'] !== null)
-                                <div class="clima-side-pill">
-                                    <span class="clima-side-pill__label">{{ $clima['rangeEstimated'] ? 'Hoy' : 'Máx / Mín' }}</span>
-                                    <strong class="clima-side-pill__val">{{ $clima['hiTemp'] }}° / {{ $clima['loTemp'] }}°</strong>
-                                </div>
-                            @endif
-                        </div>
-                    @endif
-                </div>
+    .buc-product-card__media {
+        position: relative;
+        inline-size: 100%;
+        aspect-ratio: 16 / 10;
+        flex-shrink: 0;
+        overflow: hidden;
+        border-radius: 0.88rem;
+        background: #e9f4ec;
+    }
 
-                @if($clima['available'])
-                    <dl class="clima-metrics">
-                        <div class="clima-metric">
-                            <dt>Humedad</dt>
-                            <dd>{{ $clima['humidity'] !== null ? $clima['humidity'] . '%' : '--' }}</dd>
-                        </div>
-                        <div class="clima-metric">
-                            <dt>Viento</dt>
-                            <dd>
-                                {{ $clima['windSpeed'] !== null ? $clima['windSpeed'] . ' m/s' : '--' }}
-                                @if(!empty($clima['windDir']))
-                                    <span class="clima-metric__sub">{{ $clima['windDir'] }}</span>
-                                @endif
-                            </dd>
-                        </div>
-                        <div class="clima-metric">
-                            <dt>Presión</dt>
-                            <dd>
-                                {{ $clima['barometer'] !== null ? $clima['barometer'] . ' mmHg' : '--' }}
-                                @if(!empty($clima['barometerTrend']))
-                                    <span class="clima-metric__sub">{{ $clima['barometerTrend'] }}</span>
-                                @endif
-                            </dd>
-                        </div>
-                        <div class="clima-metric">
-                            <dt>{{ $clima['rainLabel'] }}</dt>
-                            <dd>{{ $clima['rainValue'] !== null ? $clima['rainValue'] . ' mm' : '--' }}</dd>
-                        </div>
-                    </dl>
-                @endif
-            </div>
+    .buc-product-card__media > .carousel {
+        position: absolute;
+        inset: 0;
+        inline-size: 100% !important;
+        block-size: 100% !important;
+    }
 
-            @if(!empty($clima['forecast']))
-                <div class="clima-card__forecast" role="region" aria-label="Pronóstico de hoy">
-                    <div class="clima-forecast__grid">
-                        @foreach($clima['forecast'] as $slot)
-                            <div class="clima-slot @if($slot['active']) is-active @endif" title="{{ $slot['desc'] }}">
-                                <span class="clima-slot__label">{{ $slot['label'] }}</span>
-                                <span class="clima-slot__mid">
-                                    <span class="clima-slot__icon" aria-hidden="true">
-                                        @include('Home.partials.clima-icon', ['kind' => $slot['icon'], 'size' => 14])
-                                    </span>
-                                    <strong class="clima-slot__temp">{{ $slot['temp'] }}</strong>
-                                </span>
-                                <span class="clima-slot__rain" aria-label="Lluvia {{ $slot['rainChance'] }}">
-                                    <svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                                    </svg>
-                                    {{ $slot['rainChance'] }}
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-        </article>
-    </div>
-</div>
+    .buc-product-card .carousel-inner,
+    .buc-product-card .carousel-item {
+        position: relative;
+        inline-size: 100% !important;
+        max-inline-size: 100% !important;
+        block-size: 100% !important;
+        max-block-size: none !important;
+    }
 
+    .buc-product-card .carousel-item {
+        width: 100% !important;
+    }
+
+    .buc-product-card__img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    .buc-product-card__media::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        z-index: 1;
+        block-size: 36%;
+        background: linear-gradient(to top, rgba(8, 28, 12, 0.42), transparent);
+        pointer-events: none;
+    }
+
+    .buc-product-card .carousel-control-prev,
+    .buc-product-card .carousel-control-next {
+        top: 0;
+        bottom: 0;
+        z-index: 3;
+        width: 34px;
+        height: 34px;
+        inline-size: 34px;
+        block-size: 34px;
+        max-height: none;
+        max-block-size: none;
+        margin: auto 0.45rem;
+        border-radius: 999px;
+        background: rgba(10, 38, 15, 0.62);
+        opacity: 0.88;
+    }
+
+    .buc-product-card .carousel-control-prev:hover,
+    .buc-product-card .carousel-control-next:hover {
+        background: rgba(10, 38, 15, 0.9);
+        opacity: 1;
+    }
+
+    .buc-product-card .carousel-control-prev-icon,
+    .buc-product-card .carousel-control-next-icon {
+        inline-size: 15px;
+        block-size: 15px;
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    .buc-product-card__count {
+        position: absolute;
+        inset-block-end: 0.55rem;
+        inset-inline-end: 0.55rem;
+        z-index: 2;
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(10, 42, 16, 0.76);
+        color: #f0fdf4;
+        font-size: 0.72rem;
+        font-weight: 600;
+        pointer-events: none;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    .buc-product-card__title {
+        margin: 0;
+        padding-inline: 0.28rem;
+        color: var(--buc-ink-strong);
+        font-size: 1.04rem;
+        font-weight: 700;
+        line-height: 1.32;
+        text-wrap: balance;
+    }
+
+    .buc-product-card__desc {
+        margin: 0;
+        padding-inline: 0.28rem;
+        color: var(--buc-ink-soft);
+        font-size: 0.89rem;
+        line-height: 1.55;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .buc-product-card__foot {
+        margin-block-start: auto;
+        padding: 0.6rem 0.28rem 0.15rem;
+        border-block-start: 1px solid rgba(16, 62, 24, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .buc-product-card__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: #147a2d;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .buc-product-card__cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 1.15rem;
+    }
+
+    .buc-product-card__cta svg {
+        transition: transform 150ms ease;
+    }
+
+    .buc-product-card:has(a.card-link:hover) .buc-product-card__cta {
+        color: #0b4a19;
+    }
+
+    .buc-product-card:has(a.card-link:hover) .buc-product-card__cta svg {
+        transform: translateX(3px);
+    }
+
+    .buc-product-card__brand {
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        background: #eef7f0;
+        color: #55705a;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    /* ===== NOTICIAS Y CIFRAS ===== */
+    .buc-news {
+        padding: clamp(3.5rem, 6vw, 5.25rem) clamp(1rem, 3vw, 2rem) clamp(4rem, 6vw, 5.5rem);
+        background: linear-gradient(180deg, #ffffff 0%, #f5fbf6 100%);
+    }
+
+    .buc-news__inner {
+        inline-size: min(1180px, 100%);
+        margin-inline: auto;
+        display: grid;
+        gap: clamp(1.5rem, 3vw, 2.3rem);
+    }
+
+    .buc-news__head {
+        display: grid;
+        justify-items: center;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .buc-news__showcase {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 3rem);
+        padding: clamp(1.25rem, 3.5vw, 2.5rem);
+        border: 1px solid rgba(16, 62, 24, 0.12);
+        border-radius: 1.5rem;
+        background: #ffffff;
+        box-shadow: var(--buc-shadow-card);
+    }
+
+    .buc-news__copy {
+        display: grid;
+        justify-items: start;
+        gap: 1rem;
+        min-inline-size: 0;
+    }
+
+    .buc-news__copy-title {
+        margin: 0;
+        color: var(--buc-green-600);
+        font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.24;
+        text-wrap: balance;
+    }
+
+    .buc-news__text {
+        margin: 0;
+        max-inline-size: 52ch;
+        color: #354b3a;
+        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+        line-height: 1.7;
+        text-wrap: pretty;
+    }
+
+    .buc-news__visual {
+        min-inline-size: 0;
+        padding: clamp(0.7rem, 1.8vw, 1.1rem);
+        border: 1px solid rgba(20, 108, 42, 0.1);
+        border-radius: 1.15rem;
+        background: linear-gradient(145deg, #f8fcf9 0%, #eef6ef 100%);
+        perspective: 1000px;
+    }
+
+    .buc-news__visual img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        max-block-size: 410px;
+        margin: 0 auto;
+        border-radius: 0.85rem;
+        object-fit: contain;
+        box-shadow: 0 20px 40px -26px rgba(8, 36, 14, 0.45);
+        transform: rotateY(-4deg) rotateX(1.5deg);
+        transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .buc-news__visual:hover img {
+        transform: rotateY(0deg) rotateX(0deg) scale(1.01);
+    }
+
+    .buc-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.9rem, 2.2vw, 1.4rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .buc-stats > li {
+        display: flex;
+        min-inline-size: 0;
+    }
+
+    .buc-stat {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: clamp(1rem, 2.4vw, 1.35rem);
+        border: 1px solid rgba(20, 108, 42, 0.14);
+        border-radius: 1.15rem;
+        background: linear-gradient(155deg, #ffffff 0%, #f8fbf6 55%, #f7f8e6 100%);
+        box-shadow: 0 16px 34px -26px rgba(10, 42, 16, 0.25);
+    }
+
+    .buc-stat__icon {
+        display: grid;
+        place-items: center;
+        inline-size: 50px;
+        block-size: 50px;
+        flex: 0 0 50px;
+        border: 1px solid rgba(20, 108, 42, 0.16);
+        border-radius: 0.9rem;
+        background: #edf7ef;
+        color: var(--buc-green-600);
+    }
+
+    .buc-stat__icon svg {
+        display: block;
+        inline-size: 24px;
+        block-size: 24px;
+    }
+
+    .buc-stat__body {
+        display: grid;
+        gap: 0.15rem;
+        min-inline-size: 0;
+    }
+
+    .buc-stat__value {
+        margin: 0;
+        color: #0e4a1f;
+        font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+        font-weight: 800;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .buc-stat__label {
+        margin: 0;
+        color: #465d4b;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    @media (max-width: 900px) {
+        .buc-news__showcase { grid-template-columns: 1fr; }
+        .buc-news__visual img { transform: none; }
+    }
+
+    @media (max-width: 720px) {
+        .buc-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .buc-hero-stage__frame,
+        .buc-btn,
+        .buc-btn svg,
+        .buc-hero-nav__btn,
+        .buc-hero-dot,
+        .buc-product-card,
+        .buc-product-card__cta svg,
+        .buc-news__visual img,
+        .buc-about__photo > img {
+            transition: none;
+        }
+
+        .buc-hero-chip { animation: none; }
+        .buc-hero-stage__frame { transform: none; }
+        .buc-news__visual img { transform: none; }
+        .buc-btn:hover,
+        .buc-hero-nav__btn:hover { transform: none; }
+        .buc-product-card:has(a.card-link:hover) { transform: none; }
+    }
+</style>
 <style>
+    /* ===== TARJETA CLIMÁTICA (ESTACIÓN BUCARELIA) ===== */
     :root {
         --buc-clima-oklab: ;
     }
@@ -788,85 +1252,31 @@
         }
     }
 
-    /* ===== ESTILOS BASE (Desktop) ===== */
-    .contenedor-dos-columnas {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2.25rem;
-        inline-size: 100%;
-        max-inline-size: 1200px;
-        margin: 1.75rem auto 2.5rem;
-        padding-inline: 1.25rem;
-        box-sizing: border-box;
-    }
-
-    .contenedor-dos-columnas > .columna {
-        flex: 1 1 0;
-        min-inline-size: 0;
-    }
-
-    /* Columna Izquierda */
-    .columna-izquierda {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .logo-empresa {
-        width: 58%;
-        max-width: 280px;
-        margin: 0 auto 1.5rem;
-    }
-
-    .texto-columna {
-        font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
-        line-height: 1.65;
-        padding: 1.4rem 1.65rem;
-        background: linear-gradient(155deg var(--buc-clima-oklab), #fafcfa, #f1f7f2);
-        border: 1px solid rgba(16, 86, 30, 0.12);
-        border-radius: 1.15rem;
-        box-shadow: 0 12px 28px -20px rgba(8, 36, 14, 0.24);
-        color: #1c3120;
-        inline-size: 100%;
-        box-sizing: border-box;
-    }
-
-    /* Columna Derecha */
-    .columna-derecha {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .imagen-descripcion {
-        display: block;
-        inline-size: 100%;
-        block-size: auto;
-        border-radius: 1rem;
-    }
-
-    /* ===== TARJETA CLIMA COMPACTA Y MODERNA (SIN IFRAME NI SCROLL) ===== */
     .clima-card {
         container: clima / inline-size;
         position: relative;
         inline-size: 100%;
         box-sizing: border-box;
-        border-radius: 1.1rem;
-        color: #132817;
-        background: linear-gradient(160deg var(--buc-clima-oklab), rgba(255, 255, 255, 0.98), rgba(242, 249, 244, 0.95));
+        overflow: clip;
         border: 1px solid rgba(16, 86, 30, 0.16);
+        border-radius: 1.1rem;
+        background: linear-gradient(160deg var(--buc-clima-oklab), rgba(255, 255, 255, 0.98), rgba(242, 249, 244, 0.95));
         box-shadow:
             0 16px 32px -20px rgba(8, 38, 15, 0.26),
             inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        overflow: clip;
+        color: #132817;
         font-variant-numeric: tabular-nums;
     }
 
-    /* Aislar frente a reglas globales de public/css/estilos.css */
+    .buc-about__visual .clima-card {
+        position: relative;
+        z-index: 3;
+        inline-size: min(92%, 480px);
+        margin: -2.35rem auto 0;
+    }
+
     .clima-card,
     .clima-card * {
-        font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
         box-sizing: border-box;
     }
 
@@ -892,8 +1302,8 @@
         justify-content: space-between;
         gap: 0.5rem;
         padding: 0.58rem 0.9rem;
+        background: linear-gradient(125deg var(--buc-clima-oklab), #0a3113, #1b6129);
         color: #ffffff;
-        background: linear-gradient(125deg var(--buc-clima-oklab), #103b19, #1b6129);
     }
 
     .clima-card__location {
@@ -903,38 +1313,38 @@
         min-inline-size: 0;
     }
 
-    .clima-pin {
+    .clima-card .clima-pin {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         inline-size: 26px;
         block-size: 26px;
+        flex-shrink: 0;
         border-radius: 0.5rem;
         background: rgba(255, 255, 255, 0.16);
-        color: #d6fbe0 !important;
-        font-size: 0.85rem !important;
-        flex-shrink: 0;
+        color: #d6fbe0;
+        font-size: 0.85rem;
     }
 
     .clima-card__loc-text {
         min-inline-size: 0;
     }
 
-    .clima-card__title {
+    .clima-card .clima-card__title {
+        color: #ffffff;
         font-size: 0.82rem;
         font-weight: 700;
         line-height: 1.2;
-        color: #ffffff;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
-    .clima-card__subtitle {
+    .clima-card .clima-card__subtitle {
+        margin-block-start: 0.08rem;
+        color: #d4f4dc;
         font-size: 0.69rem;
         font-weight: 400;
-        color: #d4f4dc;
-        margin-block-start: 0.08rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -944,11 +1354,11 @@
         display: inline-flex;
         align-items: center;
         gap: 0.34rem;
+        flex-shrink: 0;
         padding: 0.18rem 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.24);
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        flex-shrink: 0;
     }
 
     .clima-dot {
@@ -960,9 +1370,9 @@
     }
 
     .clima-card .clima-status__text {
+        color: #eefcf1;
         font-size: 0.66rem;
         font-weight: 600;
-        color: #eefcf1;
         white-space: nowrap;
     }
 
@@ -993,11 +1403,11 @@
         justify-content: center;
         inline-size: 42px;
         block-size: 42px;
-        border-radius: 0.75rem;
-        background: rgba(17, 122, 44, 0.10);
-        border: 1px solid rgba(17, 122, 44, 0.16);
-        color: #0e6624;
         flex-shrink: 0;
+        border: 1px solid rgba(17, 122, 44, 0.16);
+        border-radius: 0.75rem;
+        background: rgba(17, 122, 44, 0.1);
+        color: #0e6624;
     }
 
     .clima-temp-stack {
@@ -1005,11 +1415,11 @@
     }
 
     .clima-temp {
+        color: #0d2b13;
         font-size: clamp(1.65rem, 1.3rem + 0.9vw, 2.05rem);
         font-weight: 700;
         line-height: 1;
         letter-spacing: -0.03em;
-        color: #0d2b13;
     }
 
     @supports (font-size: 1cqi) {
@@ -1019,18 +1429,18 @@
     }
 
     .clima-card .clima-unit {
+        color: #2f5b38;
         font-size: 0.52em;
         font-weight: 600;
-        color: #2f5b38;
         vertical-align: super;
         margin-inline-start: 0.08rem;
     }
 
-    .clima-condition {
+    .clima-card .clima-condition {
+        margin-block-start: 0.14rem;
+        color: #26552d;
         font-size: 0.76rem;
         font-weight: 600;
-        color: #26552d;
-        margin-block-start: 0.14rem;
     }
 
     .clima-side-stats {
@@ -1044,23 +1454,23 @@
         display: flex;
         flex-direction: column;
         padding: 0.34rem 0.58rem;
+        border: 1px solid rgba(16, 86, 30, 0.12);
         border-radius: 0.65rem;
         background: #f3f9f4;
-        border: 1px solid rgba(16, 86, 30, 0.12);
         text-align: left;
     }
 
     .clima-card .clima-side-pill__label {
+        color: #4f6b54;
         font-size: 0.62rem;
         font-weight: 600;
-        color: #4f6b54;
         line-height: 1.15;
     }
 
-    .clima-side-pill__val {
+    .clima-card .clima-side-pill__val {
+        color: #0e2c14;
         font-size: 0.78rem;
         font-weight: 700;
-        color: #0e2c14;
         line-height: 1.25;
         white-space: nowrap;
     }
@@ -1072,49 +1482,50 @@
     }
 
     .clima-metric {
+        min-inline-size: 0;
         padding: 0.4rem 0.5rem;
+        border: 1px solid rgba(16, 86, 30, 0.1);
         border-radius: 0.65rem;
         background: #ffffff;
-        border: 1px solid rgba(16, 86, 30, 0.10);
-        box-shadow: 0 2px 5px -4px rgba(10, 42, 16, 0.10);
-        min-inline-size: 0;
+        box-shadow: 0 2px 5px -4px rgba(10, 42, 16, 0.1);
     }
 
     .clima-metric dt {
+        color: #546e59;
         font-size: 0.61rem;
         font-weight: 700;
-        text-transform: uppercase;
         letter-spacing: 0.03em;
-        color: #546e59;
+        text-transform: uppercase;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     .clima-metric dd {
+        margin-block-start: 0.08rem;
+        color: #102a15;
         font-size: 0.76rem;
         font-weight: 700;
-        color: #102a15;
         line-height: 1.2;
-        margin-block-start: 0.08rem;
         white-space: nowrap;
     }
 
     .clima-card .clima-metric__sub {
         display: block;
+        margin-block-start: 0.04rem;
+        color: #55705b;
         font-size: 0.62rem;
         font-weight: 500;
-        color: #55705b;
-        margin-block-start: 0.04rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
+</style>
+<style>
     .clima-card__forecast {
         padding: 0.5rem 0.9rem 0.62rem;
+        border-block-start: 1px solid rgba(16, 86, 30, 0.1);
         background: rgba(16, 86, 30, 0.04);
-        border-block-start: 1px solid rgba(16, 86, 30, 0.10);
     }
 
     .clima-forecast__grid {
@@ -1129,22 +1540,22 @@
         align-items: center;
         gap: 0.1rem;
         padding: 0.3rem 0.2rem;
+        border: 1px solid rgba(16, 86, 30, 0.1);
         border-radius: 0.6rem;
         background: rgba(255, 255, 255, 0.84);
-        border: 1px solid rgba(16, 86, 30, 0.10);
         text-align: center;
         transition: background-color 150ms ease, border-color 150ms ease;
     }
 
     .clima-slot.is-active {
-        background: #eaf7ed;
         border-color: rgba(14, 122, 42, 0.38);
+        background: #eaf7ed;
     }
 
     .clima-card .clima-slot__label {
+        color: #46614b;
         font-size: 0.63rem;
         font-weight: 600;
-        color: #46614b;
     }
 
     .clima-card .clima-slot__mid {
@@ -1159,19 +1570,19 @@
         font-size: inherit;
     }
 
-    .clima-slot__temp {
+    .clima-card .clima-slot__temp {
+        color: #0e2a13;
         font-size: 0.78rem;
         font-weight: 700;
-        color: #0e2a13;
     }
 
     .clima-card .clima-slot__rain {
         display: inline-flex;
         align-items: center;
         gap: 0.14rem;
+        color: #196b2d;
         font-size: 0.6rem;
         font-weight: 600;
-        color: #196b2d;
     }
 
     @container clima (max-width: 390px) {
@@ -1182,35 +1593,6 @@
         .clima-metrics,
         .clima-forecast__grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    /* ===== RESPONSIVE DESIGN ===== */
-    @media (max-width: 1024px) {
-        .contenedor-dos-columnas {
-            gap: 1.5rem;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .contenedor-dos-columnas {
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contenedor-dos-columnas > .columna {
-            inline-size: 100%;
-        }
-
-        .logo-empresa {
-            width: 50%;
-            margin-bottom: 1.1rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .logo-empresa {
-            width: 68%;
         }
     }
 
@@ -1232,704 +1614,233 @@
     }
 </style>
 
-<!-- Sección de productos -->
-<style>
-    .buc-products-sec {
-        position: relative;
-        width: 100%;
-        padding: clamp(2.8rem, 4.5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
-        background:
-            radial-gradient(640px 280px at 14% 8%, rgba(234, 179, 8, 0.14), transparent 70%),
-            radial-gradient(680px 320px at 88% 92%, rgba(74, 222, 128, 0.12), transparent 72%),
-            linear-gradient(145deg, #0a3113 0%, #114d1d 54%, #0c3915 100%);
-        color: #ffffff;
-        overflow: clip;
-    }
+<main class="buc-home">
+    <!-- ===================== HERO ===================== -->
+    <section class="buc-hero" aria-labelledby="buc-home-title">
+        <div class="buc-hero__backdrop" aria-hidden="true">
+            <span class="buc-hero__orb buc-hero__orb--gold"></span>
+            <span class="buc-hero__orb buc-hero__orb--green"></span>
+            <span class="buc-hero__grid"></span>
+        </div>
 
-    .buc-products-sec,
-    .buc-products-sec * {
-        box-sizing: border-box;
-    }
+        <div class="buc-hero__inner">
+            <div class="buc-hero__copy">
+                <span class="buc-eyebrow buc-eyebrow--dark">Agroindustria sostenible · Santander</span>
 
-    :where(.buc-products-sec) span {
-        font-family: inherit;
-        font-size: inherit;
-        font-weight: inherit;
-        color: inherit;
-    }
+                <h1 id="buc-home-title" class="buc-hero__title">
+                    <span class="buc-hero__title-light">Palmas Oleaginosas</span>
+                    <span class="buc-hero__title-strong">Bucarelia S.A.S.</span>
+                </h1>
 
-    :where(.buc-products-sec) a {
-        font-family: inherit;
-    }
+                <p class="buc-hero__tagline">La Nueva Generación</p>
 
-    .buc-products-wrap {
-        max-inline-size: 1240px;
-        margin-inline: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
+                <p class="buc-hero__lead">
+                    Agroindustria sostenible que transforma vidas y territorios, generando valor compartido con su gente, su entorno y sus raíces.
+                </p>
 
-    .buc-products-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 1rem 1.5rem;
-    }
-
-    .buc-products-head__eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.28rem 0.78rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        color: #dcfce7;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 0.6rem;
-    }
-
-    .buc-products-head__dot {
-        inline-size: 7px;
-        block-size: 7px;
-        border-radius: 50%;
-        background: #eab308;
-        box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
-    }
-
-    .buc-products-head__title {
-        margin: 0;
-        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.12;
-        color: #ffffff;
-    }
-
-    .buc-products-head__sub {
-        margin: 0.35rem 0 0;
-        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.08rem);
-        color: rgba(220, 252, 231, 0.88);
-        max-inline-size: 52ch;
-    }
-
-    .buc-products-all-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        min-block-size: 44px;
-        padding: 0.55rem 1.15rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        color: #ffffff;
-        font-size: 0.88rem;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: background-color 150ms ease, transform 150ms ease;
-    }
-
-    .buc-products-all-link,
-    .buc-products-all-link > span {
-        color: #ffffff !important;
-        font-size: inherit;
-    }
-
-    .buc-products-all-link:hover {
-        background: rgba(255, 255, 255, 0.24);
-        color: #ffffff;
-        transform: translateY(-1px);
-    }
-
-    .buc-products-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
-        gap: clamp(0.9rem, 1.8vw, 1.25rem);
-        align-items: stretch;
-    }
-
-    .buc-products-grid:has(> :only-child) {
-        inline-size: min(400px, 100%);
-        margin-inline: auto;
-    }
-
-    .buc-products-grid:has(> :nth-child(2):last-child) {
-        inline-size: min(760px, 100%);
-        margin-inline: auto;
-    }
-
-    .buc-prod-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        min-inline-size: 0;
-        padding: 0.72rem;
-        border-radius: 1.2rem;
-        background: #ffffff;
-        color: #132817;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        box-shadow: 0 22px 44px -22px rgba(4, 18, 7, 0.65);
-        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
-        text-align: left;
-    }
-
-    .buc-prod-card:has(a.card-link:hover) {
-        transform: translateY(-4px);
-        box-shadow: 0 28px 50px -20px rgba(3, 15, 5, 0.78);
-    }
-
-    .buc-prod-card:has(a.card-link:focus-visible) {
-        outline: 3px solid #eab308;
-        outline-offset: 2px;
-    }
-
-    .buc-prod-card__media {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        flex-shrink: 0;
-        border-radius: 0.9rem;
-        overflow: hidden;
-        background: #e9f4ec;
-    }
-
-    .buc-prod-card__media > .carousel {
-        position: absolute;
-        inset: 0;
-        width: 100% !important;
-        height: 100% !important;
-    }
-
-    .buc-prod-card__media .carousel-inner,
-    .buc-prod-card__media .carousel-item {
-        position: relative;
-        width: 100% !important;
-        height: 100% !important;
-        max-height: none !important;
-    }
-
-    .buc-prod-card__img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .buc-prod-card__media::after {
-        content: "";
-        position: absolute;
-        inset-inline: 0;
-        inset-block-end: 0;
-        block-size: 38%;
-        background: linear-gradient(to top, rgba(8, 28, 12, 0.42), transparent);
-        pointer-events: none;
-    }
-
-    .buc-prod-card__count {
-        position: absolute;
-        inset-block-end: 0.55rem;
-        inset-inline-end: 0.55rem;
-        z-index: 2;
-        padding: 0.16rem 0.5rem;
-        border-radius: 999px;
-        background: rgba(10, 42, 16, 0.76);
-        backdrop-filter: blur(6px);
-        color: #f0fdf4;
-        font-size: 0.7rem;
-        font-weight: 600;
-        pointer-events: none;
-    }
-
-    .buc-prod-card .carousel-control-prev,
-    .buc-prod-card .carousel-control-next {
-        z-index: 2;
-        top: 0;
-        bottom: 0;
-        inline-size: 34px;
-        block-size: 34px;
-        margin: auto 0.4rem;
-        border-radius: 999px;
-        background: rgba(10, 38, 15, 0.62);
-        opacity: 0.85;
-    }
-
-    .buc-prod-card .carousel-control-prev:hover,
-    .buc-prod-card .carousel-control-next:hover {
-        background: rgba(10, 38, 15, 0.9);
-        opacity: 1;
-    }
-
-    .buc-prod-card .carousel-control-prev-icon,
-    .buc-prod-card .carousel-control-next-icon {
-        inline-size: 15px;
-        block-size: 15px;
-        padding: 0;
-        background-color: transparent;
-        border-radius: 0;
-    }
-
-    .buc-prod-card__title {
-        margin: 0;
-        padding-inline: 0.2rem;
-        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-        font-size: 0.96rem;
-        font-weight: 700;
-        line-height: 1.3;
-        color: #0e3817;
-        text-wrap: balance;
-    }
-
-    .buc-prod-card__desc {
-        margin: 0;
-        padding-inline: 0.2rem;
-        font-size: 0.88rem;
-        line-height: 1.56;
-        color: #445d4a;
-        text-align: left;
-        letter-spacing: normal;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        overflow: hidden;
-        overflow-wrap: anywhere;
-    }
-
-    .buc-prod-card__foot {
-        margin-top: auto;
-        padding: 0.68rem 0.2rem 0.1rem;
-        border-top: 1px solid rgba(16, 62, 24, 0.09);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .buc-prod-card__cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.42rem;
-        font-size: 0.86rem;
-        font-weight: 700;
-        color: #136e28;
-        text-decoration: none;
-    }
-
-    .buc-prod-card__cta::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 1.2rem;
-    }
-
-    .buc-prod-card__cta:focus-visible {
-        outline: none;
-    }
-
-    .buc-prod-card__cta svg {
-        transition: transform 150ms ease;
-    }
-
-    .buc-prod-card:has(a.card-link:hover) .buc-prod-card__cta {
-        color: #0b4a19;
-    }
-
-    .buc-prod-card:has(a.card-link:hover) .buc-prod-card__cta svg {
-        transform: translateX(3px);
-    }
-
-    .buc-prod-card__badge {
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #55705a;
-        background: #eef7f0;
-        padding: 0.16rem 0.55rem;
-        border-radius: 999px;
-    }
-</style>
-
-<section class="buc-products-sec" id="productos-inicio" aria-labelledby="buc-products-heading">
-    <div class="buc-products-wrap">
-        <div class="buc-products-head">
-            <div>
-                <div class="buc-products-head__eyebrow">
-                    <span class="buc-products-head__dot" aria-hidden="true"></span>
-                    <span>Palma de Aceite</span>
+                <div class="buc-hero__actions">
+                    <a href="{{ route('quienes_somos') }}" class="buc-btn">
+                        <span>Conócenos</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                    <a href="{{ route('noticias') }}" class="buc-btn buc-btn--alt">
+                        <span>Últimas noticias</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
                 </div>
-                <h2 id="buc-products-heading" class="buc-products-head__title">Nuestros Productos</h2>
-                <p class="buc-products-head__sub">Soluciones agroindustriales sostenibles producidas con altos estándares de calidad.</p>
             </div>
 
-            <a href="{{ route('productos.productoslist') }}" class="buc-products-all-link">
-                <span>Ver catálogo completo</span>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                </svg>
-            </a>
-        </div>
+            <div class="buc-hero__stage" data-buc-stage>
+                <div class="buc-hero-stage__frame">
+                    <span class="buc-hero-stage__layer buc-hero-stage__layer--a" aria-hidden="true"></span>
+                    <span class="buc-hero-stage__layer buc-hero-stage__layer--b" aria-hidden="true"></span>
 
-        <div class="buc-products-grid">
-            @foreach($productos as $producto)
-                @php
-                    $imagenes = array_values(array_filter([
-                        $producto->imagen1,
-                        $producto->imagen2,
-                        $producto->imagen3,
-                    ]));
-                @endphp
-                <article class="buc-prod-card">
-                    <div class="buc-prod-card__media media">
-                        <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="hover">
-                            <div class="carousel-inner">
-                                @foreach($imagenes as $key => $img)
-                                    @php
-                                        $ruta = 'storage/productos/' . basename($img);
-                                    @endphp
-                                    <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
-                                        <img src="{{ asset($ruta) }}" class="buc-prod-card__img" alt="{{ $producto->titulo }} - fotografía {{ $key + 1 }}" loading="lazy">
-                                    </div>
-                                @endforeach
+                    <div class="buc-hero-card">
+                        @if ($slides->isNotEmpty())
+                            <div
+                                id="bucHeroCarousel"
+                                class="carousel slide buc-hero-carousel"
+                                data-bs-ride="carousel"
+                                data-bs-interval="7500"
+                                data-bs-pause="hover"
+                                aria-roledescription="carousel"
+                                aria-label="Galería principal de Palmas Bucarelia"
+                            >
+                                <div class="carousel-inner">
+                                    @foreach ($slides as $key => $slide)
+                                        @php
+                                            $slideTitulo = trim((string) ($slide['titulo'] ?? ''));
+                                            $slideTexto = trim((string) ($slide['texto'] ?? ''));
+                                            $tieneTituloVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTitulo) === 1;
+                                            $tieneTextoVisible = preg_match('/[^\p{Z}\s\p{Cf}\x{3164}]/u', $slideTexto) === 1;
+                                        @endphp
+                                        <div
+                                            class="carousel-item {{ $key === 0 ? 'active' : '' }}"
+                                            role="group"
+                                            aria-roledescription="slide"
+                                            aria-label="Diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
+                                        >
+                                            <div class="buc-hero-slide">
+                                                @if ($slide['tipo'] == 'imagen')
+                                                    <img
+                                                        src="{{ $slide['archivo'] }}"
+                                                        class="buc-hero-media"
+                                                        alt="{{ $tieneTituloVisible ? $slideTitulo : 'Imagen destacada Bucarelia' }}"
+                                                        loading="{{ $key === 0 ? 'eager' : 'lazy' }}"
+                                                        decoding="async"
+                                                        @if($key === 0) fetchpriority="high" @endif
+                                                    >
+                                                @elseif ($slide['tipo'] == 'video')
+                                                    <video
+                                                        class="buc-hero-media"
+                                                        @if($key === 0) autoplay @endif
+                                                        loop
+                                                        muted
+                                                        playsinline
+                                                        preload="{{ $key === 0 ? 'auto' : 'metadata' }}"
+                                                    >
+                                                        <source src="{{ $slide['archivo'] }}" type="video/mp4">
+                                                    </video>
+                                                @endif
+
+                                                @if ($tieneTituloVisible || $tieneTextoVisible)
+                                                    <div class="buc-hero-slide__caption">
+                                                        @if ($tieneTituloVisible)
+                                                            <p class="buc-hero-slide__title">{{ $slideTitulo }}</p>
+                                                        @endif
+                                                        @if ($tieneTextoVisible)
+                                                            <p class="buc-hero-slide__text">{{ $slideTexto }}</p>
+                                                        @endif
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
                             </div>
 
-                            @if(count($imagenes) > 1)
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev" aria-label="Imagen anterior de {{ $producto->titulo }}">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next" aria-label="Siguiente imagen de {{ $producto->titulo }}">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                </button>
-                                <span class="buc-prod-card__count" aria-hidden="true">{{ count($imagenes) }} fotos</span>
+                            @if ($slidesCount > 1)
+                                <div class="buc-hero-dots" role="tablist" aria-label="Seleccionar diapositiva">
+                                    @foreach ($slides as $key => $slide)
+                                        <button
+                                            type="button"
+                                            class="buc-hero-dot {{ $key === 0 ? 'active' : '' }}"
+                                            data-bs-target="#bucHeroCarousel"
+                                            data-bs-slide-to="{{ $key }}"
+                                            aria-label="Ir a diapositiva {{ $key + 1 }} de {{ $slidesCount }}"
+                                            @if($key === 0) aria-current="true" @endif
+                                        ></button>
+                                    @endforeach
+                                </div>
+
+                                <div class="buc-hero-nav">
+                                    <button
+                                        class="buc-hero-nav__btn"
+                                        type="button"
+                                        data-bs-target="#bucHeroCarousel"
+                                        data-bs-slide="prev"
+                                        aria-label="Diapositiva anterior"
+                                    >
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m15 18-6-6 6-6" />
+                                        </svg>
+                                    </button>
+                                    <button
+                                        class="buc-hero-nav__btn"
+                                        type="button"
+                                        data-bs-target="#bucHeroCarousel"
+                                        data-bs-slide="next"
+                                        aria-label="Siguiente diapositiva"
+                                    >
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <p id="buc-hero-status" class="visually-hidden" role="status" aria-live="polite"></p>
                             @endif
-                        </div>
+                        @else
+                            <div class="buc-hero-slide">
+                                <img
+                                    src="{{ $heroFallbackImg }}"
+                                    class="buc-hero-media"
+                                    alt="Equipo de colaboradores de Palmas Oleaginosas Bucarelia"
+                                    loading="eager"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                >
+                                <div class="buc-hero-slide__caption">
+                                    <p class="buc-hero-slide__title">Bucarelia</p>
+                                    <p class="buc-hero-slide__text">Comprometidos con el campo y su gente.</p>
+                                </div>
+                            </div>
+                        @endif
                     </div>
 
-                    <h3 class="buc-prod-card__title">{{ $producto->titulo }}</h3>
-
-                    <p class="buc-prod-card__desc">{{ $producto->descripcion }}</p>
-
-                    <div class="buc-prod-card__foot">
-                        <a href="{{ route('producto.detalle', $producto->id) }}" class="buc-prod-card__cta card-link">
-                            <span>Ver más</span>
-                            <span class="visually-hidden"> sobre {{ $producto->titulo }}</span>
-                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                                <polyline points="12 5 19 12 12 19" />
+                    <div class="buc-hero-chip buc-hero-chip--top" aria-hidden="true">
+                        <span class="buc-hero-chip__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                             </svg>
-                        </a>
-                        <span class="buc-prod-card__badge">Bucarelia</span>
+                        </span>
+                        <span>
+                            <span class="buc-hero-chip__label">Agroindustria</span>
+                            <span class="buc-hero-chip__value">Sostenible y cercana</span>
+                        </span>
                     </div>
-                </article>
-            @endforeach
+                </div>
+            </div>
         </div>
-    </div>
-</section>
-
-<style>
-    .buc-news-sec {
-        padding-block: clamp(3rem, 6vw, 4.75rem);
-        padding-inline: clamp(1rem, 4vw, 2rem);
-        background: linear-gradient(180deg, #ffffff 0%, #f5fbf6 100%);
-    }
-
-    .buc-news-sec *,
-    .buc-news-sec *::before,
-    .buc-news-sec *::after {
-        box-sizing: border-box;
-    }
-
-    .buc-news-sec :is(span, a) {
-        font-family: inherit;
-        font-size: inherit;
-        font-weight: inherit;
-        color: inherit;
-    }
-
-    .buc-news-wrap {
-        inline-size: min(1220px, 100%);
-        margin-inline: auto;
-        display: grid;
-        gap: clamp(1.4rem, 3vw, 2.25rem);
-    }
-
-    .buc-news-head {
-        display: grid;
-        justify-items: center;
-        text-align: center;
-        gap: 0.55rem;
-    }
-
-    .buc-news-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.3rem 0.85rem;
-        border-radius: 999px;
-        border: 1px solid rgba(20, 108, 42, 0.16);
-        background: #edf7ef;
-        color: #146c2a;
-        font-family: 'Poppins', system-ui, sans-serif;
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-    }
-
-    .buc-news-eyebrow::before {
-        content: "";
-        inline-size: 7px;
-        block-size: 7px;
-        border-radius: 50%;
-        background: #eab308;
-        box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.22);
-    }
-
-    .buc-news-title {
-        margin: 0;
-        font-family: Tahoma, 'Poppins', system-ui, sans-serif;
-        font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.14;
-        color: #0f5f22;
-        text-wrap: balance;
-    }
-
-    .buc-news-showcase {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-        gap: clamp(1.5rem, 4vw, 3rem);
-        align-items: center;
-        padding: clamp(1.25rem, 3.5vw, 2.5rem);
-        border: 1px solid rgba(16, 62, 24, 0.12);
-        border-radius: 1.5rem;
-        background: #ffffff;
-        box-shadow: 0 24px 56px -34px rgba(10, 42, 16, 0.26);
-    }
-
-    .buc-news-copy {
-        display: grid;
-        gap: 1rem;
-        justify-items: start;
-        text-align: start;
-        min-inline-size: 0;
-    }
-
-    .buc-news-copy__heading {
-        margin: 0;
-        font-family: 'Poppins', Arial, system-ui, sans-serif;
-        font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.75rem);
-        font-weight: 700;
-        line-height: 1.24;
-        color: #146c2a;
-        text-wrap: balance;
-    }
-
-    .buc-news-copy__text {
-        margin: 0;
-        max-inline-size: 52ch;
-        font-family: 'Poppins', system-ui, sans-serif;
-        font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
-        line-height: 1.7;
-        color: #354b3a;
-        text-wrap: pretty;
-    }
-
-    .buc-news-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.55rem;
-        min-block-size: 46px;
-        margin-top: 0.35rem;
-        padding: 0.68rem 1.4rem;
-        border-radius: 0.85rem;
-        background: #146c2a;
-        color: #ffffff !important;
-        font-family: 'Poppins', system-ui, sans-serif;
-        font-size: 0.94rem;
-        font-weight: 700;
-        text-decoration: none;
-        box-shadow: 0 14px 26px -16px rgba(14, 74, 31, 0.72);
-        transition: background-color 160ms ease, transform 160ms ease;
-    }
-
-    .buc-news-cta > span {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff;
-        font-size: 0.94rem;
-        font-weight: 700;
-        line-height: 1.2;
-    }
-
-    .buc-news-cta:hover {
-        background: #0e4f1e;
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff;
-        transform: translateY(-1px);
-    }
-
-    .buc-news-cta:focus-visible {
-        outline: 3px solid #eab308;
-        outline-offset: 2px;
-        color: #ffffff !important;
-    }
-
-    .buc-news-cta:hover > span,
-    .buc-news-cta:focus-visible > span {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff;
-    }
-
-    .buc-news-cta svg {
-        inline-size: 17px;
-        block-size: 17px;
-        color: #ffffff;
-        transition: transform 160ms ease;
-    }
-
-    .buc-news-cta:hover svg {
-        transform: translateX(3px);
-    }
-
-    .buc-news-visual {
-        min-inline-size: 0;
-        padding: clamp(0.7rem, 1.8vw, 1.1rem);
-        border: 1px solid rgba(20, 108, 42, 0.1);
-        border-radius: 1.15rem;
-        background: linear-gradient(145deg, #f8fcf9 0%, #eef6ef 100%);
-    }
-
-    .buc-news-visual img {
-        display: block;
-        inline-size: 100%;
-        block-size: auto;
-        max-block-size: 410px;
-        margin: 0 auto;
-        border-radius: 0.85rem;
-        object-fit: contain;
-    }
-
-    .buc-news-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(0.9rem, 2.2vw, 1.4rem);
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .buc-news-stats > li {
-        display: flex;
-        min-inline-size: 0;
-    }
-
-    .buc-stat-card {
-        display: flex;
-        inline-size: 100%;
-        align-items: center;
-        gap: 1rem;
-        min-inline-size: 0;
-        padding: clamp(1rem, 2.5vw, 1.35rem);
-        border: 1px solid rgba(20, 108, 42, 0.14);
-        border-radius: 1.15rem;
-        background: linear-gradient(155deg, #ffffff 0%, #f8fbf6 55%, #f7f8e6 100%);
-        box-shadow: 0 16px 34px -26px rgba(10, 42, 16, 0.25);
-    }
-
-    .buc-stat-card__icon {
-        display: grid;
-        inline-size: 50px;
-        block-size: 50px;
-        flex: 0 0 50px;
-        place-items: center;
-        border-radius: 0.9rem;
-        border: 1px solid rgba(20, 108, 42, 0.16);
-        background: #edf7ef;
-        color: #146c2a;
-    }
-
-    .buc-stat-card__icon svg {
-        inline-size: 24px;
-        block-size: 24px;
-    }
-
-    .buc-stat-card__body {
-        display: grid;
-        gap: 0.15rem;
-        min-inline-size: 0;
-    }
-
-    .buc-stat-card__value {
-        margin: 0;
-        font-family: 'Poppins', Tahoma, system-ui, sans-serif;
-        font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
-        font-weight: 800;
-        line-height: 1.1;
-        color: #0e4a1f;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .buc-stat-card__label {
-        margin: 0;
-        font-family: 'Poppins', system-ui, sans-serif;
-        font-size: 0.9rem;
-        font-weight: 600;
-        line-height: 1.3;
-        color: #465d4b;
-    }
-
-    @media (max-width: 900px) {
-        .buc-news-showcase {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 720px) {
-        .buc-news-stats {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .buc-news-cta,
-        .buc-news-cta svg {
-            transition: none;
-        }
-
-        .buc-news-cta:hover,
-        .buc-news-cta:hover svg {
-            transform: none;
-        }
-    }
-</style>
-
-<section class="buc-news-sec" aria-labelledby="buc-news-title">
-    <div class="buc-news-wrap">
-        <header class="buc-news-head">
-            <span class="buc-news-eyebrow">Actualidad Bucarelia</span>
-            <h2 id="buc-news-title" class="buc-news-title">Noticias Bucarelia</h2>
-        </header>
-
-        <div class="buc-news-showcase">
-            <div class="buc-news-copy">
-                <h3 class="buc-news-copy__heading">Últimas noticias</h3>
-                <p class="buc-news-copy__text">
-                    Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
-                    Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
-                    que impulsan nuestra misión.
+    </section>
+    <!-- ===================== QUIÉNES SOMOS ===================== -->
+    <section class="buc-about" aria-labelledby="buc-about-title">
+        <div class="buc-about__inner">
+            <div class="buc-about__copy">
+                <span class="buc-eyebrow">Quiénes somos</span>
+                <h2 id="buc-about-title" class="buc-section-title">Una agroindustria sostenible y cercana</h2>
+                <p class="buc-about__text">
+                    Transformamos vidas y territorios a través de una agroindustria sostenible y cercana, que genera valor compartido con su gente, su entorno y sus raíces.
                 </p>
-                <a href="{{ route('noticias') }}" class="buc-news-cta">
-                    <span>Ver Noticias</span>
+
+                <ul class="buc-about__highlights" role="list">
+                    <li class="buc-about__highlight">
+                        <span class="buc-about__highlight-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Sostenibilidad</strong>
+                            <span>Prácticas responsables con nuestro entorno y nuestros recursos.</span>
+                        </div>
+                    </li>
+                    <li class="buc-about__highlight">
+                        <span class="buc-about__highlight-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Valor compartido</strong>
+                            <span>Crecemos junto a nuestra gente y las comunidades de la región.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <a href="{{ route('quienes_somos') }}" class="buc-btn">
+                    <span>Conoce nuestra historia</span>
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12" />
                         <polyline points="12 5 19 12 12 19" />
@@ -1937,70 +1848,397 @@
                 </a>
             </div>
 
-            <div class="buc-news-visual">
-                <img
-                    src="{{ asset('storage/img/noticiainicio.jpg') }}"
-                    alt="Colaborador de Palmas Bucarelia compartiendo noticias y comunicación institucional"
-                    loading="lazy"
-                    decoding="async"
-                >
+            <div class="buc-about__visual">
+                <figure class="buc-about__photo">
+                    <img
+                        src="{{ asset('storage/img/descripcion_act.jpg') }}"
+                        alt="Equipo de colaboradores Bucarelia"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <span class="buc-about__logo">
+                        <img src="{{ asset('storage/img/logo-slider.png') }}" alt="Palmas Oleaginosas Bucarelia S.A.S." loading="lazy" decoding="async">
+                    </span>
+                </figure>
+
+                <article class="clima-card" aria-label="Condiciones climáticas en {{ $clima['stationName'] }}">
+                    <div class="clima-card__head">
+                        <div class="clima-card__location">
+                            <span class="clima-pin" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </span>
+                            <div class="clima-card__loc-text">
+                                <p class="clima-card__title">{{ $clima['stationName'] }}</p>
+                                <p class="clima-card__subtitle">{{ $clima['location'] }}</p>
+                            </div>
+                        </div>
+
+                        <div class="clima-status">
+                            <span class="clima-dot" aria-hidden="true"></span>
+                            <span class="clima-status__text">{{ $clima['updatedAt'] ? $clima['updatedAt'] : 'En línea' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="clima-card__body">
+                        <div class="clima-card__primary">
+                            <div class="clima-hero-row">
+                                <div class="clima-main-icon" aria-hidden="true">
+                                    @include('Home.partials.clima-icon', ['kind' => $clima['icon'], 'size' => 26])
+                                </div>
+                                <div class="clima-temp-stack">
+                                    <div class="clima-temp">
+                                        {{ $clima['temperature'] }}@if($clima['temperature'] !== '--')<span class="clima-unit">°C</span>@endif
+                                    </div>
+                                    <p class="clima-condition">{{ $clima['condition'] }}</p>
+                                </div>
+                            </div>
+
+                            @if($clima['feelsLike'] !== null || ($clima['hiTemp'] !== null && $clima['loTemp'] !== null))
+                                <div class="clima-side-stats">
+                                    @if($clima['feelsLike'] !== null)
+                                        <div class="clima-side-pill">
+                                            <span class="clima-side-pill__label">Sensación</span>
+                                            <strong class="clima-side-pill__val">{{ $clima['feelsLike'] }}°C</strong>
+                                        </div>
+                                    @endif
+                                    @if($clima['hiTemp'] !== null && $clima['loTemp'] !== null)
+                                        <div class="clima-side-pill">
+                                            <span class="clima-side-pill__label">{{ $clima['rangeEstimated'] ? 'Hoy' : 'Máx / Mín' }}</span>
+                                            <strong class="clima-side-pill__val">{{ $clima['hiTemp'] }}° / {{ $clima['loTemp'] }}°</strong>
+                                        </div>
+                                    @endif
+                                </div>
+                            @endif
+                        </div>
+
+                        @if($clima['available'])
+                            <dl class="clima-metrics">
+                                <div class="clima-metric">
+                                    <dt>Humedad</dt>
+                                    <dd>{{ $clima['humidity'] !== null ? $clima['humidity'] . '%' : '--' }}</dd>
+                                </div>
+                                <div class="clima-metric">
+                                    <dt>Viento</dt>
+                                    <dd>
+                                        {{ $clima['windSpeed'] !== null ? $clima['windSpeed'] . ' m/s' : '--' }}
+                                        @if(!empty($clima['windDir']))
+                                            <span class="clima-metric__sub">{{ $clima['windDir'] }}</span>
+                                        @endif
+                                    </dd>
+                                </div>
+                                <div class="clima-metric">
+                                    <dt>Presión</dt>
+                                    <dd>
+                                        {{ $clima['barometer'] !== null ? $clima['barometer'] . ' mmHg' : '--' }}
+                                        @if(!empty($clima['barometerTrend']))
+                                            <span class="clima-metric__sub">{{ $clima['barometerTrend'] }}</span>
+                                        @endif
+                                    </dd>
+                                </div>
+                                <div class="clima-metric">
+                                    <dt>{{ $clima['rainLabel'] }}</dt>
+                                    <dd>{{ $clima['rainValue'] !== null ? $clima['rainValue'] . ' mm' : '--' }}</dd>
+                                </div>
+                            </dl>
+                        @endif
+                    </div>
+
+                    @if(!empty($clima['forecast']))
+                        <div class="clima-card__forecast" role="region" aria-label="Pronóstico de hoy">
+                            <div class="clima-forecast__grid">
+                                @foreach($clima['forecast'] as $slot)
+                                    <div class="clima-slot @if($slot['active']) is-active @endif" title="{{ $slot['desc'] }}">
+                                        <span class="clima-slot__label">{{ $slot['label'] }}</span>
+                                        <span class="clima-slot__mid">
+                                            <span class="clima-slot__icon" aria-hidden="true">
+                                                @include('Home.partials.clima-icon', ['kind' => $slot['icon'], 'size' => 14])
+                                            </span>
+                                            <strong class="clima-slot__temp">{{ $slot['temp'] }}</strong>
+                                        </span>
+                                        <span class="clima-slot__rain" aria-label="Lluvia {{ $slot['rainChance'] }}">
+                                            <svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                            </svg>
+                                            {{ $slot['rainChance'] }}
+                                        </span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </article>
             </div>
         </div>
+    </section>
+    <!-- ===================== PRODUCTOS ===================== -->
+    <section class="buc-products" id="productos-inicio" aria-labelledby="buc-products-title">
+        <div class="buc-products__inner">
+            <div class="buc-products__head">
+                <div>
+                    <span class="buc-eyebrow buc-eyebrow--dark">Palma de aceite</span>
+                    <h2 id="buc-products-title" class="buc-products__title">Nuestros Productos</h2>
+                    <p class="buc-products__sub">Soluciones agroindustriales sostenibles producidas con altos estándares de calidad.</p>
+                </div>
 
-        <ul id="buc-news-stats" class="buc-news-stats" role="list">
-            <li>
-                <article class="buc-stat-card">
-                    <span class="buc-stat-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                    </span>
-                    <div class="buc-stat-card__body">
-                        <p class="buc-stat-card__value contador" data-final="66">66</p>
-                        <h3 class="buc-stat-card__label">Años de Historia</h3>
-                    </div>
-                </article>
-            </li>
+                <a href="{{ route('productos.productoslist') }}" class="buc-btn">
+                    <span>Ver catálogo completo</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
 
-            <li>
-                <article class="buc-stat-card">
-                    <span class="buc-stat-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                        </svg>
-                    </span>
-                    <div class="buc-stat-card__body">
-                        <p class="buc-stat-card__value contador" data-final="450">450</p>
-                        <h3 class="buc-stat-card__label">Empleados</h3>
-                    </div>
-                </article>
-            </li>
+            <div class="buc-products__grid">
+                @foreach($productos as $producto)
+                    @php
+                        $imagenes = array_values(array_filter([
+                            $producto->imagen1,
+                            $producto->imagen2,
+                            $producto->imagen3,
+                        ]));
+                    @endphp
+                    <article class="buc-product-card">
+                        <div class="buc-product-card__media media">
+                            <div id="carouselProducto{{ $producto->id }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="hover">
+                                <div class="carousel-inner">
+                                    @foreach($imagenes as $key => $img)
+                                        @php
+                                            $ruta = 'storage/productos/' . basename($img);
+                                        @endphp
+                                        <div class="carousel-item {{ $key === 0 ? 'active' : '' }}">
+                                            <img src="{{ asset($ruta) }}" class="buc-product-card__img" alt="{{ $producto->titulo }} - fotografía {{ $key + 1 }}" loading="lazy">
+                                        </div>
+                                    @endforeach
+                                </div>
 
-            <li>
-                <article class="buc-stat-card">
-                    <span class="buc-stat-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                @if(count($imagenes) > 1)
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="prev" aria-label="Imagen anterior de {{ $producto->titulo }}">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto{{ $producto->id }}" data-bs-slide="next" aria-label="Siguiente imagen de {{ $producto->titulo }}">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    </button>
+                                    <span class="buc-product-card__count" aria-hidden="true">{{ count($imagenes) }} fotos</span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <h3 class="buc-product-card__title">{{ $producto->titulo }}</h3>
+
+                        <p class="buc-product-card__desc">{{ $producto->descripcion }}</p>
+
+                        <div class="buc-product-card__foot">
+                            <a href="{{ route('producto.detalle', $producto->id) }}" class="buc-product-card__cta card-link">
+                                <span>Ver más</span>
+                                <span class="visually-hidden"> sobre {{ $producto->titulo }}</span>
+                                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </a>
+                            <span class="buc-product-card__brand">Bucarelia</span>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    <!-- ===================== NOTICIAS Y CIFRAS ===================== -->
+    <section class="buc-news" aria-labelledby="buc-news-title">
+        <div class="buc-news__inner">
+            <header class="buc-news__head">
+                <span class="buc-eyebrow">Actualidad Bucarelia</span>
+                <h2 id="buc-news-title" class="buc-section-title">Noticias Bucarelia</h2>
+            </header>
+
+            <div class="buc-news__showcase">
+                <div class="buc-news__copy">
+                    <h3 class="buc-news__copy-title">Últimas noticias</h3>
+                    <p class="buc-news__text">
+                        Descubre las últimas novedades y acontecimientos relevantes en nuestro módulo de noticias.
+                        Mantente al día con las historias que nos inspiran, los logros que celebramos y los cambios
+                        que impulsan nuestra misión.
+                    </p>
+                    <a href="{{ route('noticias') }}" class="buc-btn">
+                        <span>Ver Noticias</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
                         </svg>
-                    </span>
-                    <div class="buc-stat-card__body">
-                        <p class="buc-stat-card__value contador" data-final="6475">6475</p>
-                        <h3 class="buc-stat-card__label">Hectáreas en Propiedad</h3>
-                    </div>
-                </article>
-            </li>
-        </ul>
-    </div>
-</section>
+                    </a>
+                </div>
+
+                <div class="buc-news__visual">
+                    <img
+                        src="{{ asset('storage/img/noticiainicio.jpg') }}"
+                        alt="Colaborador de Palmas Bucarelia compartiendo noticias y comunicación institucional"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </div>
+            </div>
+
+            <ul id="buc-news-stats" class="buc-stats" role="list">
+                <li>
+                    <article class="buc-stat">
+                        <span class="buc-stat__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </span>
+                        <div class="buc-stat__body">
+                            <p class="buc-stat__value contador" data-final="66">66</p>
+                            <h3 class="buc-stat__label">Años de Historia</h3>
+                        </div>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="buc-stat">
+                        <span class="buc-stat__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <div class="buc-stat__body">
+                            <p class="buc-stat__value contador" data-final="450">450</p>
+                            <h3 class="buc-stat__label">Empleados</h3>
+                        </div>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="buc-stat">
+                        <span class="buc-stat__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                            </svg>
+                        </span>
+                        <div class="buc-stat__body">
+                            <p class="buc-stat__value contador" data-final="6475">6475</p>
+                            <h3 class="buc-stat__label">Hectáreas en Propiedad</h3>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
 
 <script>
+    /* Inclinación 3D del escenario principal siguiendo el cursor */
+    (function () {
+        const stage = document.querySelector('[data-buc-stage]');
+        if (!stage) return;
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduceMotion || !finePointer) return;
+
+        const MAX_TILT = 6;
+        let frameRequest = null;
+        let targetX = 0;
+        let targetY = 0;
+
+        const applyTilt = () => {
+            stage.style.setProperty('--tilt-x', targetY.toFixed(2) + 'deg');
+            stage.style.setProperty('--tilt-y', targetX.toFixed(2) + 'deg');
+            frameRequest = null;
+        };
+
+        stage.addEventListener('pointermove', (event) => {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            const px = (event.clientX - rect.left) / rect.width - 0.5;
+            const py = (event.clientY - rect.top) / rect.height - 0.5;
+
+            targetX = Math.max(-1, Math.min(1, px * 2)) * MAX_TILT;
+            targetY = Math.max(-1, Math.min(1, py * 2)) * MAX_TILT * -1;
+
+            stage.classList.add('is-tilting');
+            if (!frameRequest) frameRequest = window.requestAnimationFrame(applyTilt);
+        });
+
+        const resetTilt = () => {
+            targetX = 0;
+            targetY = 0;
+            stage.classList.remove('is-tilting');
+            stage.style.setProperty('--tilt-x', '0deg');
+            stage.style.setProperty('--tilt-y', '0deg');
+        };
+
+        stage.addEventListener('pointerleave', resetTilt);
+        stage.addEventListener('pointercancel', resetTilt);
+        window.addEventListener('blur', resetTilt);
+    })();
+
+    /* Sincronización de video y controles del carrusel del hero */
+    (function () {
+        const carousel = document.getElementById('bucHeroCarousel');
+        if (!carousel) return;
+
+        const items = Array.from(carousel.querySelectorAll('.carousel-item'));
+        const dots = Array.from(document.querySelectorAll('.buc-hero-dot'));
+        const status = document.getElementById('buc-hero-status');
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const setVideoState = (activeIndex) => {
+            items.forEach((item, index) => {
+                const video = item.querySelector('video');
+                if (!video) return;
+
+                if (index === activeIndex && !reduceMotion) {
+                    video.muted = true;
+                    const playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {});
+                    }
+                } else {
+                    video.pause();
+                }
+            });
+        };
+
+        carousel.addEventListener('slid.bs.carousel', (event) => {
+            const activeIndex = typeof event.to === 'number' ? event.to : 0;
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === activeIndex);
+                if (index === activeIndex) {
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
+            });
+
+            setVideoState(activeIndex);
+
+            if (status) {
+                status.textContent = 'Diapositiva ' + (activeIndex + 1) + ' de ' + items.length;
+            }
+        });
+
+        if (reduceMotion) {
+            carousel.setAttribute('data-bs-ride', 'false');
+        }
+
+        const initialIndex = Math.max(0, items.findIndex((item) => item.classList.contains('active')));
+        setVideoState(initialIndex);
+    })();
+
+    /* Contadores animados de las cifras institucionales */
     (function () {
         const statsRoot = document.getElementById('buc-news-stats');
         if (!statsRoot) return;
@@ -2057,8 +2295,7 @@
         observer.observe(statsRoot);
     })();
 </script>
-
-@if(isset($modal) && $modal) 
+@if(isset($modal) && $modal)
     <style>
         #popupModal {
             --buc-popup-deep: #082d13;
@@ -2150,7 +2387,6 @@
         #popupModal .buc-popup-title {
             margin: 0;
             color: #12371b;
-            font-family: 'Poppins', system-ui, sans-serif;
             font-size: clamp(1.65rem, 2.5vw, 2.35rem);
             font-weight: 800;
             letter-spacing: -0.035em;

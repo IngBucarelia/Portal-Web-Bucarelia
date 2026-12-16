@@ -9,52 +9,28 @@ use Throwable;
 
 class WeatherService
 {
-    private const CACHE_KEY = 'bucarelia.weather.puerto_wilches';
-    private const STALE_CACHE_KEY = 'bucarelia.weather.puerto_wilches.last';
+    private const CACHE_KEY = 'bucarelia.weather.puerto_wilches.weatherapi';
+    private const STALE_CACHE_KEY = 'bucarelia.weather.puerto_wilches.weatherapi.last';
     private const CACHE_TTL_SECONDS = 300;
-    private const ENDPOINT = 'https://www.weatherlink.com/embeddablePage/getData/416ad006ac384ba9b7b924894ce11336';
-
-    private const CONDITION_MAP = [
-        'clear' => 'Despejado',
-        'sunny' => 'Soleado',
-        'mostly clear' => 'Mayormente despejado',
-        'mostly sunny' => 'Mayormente soleado',
-        'partly cloudy' => 'Parcialmente nublado',
-        'partly sunny' => 'Parcialmente soleado',
-        'mostly cloudy' => 'Mayormente nublado',
-        'cloudy' => 'Nublado',
-        'overcast' => 'Cubierto',
-        'passing showers' => 'Lluvias pasajeras',
-        'light rain' => 'Lluvia ligera',
-        'moderate rain' => 'Lluvia moderada',
-        'heavy rain' => 'Lluvia intensa',
-        'rain' => 'Lluvia',
-        'rain showers' => 'Chubascos',
-        'patchy rain possible' => 'Posibles lluvias aisladas',
-        'patchy light rain' => 'Llovizna aislada',
-        'patchy light rain with thunder' => 'Lluvia ligera con tormenta',
-        'thundery outbreaks possible' => 'Posible tormenta eléctrica',
-        'thunderstorm' => 'Tormenta eléctrica',
-        'thunderstorms' => 'Tormentas eléctricas',
-        'fog' => 'Niebla',
-        'mist' => 'Neblina',
-        'haze' => 'Bruma',
-        'windy' => 'Viento fuerte',
-    ];
-
-    private const BAROMETER_TREND_MAP = [
-        'Rising Rapidly' => 'Subiendo rápido',
-        'Rising Slowly' => 'Subiendo lento',
-        'Steady' => 'Estable',
-        'Falling Slowly' => 'Bajando lento',
-        'Falling Rapidly' => 'Bajando rápido',
-    ];
+    private const STALE_TTL_SECONDS = 43200;
+    private const ENDPOINT = 'https://api.weatherapi.com/v1/forecast.json';
+    private const API_KEY = '9aa52efb72f44f9bb46194921261612';
+    private const LOCATION_QUERY = 'Puerto Wilches, Santander, Colombia';
+    private const FORECAST_DAYS = 3;
+    private const DEFAULT_TIMEZONE = 'America/Bogota';
 
     private const PERIOD_LABELS = [
         'morning' => 'Mañana',
         'afternoon' => 'Tarde',
         'evening' => 'Anochecer',
         'night' => 'Noche',
+    ];
+
+    private const PERIOD_SAMPLE_HOURS = [
+        'morning' => 9,
+        'afternoon' => 15,
+        'evening' => 19,
+        'night' => 22,
     ];
 
     /**
@@ -70,19 +46,28 @@ class WeatherService
         }
 
         try {
-            $response = Http::timeout(4)
+            $response = Http::timeout(5)
                 ->acceptJson()
                 ->withHeaders(['User-Agent' => 'BucareliaWeb/1.0'])
-                ->get(self::ENDPOINT);
+                ->get(self::ENDPOINT, [
+                    'key' => self::API_KEY,
+                    'q' => self::LOCATION_QUERY,
+                    'days' => self::FORECAST_DAYS,
+                    'lang' => 'es',
+                    'aqi' => 'no',
+                    'alerts' => 'no',
+                ]);
 
             if ($response->successful()) {
                 $payload = $response->json();
-                if (is_array($payload) && array_key_exists('temperature', $payload)) {
+                if (is_array($payload) && is_array($payload['current'] ?? null)) {
                     $normalized = $this->normalize($payload);
-                    Cache::put(self::CACHE_KEY, $normalized, self::CACHE_TTL_SECONDS);
-                    Cache::put(self::STALE_CACHE_KEY, $normalized, 43200);
+                    if ($normalized !== null) {
+                        Cache::put(self::CACHE_KEY, $normalized, self::CACHE_TTL_SECONDS);
+                        Cache::put(self::STALE_CACHE_KEY, $normalized, self::STALE_TTL_SECONDS);
 
-                    return $normalized;
+                        return $normalized;
+                    }
                 }
             }
         } catch (Throwable $e) {
@@ -98,84 +83,86 @@ class WeatherService
     }
 
     /**
-     * Normaliza la respuesta cruda de WeatherLink al formato en español para la vista.
+     * Normaliza la respuesta de WeatherAPI (forecast.json) al formato en español para la vista.
      *
      * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
+     * @return array<string, mixed>|null
      */
-    private function normalize(array $data): array
+    private function normalize(array $data): ?array
     {
-        $today = is_array($data['forecastOverview'][0] ?? null) ? $data['forecastOverview'][0] : [];
-        $currentPeriodKey = $this->resolveCurrentPeriodKey();
-        $currentSlot = $this->resolveSlot($today, $currentPeriodKey);
+        $current = is_array($data['current'] ?? null) ? $data['current'] : [];
+        $location = is_array($data['location'] ?? null) ? $data['location'] : [];
 
-        $rawDesc = trim((string) ($currentSlot['weatherDesc'] ?? ''));
-        $rawCode = isset($currentSlot['weatherCode']) ? (int) $currentSlot['weatherCode'] : null;
+        $forecastDays = $data['forecast']['forecastday'] ?? null;
+        $today = is_array($forecastDays) && is_array($forecastDays[0] ?? null) ? $forecastDays[0] : [];
+        $day = is_array($today['day'] ?? null) ? $today['day'] : [];
+        $hours = is_array($today['hour'] ?? null) ? $today['hour'] : [];
 
-        $forecast = [];
-        $forecastTemps = [];
-        foreach (self::PERIOD_LABELS as $key => $label) {
-            if (!is_array($today[$key] ?? null)) {
-                continue;
+        $timezone = $this->resolveTimezone($location['tz_id'] ?? null);
+        $now = Carbon::now($timezone);
+        $currentPeriodKey = $this->resolveCurrentPeriodKey($now);
+
+        $currentCondition = is_array($current['condition'] ?? null) ? $current['condition'] : [];
+        $currentText = trim((string) ($currentCondition['text'] ?? ''));
+        $currentCode = isset($currentCondition['code']) ? (int) $currentCondition['code'] : null;
+        $isNight = array_key_exists('is_day', $current) && (int) $current['is_day'] === 0;
+
+        $hoursByHour = $this->indexHoursByLocalHour($hours, $timezone);
+        $forecast = $this->buildForecast($hoursByHour, $currentPeriodKey);
+
+        $hiTemp = $this->formatNumber($day['maxtemp_c'] ?? null, 0);
+        $loTemp = $this->formatNumber($day['mintemp_c'] ?? null, 0);
+        $rangeEstimated = false;
+
+        if ($hiTemp === null || $loTemp === null) {
+            $hourlyTemps = [];
+            foreach ($hours as $hourEntry) {
+                if (is_array($hourEntry) && is_numeric($hourEntry['temp_c'] ?? null)) {
+                    $hourlyTemps[] = (float) $hourEntry['temp_c'];
+                }
             }
-            $slot = $today[$key];
-            $slotTemp = $this->formatNumber($slot['temp'] ?? null, 0);
-            if (is_numeric($slot['temp'] ?? null)) {
-                $forecastTemps[] = (float) $slot['temp'];
+            if ($hourlyTemps !== []) {
+                $hiTemp = $hiTemp ?? $this->formatNumber(max($hourlyTemps), 0);
+                $loTemp = $loTemp ?? $this->formatNumber(min($hourlyTemps), 0);
+                $rangeEstimated = true;
             }
-            $slotDesc = trim((string) ($slot['weatherDesc'] ?? ''));
-            $slotCode = isset($slot['weatherCode']) ? (int) $slot['weatherCode'] : null;
-
-            $forecast[] = [
-                'key' => $key,
-                'label' => $label,
-                'temp' => $slotTemp !== null ? $slotTemp . '°' : '--',
-                'rainChance' => is_numeric($slot['chanceofrain'] ?? null) ? ((int) $slot['chanceofrain']) . '%' : '--',
-                'desc' => $this->translateCondition($slotDesc, $slotCode),
-                'icon' => $this->resolveIconKind($slotDesc, $slotCode, $key === 'night'),
-                'active' => $key === $currentPeriodKey,
-            ];
         }
 
-        $hiTemp = $this->formatNumber($data['hiTemp'] ?? null, 1);
-        $loTemp = $this->formatNumber($data['loTemp'] ?? null, 1);
-        $rangeIsEstimated = false;
+        $windKph = is_numeric($current['wind_kph'] ?? null) ? (float) $current['wind_kph'] : null;
+        $windSpeed = $windKph !== null ? $this->formatNumber($windKph / 3.6, 1) : null;
+        $windDir = $this->formatWindDirection($windSpeed, $current['wind_degree'] ?? null);
 
-        if ($hiTemp === null && !empty($forecastTemps)) {
-            $hiTemp = $this->formatNumber(max($forecastTemps), 0);
-            $loTemp = $this->formatNumber(min($forecastTemps), 0);
-            $rangeIsEstimated = true;
-        }
+        $pressureMb = is_numeric($current['pressure_mb'] ?? null) ? (float) $current['pressure_mb'] : null;
+        $barometer = $pressureMb !== null
+            ? $this->formatNumber($pressureMb * 0.750061683, 1)
+            : null;
+        $barometerTrend = $this->resolveBarometerTrend($current, $hours);
 
-        $windSpeed = $this->formatNumber($data['wind'] ?? null, 1);
-        $windDir = $this->formatWindDirection($windSpeed, $data['windDirection'] ?? null);
-
-        $rainLabel = 'Lluvia acum.';
-        $rainValue = $this->formatNumber($data['seasonalRain'] ?? null, 1);
-        if (isset($data['rain']) && is_numeric($data['rain'])) {
-            $rainLabel = 'Lluvia hoy';
-            $rainValue = $this->formatNumber($data['rain'], 1);
+        $rainLabel = 'Lluvia hoy';
+        $rainValue = $this->formatNumber($day['totalprecip_mm'] ?? null, 1);
+        if ($rainValue === null) {
+            $rainValue = $this->formatNumber($current['precip_mm'] ?? null, 1);
         }
 
         return [
             'available' => true,
             'stationName' => 'Palmas Oleaginosas Bucarelia',
             'location' => 'Puerto Wilches, Santander',
-            'temperature' => $this->formatNumber($data['temperature'] ?? null, 1) ?? '--',
-            'feelsLike' => $this->formatNumber($data['temperatureFeelLike'] ?? null, 1),
+            'temperature' => $this->formatNumber($current['temp_c'] ?? null, 1) ?? '--',
+            'feelsLike' => $this->formatNumber($current['feelslike_c'] ?? null, 1),
             'hiTemp' => $hiTemp,
             'loTemp' => $loTemp,
-            'rangeEstimated' => $rangeIsEstimated,
-            'condition' => $this->translateCondition($rawDesc, $rawCode),
-            'icon' => $this->resolveIconKind($rawDesc, $rawCode, $currentPeriodKey === 'night'),
-            'humidity' => $this->formatNumber($data['humidity'] ?? null, 1),
+            'rangeEstimated' => $rangeEstimated,
+            'condition' => $this->conditionLabel($currentText, $currentCode, $isNight),
+            'icon' => $this->resolveIconKind($currentText, $currentCode, $isNight),
+            'humidity' => $this->formatNumber($current['humidity'] ?? null, 0),
             'windSpeed' => $windSpeed,
             'windDir' => $windDir,
-            'barometer' => $this->formatNumber($data['barometer'] ?? null, 1),
-            'barometerTrend' => self::BAROMETER_TREND_MAP[$data['barometerTrend'] ?? ''] ?? 'Estable',
+            'barometer' => $barometer,
+            'barometerTrend' => $barometerTrend,
             'rainLabel' => $rainLabel,
             'rainValue' => $rainValue,
-            'updatedAt' => $this->formatTimestamp($data['lastReceived'] ?? null),
+            'updatedAt' => $this->formatTimestamp($current['last_updated_epoch'] ?? null, $timezone),
             'forecast' => $forecast,
         ];
     }
@@ -203,16 +190,32 @@ class WeatherService
             'windDir' => null,
             'barometer' => null,
             'barometerTrend' => null,
-            'rainLabel' => 'Lluvia acum.',
+            'rainLabel' => 'Lluvia hoy',
             'rainValue' => null,
             'updatedAt' => null,
             'forecast' => [],
         ];
     }
 
-    private function resolveCurrentPeriodKey(): string
+    private function resolveTimezone(mixed $tzId): string
     {
-        $hour = (int) Carbon::now('America/Bogota')->format('G');
+        $timezone = is_string($tzId) ? trim($tzId) : '';
+        if ($timezone === '') {
+            return self::DEFAULT_TIMEZONE;
+        }
+
+        try {
+            new \DateTimeZone($timezone);
+
+            return $timezone;
+        } catch (Throwable $e) {
+            return self::DEFAULT_TIMEZONE;
+        }
+    }
+
+    private function resolveCurrentPeriodKey(Carbon $now): string
+    {
+        $hour = (int) $now->format('G');
         if ($hour >= 6 && $hour < 12) {
             return 'morning';
         }
@@ -227,75 +230,246 @@ class WeatherService
     }
 
     /**
-     * @param  array<string, mixed>  $today
-     * @return array<string, mixed>
+     * Indexa las horas del pronóstico por hora local del lugar consultado.
+     *
+     * @param  array<int, mixed>  $hours
+     * @return array<int, array<string, mixed>>
      */
-    private function resolveSlot(array $today, string $preferredKey): array
+    private function indexHoursByLocalHour(array $hours, string $timezone): array
     {
-        if (is_array($today[$preferredKey] ?? null)) {
-            return $today[$preferredKey];
-        }
-        foreach (array_keys(self::PERIOD_LABELS) as $fallbackKey) {
-            if (is_array($today[$fallbackKey] ?? null)) {
-                return $today[$fallbackKey];
+        $indexed = [];
+
+        foreach ($hours as $entry) {
+            if (!is_array($entry) || !is_numeric($entry['time_epoch'] ?? null)) {
+                continue;
             }
+
+            try {
+                $localHour = (int) Carbon::createFromTimestampUTC((int) $entry['time_epoch'])
+                    ->setTimezone($timezone)
+                    ->format('G');
+            } catch (Throwable $e) {
+                continue;
+            }
+
+            $indexed[$localHour] = $entry;
         }
 
-        return [];
+        return $indexed;
     }
 
-    private function translateCondition(string $desc, ?int $code): string
+    /**
+     * @param  array<int, array<string, mixed>>  $hoursByHour
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildForecast(array $hoursByHour, string $currentPeriodKey): array
     {
-        $normalized = mb_strtolower(trim($desc));
-        if ($normalized !== '' && isset(self::CONDITION_MAP[$normalized])) {
-            return self::CONDITION_MAP[$normalized];
+        $forecast = [];
+
+        foreach (self::PERIOD_LABELS as $key => $label) {
+            $targetHour = self::PERIOD_SAMPLE_HOURS[$key] ?? null;
+            $slot = $targetHour !== null ? ($hoursByHour[$targetHour] ?? null) : null;
+
+            if (!is_array($slot)) {
+                continue;
+            }
+
+            $condition = is_array($slot['condition'] ?? null) ? $slot['condition'] : [];
+            $text = trim((string) ($condition['text'] ?? ''));
+            $code = isset($condition['code']) ? (int) $condition['code'] : null;
+            $isNight = array_key_exists('is_day', $slot)
+                ? (int) $slot['is_day'] === 0
+                : in_array($key, ['evening', 'night'], true);
+            $temp = $this->formatNumber($slot['temp_c'] ?? null, 0);
+
+            $forecast[] = [
+                'key' => $key,
+                'label' => $label,
+                'temp' => $temp !== null ? $temp . '°' : '--',
+                'rainChance' => is_numeric($slot['chance_of_rain'] ?? null)
+                    ? ((int) $slot['chance_of_rain']) . '%'
+                    : '--',
+                'desc' => $this->conditionLabel($text, $code, $isNight),
+                'icon' => $this->resolveIconKind($text, $code, $isNight),
+                'active' => $key === $currentPeriodKey,
+            ];
         }
 
-        if ($normalized !== '') {
-            if (str_contains($normalized, 'thunder')) {
-                return 'Tormenta eléctrica';
+        return $forecast;
+    }
+
+    private function resolveBarometerTrend(array $current, array $hours): ?string
+    {
+        $currentMb = is_numeric($current['pressure_mb'] ?? null) ? (float) $current['pressure_mb'] : null;
+        if ($currentMb === null) {
+            return null;
+        }
+
+        $currentEpoch = is_numeric($current['last_updated_epoch'] ?? null)
+            ? (int) $current['last_updated_epoch']
+            : null;
+        $previousEpoch = null;
+        $previousMb = null;
+
+        if ($currentEpoch !== null) {
+            foreach ($hours as $entry) {
+                if (
+                    !is_array($entry)
+                    || !is_numeric($entry['time_epoch'] ?? null)
+                    || !is_numeric($entry['pressure_mb'] ?? null)
+                ) {
+                    continue;
+                }
+
+                $epoch = (int) $entry['time_epoch'];
+                if ($epoch < $currentEpoch && ($previousEpoch === null || $epoch > $previousEpoch)) {
+                    $previousEpoch = $epoch;
+                    $previousMb = (float) $entry['pressure_mb'];
+                }
             }
-            if (str_contains($normalized, 'shower') || str_contains($normalized, 'rain')) {
-                return 'Probabilidad de lluvia';
-            }
-            if (str_contains($normalized, 'overcast') || str_contains($normalized, 'cloud')) {
-                return 'Parcialmente nublado';
-            }
-            if (str_contains($normalized, 'clear') || str_contains($normalized, 'sun')) {
-                return 'Despejado';
-            }
+        }
+
+        if ($previousMb === null) {
+            return 'Estable';
+        }
+
+        $delta = $currentMb - $previousMb;
+        if ($delta >= 1.5) {
+            return 'Subiendo rápido';
+        }
+        if ($delta >= 0.4) {
+            return 'Subiendo lento';
+        }
+        if ($delta <= -1.5) {
+            return 'Bajando rápido';
+        }
+        if ($delta <= -0.4) {
+            return 'Bajando lento';
+        }
+
+        return 'Estable';
+    }
+
+    private function conditionLabel(string $text, ?int $code, bool $isNight = false): string
+    {
+        $text = trim($text);
+        if ($text !== '') {
+            return $text;
         }
 
         return match (true) {
-            $code === null => 'Condición local estable',
-            $code >= 45 => 'Lluvia con tormenta',
-            $code >= 30 => 'Lluvias pasajeras',
-            $code >= 11 => 'Mayormente nublado',
-            default => 'Parcialmente despejado',
+            $code === 1000 => $isNight ? 'Despejado' : 'Soleado',
+            $code === 1003 => 'Parcialmente nublado',
+            $code === 1006 => 'Nublado',
+            $code === 1009 => 'Cubierto',
+            $code === 1012 => 'Calima',
+            $code === 1015 => 'Calima de polvo',
+            $code === 1030 => 'Neblina',
+            $code === 1135 => 'Niebla',
+            $code === 1147 => 'Niebla helada',
+            in_array($code, [1087, 1273, 1276, 1279, 1282], true) => 'Tormenta eléctrica',
+            $code !== null && $code >= 1063 && $code <= 1282 => 'Probabilidad de lluvia',
+            default => 'Condición local estable',
         };
     }
 
-    private function resolveIconKind(string $desc, ?int $code, bool $isNight = false): string
+    private function resolveIconKind(string $text, ?int $code, bool $isNight = false): string
     {
-        $normalized = mb_strtolower(trim($desc));
+        if ($code !== null) {
+            if (in_array($code, [1087, 1273, 1276, 1279, 1282], true)) {
+                return 'storm';
+            }
+            if ($code === 1000) {
+                return $isNight ? 'night' : 'sun';
+            }
+            if ($code === 1003) {
+                return $isNight ? 'night-cloud' : 'partly';
+            }
+            if (in_array($code, [1006, 1009], true)) {
+                return 'cloud';
+            }
+            if (in_array($code, [
+                1012, 1015, 1018, 1021, 1024, 1027, 1030, 1033, 1036, 1039,
+                1042, 1045, 1048, 1135, 1147,
+            ], true)) {
+                return 'fog';
+            }
+            if (in_array($code, [
+                1063, 1069, 1072, 1150, 1153, 1168, 1171, 1180, 1183, 1186,
+                1189, 1192, 1195, 1198, 1201, 1204, 1207, 1240, 1243, 1246,
+                1249, 1252,
+            ], true)) {
+                return 'rain';
+            }
+            if (in_array($code, [
+                1066, 1114, 1117, 1210, 1213, 1216, 1219, 1222, 1225, 1237,
+                1255, 1258, 1261, 1264,
+            ], true)) {
+                return 'cloud';
+            }
+        }
 
-        if (str_contains($normalized, 'thunder') || ($code !== null && $code >= 45)) {
+        $normalized = mb_strtolower(trim($text));
+
+        if (
+            str_contains($normalized, 'trueno')
+            || str_contains($normalized, 'tormenta')
+            || str_contains($normalized, 'thunder')
+            || str_contains($normalized, 'storm')
+        ) {
             return 'storm';
         }
-        if (str_contains($normalized, 'rain') || str_contains($normalized, 'shower') || ($code !== null && $code >= 30)) {
+        if (
+            str_contains($normalized, 'lluvia')
+            || str_contains($normalized, 'llovizna')
+            || str_contains($normalized, 'chubasco')
+            || str_contains($normalized, 'aguacero')
+            || str_contains($normalized, 'rain')
+            || str_contains($normalized, 'drizzle')
+            || str_contains($normalized, 'shower')
+        ) {
             return 'rain';
         }
-        if (str_contains($normalized, 'fog') || str_contains($normalized, 'mist') || str_contains($normalized, 'haze')) {
+        if (
+            str_contains($normalized, 'niebla')
+            || str_contains($normalized, 'neblina')
+            || str_contains($normalized, 'calima')
+            || str_contains($normalized, 'bruma')
+            || str_contains($normalized, 'fog')
+            || str_contains($normalized, 'mist')
+            || str_contains($normalized, 'haze')
+            || str_contains($normalized, 'smoke')
+            || str_contains($normalized, 'polvo')
+            || str_contains($normalized, 'humo')
+        ) {
             return 'fog';
         }
-        if (str_contains($normalized, 'overcast') || $normalized === 'cloudy' || ($code !== null && $code >= 13)) {
-            return 'cloud';
-        }
-        if (str_contains($normalized, 'partly') || ($code !== null && $code >= 4)) {
+        if (str_contains($normalized, 'parcial') || str_contains($normalized, 'partly')) {
             return $isNight ? 'night-cloud' : 'partly';
         }
+        if (
+            str_contains($normalized, 'nublado')
+            || str_contains($normalized, 'cubierto')
+            || str_contains($normalized, 'cloud')
+            || str_contains($normalized, 'overcast')
+            || str_contains($normalized, 'nieve')
+            || str_contains($normalized, 'snow')
+            || str_contains($normalized, 'aguanieve')
+            || str_contains($normalized, 'sleet')
+        ) {
+            return 'cloud';
+        }
+        if (
+            str_contains($normalized, 'despejado')
+            || str_contains($normalized, 'soleado')
+            || str_contains($normalized, 'clear')
+            || str_contains($normalized, 'sunny')
+            || str_contains($normalized, 'sun')
+        ) {
+            return $isNight ? 'night' : 'sun';
+        }
 
-        return $isNight ? 'night' : 'sun';
+        return $isNight ? 'night-cloud' : 'partly';
     }
 
     private function formatWindDirection(?string $speed, mixed $degrees): ?string
@@ -325,14 +499,15 @@ class WeatherService
         return number_format((float) $val, $decimals, '.', '');
     }
 
-    private function formatTimestamp(mixed $timestampMs): ?string
+    private function formatTimestamp(mixed $timestampSeconds, string $timezone): ?string
     {
-        if (!is_numeric($timestampMs)) {
+        if (!is_numeric($timestampSeconds)) {
             return null;
         }
 
         try {
-            $dt = Carbon::createFromTimestampMs((int) $timestampMs, 'America/Bogota');
+            $dt = Carbon::createFromTimestampUTC((int) $timestampSeconds)->setTimezone($timezone);
+
             return $dt->locale('es')->translatedFormat('d M · h:i a');
         } catch (Throwable $e) {
             return null;
