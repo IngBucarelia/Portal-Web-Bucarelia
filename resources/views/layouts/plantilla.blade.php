@@ -625,8 +625,9 @@
            ====================================================================== */
         footer.buc-footer {
             position: relative;
+            z-index: 1;
             isolation: isolate;
-            overflow: hidden;
+            overflow: visible;
             width: 100% !important;
             max-width: 100% !important;
             height: auto !important;
@@ -634,53 +635,14 @@
             margin-top: auto !important;
             padding: 0 !important;
             text-align: left;
-            color: #ebf6ed;
+            color: rgba(255, 255, 255, 0.75);
             font-family: 'Poppins', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
-            background-color: #061a0d;
-            background-image:
-                radial-gradient(60rem 24rem at 8% 0%, rgba(23, 97, 44, 0.55), transparent 60%),
-                radial-gradient(46rem 22rem at 96% 6%, rgba(20, 108, 42, 0.42), transparent 62%),
-                linear-gradient(155deg, rgba(6, 26, 13, 0.96) 0%, rgba(8, 34, 17, 0.94) 48%, rgba(4, 16, 8, 0.98) 100%),
-                url('{{ asset('storage/img/footer.jpg') }}') center / cover no-repeat !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow:
-                0 -20px 50px -24px rgba(0, 20, 6, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background-color: #0F291E !important;
+            background-image: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 62%) !important;
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+            background-position: center top !important;
             box-sizing: border-box;
-        }
-
-        footer.buc-footer::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-            background-size: 54px 54px;
-            -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 75%);
-            mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 75%);
-        }
-
-        footer.buc-footer::after {
-            content: "";
-            position: absolute;
-            inset-block-start: 0;
-            inset-inline: 0;
-            block-size: 3px;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(182, 242, 165, 0.75),
-                #17612c 35%,
-                #2f9d4f 50%,
-                #17612c 65%,
-                rgba(182, 242, 165, 0.75),
-                transparent
-            );
-            opacity: 0.9;
-            pointer-events: none;
         }
 
         footer.buc-footer,
@@ -694,62 +656,48 @@
 
         .buc-footer-inner {
             position: relative;
+            display: flow-root;
             inline-size: min(1240px, calc(100% - 2.5rem));
             margin-inline: auto;
-            padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+            padding-block: 0 clamp(1.5rem, 3vw, 2.25rem);
         }
 
         .buc-footer-cta {
             position: relative;
+            z-index: 2;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 1.25rem 2rem;
-            margin-block-end: clamp(2rem, 4vw, 3rem);
-            padding: clamp(1.35rem, 2.6vw, 2rem) clamp(1.35rem, 2.8vw, 2.25rem);
-            border-radius: 1.5rem;
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            gap: 1rem 2rem;
+            margin-top: -4rem;
+            margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+            padding: clamp(1.5rem, 2.8vw, 2.15rem) clamp(1.5rem, 3vw, 2.5rem);
+            border-radius: 1.25rem;
+            background: #ffffff;
+            border: 1px solid rgba(15, 41, 30, 0.08);
             box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                0 24px 48px -28px rgba(0, 12, 4, 0.85);
-            -webkit-backdrop-filter: blur(14px) saturate(135%);
-            backdrop-filter: blur(14px) saturate(135%);
-            overflow: hidden;
-        }
-
-        .buc-footer-cta::before {
-            content: "";
-            position: absolute;
-            inset-block: -40%;
-            inset-inline-start: -10%;
-            inline-size: 18rem;
-            background: radial-gradient(circle, rgba(47, 157, 79, 0.28), transparent 65%);
-            pointer-events: none;
+                0 22px 50px -24px rgba(0, 0, 0, 0.45),
+                0 8px 24px -16px rgba(15, 41, 30, 0.25);
         }
 
         .buc-footer-cta__copy {
             position: relative;
             display: grid;
-            gap: 0.45rem;
+            gap: 0.4rem;
             min-inline-size: 0;
         }
 
         .buc-footer-kicker {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             inline-size: fit-content;
-            padding: 0.3rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.68rem !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.14em;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #d8f6de !important;
-            background: rgba(23, 97, 44, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #17612c !important;
         }
 
         .buc-footer-kicker::before {
@@ -757,18 +705,17 @@
             inline-size: 0.4rem;
             block-size: 0.4rem;
             border-radius: 50%;
-            background: #b6f2a5;
-            box-shadow: 0 0 12px rgba(182, 242, 165, 0.9);
+            background: #146c2a;
             flex-shrink: 0;
         }
 
         .buc-footer-cta__title {
             margin: 0;
             max-inline-size: 38rem;
-            font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+            font-size: clamp(1.1rem, 1.7vw, 1.45rem);
             font-weight: 600;
-            line-height: 1.3;
-            color: #ffffff;
+            line-height: 1.35;
+            color: #0F291E;
             text-wrap: balance;
         }
 
@@ -779,19 +726,19 @@
             justify-content: center;
             gap: 0.55rem;
             flex-shrink: 0;
-            min-block-size: 46px;
-            padding: 0.7rem 1.35rem;
+            min-block-size: 44px;
+            padding: 0.68rem 1.3rem;
             border-radius: 999px;
             background: linear-gradient(135deg, #17612c 0%, #146c2a 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             color: #ffffff !important;
-            font-size: 0.9rem !important;
+            font-size: 0.88rem !important;
             font-weight: 600 !important;
             letter-spacing: 0.01em;
             text-decoration: none !important;
             box-shadow:
-                0 14px 30px -14px rgba(2, 18, 8, 0.9),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                0 12px 24px -12px rgba(20, 108, 42, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
         }
 
@@ -815,11 +762,10 @@
 
         .buc-footer-btn:hover {
             transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.55);
+            border-color: rgba(255, 255, 255, 0.5);
             box-shadow:
-                0 18px 34px -14px rgba(2, 18, 8, 0.95),
-                0 0 0 4px rgba(23, 97, 44, 0.32),
-                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                0 16px 28px -12px rgba(20, 108, 42, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.26);
         }
 
         .buc-footer-btn:hover svg {
@@ -827,14 +773,14 @@
         }
 
         .buc-footer-btn:focus-visible {
-            outline: 3px solid #ffffff;
+            outline: 3px solid #17612c;
             outline-offset: 3px;
         }
 
         .buc-footer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 0.95fr);
-            gap: clamp(1.75rem, 3.6vw, 3.25rem);
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.25fr);
+            gap: clamp(2rem, 4.5vw, 4rem);
             align-items: start;
         }
 
@@ -844,51 +790,40 @@
 
         .buc-footer-logo {
             display: block;
-            inline-size: clamp(7.25rem, 10vw, 8.75rem);
+            inline-size: clamp(9rem, 12vw, 10.75rem);
             max-inline-size: 100%;
             block-size: auto;
             margin: 0 0 1.1rem;
-            filter: drop-shadow(0 8px 18px rgba(0, 12, 4, 0.35));
         }
 
         .buc-footer-title {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            margin: 0 0 1.05rem;
-            padding: 0 0 0.65rem;
-            font-size: 0.78rem !important;
+            margin: 0 0 1.1rem;
+            padding: 0;
+            font-size: 12px !important;
             font-weight: 700 !important;
-            letter-spacing: 0.13em;
+            letter-spacing: 0.08em !important;
+            line-height: 1.4;
             text-transform: uppercase;
-            color: #ffffff !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .buc-footer-title::before {
-            content: "";
-            inline-size: 0.42rem;
-            block-size: 0.42rem;
-            border-radius: 50%;
-            background: #b6f2a5;
-            box-shadow: 0 0 10px rgba(182, 242, 165, 0.8);
-            flex-shrink: 0;
+            color: #C6E2A8 !important;
+            border: 0;
         }
 
         .buc-footer-text {
-            margin: 0 0 0.85rem;
+            margin: 0;
             font-size: 0.86rem;
-            line-height: 1.7;
-            color: rgba(231, 245, 234, 0.76);
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.75);
             text-wrap: pretty;
         }
 
         .buc-footer-text strong {
-            display: inline-block;
-            margin-block-end: 0.15rem;
-            color: #ffffff;
+            color: rgba(255, 255, 255, 0.75);
             font-weight: 600;
-            letter-spacing: 0.01em;
+        }
+
+        .buc-footer-tagline {
+            max-inline-size: 28rem;
+            margin-block-end: 1.35rem;
         }
 
         .buc-footer-contact-list {
@@ -898,32 +833,59 @@
 
         .buc-footer-contact {
             display: grid;
-            grid-template-columns: 2.25rem minmax(0, 1fr);
-            gap: 0.8rem;
+            grid-template-columns: 1.1rem minmax(0, 1fr);
+            gap: 0.65rem;
             align-items: start;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-size: 0.86rem !important;
+            font-weight: 400 !important;
+            line-height: 1.65;
+            text-decoration: none !important;
+            transition: color 160ms ease;
+        }
+
+        .buc-footer-contact:hover,
+        .buc-footer-contact:focus-visible {
+            color: #ffffff !important;
+        }
+
+        .buc-footer-contact:hover .buc-footer-contact-icon,
+        .buc-footer-contact:focus-visible .buc-footer-contact-icon {
+            color: #ffffff !important;
         }
 
         .buc-footer-contact-icon {
-            display: grid;
+            display: inline-grid;
             place-items: center;
-            inline-size: 2.25rem;
-            block-size: 2.25rem;
-            border-radius: 0.8rem;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            color: #b6f2a5 !important;
+            inline-size: 1.1rem;
+            block-size: 1.65rem;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            color: rgba(255, 255, 255, 0.55) !important;
+            transition: color 160ms ease;
         }
 
         .buc-footer-contact-icon svg {
-            inline-size: 1.05rem;
-            block-size: 1.05rem;
+            display: block;
+            inline-size: 16px;
+            block-size: 16px;
             stroke: currentColor;
-            color: #b6f2a5 !important;
+            color: inherit !important;
         }
 
         .buc-footer-contact .buc-footer-text {
             margin: 0;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
+        }
+
+        .buc-footer-contact-value {
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            color: inherit !important;
         }
 
         .buc-footer-links {
@@ -932,191 +894,134 @@
             padding: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            gap: 0.1rem;
         }
 
         .buc-footer-links a {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            min-block-size: 38px;
-            margin-inline-start: -0.55rem;
-            padding: 0.25rem 0.55rem;
-            border-radius: 0.65rem;
-            color: rgba(231, 245, 234, 0.82) !important;
-            font-size: 0.86rem !important;
-            font-weight: 500 !important;
+            min-block-size: 34px;
+            padding: 0.2rem 0;
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-size: 0.88rem !important;
+            font-weight: 400 !important;
+            line-height: 1.5;
             text-decoration: none !important;
-            transition: color 170ms ease, background-color 170ms ease, transform 170ms ease;
+            transition: color 160ms ease;
         }
 
-        .buc-footer-links a:hover {
+        .buc-footer-links a:hover,
+        .buc-footer-links a:focus-visible {
             color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.07);
-            transform: translateX(3px);
-        }
-
-        .buc-footer-links .buc-ft-arrow {
-            display: inline-grid;
-            place-items: center;
-            flex-shrink: 0;
-            inline-size: 1.25rem;
-            block-size: 1.25rem;
-            border-radius: 50%;
-            background: rgba(23, 97, 44, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #dff7e3 !important;
-            font-size: 0.78rem !important;
-            font-weight: 600 !important;
-            line-height: 1;
-            transition: background-color 170ms ease, color 170ms ease, transform 170ms ease;
-        }
-
-        .buc-footer-links a:hover .buc-ft-arrow {
-            background: #17612c;
-            color: #ffffff !important;
-            transform: translateX(2px);
         }
 
         .buc-footer-social {
-            display: grid;
-            grid-template-columns: repeat(3, max-content);
-            gap: 0.65rem;
-            margin-block-start: 0.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
         }
 
         .buc-social-pill {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            inline-size: 44px;
-            block-size: 44px;
-            border-radius: 1rem;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                0 10px 24px -16px rgba(0, 10, 4, 0.7);
-            text-decoration: none !important;
-            transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-        }
-
-        .buc-social-pill:hover {
-            transform: translateY(-3px);
-            background: rgba(23, 97, 44, 0.85);
-            border-color: rgba(255, 255, 255, 0.38);
-            box-shadow:
-                0 14px 26px -14px rgba(0, 12, 4, 0.9),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .buc-social-pill img {
-            display: block;
-            inline-size: 22px !important;
-            block-size: 22px !important;
-            max-inline-size: 22px !important;
-            max-block-size: 22px !important;
-            object-fit: contain;
-        }
-
-        .buc-footer :is(a, button):focus-visible {
-            outline: 3px solid #ffffff;
-            outline-offset: 3px;
-        }
-
-        .buc-footer-bottom {
-            margin-block-start: clamp(2.25rem, 4vw, 3.25rem);
-            padding-block-start: 1.25rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem 1.25rem;
-            font-size: 0.78rem;
-            color: rgba(231, 245, 234, 0.62);
-        }
-
-        .buc-footer-bottom > span {
-            font-size: inherit !important;
-            font-weight: 400 !important;
-            color: inherit !important;
-        }
-
-        .buc-footer-bottom__right {
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .buc-footer-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.32rem 0.7rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: rgba(231, 245, 234, 0.78) !important;
-            font-size: 0.72rem !important;
-            font-weight: 500 !important;
-            letter-spacing: 0.04em;
-        }
-
-        .buc-footer-top-link {
-            display: inline-grid;
-            place-items: center;
-            inline-size: 34px;
-            block-size: 34px;
-            padding: 0;
+            inline-size: 40px;
+            block-size: 40px;
             border-radius: 50%;
-            color: #ffffff !important;
-            background: #17612c !important;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             text-decoration: none !important;
             transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
         }
 
-        .buc-footer-top-link:hover {
-            transform: translateY(-3px);
-            background: #146c2a !important;
-            border-color: rgba(255, 255, 255, 0.4);
+        .buc-social-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.24);
         }
 
-        .buc-footer-top-link svg {
-            inline-size: 15px;
-            block-size: 15px;
-            stroke: currentColor;
+        .buc-social-pill img {
+            display: block;
+            inline-size: 18px !important;
+            block-size: 18px !important;
+            max-inline-size: 18px !important;
+            max-block-size: 18px !important;
+            object-fit: contain;
+        }
+
+        .buc-footer :is(a, button):focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .buc-footer-bottom {
+            margin-block-start: clamp(2rem, 4vw, 3rem);
+            padding-block-start: 1.35rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem 1.5rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .buc-footer-copyright {
+            margin: 0;
+            font-size: inherit;
+            line-height: 1.6;
+            color: inherit;
+        }
+
+        .buc-footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1.35rem;
+        }
+
+        .buc-footer-legal a {
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-size: inherit !important;
+            font-weight: 400 !important;
+            line-height: 1.5;
+            text-decoration: none !important;
+            transition: color 160ms ease;
+        }
+
+        .buc-footer-legal a:hover,
+        .buc-footer-legal a:focus-visible {
             color: #ffffff !important;
         }
 
-        @media (max-width: 1080px) {
+        @media (max-width: 960px) {
             .buc-footer-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 2.25rem 2rem;
+                gap: 2.25rem 2.5rem;
             }
 
             .buc-footer-col--brand {
                 grid-column: 1 / -1;
+                max-inline-size: 32rem;
             }
         }
 
         @media (max-width: 680px) {
             .buc-footer-inner {
                 inline-size: min(100% - 2rem, 1240px);
-                padding-block: 2.25rem 1.35rem;
+                padding-block-end: 1.35rem;
             }
 
             .buc-footer-cta {
                 align-items: flex-start;
-                padding: 1.25rem;
-                border-radius: 1.25rem;
+                margin-top: -2.5rem;
+                padding: 1.35rem 1.25rem;
+                border-radius: 1rem;
             }
 
             .buc-footer-cta__title {
-                font-size: 1.08rem;
+                font-size: 1.05rem;
             }
 
             .buc-footer-btn {
@@ -1125,38 +1030,44 @@
 
             .buc-footer-grid {
                 grid-template-columns: 1fr;
-                gap: 1.9rem;
+                gap: 2rem;
             }
 
-            .buc-footer-social {
-                grid-template-columns: repeat(auto-fit, minmax(44px, max-content));
+            .buc-footer-col--brand {
+                grid-column: auto;
+                max-inline-size: none;
             }
 
             .buc-footer-bottom {
+                flex-direction: column;
                 align-items: flex-start;
+                gap: 0.75rem;
+            }
+
+            .buc-footer-legal {
+                gap: 0.35rem 1rem;
             }
         }
 
         @media (max-width: 380px) {
             .buc-footer-cta {
-                padding: 1.05rem;
+                padding: 1.2rem 1.1rem;
             }
 
             .buc-footer-social {
-                gap: 0.5rem;
+                gap: 0.45rem;
             }
 
             .buc-social-pill {
-                inline-size: 40px;
-                block-size: 40px;
+                inline-size: 38px;
+                block-size: 38px;
             }
         }
 
         @media (prefers-reduced-transparency: reduce) {
             .buc-header,
             .buc-menu,
-            .buc-header.is-wide .buc-submenu,
-            .buc-footer-cta {
+            .buc-header.is-wide .buc-submenu {
                 -webkit-backdrop-filter: none !important;
                 backdrop-filter: none !important;
             }
@@ -1168,10 +1079,6 @@
             .buc-menu,
             .buc-header.is-wide .buc-submenu {
                 background: #103017;
-            }
-
-            .buc-footer-cta {
-                background: rgba(10, 38, 20, 0.94);
             }
         }
 
@@ -1191,9 +1098,10 @@
             .buc-footer-btn,
             .buc-footer-btn svg,
             .buc-footer-links a,
-            .buc-footer-links .buc-ft-arrow,
-            .buc-social-pill,
-            .buc-footer-top-link {
+            .buc-footer-legal a,
+            .buc-footer-contact,
+            .buc-footer-contact-icon,
+            .buc-social-pill {
                 transition: none !important;
                 animation: none !important;
             }
@@ -1388,59 +1296,7 @@
         <div class="buc-footer-grid">
             <div class="buc-footer-col buc-footer-col--brand">
                 <img src="{{ asset('storage/img/logo.png') }}" alt="Palmas Oleaginosas Bucarelia S.A.S." class="buc-footer-logo">
-                <h2 class="buc-footer-title">Acerca de Nosotros</h2>
-                <p class="buc-footer-text">
-                    Impulsamos prácticas sostenibles en todas nuestras operaciones,
-                    comprometidos con el bienestar de las comunidades locales y con el medio ambiente.
-                </p>
-            </div>
-
-            <div class="buc-footer-col">
-                <h2 class="buc-footer-title">Contáctanos</h2>
-                <div class="buc-footer-contact-list">
-                    <div class="buc-footer-contact">
-                        <span class="buc-footer-contact-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
-                                <circle cx="12" cy="10" r="2.6" />
-                            </svg>
-                        </span>
-                        <p class="buc-footer-text">
-                            <strong>Sede Administrativa:</strong><br>
-                            Calle 20 # 29 - 71 Barrio San Alonso<br>
-                            Bucaramanga, Santander
-                        </p>
-                    </div>
-                    <div class="buc-footer-contact">
-                        <span class="buc-footer-contact-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
-                                <circle cx="12" cy="10" r="2.6" />
-                            </svg>
-                        </span>
-                        <p class="buc-footer-text">
-                            <strong>Plantación y Planta Extractora:</strong><br>
-                            Corregimiento El Pedral<br>
-                            Puerto Wilches, Santander
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="buc-footer-col">
-                <h2 class="buc-footer-title">Enlaces Rápidos</h2>
-                <ul class="buc-footer-links">
-                    <li><a href="{{ route('ini') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Inicio</a></li>
-                    <li><a href="{{ route('noticias') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Noticias</a></li>
-                    <li><a href="{{ route('pqrs') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> PQRS</a></li>
-                    <li><a href="{{ route('formContacto') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Contáctenos</a></li>
-                    <li><a href="{{ route('vacantes.public') }}"><span class="buc-ft-arrow" aria-hidden="true">›</span> Trabaje con Nosotros</a></li>
-                </ul>
-            </div>
-
-            <div class="buc-footer-col">
-                <h2 class="buc-footer-title">Síguenos</h2>
-                <p class="buc-footer-text">Conéctate con nuestras novedades y canales oficiales.</p>
+                <p class="buc-footer-text buc-footer-tagline">Agroindustria sostenible en Santander con 66 años de historia.</p>
                 <div class="buc-footer-social">
                     <a class="buc-social-pill" href="https://www.facebook.com/BucareliaOficial?mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                         <img src="{{ asset('storage/img/facebook.png') }}" alt="">
@@ -1462,25 +1318,70 @@
                     </a>
                 </div>
             </div>
+
+            <div class="buc-footer-col">
+                <h2 class="buc-footer-title">Enlaces Rápidos</h2>
+                <ul class="buc-footer-links">
+                    <li><a href="{{ route('ini') }}">Inicio</a></li>
+                    <li><a href="{{ route('productos.productoslist') }}">Productos</a></li>
+                    <li><a href="{{ route('ini-amb') }}">Sostenibilidad</a></li>
+                    <li><a href="{{ route('noticias') }}">Noticias</a></li>
+                    <li><a href="{{ route('vacantes.public') }}">Trabaje con Nosotros</a></li>
+                </ul>
+            </div>
+
+            <div class="buc-footer-col">
+                <h2 class="buc-footer-title">Ubicación y Contacto</h2>
+                <div class="buc-footer-contact-list">
+                    <div class="buc-footer-contact">
+                        <span class="buc-footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+                                <circle cx="12" cy="10" r="2.6" />
+                            </svg>
+                        </span>
+                        <p class="buc-footer-text">
+                            <strong>Sede Administrativa:</strong> Calle 20 # 29 - 71 Barrio San Alonso, Bucaramanga, Santander.
+                        </p>
+                    </div>
+                    <div class="buc-footer-contact">
+                        <span class="buc-footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+                                <circle cx="12" cy="10" r="2.6" />
+                            </svg>
+                        </span>
+                        <p class="buc-footer-text">
+                            <strong>Plantación y Planta Extractora:</strong> Corregimiento El Pedral, Puerto Wilches, Santander.
+                        </p>
+                    </div>
+                    <a class="buc-footer-contact" href="tel:+573228927397">
+                        <span class="buc-footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+                            </svg>
+                        </span>
+                        <span class="buc-footer-contact-value">+57 3228927397</span>
+                    </a>
+                    <a class="buc-footer-contact" href="mailto:pqrs@bucarelia.com.co">
+                        <span class="buc-footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                        </span>
+                        <span class="buc-footer-contact-value">pqrs@bucarelia.com.co</span>
+                    </a>
+                </div>
+            </div>
         </div>
 
         <div class="buc-footer-bottom">
-            <span>© {{ date('Y') }} Palmas Oleaginosas Bucarelia S.A.S.</span>
-            <div class="buc-footer-bottom__right">
-                <span class="buc-footer-tag">Sitio Web Corporativo</span>
-                <button
-                    type="button"
-                    class="buc-footer-top-link"
-                    aria-label="Volver arriba"
-                    title="Volver arriba"
-                    onclick="window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });"
-                >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 19V5" />
-                        <path d="m6 11 6-6 6 6" />
-                    </svg>
-                </button>
-            </div>
+            <p class="buc-footer-copyright">© {{ date('Y') }} Palmas Oleaginosas Bucarelia S.A.S. Todos los derechos reservados.</p>
+            <nav class="buc-footer-legal" aria-label="Información legal">
+                <a href="{{ route('documentos') }}">Política de Tratamiento de Datos</a>
+                <a href="{{ route('pqrs') }}">PQRS</a>
+            </nav>
         </div>
     </div>
 </footer>
