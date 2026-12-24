@@ -2295,7 +2295,10 @@
         observer.observe(statsRoot);
     })();
 </script>
-@if(isset($modal) && $modal)
+@if(isset($modales) && $modales->isNotEmpty())
+    @php
+        $primerModal = $modales->first();
+    @endphp
     <style>
         #popupModal {
             --buc-popup-deep: #082d13;
@@ -2319,6 +2322,15 @@
             box-shadow: 0 32px 90px -24px rgba(2, 20, 7, 0.62);
         }
 
+        #popupModal .buc-popup-slide {
+            display: none;
+        }
+
+        #popupModal .buc-popup-slide.is-active {
+            display: block;
+            animation: buc-popup-slide-in 320ms ease both;
+        }
+
         #popupModal .buc-popup-layout {
             display: grid;
             grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
@@ -2338,12 +2350,16 @@
                 linear-gradient(145deg, var(--buc-popup-deep), #174d24);
         }
 
-        #popupModal .buc-popup-image {
+        #popupModal .buc-popup-media {
             display: block;
             width: 100%;
             height: 100%;
             max-height: min(82dvh, 640px);
             object-fit: contain;
+        }
+
+        #popupModal .buc-popup-video {
+            background: #06190a;
         }
 
         #popupModal .buc-popup-content {
@@ -2420,21 +2436,74 @@
             padding: 0.68rem 1.25rem;
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 999px;
-            background: linear-gradient(135deg, #16752d, #0d4b1d);
+            background: #146c2a;
             box-shadow: 0 10px 24px -12px rgba(12, 67, 27, 0.7);
-            color: #ffffff;
+            color: #ffffff !important;
             font-size: 0.9rem;
             font-weight: 700;
             transition: transform 160ms ease, box-shadow 160ms ease;
         }
 
+        #popupModal .buc-popup-dismiss > span,
+        #popupModal .buc-popup-dismiss svg {
+            color: #ffffff !important;
+            stroke: #ffffff;
+            font-size: inherit;
+        }
+
         #popupModal .buc-popup-dismiss:hover {
+            background: #17612c;
             transform: translateY(-2px);
             box-shadow: 0 14px 28px -12px rgba(12, 67, 27, 0.82);
         }
 
         #popupModal .buc-popup-dismiss > span {
             color: #ffffff !important;
+        }
+
+        #popupModal .buc-popup-navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            width: 100%;
+            margin-top: 1.35rem;
+        }
+
+        #popupModal .buc-popup-navigation__button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            min-height: 40px;
+            padding: 0.55rem 0.8rem;
+            border: 1px solid #146c2a;
+            border-radius: 999px;
+            background: #146c2a;
+            color: #ffffff !important;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        #popupModal .buc-popup-navigation__button > span,
+        #popupModal .buc-popup-navigation__button svg {
+            color: #ffffff !important;
+            stroke: #ffffff;
+            font-size: inherit;
+        }
+
+        #popupModal .buc-popup-navigation__button:hover {
+            background: #17612c;
+            transform: translateY(-1px);
+        }
+
+        #popupModal .buc-popup-navigation__status {
+            margin-inline: auto;
+            color: #526458;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         #popupModal .buc-popup-close {
@@ -2461,9 +2530,20 @@
             background: #ffffff;
         }
 
-        #popupModal :is(.buc-popup-close, .buc-popup-dismiss):focus-visible {
+        #popupModal :is(.buc-popup-close, .buc-popup-dismiss, .buc-popup-navigation__button):focus-visible {
             outline: 3px solid #eab308;
             outline-offset: 3px;
+        }
+
+        @keyframes buc-popup-slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 700px) {
@@ -2485,7 +2565,7 @@
                 max-height: 42dvh;
             }
 
-            #popupModal .buc-popup-image {
+            #popupModal .buc-popup-media {
                 max-height: 42dvh;
             }
 
@@ -2509,17 +2589,43 @@
             #popupModal .buc-popup-dismiss {
                 margin-top: 1.15rem;
             }
+
+            #popupModal .buc-popup-navigation {
+                flex-wrap: wrap;
+            }
+
+            #popupModal .buc-popup-navigation__button {
+                flex: 1 1 auto;
+            }
+
+            #popupModal .buc-popup-navigation__status {
+                order: -1;
+                width: 100%;
+                text-align: center;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
             #popupModal .buc-popup-close,
-            #popupModal .buc-popup-dismiss {
+            #popupModal .buc-popup-dismiss,
+            #popupModal .buc-popup-navigation__button {
                 transition: none;
+            }
+
+            #popupModal .buc-popup-slide.is-active {
+                animation: none;
             }
         }
     </style>
 
-    <div class="modal fade buc-welcome-modal" id="popupModal" tabindex="-1" aria-labelledby="popupModalTitle" aria-hidden="true">
+    <div
+        class="modal fade buc-welcome-modal"
+        id="popupModal"
+        tabindex="-1"
+        aria-labelledby="popupModalTitle-{{ $primerModal->id }}"
+        @if($primerModal->texto) aria-describedby="popupModalDescription-{{ $primerModal->id }}" @endif
+        aria-hidden="true"
+    >
         <div class="modal-dialog modal-dialog-centered buc-popup-dialog">
             <div class="modal-content buc-popup-card">
                 <button type="button" class="buc-popup-close" data-bs-dismiss="modal" aria-label="Cerrar anuncio">
@@ -2529,31 +2635,72 @@
                     </svg>
                 </button>
 
-                <div class="buc-popup-layout">
-                    <div class="buc-popup-visual">
-                        <img
-                            src="{{ asset('storage/' . $modal->imagen) }}"
-                            class="buc-popup-image"
-                            alt="{{ $modal->titulo }}"
-                            fetchpriority="high"
-                        >
-                    </div>
+                @foreach($modales as $modalItem)
+                    <div
+                        class="buc-popup-slide {{ $loop->first ? 'is-active' : '' }}"
+                        data-popup-slide
+                        data-title-id="popupModalTitle-{{ $modalItem->id }}"
+                        @if($modalItem->texto) data-description-id="popupModalDescription-{{ $modalItem->id }}" @endif
+                        aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
+                    >
+                        <div class="buc-popup-layout">
+                            <div class="buc-popup-visual">
+                                @if($modalItem->esVideo())
+                                    <video
+                                        src="{{ asset('storage/' . ltrim($modalItem->imagen, '/')) }}"
+                                        class="buc-popup-media buc-popup-video"
+                                        data-popup-video
+                                        controls
+                                        muted
+                                        playsinline
+                                        preload="metadata"
+                                        aria-label="Video: {{ $modalItem->titulo }}"
+                                    ></video>
+                                @else
+                                    <img
+                                        src="{{ asset('storage/' . ltrim($modalItem->imagen, '/')) }}"
+                                        class="buc-popup-media"
+                                        alt="{{ $modalItem->titulo }}"
+                                        @if($loop->first) fetchpriority="high" @else loading="lazy" @endif
+                                    >
+                                @endif
+                            </div>
 
-                    <div class="buc-popup-content">
-                        <span class="buc-popup-eyebrow">Información destacada</span>
-                        <h2 id="popupModalTitle" class="buc-popup-title">{{ $modal->titulo }}</h2>
-                        <span class="buc-popup-rule" aria-hidden="true"></span>
-                        @if($modal->texto)
-                            <p id="popupModalDescription" class="buc-popup-description">{{ $modal->texto }}</p>
-                        @endif
-                        <button type="button" class="buc-popup-dismiss" data-bs-dismiss="modal">
-                            <span>Entendido</span>
-                            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                        </button>
+                            <div class="buc-popup-content">
+                                <span class="buc-popup-eyebrow">Información destacada</span>
+                                <h2 id="popupModalTitle-{{ $modalItem->id }}" class="buc-popup-title">{{ $modalItem->titulo }}</h2>
+                                <span class="buc-popup-rule" aria-hidden="true"></span>
+                                @if($modalItem->texto)
+                                    <p id="popupModalDescription-{{ $modalItem->id }}" class="buc-popup-description">{{ $modalItem->texto }}</p>
+                                @endif
+                                <button type="button" class="buc-popup-dismiss" data-bs-dismiss="modal">
+                                    <span>Entendido</span>
+                                    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+
+                                @if($modales->count() > 1)
+                                    <nav class="buc-popup-navigation" aria-label="Navegación de avisos">
+                                        <button type="button" class="buc-popup-navigation__button" data-popup-previous aria-label="Mostrar aviso anterior">
+                                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="15 18 9 12 15 6" />
+                                            </svg>
+                                            <span>Anterior</span>
+                                        </button>
+                                        <span class="buc-popup-navigation__status" aria-live="polite">{{ $loop->iteration }} / {{ $modales->count() }}</span>
+                                        <button type="button" class="buc-popup-navigation__button" data-popup-next aria-label="Mostrar aviso siguiente">
+                                            <span>Siguiente</span>
+                                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="9 18 15 12 9 6" />
+                                            </svg>
+                                        </button>
+                                    </nav>
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </div>
@@ -2561,8 +2708,82 @@
     @include('components.barra-de-contacto')
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            var modal = new bootstrap.Modal(document.getElementById('popupModal'));
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalElement = document.getElementById('popupModal');
+            const slides = Array.from(modalElement?.querySelectorAll('[data-popup-slide]') || []);
+            if (!modalElement || slides.length === 0) return;
+
+            let currentSlide = 0;
+            let rotationTimer = null;
+            const modal = new bootstrap.Modal(modalElement);
+
+            const scheduleRotation = () => {
+                window.clearTimeout(rotationTimer);
+                if (slides.length < 2) return;
+
+                const activeVideo = slides[currentSlide].querySelector('[data-popup-video]');
+                rotationTimer = window.setTimeout(() => {
+                    showSlide(currentSlide + 1);
+                }, activeVideo ? 60000 : 8000);
+            };
+
+            const showSlide = index => {
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, slideIndex) => {
+                    const isActive = slideIndex === currentSlide;
+                    slide.classList.toggle('is-active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+
+                    slide.querySelectorAll('[data-popup-video]').forEach(video => {
+                        if (!isActive) {
+                            video.pause();
+                            video.currentTime = 0;
+                        }
+                    });
+                });
+
+                const activeSlide = slides[currentSlide];
+                modalElement.setAttribute('aria-labelledby', activeSlide.dataset.titleId);
+
+                if (activeSlide.dataset.descriptionId) {
+                    modalElement.setAttribute('aria-describedby', activeSlide.dataset.descriptionId);
+                } else {
+                    modalElement.removeAttribute('aria-describedby');
+                }
+
+                const activeVideo = activeSlide.querySelector('[data-popup-video]');
+                if (activeVideo) {
+                    activeVideo.play().catch(error => {
+                        console.debug('El navegador bloqueó la reproducción automática del video.', error);
+                    });
+                }
+
+                scheduleRotation();
+            };
+
+            modalElement.querySelectorAll('[data-popup-previous]').forEach(button => {
+                button.addEventListener('click', () => showSlide(currentSlide - 1));
+            });
+
+            modalElement.querySelectorAll('[data-popup-next]').forEach(button => {
+                button.addEventListener('click', () => showSlide(currentSlide + 1));
+            });
+
+            modalElement.querySelectorAll('[data-popup-video]').forEach(video => {
+                video.addEventListener('ended', () => {
+                    if (video.closest('[data-popup-slide]') === slides[currentSlide]) {
+                        showSlide(currentSlide + 1);
+                    }
+                });
+            });
+
+            modalElement.addEventListener('shown.bs.modal', () => showSlide(currentSlide));
+            modalElement.addEventListener('hide.bs.modal', () => {
+                window.clearTimeout(rotationTimer);
+                modalElement.querySelectorAll('[data-popup-video]').forEach(video => video.pause());
+            });
+
             modal.show();
         });
     </script>

@@ -66,13 +66,21 @@
 
     .modal-btn-create {
         border: 1px solid rgba(255, 255, 255, 0.28);
-        background: rgba(255, 255, 255, 0.16);
+        background: #146c2a;
+        color: #ffffff !important;
     }
 
     .modal-btn-create:hover {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.26);
+        color: #ffffff !important;
+        background: #17612c;
         transform: translateY(-1px);
+    }
+
+    .modal-btn-create > span,
+    .modal-btn-create svg {
+        color: #ffffff !important;
+        stroke: #ffffff;
+        font-size: inherit;
     }
 
     .modal-panel {
@@ -422,7 +430,7 @@
         text-align: center;
     }
 
-    .mod-image-preview img {
+    .mod-image-preview :is(img, video) {
         display: block;
         inline-size: 100%;
         block-size: 100%;
@@ -466,12 +474,20 @@
     }
 
     .mod-btn--save {
-        background: #147a2d;
-        color: #ffffff;
+        background: #146c2a;
+        color: #ffffff !important;
     }
 
     .mod-btn--save:hover {
-        background: #0f5f22;
+        background: #17612c;
+        color: #ffffff !important;
+    }
+
+    .mod-btn--save > span,
+    .mod-btn--save svg {
+        color: #ffffff !important;
+        stroke: #ffffff;
+        font-size: inherit;
     }
 
     .mod-btn--danger {
@@ -646,7 +662,7 @@
                         <th scope="col">ID</th>
                         <th scope="col">Título</th>
                         <th scope="col">Texto</th>
-                        <th scope="col">Imagen</th>
+                        <th scope="col">Archivo</th>
                         <th scope="col" class="text-end">Acciones</th>
                     </tr>
                 </thead>
@@ -659,6 +675,7 @@
                                 'titulo' => $modal->titulo,
                                 'texto' => $modal->texto,
                                 'imagen_url' => $imageUrl,
+                                'tipo_archivo' => $modal->tipoArchivo(),
                                 'update_url' => route('modal.update', $modal->id),
                                 'delete_url' => route('modal.destroy', $modal->id),
                             ];
@@ -673,16 +690,22 @@
                             <td data-label="Texto" class="modal-cell-text">
                                 <p class="modal-text" title="{{ $modal->texto }}">{{ $modal->texto ?: 'Sin texto descriptivo.' }}</p>
                             </td>
-                            <td data-label="Imagen">
+                            <td data-label="Archivo">
                                 @if($imageUrl)
-                                    <img
-                                        src="{{ $imageUrl }}"
-                                        class="modal-thumb"
-                                        alt="Imagen del modal: {{ $modal->titulo }}"
-                                        loading="lazy"
-                                    >
+                                    @if($modal->esVideo())
+                                        <video class="modal-thumb" preload="metadata" muted playsinline aria-label="Video del modal: {{ $modal->titulo }}">
+                                            <source src="{{ $imageUrl }}">
+                                        </video>
+                                    @else
+                                        <img
+                                            src="{{ $imageUrl }}"
+                                            class="modal-thumb"
+                                            alt="Imagen del modal: {{ $modal->titulo }}"
+                                            loading="lazy"
+                                        >
+                                    @endif
                                 @else
-                                    <span class="modal-thumb-empty">Sin imagen</span>
+                                    <span class="modal-thumb-empty">Sin archivo</span>
                                 @endif
                             </td>
                             <td data-label="Acciones" class="text-end">
@@ -789,19 +812,19 @@
             </div>
 
             <div class="mod-field">
-                <label for="modal-create-imagen">Imagen</label>
+                <label for="modal-create-imagen">Imagen o video</label>
                 <div id="modal-create-preview" class="mod-image-preview">
-                    <span>Vista previa de la imagen</span>
+                    <span>Vista previa del archivo</span>
                 </div>
                 <input
                     id="modal-create-imagen"
                     type="file"
                     name="imagen"
                     class="mod-file-input"
-                    accept="image/jpeg,image/png,image/gif"
+                    accept="image/jpeg,image/png,image/gif,video/mp4,video/webm,video/quicktime"
                     required
                 >
-                <small class="text-muted">Formatos JPG, PNG o GIF. Tamaño máximo: 2 MB.</small>
+                <small class="text-muted">Imágenes JPG, PNG o GIF (máximo 2 MB). Videos MP4, WEBM o MOV (máximo 15 MB).</small>
             </div>
 
             <div class="mod-dialog__foot">
@@ -862,18 +885,18 @@
             </div>
 
             <div class="mod-field">
-                <label for="modal-edit-imagen">Imagen</label>
+                <label for="modal-edit-imagen">Imagen o video</label>
                 <div id="modal-edit-preview" class="mod-image-preview">
-                    <span>Imagen actual del modal</span>
+                    <span>Archivo actual del modal</span>
                 </div>
                 <input
                     id="modal-edit-imagen"
                     type="file"
                     name="imagen"
                     class="mod-file-input"
-                    accept="image/jpeg,image/png,image/gif"
+                    accept="image/jpeg,image/png,image/gif,video/mp4,video/webm,video/quicktime"
                 >
-                <small class="text-muted">Opcional. Si no seleccionas una imagen, se conserva la actual. Tamaño máximo: 2 MB.</small>
+                <small class="text-muted">Opcional. Conserva el archivo actual si no seleccionas otro. Videos: máximo 15 MB; imágenes: máximo 2 MB.</small>
             </div>
 
             <div class="mod-dialog__foot">
@@ -930,6 +953,7 @@
         const rows = Array.from(tableBody.querySelectorAll('tr[data-modal-search]'));
         const total = rows.length;
         let currentImageUrl = '';
+        let currentMediaType = 'imagen';
         let previewObjectUrl = null;
         let createPreviewObjectUrl = null;
         let pendingDeleteUrl = '';
@@ -969,7 +993,7 @@
             });
         });
 
-        const renderImagePreview = src => {
+        const renderImagePreview = (src, mediaType = 'imagen') => {
             if (previewObjectUrl) {
                 URL.revokeObjectURL(previewObjectUrl);
                 previewObjectUrl = null;
@@ -978,15 +1002,23 @@
             imagePreview.replaceChildren();
             if (!src) {
                 const placeholder = document.createElement('span');
-                placeholder.textContent = 'Sin imagen seleccionada';
+                placeholder.textContent = 'Sin archivo seleccionado';
                 imagePreview.appendChild(placeholder);
                 return;
             }
 
-            const image = document.createElement('img');
-            image.src = src;
-            image.alt = 'Vista previa de la imagen del modal';
-            imagePreview.appendChild(image);
+            const preview = document.createElement(mediaType === 'video' ? 'video' : 'img');
+            preview.src = src;
+            if (mediaType === 'video') {
+                preview.controls = true;
+                preview.muted = true;
+                preview.playsInline = true;
+                preview.preload = 'metadata';
+                preview.setAttribute('aria-label', 'Vista previa del video del modal');
+            } else {
+                preview.alt = 'Vista previa de la imagen del modal';
+            }
+            imagePreview.appendChild(preview);
             if (src.startsWith('blob:')) previewObjectUrl = src;
         };
 
@@ -1000,21 +1032,32 @@
             const file = createImage.files && createImage.files[0];
             if (!file) {
                 const placeholder = document.createElement('span');
-                placeholder.textContent = 'Vista previa de la imagen';
+                placeholder.textContent = 'Vista previa del archivo';
                 createImagePreview.appendChild(placeholder);
                 return;
             }
 
             createPreviewObjectUrl = URL.createObjectURL(file);
-            const image = document.createElement('img');
-            image.src = createPreviewObjectUrl;
-            image.alt = 'Vista previa de la imagen del nuevo modal';
-            createImagePreview.appendChild(image);
+            const preview = document.createElement(file.type.startsWith('video/') ? 'video' : 'img');
+            preview.src = createPreviewObjectUrl;
+            if (file.type.startsWith('video/')) {
+                preview.controls = true;
+                preview.muted = true;
+                preview.playsInline = true;
+                preview.preload = 'metadata';
+                preview.setAttribute('aria-label', 'Vista previa del video del nuevo modal');
+            } else {
+                preview.alt = 'Vista previa de la imagen del nuevo modal';
+            }
+            createImagePreview.appendChild(preview);
         });
 
         editImage?.addEventListener('change', () => {
             const file = editImage.files && editImage.files[0];
-            renderImagePreview(file ? URL.createObjectURL(file) : currentImageUrl);
+            renderImagePreview(
+                file ? URL.createObjectURL(file) : currentImageUrl,
+                file ? (file.type.startsWith('video/') ? 'video' : 'imagen') : currentMediaType
+            );
         });
 
         tableBody.addEventListener('click', event => {
@@ -1032,11 +1075,13 @@
 
             if (target.dataset.action === 'edit' && editDialog && editForm) {
                 editForm.action = modal.update_url;
+                editForm.querySelector('input[name="_modal_id"]').value = modal.id;
                 editTitle.value = modal.titulo || '';
                 editText.value = modal.texto || '';
                 editImage.value = '';
                 currentImageUrl = modal.imagen_url || '';
-                renderImagePreview(currentImageUrl);
+                currentMediaType = modal.tipo_archivo || 'imagen';
+                renderImagePreview(currentImageUrl, currentMediaType);
                 editDialog.showModal();
                 editTitle.focus();
             } else if (target.dataset.action === 'delete' && deleteDialog) {
@@ -1092,7 +1137,8 @@
                 const modal = JSON.parse(failedButton.getAttribute('data-modal'));
                 editForm.action = modal.update_url;
                 currentImageUrl = modal.imagen_url || '';
-                renderImagePreview(currentImageUrl);
+                currentMediaType = modal.tipo_archivo || 'imagen';
+                renderImagePreview(currentImageUrl, currentMediaType);
                 editDialog.showModal();
                 editTitle.focus();
             }

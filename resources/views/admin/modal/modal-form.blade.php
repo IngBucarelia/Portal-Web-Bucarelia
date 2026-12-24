@@ -35,17 +35,27 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Imagen</label>
-            <input type="file" name="imagen" class="form-control">
+            <label class="form-label">Imagen o video</label>
+            <input
+                type="file"
+                name="imagen"
+                class="form-control"
+                accept="image/jpeg,image/png,image/gif,video/mp4,video/webm,video/quicktime"
+                {{ isset($modal) ? '' : 'required' }}
+            >
+            <small class="text-muted">Imágenes: máximo 2 MB. Videos MP4, WEBM o MOV: máximo 15 MB.</small>
             @if(isset($modal) && $modal->imagen)
                 <div class="mt-2">
-                    <img src="{{ asset('storage/' . $modal->imagen) }}" width="150" class="rounded shadow"><br><br>
-                    
+                    @if($modal->esVideo())
+                        <video src="{{ asset('storage/' . $modal->imagen) }}" width="240" controls muted playsinline class="rounded shadow" aria-label="Video actual del modal"></video>
+                    @else
+                        <img src="{{ asset('storage/' . $modal->imagen) }}" width="150" class="rounded shadow" alt="Imagen actual del modal">
+                    @endif
                 </div>
             @endif
         </div>
 
-        <button type="submit" class="btn btn-success w-100">{{ isset($modal) ? 'Actualizar' : 'Guardar' }}</button><br><br>
+        <button type="submit" class="btn modal-save-btn w-100">{{ isset($modal) ? 'Actualizar' : 'Guardar' }}</button><br><br>
         
         <a href="{{ url()->previous() }}" class="btn btn-secondary w-100">Atrás</a>
     </form>
@@ -87,6 +97,26 @@
 
     .btn-agregar:hover {
         background: #388e3c; /* Verde más fuerte */
+    }
+
+    .modal-save-btn {
+        background: #146c2a;
+        color: #ffffff !important;
+        border-color: #146c2a;
+    }
+
+    .modal-save-btn:hover,
+    .modal-save-btn:focus {
+        background: #17612c;
+        color: #ffffff !important;
+        border-color: #17612c;
+    }
+
+    .modal-save-btn > span,
+    .modal-save-btn svg {
+        color: #ffffff !important;
+        stroke: #ffffff;
+        font-size: inherit;
     }
 
     .table {

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Modal;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
+use RuntimeException;
 
 
 class ModalController extends Controller
@@ -13,35 +15,63 @@ class ModalController extends Controller
 
     public function index()
     {
-        $modales = Modal::all(); 
+        $modales = Modal::latest()->get();
         return view('admin.modal.index', compact('modales'));
     }
 
 
     public function showModal()
     {
-        $modal = Modal::latest()->first(); // Obtiene el último modal registrado
-        return view('Home.inicio', compact('modal'));
+        return redirect()->route('ini');
     }
 
-    // Método para guardar o actualizar el modal
-    public function saveModal(Request $request)
+    private function validarModal(Request $request, bool $archivoObligatorio): array
     {
-        $request->validate([
+        return $request->validate([
             'titulo' => 'required|string|max:255',
             'texto' => 'nullable|string',
-            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+            'imagen' => [
+                $archivoObligatorio ? 'required' : 'nullable',
+                'file',
+                'mimes:jpeg,png,jpg,gif,mp4,webm,mov',
+                function (string $attribute, UploadedFile $file, \Closure $fail) {
+                    $extension = strtolower($file->getClientOriginalExtension());
+                    $esVideo = in_array($extension, ['mp4', 'webm', 'mov'], true);
+                    $limite = ($esVideo ? 15 : 2) * 1024 * 1024;
 
-        $imagenNombre = $request->file('imagen')->getClientOriginalName();
-        $request->file('imagen')->move(public_path('storage/modales'), $imagenNombre);
-        
-        // Guarda solo la ruta relativa en la base de datos
-        $imagenPath = 'modales/' . $imagenNombre;
+                    if ($file->getSize() > $limite) {
+                        $fail($esVideo
+                            ? 'El video no debe superar los 15 MB.'
+                            : 'La imagen no debe superar los 2 MB.');
+                    }
+                },
+            ],
+        ], [
+            'imagen.required' => 'Debes seleccionar una imagen o un video.',
+            'imagen.file' => 'El archivo seleccionado no es válido.',
+            'imagen.mimes' => 'Selecciona una imagen JPG, PNG o GIF, o un video MP4, WEBM o MOV.',
+        ]);
+    }
+
+    private function guardarArchivoModal(UploadedFile $file): string
+    {
+        $path = $file->store('modales', 'public');
+
+        if (!is_string($path) || $path === '') {
+            throw new RuntimeException('No fue posible guardar el archivo multimedia del modal.');
+        }
+
+        return $path;
+    }
+
+    public function saveModal(Request $request)
+    {
+        $validado = $this->validarModal($request, true);
+        $imagenPath = $this->guardarArchivoModal($request->file('imagen'));
         
         Modal::create([
-            'titulo' => $request->titulo,
-            'texto' => $request->texto,
+            'titulo' => $validado['titulo'],
+            'texto' => $validado['texto'] ?? null,
             'imagen' => $imagenPath,
         ]);
 
@@ -75,31 +105,19 @@ class ModalController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'titulo' => 'required|string|max:255',
-            'texto' => 'nullable|string',
-            'imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
-    
+        $validado = $this->validarModal($request, false);
         $modal = Modal::findOrFail($id);
-    
-        // Si el usuario sube una nueva imagen, reemplazarla
+
         if ($request->hasFile('imagen')) {
-            // Eliminar imagen anterior
-            Storage::disk('public')->delete($modal->imagen);
-    
-            // Guardar la nueva imagen
-            $imagenNombre = $request->file('imagen')->getClientOriginalName();
-            $request->file('imagen')->move(public_path('storage/modales'), $imagenNombre);
-            
-            // Guarda solo la ruta relativa en la base de datos
-            $imagenPath = 'modales/' . $imagenNombre;
+            $imagenPath = $this->guardarArchivoModal($request->file('imagen'));
+            if ($modal->imagen) {
+                Storage::disk('public')->delete($modal->imagen);
+            }
             $modal->imagen = $imagenPath;
         }
-    
-        // Actualizar datos del modal
-        $modal->titulo = $request->titulo;
-        $modal->texto = $request->texto;
+
+        $modal->titulo = $validado['titulo'];
+        $modal->texto = $validado['texto'] ?? null;
         $modal->save();
     
         return redirect()->route('modal.index')->with('alerta', 'Modal actualizado correctamente');

@@ -101,13 +101,12 @@ class InicioController extends Controller
             ];
         });
     
-        // Obtener el último registro del modal
-        $modal = Modal::latest()->first() ?? null; // Asegurar que si no hay modal, sea null
+        $modales = Modal::latest()->get();
 
         $productos = Producto::select('id', 'titulo', 'descripcion', 'imagen1', 'imagen2', 'imagen3')->get();
         $clima = $weatherService->getPlantationWeather();
     
-        return view("Home.inicio", compact('tarjetaunica', 'url', 'slides', 'modal', 'productos', 'clima'));
+        return view("Home.inicio", compact('tarjetaunica', 'url', 'slides', 'modales', 'productos', 'clima'));
     }
     
 
