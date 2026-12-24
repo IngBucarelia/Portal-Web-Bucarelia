@@ -55,13 +55,23 @@ class ModalController extends Controller
 
     private function guardarArchivoModal(UploadedFile $file): string
     {
-        $path = $file->store('modales', 'public');
+        $path = $file->store('modales', 'local');
 
         if (!is_string($path) || $path === '') {
             throw new RuntimeException('No fue posible guardar el archivo multimedia del modal.');
         }
 
         return $path;
+    }
+
+    private function eliminarArchivoModal(?string $path): void
+    {
+        if (!$path) {
+            return;
+        }
+
+        Storage::disk('local')->delete($path);
+        Storage::disk('public')->delete($path);
     }
 
     public function saveModal(Request $request)
@@ -88,10 +98,7 @@ class ModalController extends Controller
     {
         $modal = Modal::findOrFail($id);
 
-        // Eliminar la imagen asociada
-        if ($modal->imagen) {
-            Storage::disk('public')->delete($modal->imagen);
-        }
+        $this->eliminarArchivoModal($modal->imagen);
 
         $modal->delete();
 
@@ -110,9 +117,7 @@ class ModalController extends Controller
 
         if ($request->hasFile('imagen')) {
             $imagenPath = $this->guardarArchivoModal($request->file('imagen'));
-            if ($modal->imagen) {
-                Storage::disk('public')->delete($modal->imagen);
-            }
+            $this->eliminarArchivoModal($modal->imagen);
             $modal->imagen = $imagenPath;
         }
 

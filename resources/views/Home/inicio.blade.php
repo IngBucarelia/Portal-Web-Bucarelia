@@ -2310,7 +2310,8 @@
         }
 
         #popupModal .buc-popup-dialog {
-            max-width: min(940px, calc(100vw - 2rem));
+            width: min(940px, calc(100vw - 2rem));
+            max-width: none;
         }
 
         #popupModal .buc-popup-card {
@@ -2334,8 +2335,8 @@
         #popupModal .buc-popup-layout {
             display: grid;
             grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
-            max-height: min(82dvh, 640px);
-            min-height: 320px;
+            height: min(68dvh, 520px);
+            min-height: 420px;
         }
 
         #popupModal .buc-popup-visual {
@@ -2354,7 +2355,6 @@
             display: block;
             width: 100%;
             height: 100%;
-            max-height: min(82dvh, 640px);
             object-fit: contain;
         }
 
@@ -2373,6 +2373,14 @@
             background:
                 radial-gradient(360px 240px at 100% 0%, rgba(226, 245, 230, 0.78), transparent 70%),
                 #ffffff;
+        }
+
+        #popupModal .buc-popup-actions {
+            display: grid;
+            gap: 0.8rem;
+            width: 100%;
+            margin-top: auto;
+            padding-top: 1.65rem;
         }
 
         #popupModal .buc-popup-eyebrow {
@@ -2432,7 +2440,8 @@
             justify-content: center;
             gap: 0.55rem;
             min-height: 46px;
-            margin-top: 1.65rem;
+            align-self: flex-start;
+            justify-self: start;
             padding: 0.68rem 1.25rem;
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 999px;
@@ -2466,7 +2475,6 @@
             align-items: center;
             gap: 0.65rem;
             width: 100%;
-            margin-top: 1.35rem;
         }
 
         #popupModal .buc-popup-navigation__button {
@@ -2555,22 +2563,25 @@
             #popupModal .buc-popup-layout {
                 display: flex;
                 flex-direction: column;
-                max-height: 92dvh;
+                height: min(92dvh, 690px);
                 min-height: 0;
+                max-height: 92dvh;
             }
 
             #popupModal .buc-popup-visual {
                 flex: 0 0 auto;
+                height: min(38dvh, 250px);
                 aspect-ratio: 16 / 9;
-                max-height: 42dvh;
+                max-height: 250px;
             }
 
             #popupModal .buc-popup-media {
-                max-height: 42dvh;
+                max-height: 250px;
             }
 
             #popupModal .buc-popup-content {
                 justify-content: flex-start;
+                flex: 1 1 auto;
                 padding: 1.35rem 1.4rem 1.5rem;
             }
 
@@ -2586,8 +2597,8 @@
                 margin: 0.9rem 0;
             }
 
-            #popupModal .buc-popup-dismiss {
-                margin-top: 1.15rem;
+            #popupModal .buc-popup-actions {
+                padding-top: 1.15rem;
             }
 
             #popupModal .buc-popup-navigation {
@@ -2673,30 +2684,32 @@
                                 @if($modalItem->texto)
                                     <p id="popupModalDescription-{{ $modalItem->id }}" class="buc-popup-description">{{ $modalItem->texto }}</p>
                                 @endif
-                                <button type="button" class="buc-popup-dismiss" data-bs-dismiss="modal">
-                                    <span>Entendido</span>
-                                    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </button>
+                                <div class="buc-popup-actions">
+                                    <button type="button" class="buc-popup-dismiss" data-bs-dismiss="modal">
+                                        <span>Entendido</span>
+                                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                    </button>
 
-                                @if($modales->count() > 1)
-                                    <nav class="buc-popup-navigation" aria-label="Navegación de avisos">
-                                        <button type="button" class="buc-popup-navigation__button" data-popup-previous aria-label="Mostrar aviso anterior">
-                                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <polyline points="15 18 9 12 15 6" />
-                                            </svg>
-                                            <span>Anterior</span>
-                                        </button>
-                                        <span class="buc-popup-navigation__status" aria-live="polite">{{ $loop->iteration }} / {{ $modales->count() }}</span>
-                                        <button type="button" class="buc-popup-navigation__button" data-popup-next aria-label="Mostrar aviso siguiente">
-                                            <span>Siguiente</span>
-                                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <polyline points="9 18 15 12 9 6" />
-                                            </svg>
-                                        </button>
-                                    </nav>
-                                @endif
+                                    @if($modales->count() > 1)
+                                        <nav class="buc-popup-navigation" aria-label="Navegación de avisos">
+                                            <button type="button" class="buc-popup-navigation__button" data-popup-previous aria-label="Mostrar aviso anterior">
+                                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="15 18 9 12 15 6" />
+                                                </svg>
+                                                <span>Anterior</span>
+                                            </button>
+                                            <span class="buc-popup-navigation__status" aria-live="polite">{{ $loop->iteration }} / {{ $modales->count() }}</span>
+                                            <button type="button" class="buc-popup-navigation__button" data-popup-next aria-label="Mostrar aviso siguiente">
+                                                <span>Siguiente</span>
+                                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="9 18 15 12 9 6" />
+                                                </svg>
+                                            </button>
+                                        </nav>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
