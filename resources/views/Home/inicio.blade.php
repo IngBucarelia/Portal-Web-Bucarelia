@@ -2310,17 +2310,17 @@
         }
 
         #popupModal .buc-popup-dialog {
-            width: min(940px, calc(100vw - 2rem));
+            width: min(1020px, calc(100vw - 2rem));
             max-width: none;
         }
 
         #popupModal .buc-popup-card {
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.74);
-            border-radius: 1.4rem;
+            border: 1px solid rgba(20, 108, 42, 0.24);
+            border-radius: 1.75rem;
             background: #ffffff;
-            box-shadow: 0 32px 90px -24px rgba(2, 20, 7, 0.62);
+            box-shadow: 0 32px 90px -24px rgba(2, 20, 7, 0.68);
         }
 
         #popupModal .buc-popup-slide {
@@ -2334,9 +2334,9 @@
 
         #popupModal .buc-popup-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
-            height: min(68dvh, 520px);
-            min-height: 420px;
+            grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.82fr);
+            height: min(68dvh, 540px);
+            min-height: 460px;
         }
 
         #popupModal .buc-popup-visual {
@@ -2347,8 +2347,17 @@
             min-width: 0;
             overflow: hidden;
             background:
-                radial-gradient(400px 260px at 50% 50%, rgba(80, 145, 85, 0.32), transparent 72%),
+                radial-gradient(460px 300px at 50% 50%, rgba(80, 145, 85, 0.24), transparent 72%),
                 linear-gradient(145deg, var(--buc-popup-deep), #174d24);
+        }
+
+        #popupModal .buc-popup-visual::after {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(90deg, transparent 72%, rgba(4, 27, 10, 0.14));
+            pointer-events: none;
+            content: "";
         }
 
         #popupModal .buc-popup-media {
@@ -2360,6 +2369,50 @@
 
         #popupModal .buc-popup-video {
             background: #06190a;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        #popupModal .buc-popup-image {
+            object-fit: contain;
+        }
+
+        #popupModal .buc-popup-audio {
+            position: absolute;
+            z-index: 2;
+            inset-inline: 50% auto;
+            inset-block-end: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            background: #146c2a;
+            box-shadow: 0 12px 28px -14px rgba(3, 25, 9, 0.85);
+            color: #ffffff !important;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transform: translateX(-50%);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #popupModal .buc-popup-audio > span,
+        #popupModal .buc-popup-audio svg {
+            color: #ffffff !important;
+            stroke: #ffffff;
+            font-size: inherit;
+        }
+
+        #popupModal .buc-popup-audio:hover {
+            background: #17612c;
+        }
+
+        #popupModal .buc-popup-audio[hidden] {
+            display: none;
         }
 
         #popupModal .buc-popup-content {
@@ -2368,19 +2421,21 @@
             align-items: flex-start;
             justify-content: center;
             min-width: 0;
+            min-height: 0;
             overflow-y: auto;
-            padding: clamp(1.6rem, 3.8vw, 3rem);
+            padding: clamp(2rem, 4vw, 3.2rem);
             background:
-                radial-gradient(360px 240px at 100% 0%, rgba(226, 245, 230, 0.78), transparent 70%),
+                radial-gradient(420px 260px at 100% 0%, rgba(226, 245, 230, 0.92), transparent 70%),
                 #ffffff;
         }
 
         #popupModal .buc-popup-actions {
             display: grid;
-            gap: 0.8rem;
+            gap: 1rem;
             width: 100%;
-            margin-top: auto;
-            padding-top: 1.65rem;
+            margin-top: 1.55rem;
+            padding-top: 1.35rem;
+            border-top: 1px solid rgba(20, 108, 42, 0.12);
         }
 
         #popupModal .buc-popup-eyebrow {
@@ -2441,7 +2496,7 @@
             gap: 0.55rem;
             min-height: 46px;
             align-self: flex-start;
-            justify-self: start;
+            justify-self: stretch;
             padding: 0.68rem 1.25rem;
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 999px;
@@ -2471,7 +2526,8 @@
         }
 
         #popupModal .buc-popup-navigation {
-            display: flex;
+            display: grid;
+            grid-template-columns: 44px minmax(72px, 1fr) 44px;
             align-items: center;
             gap: 0.65rem;
             width: 100%;
@@ -2482,8 +2538,9 @@
             align-items: center;
             justify-content: center;
             gap: 0.4rem;
-            min-height: 40px;
-            padding: 0.55rem 0.8rem;
+            width: 44px;
+            height: 40px;
+            padding: 0.55rem;
             border: 1px solid #146c2a;
             border-radius: 999px;
             background: #146c2a;
@@ -2507,9 +2564,15 @@
         }
 
         #popupModal .buc-popup-navigation__status {
-            margin-inline: auto;
-            color: #526458;
-            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: #edf7ef;
+            color: #31583a;
+            font-size: 0.78rem;
             font-weight: 700;
             white-space: nowrap;
         }
@@ -2538,7 +2601,7 @@
             background: #ffffff;
         }
 
-        #popupModal :is(.buc-popup-close, .buc-popup-dismiss, .buc-popup-navigation__button):focus-visible {
+        #popupModal :is(.buc-popup-close, .buc-popup-dismiss, .buc-popup-navigation__button, .buc-popup-audio):focus-visible {
             outline: 3px solid #eab308;
             outline-offset: 3px;
         }
@@ -2556,6 +2619,7 @@
 
         @media (max-width: 700px) {
             #popupModal .buc-popup-dialog {
+                width: calc(100vw - 1rem);
                 max-width: min(520px, calc(100vw - 1rem));
                 margin: 0.5rem auto;
             }
@@ -2570,13 +2634,13 @@
 
             #popupModal .buc-popup-visual {
                 flex: 0 0 auto;
-                height: min(38dvh, 250px);
-                aspect-ratio: 16 / 9;
-                max-height: 250px;
+                height: min(36dvh, 235px);
+                aspect-ratio: auto;
+                max-height: 235px;
             }
 
             #popupModal .buc-popup-media {
-                max-height: 250px;
+                max-height: 235px;
             }
 
             #popupModal .buc-popup-content {
@@ -2598,28 +2662,20 @@
             }
 
             #popupModal .buc-popup-actions {
-                padding-top: 1.15rem;
+                margin-top: 1.15rem;
+                padding-top: 1rem;
             }
 
             #popupModal .buc-popup-navigation {
-                flex-wrap: wrap;
-            }
-
-            #popupModal .buc-popup-navigation__button {
-                flex: 1 1 auto;
-            }
-
-            #popupModal .buc-popup-navigation__status {
-                order: -1;
-                width: 100%;
-                text-align: center;
+                grid-template-columns: 44px minmax(64px, 1fr) 44px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
             #popupModal .buc-popup-close,
             #popupModal .buc-popup-dismiss,
-            #popupModal .buc-popup-navigation__button {
+            #popupModal .buc-popup-navigation__button,
+            #popupModal .buc-popup-audio {
                 transition: none;
             }
 
@@ -2661,16 +2717,24 @@
                                         src="{{ asset('storage/' . ltrim($modalItem->imagen, '/')) }}"
                                         class="buc-popup-media buc-popup-video"
                                         data-popup-video
-                                        controls
-                                        muted
                                         playsinline
-                                        preload="metadata"
+                                        preload="auto"
+                                        tabindex="-1"
+                                        disablepictureinpicture
                                         aria-label="Video: {{ $modalItem->titulo }}"
                                     ></video>
+                                    <button type="button" class="buc-popup-audio" data-popup-audio hidden>
+                                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                                            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                                        </svg>
+                                        <span>Activar audio</span>
+                                    </button>
                                 @else
                                     <img
                                         src="{{ asset('storage/' . ltrim($modalItem->imagen, '/')) }}"
-                                        class="buc-popup-media"
+                                        class="buc-popup-media buc-popup-image"
                                         alt="{{ $modalItem->titulo }}"
                                         @if($loop->first) fetchpriority="high" @else loading="lazy" @endif
                                     >
@@ -2698,11 +2762,11 @@
                                                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                     <polyline points="15 18 9 12 15 6" />
                                                 </svg>
-                                                <span>Anterior</span>
+                                                <span class="visually-hidden">Anterior</span>
                                             </button>
                                             <span class="buc-popup-navigation__status" aria-live="polite">{{ $loop->iteration }} / {{ $modales->count() }}</span>
                                             <button type="button" class="buc-popup-navigation__button" data-popup-next aria-label="Mostrar aviso siguiente">
-                                                <span>Siguiente</span>
+                                                <span class="visually-hidden">Siguiente</span>
                                                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                     <polyline points="9 18 15 12 9 6" />
                                                 </svg>
@@ -2730,6 +2794,23 @@
             let rotationTimer = null;
             const modal = new bootstrap.Modal(modalElement);
 
+            const playVideo = (video) => {
+                if (!video) return;
+
+                const audioButton = video.parentElement?.querySelector('[data-popup-audio]');
+                video.muted = false;
+                video.volume = 0.85;
+
+                video.play()
+                    .then(() => {
+                        if (audioButton) audioButton.hidden = true;
+                    })
+                    .catch(error => {
+                        if (audioButton) audioButton.hidden = false;
+                        console.debug('El navegador bloqueó la reproducción automática con audio.', error);
+                    });
+            };
+
             const scheduleRotation = () => {
                 window.clearTimeout(rotationTimer);
                 if (slides.length < 2) return;
@@ -2752,6 +2833,8 @@
                         if (!isActive) {
                             video.pause();
                             video.currentTime = 0;
+                            const audioButton = video.parentElement?.querySelector('[data-popup-audio]');
+                            if (audioButton) audioButton.hidden = true;
                         }
                     });
                 });
@@ -2766,11 +2849,7 @@
                 }
 
                 const activeVideo = activeSlide.querySelector('[data-popup-video]');
-                if (activeVideo) {
-                    activeVideo.play().catch(error => {
-                        console.debug('El navegador bloqueó la reproducción automática del video.', error);
-                    });
-                }
+                playVideo(activeVideo);
 
                 scheduleRotation();
             };
@@ -2781,6 +2860,13 @@
 
             modalElement.querySelectorAll('[data-popup-next]').forEach(button => {
                 button.addEventListener('click', () => showSlide(currentSlide + 1));
+            });
+
+            modalElement.querySelectorAll('[data-popup-audio]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const video = button.parentElement?.querySelector('[data-popup-video]');
+                    playVideo(video);
+                });
             });
 
             modalElement.querySelectorAll('[data-popup-video]').forEach(video => {
